@@ -1,0 +1,284 @@
+{
+  "translations": [
+    {
+      "label": "Superior vena cava",
+      "language": "de",
+      "text": "Obere Hohlvene"
+    },
+    {
+      "label": "Superior vena cava",
+      "language": "uk",
+      "text": "Верхня порожниста вена"
+    },
+    {
+      "label": "Superior vena cava",
+      "language": "ar",
+      "text": "الوريد الأجوف العلوي"
+    },
+    {
+      "label": "Superior vena cava",
+      "language": "es",
+      "text": "Vena cava superior"
+    },
+    {
+      "label": "Pulmonary valve",
+      "language": "de",
+      "text": "Pulmonalklappe"
+    },
+    {
+      "label": "Pulmonary valve",
+      "language": "uk",
+      "text": "Клапан легеневого стовбура"
+    },
+    {
+      "label": "Pulmonary valve",
+      "language": "ar",
+      "text": "الصمام الرئوي"
+    },
+    {
+      "label": "Pulmonary valve",
+      "language": "es",
+      "text": "Válvula pulmonar"
+    },
+    {
+      "label": "Right atrium",
+      "language": "de",
+      "text": "Rechter Vorhof"
+    },
+    {
+      "label": "Right atrium",
+      "language": "uk",
+      "text": "Праве передсердя"
+    },
+    {
+      "label": "Right atrium",
+      "language": "ar",
+      "text": "الأذين الأيمن"
+    },
+    {
+      "label": "Right atrium",
+      "language": "es",
+      "text": "Aurícula derecha"
+    },
+    {
+      "label": "Tricuspid valve",
+      "language": "de",
+      "text": "Trikuspidalklappe"
+    },
+    {
+      "label": "Tricuspid valve",
+      "language": "uk",
+      "text": "Тристулковий клапан"
+    },
+    {
+      "label": "Tricuspid valve",
+      "language": "ar",
+      "text": "الصمام ثلاثي الشرفات"
+    },
+    {
+      "label": "Tricuspid valve",
+      "language": "es",
+      "text": "Válvula tricúspide"
+    },
+    {
+      "label": "Inferior vena cava",
+      "language": "de",
+      "text": "Untere Hohlvene"
+    },
+    {
+      "label": "Inferior vena cava",
+      "language": "uk",
+      "text": "Нижня порожниста вена"
+    },
+    {
+      "label": "Inferior vena cava",
+      "language": "ar",
+      "text": "الوريد الأجوف السفلي"
+    },
+    {
+      "label": "Inferior vena cava",
+      "language": "es",
+      "text": "Vena cava inferior"
+    },
+    {
+      "label": "Right ventricle",
+      "language": "de",
+      "text": "Rechte Herzkammer"
+    },
+    {
+      "label": "Right ventricle",
+      "language": "uk",
+      "text": "Правий шлуночок"
+    },
+    {
+      "label": "Right ventricle",
+      "language": "ar",
+      "text": "البطين الأيمن"
+    },
+    {
+      "label": "Right ventricle",
+      "language": "es",
+      "text": "Ventrículo derecho"
+    },
+    {
+      "label": "Aorta",
+      "language": "de",
+      "text": "Aorta"
+    },
+    {
+      "label": "Aorta",
+      "language": "uk",
+      "text": "Аорта"
+    },
+    {
+      "label": "Aorta",
+      "language": "ar",
+      "text": "الشريان الأبهر"
+    },
+    {
+      "label": "Aorta",
+      "language": "es",
+      "text": "Aorta"
+    },
+    {
+      "label": "Pulmonary artery",
+      "language": "de",
+      "text": "Lungenarterie"
+    },
+    {
+      "label": "Pulmonary artery",
+      "language": "uk",
+      "text": "Легенева артерія"
+    },
+    {
+      "label": "Pulmonary artery",
+      "language": "ar",
+      "text": "الشريان الرئوي"
+    },
+    {
+      "label": "Pulmonary artery",
+      "language": "es",
+      "text": "Arteria pulmonar"
+    },
+    {
+      "label": "Aortic valve",
+      "language": "de",
+      "text": "Aortenklappe"
+    },
+    {
+      "label": "Aortic valve",
+      "language": "uk",
+      "text": "Аортальний клапан"
+    },
+    {
+      "label": "Aortic valve",
+      "language": "ar",
+      "text": "الصمام الأبهري"
+    },
+    {
+      "label": "Aortic valve",
+      "language": "es",
+      "text": "Válvula aórtica"
+    },
+    {
+      "label": "Pulmonary vein",
+      "language": "de",
+      "text": "Lungenvene"
+    },
+    {
+      "label": "Pulmonary vein",
+      "language": "uk",
+      "text": "Легенева вена"
+    },
+    {
+      "label": "Pulmonary vein",
+      "language": "ar",
+      "text": "الوريد الرئوي"
+    },
+    {
+      "label": "Pulmonary vein",
+      "language": "es",
+      "text": "Vena pulmonar"
+    },
+    {
+      "label": "Left atrium",
+      "language": "de",
+      "text": "Linker Vorhof"
+    },
+    {
+      "label": "Left atrium",
+      "language": "uk",
+      "text": "Ліве передсердя"
+    },
+    {
+      "label": "Left atrium",
+      "language": "ar",
+      "text": "الأذين الأيسر"
+    },
+    {
+      "label": "Left atrium",
+      "language": "es",
+      "text": "Aurícula izquierda"
+    },
+    {
+      "label": "Bicuspid valve",
+      "language": "de",
+      "text": "Mitralklappe"
+    },
+    {
+      "label": "Bicuspid valve",
+      "language": "uk",
+      "text": "Двостулковий клапан"
+    },
+    {
+      "label": "Bicuspid valve",
+      "language": "ar",
+      "text": "الصمام ثنائي الشرفات"
+    },
+    {
+      "label": "Bicuspid valve",
+      "language": "es",
+      "text": "Válvula mitral"
+    },
+    {
+      "label": "Left ventricle",
+      "language": "de",
+      "text": "Linke Herzkammer"
+    },
+    {
+      "label": "Left ventricle",
+      "language": "uk",
+      "text": "Лівий шлуночок"
+    },
+    {
+      "label": "Left ventricle",
+      "language": "ar",
+      "text": "البطين الأيسر"
+    },
+    {
+      "label": "Left ventricle",
+      "language": "es",
+      "text": "Ventrículo izquierdo"
+    },
+    {
+      "label": "Septum",
+      "language": "de",
+      "text": "Herzscheidewand"
+    },
+    {
+      "label": "Septum",
+      "language": "uk",
+      "text": "Міжшлуночкова перегородка"
+    },
+    {
+      "label": "Septum",
+      "language": "ar",
+      "text": "الحاجز القلبي"
+    },
+    {
+      "label": "Septum",
+      "language": "es",
+      "text": "Tabique interventricular"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const magma = pick("magma-groundmass");
+const crystals = [
+  { list: pick("pyroxene-crystal"), phase: 0.0 },
+  { list: pick("pyroxene-crystal-2"), phase: 0.15 },
+  { list: pick("pyroxene-crystal-3"), phase: 0.3 },
+  { list: pick("plagioclase-crystal-2"), phase: 0.1 },
+  { list: pick("plagioclase-crystal-3"), phase: 0.25 },
+  { list: pick("plagioclase-crystal-4"), phase: 0.4 }
+];
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const glowWave = 0.5 - 0.5 * Math.cos(2 * Math.PI * u);
+  for (const m of magma) {
+    api.set(m, { opacity: 0.86 + 0.14 * glowWave });
+  }
+  for (const item of crystals) {
+    const phaseU = (u + item.phase) % 1.0;
+    const s = 0.94 + 0.12 * (0.5 - 0.5 * Math.cos(2 * Math.PI * phaseU));
+    for (const c of item.list) {
+      api.set(c, { scaleX: s, scaleY: s, about: [c.cx, c.cy] });
+    }
+  }
+});

@@ -1,0 +1,39 @@
+const juneFound = api.byName('june');
+const decFound = api.byName('december');
+const sunFound = api.byName('sun');
+const juneTarget = juneFound.length ? juneFound : (parts.length ? [parts[0]] : api.root);
+const decTarget = decFound.length ? decFound : (parts.length ? [parts[0]] : api.root);
+const sunTarget = sunFound.length ? sunFound : (parts.length ? [parts[0]] : api.root);
+
+api.loop((t) => {
+  const gleam = api.wave(t, 2.8);
+  const spin = 8 * api.wave(t, 4.5);
+
+  if (Array.isArray(sunTarget)) {
+    for (const p of sunTarget) {
+      api.set(p, {
+        scale: 1 + 0.06 * gleam,
+        opacity: 0.88 + 0.12 * gleam,
+        about: [p.cx, p.cy]
+      });
+    }
+  } else {
+    api.set(sunTarget, { scale: 1 + 0.06 * gleam, opacity: 0.88 + 0.12 * gleam });
+  }
+
+  if (Array.isArray(juneTarget)) {
+    for (const p of juneTarget) {
+      api.set(p, { rotate: spin, about: [p.cx, p.cy] });
+    }
+  } else {
+    api.set(juneTarget, { rotate: spin });
+  }
+
+  if (Array.isArray(decTarget)) {
+    for (const p of decTarget) {
+      api.set(p, { rotate: spin, about: [p.cx, p.cy] });
+    }
+  } else {
+    api.set(decTarget, { rotate: spin });
+  }
+});

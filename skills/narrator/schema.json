@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "scene_idx": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "audience": {
+      "type": "string",
+      "enum": ["kid", "teen", "adult"]
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 10
+    },
+    "tone_summary": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 140
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "segment_idx": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 340,
+            "description": "Plain spoken text for Gradium TTS (1-2 sentences, ~13-28 words, no markdown or emojis)."
+          },
+          "estimated_duration_s": {
+            "type": "number",
+            "minimum": 5.0,
+            "maximum": 10.0
+          },
+          "focus_parts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          }
+        },
+        "required": [
+          "segment_idx",
+          "narration",
+          "estimated_duration_s",
+          "focus_parts"
+        ]
+      }
+    }
+  },
+  "required": [
+    "scene_idx",
+    "audience",
+    "language",
+    "tone_summary",
+    "segments"
+  ]
+}

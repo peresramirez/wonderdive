@@ -1,0 +1,45 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const mitoKeys = [
+  { key: "mitochondrion", phase: 0.0 },
+  { key: "mitochondrion-2", phase: 0.15 },
+  { key: "mitochondrion-3", phase: 0.3 },
+  { key: "mitochondrion-4", phase: 0.45 },
+  { key: "mitochondrion-5", phase: 0.6 },
+  { key: "mitochondrion-6", phase: 0.75 }
+];
+
+const fiberKeys = ["cardiac-muscle-fiber-3", "cardiac-muscle-fiber-2"];
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+
+  for (const item of mitoKeys) {
+    const list = pick(item.key);
+    const wave = 0.5 + 0.5 * Math.sin(2 * Math.PI * (u * 2 + item.phase));
+    const s = 1 + 0.045 * wave;
+    const op = 0.88 + 0.12 * wave;
+    for (const p of list) {
+      api.set(p, {
+        scale: s,
+        opacity: op,
+        about: [p.cx, p.cy]
+      });
+    }
+  }
+
+  const contract = Math.pow(0.5 - 0.5 * Math.cos(2 * Math.PI * u), 2);
+  const sx = 1 - 0.012 * contract;
+  const sy = 1 + 0.015 * contract;
+  for (const fk of fiberKeys) {
+    const list = pick(fk);
+    for (const p of list) {
+      api.set(p, {
+        scaleX: sx,
+        scaleY: sy,
+        about: [p.cx, p.cy]
+      });
+    }
+  }
+});

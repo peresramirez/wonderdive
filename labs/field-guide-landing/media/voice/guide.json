@@ -1,0 +1,87 @@
+{
+  "parts": {
+    "annulus-fibrosus": "Outer ring",
+    "nucleus-pulposus": "Soft centre",
+    "nerve-root": "Nerve root",
+    "l4-vertebra": "Upper vertebra",
+    "l5-vertebra": "Lower vertebra",
+    "sacrum": "Sacrum"
+  },
+  "clips": {
+    "lesson-0": {
+      "file": "lesson-0-3339545d.mp3",
+      "text": "Look between the two bones. The green outer ring holds the soft, gold centre of the disc.",
+      "duration": 6.144
+    },
+    "lesson-1": {
+      "file": "lesson-1-38a904fd.mp3",
+      "text": "Just behind the disc is a nerve root. If the nerve is irritated, pain can travel along it into the leg.",
+      "duration": 6.624
+    },
+    "inside": {
+      "file": "inside-e2595a50.mp3",
+      "text": "Now you are looking down into the disc. The strong outer ring surrounds the softer centre.",
+      "duration": 5.568
+    },
+    "q-annulus-fibrosus": {
+      "file": "q-annulus-fibrosus-3b9f6ae9.mp3",
+      "text": "What keeps the soft centre inside?",
+      "duration": 2.616
+    },
+    "a-annulus-fibrosus": {
+      "file": "a-annulus-fibrosus-b4894f5f.mp3",
+      "text": "The tough outer ring wraps around the soft centre. Together they help carry the load between the bones.",
+      "duration": 6.288
+    },
+    "q-nucleus-pulposus": {
+      "file": "q-nucleus-pulposus-50d2d2fe.mp3",
+      "text": "What is the gold part doing?",
+      "duration": 2.376
+    },
+    "a-nucleus-pulposus": {
+      "file": "a-nucleus-pulposus-2b16d3e9.mp3",
+      "text": "That is the soft centre of the disc. It helps spread pressure across the disc as you move.",
+      "duration": 5.496
+    },
+    "q-nerve-root": {
+      "file": "q-nerve-root-e7a32f01.mp3",
+      "text": "Why can a back problem make a leg hurt?",
+      "duration": 3.024
+    },
+    "a-nerve-root": {
+      "file": "a-nerve-root-e37d6404.mp3",
+      "text": "A disc can irritate a nearby nerve root. Pain can then travel down the leg, even though the irritation is in the back.",
+      "duration": 7.248
+    },
+    "q-l4-vertebra": {
+      "file": "q-l4-vertebra-357b4916.mp3",
+      "text": "Is this bone the disc?",
+      "duration": 2.304
+    },
+    "a-l4-vertebra": {
+      "file": "a-l4-vertebra-e9225cb5.mp3",
+      "text": "No. This is a vertebra, one of the bones of your spine. The disc sits between this bone and the next one.",
+      "duration": 7.344
+    },
+    "q-l5-vertebra": {
+      "file": "q-l5-vertebra-e99f3046.mp3",
+      "text": "What sits on top of this bone?",
+      "duration": 2.448
+    },
+    "a-l5-vertebra": {
+      "file": "a-l5-vertebra-23f6da4e.mp3",
+      "text": "A disc sits between this vertebra and the one above. Its soft centre and strong outer ring share the load.",
+      "duration": 7.488
+    },
+    "q-sacrum": {
+      "file": "q-sacrum-6687cf58.mp3",
+      "text": "Where does this part connect?",
+      "duration": 2.304
+    },
+    "a-sacrum": {
+      "file": "a-sacrum-e2118c2c.mp3",
+      "text": "The sacrum sits below the lumbar vertebrae and connects the spine to the pelvis.",
+      "duration": 4.704
+    }
+  }
+}

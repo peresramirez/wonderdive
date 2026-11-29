@@ -1,0 +1,36 @@
+const earthList = api.byName("earth");
+const earthTarget = earthList.length ? earthList : (parts.length ? parts : api.root);
+const earthCenter = earthList.length ? [earthList[0].cx, earthList[0].cy] : [api.body.cx, api.body.cy];
+
+const continentGroups = [
+  api.byName("north-america"),
+  api.byName("south-america"),
+  api.byName("africa"),
+  api.byName("greenland"),
+  api.byName("europe"),
+  api.byName("madagascar")
+];
+
+const pullArrows = api.byName("moon gravitational pull arrow");
+const sunArrows = api.byName("sunlight arrow");
+
+api.loop((t) => {
+  const angle = api.wave(t, 14) * 12;
+  api.set(earthTarget, { rotate: angle, about: earthCenter });
+
+  for (const grp of continentGroups) {
+    if (grp.length) {
+      api.set(grp, { rotate: angle, about: earthCenter });
+    }
+  }
+
+  pullArrows.forEach((p, idx) => {
+    const pulse = 1 + 0.08 * api.wave(t + idx * 0.4, 3.2);
+    api.set(p, { scale: pulse, about: [p.cx, p.cy] });
+  });
+
+  sunArrows.forEach((p, idx) => {
+    const shiftX = api.wave(t + idx * 0.3, 3.0) * 6;
+    api.set(p, { x: shiftX });
+  });
+});

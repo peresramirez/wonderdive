@@ -1,0 +1,107 @@
+{
+  "name": "heart-pump-teen",
+  "description": "Teen-level biology research on how the human heart pumps blood through pulmonary and systemic loops.",
+  "input": {
+    "topic": "how does the human heart pump blood",
+    "concepts": [
+      "atria and ventricles",
+      "one-way heart valves",
+      "pulmonary and systemic circulation"
+    ],
+    "audience": "teen",
+    "untrusted_sources": [
+      {
+        "id": 0,
+        "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+        "title": "How Blood Flows Through the Heart | NHLBI, NIH",
+        "text": "Oxygen-poor blood from the body enters the right atrium via the vena cava, passes through the tricuspid valve into the right ventricle, and is pumped through the pulmonary valve to the lungs. Oxygen-rich blood returns to the left atrium, crosses the mitral valve into the left ventricle, and exits via the aortic valve into the aorta."
+      },
+      {
+        "id": 1,
+        "url": "https://en.wikipedia.org/wiki/Cardiac_cycle",
+        "title": "Cardiac cycle - Wikipedia",
+        "text": "Each heartbeat is one cardiac cycle consisting of diastole, when chambers relax and fill with blood, and systole, when ventricles contract strongly and snap atrioventricular valves shut to prevent backflow."
+      },
+      {
+        "id": 2,
+        "url": "https://www.britannica.com/science/human-heart",
+        "title": "Human heart | Anatomy, Function, & Facts | Britannica",
+        "text": "Electrical impulses from the sinoatrial node contract both atria first, pausing at the atrioventricular node before the ventricles squeeze. The left ventricle has the thickest muscular wall to pump blood throughout the body."
+      }
+    ]
+  },
+  "model_output": {
+    "facts": [
+      {
+        "text": "Oxygen-poor blood enters the right atrium and crosses the tricuspid valve into the right ventricle.",
+        "source_id": 0
+      },
+      {
+        "text": "The right ventricle pumps blood through the pulmonary valve into pulmonary arteries toward the lungs.",
+        "source_id": 0
+      },
+      {
+        "text": "Oxygen-rich blood enters the left atrium, passes the mitral valve, and leaves the left ventricle into the aorta.",
+        "source_id": 0
+      },
+      {
+        "text": "Each heartbeat alternates between diastole for chamber refilling and systole for ventricular contraction.",
+        "source_id": 1
+      },
+      {
+        "text": "The sinoatrial node fires electrical signals that contract the atria before the ventricles squeeze.",
+        "source_id": 2
+      },
+      {
+        "text": "The left ventricle has the thickest muscle wall to pump blood through the whole body.",
+        "source_id": 2
+      }
+    ],
+    "source_ids": [0, 1, 2]
+  },
+  "output": {
+    "facts": [
+      {
+        "text": "Oxygen-poor blood enters the right atrium and crosses the tricuspid valve into the right ventricle.",
+        "source_url": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+      },
+      {
+        "text": "The right ventricle pumps blood through the pulmonary valve into pulmonary arteries toward the lungs.",
+        "source_url": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+      },
+      {
+        "text": "Oxygen-rich blood enters the left atrium, passes the mitral valve, and leaves the left ventricle into the aorta.",
+        "source_url": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+      },
+      {
+        "text": "Each heartbeat alternates between diastole for chamber refilling and systole for ventricular contraction.",
+        "source_url": "https://en.wikipedia.org/wiki/Cardiac_cycle"
+      },
+      {
+        "text": "The sinoatrial node fires electrical signals that contract the atria before the ventricles squeeze.",
+        "source_url": "https://www.britannica.com/science/human-heart"
+      },
+      {
+        "text": "The left ventricle has the thickest muscle wall to pump blood through the whole body.",
+        "source_url": "https://www.britannica.com/science/human-heart"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+        "title": "How Blood Flows Through the Heart | NHLBI, NIH",
+        "snippet": "Oxygen-poor blood from the body enters the right atrium via the vena cava, passes through the tricuspid valve into the right ventricle, and is pumped through the pulmonary valve to the lungs."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Cardiac_cycle",
+        "title": "Cardiac cycle - Wikipedia",
+        "snippet": "Each heartbeat is one cardiac cycle consisting of diastole, when chambers relax and fill with blood, and systole, when ventricles contract strongly."
+      },
+      {
+        "url": "https://www.britannica.com/science/human-heart",
+        "title": "Human heart | Anatomy, Function, & Facts | Britannica",
+        "snippet": "Electrical impulses from the sinoatrial node contract both atria first, pausing at the atrioventricular node before the ventricles squeeze."
+      }
+    ]
+  }
+}

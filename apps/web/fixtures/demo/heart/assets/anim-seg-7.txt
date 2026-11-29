@@ -1,0 +1,48 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const bundleOfHis = pick('bundle-of-his');
+const rightBranch = pick('right-bundle-branch');
+const leftBranch = pick('left-bundle-branch');
+const purkinje = pick('purkinje-fibres');
+const rightVentricle = pick('right-ventricle');
+const leftVentricle = pick('left-ventricle');
+
+const pulse = (u, center, width) => {
+  let d = Math.abs(u - center);
+  if (d > 0.5) d = 1.0 - d;
+  if (d >= width) return 0;
+  return 0.5 * (1 + Math.cos((d / width) * Math.PI));
+};
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+
+  const gHis = pulse(u, 0.15, 0.12);
+  const gBranch = pulse(u, 0.30, 0.14);
+  const gPurkinje = pulse(u, 0.45, 0.16);
+  const squeeze = pulse(u, 0.62, 0.22);
+
+  for (const p of bundleOfHis) {
+    api.set(p, { opacity: 0.72 + 0.28 * gHis });
+  }
+  for (const p of rightBranch) {
+    api.set(p, { opacity: 0.72 + 0.28 * gBranch });
+  }
+  for (const p of leftBranch) {
+    api.set(p, { opacity: 0.72 + 0.28 * gBranch });
+  }
+  for (const p of purkinje) {
+    api.set(p, { opacity: 0.72 + 0.28 * gPurkinje });
+  }
+
+  const sx = 1.0 - 0.055 * squeeze;
+  const sy = 1.0 - 0.045 * squeeze;
+
+  for (const p of rightVentricle) {
+    api.set(p, { scaleX: sx, scaleY: sy, about: [p.cx, p.cy] });
+  }
+  for (const p of leftVentricle) {
+    api.set(p, { scaleX: sx, scaleY: sy, about: [p.cx, p.cy] });
+  }
+});

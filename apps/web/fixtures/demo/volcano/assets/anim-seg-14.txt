@@ -1,0 +1,47 @@
+const LOOP = 4.0;
+const twoPi = Math.PI * 2;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const bubbleKeys = [
+  "lava-bubble-2",
+  "lava-bubble-3",
+  "lava-bubble-4",
+  "lava-bubble-5",
+  "lava-bubble-6"
+];
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+
+  pick("molten-lava").forEach((p) => {
+    const g = 0.88 + 0.12 * Math.sin(u * twoPi);
+    api.set(p, { opacity: g });
+  });
+
+  bubbleKeys.forEach((key, idx) => {
+    pick(key).forEach((p) => {
+      const phase = (u + idx * 0.2) % 1.0;
+      const s = 0.86 + 0.28 * (0.5 - 0.5 * Math.cos(phase * twoPi));
+      api.set(p, {
+        scale: s,
+        about: [p.cx, p.cy]
+      });
+    });
+  });
+
+  const animateCarrier = (key, xPos, offset) => {
+    pick(key).forEach((dot) => {
+      const f = (u + offset) % 1.0;
+      const yPos = 480 - f * 280;
+      const alpha = Math.sin(f * Math.PI) * 0.92;
+      api.set(dot, {
+        x: xPos - dot.cx,
+        y: yPos - dot.cy,
+        opacity: alpha
+      });
+    });
+  };
+
+  animateCarrier("flow-dot-1", 430, 0.0);
+  animateCarrier("flow-dot-2", 580, 0.5);
+});

@@ -1,0 +1,25 @@
+const redSpotFound = api.byName("great red spot");
+const redSpot = redSpotFound.length ? redSpotFound : (parts.length ? parts : api.root);
+const upperFound = api.byName("upper brown cloud belt");
+const upperBelt = upperFound.length ? upperFound : (parts.length ? parts : api.root);
+const lowerFound = api.byName("lower brown cloud belt");
+const lowerBelt = lowerFound.length ? lowerFound : (parts.length ? parts : api.root);
+
+const maxDrift = Math.min(20, api.width * 0.025);
+
+api.loop((t) => {
+  const swirl = -12 * (0.5 + 0.5 * api.wave(t, 5));
+  const pulse = 1 + 0.04 * api.wave(t, 3.5);
+  const drift = maxDrift * api.wave(t, 6);
+
+  if (Array.isArray(redSpot)) {
+    for (const spot of redSpot) {
+      api.set(spot, { rotate: swirl, scale: pulse, about: [spot.cx, spot.cy] });
+    }
+  } else {
+    api.set(redSpot, { rotate: swirl, scale: pulse, about: [api.body.cx, api.body.cy] });
+  }
+
+  api.set(upperBelt, { x: drift });
+  api.set(lowerBelt, { x: -drift });
+});

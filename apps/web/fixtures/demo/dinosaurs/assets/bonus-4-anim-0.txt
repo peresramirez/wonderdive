@@ -1,0 +1,16 @@
+const candidates = api.byName("primary");
+const feathers = candidates.filter((p) => p.part_key === "primary-flight-feather" || p.part_key === "primary-flight-feather-2" || p.part_key === "primary-flight-feather-3");
+const fallback = candidates.length ? candidates : (parts.length ? [parts[0]] : [api.root]);
+const active = feathers.length ? feathers : fallback;
+
+api.loop((t) => {
+  active.forEach((p, idx) => {
+    const u = 0.5 + 0.5 * api.wave(t - idx * 0.25, 3.6);
+    const angle = (4 + idx * 2) * u;
+    const pivotPt = p && p.box ? api.pivot(p, api.body) : [api.body.cx, api.body.cy];
+    api.set(p, {
+      rotate: angle,
+      about: pivotPt
+    });
+  });
+});

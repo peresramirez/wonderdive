@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F13 playground</title>
+<style>
+  :root { --ink:#141414; --muted:#6b6b6b; --paper:#f7f5f0; --card:#fff; --line:#e6e2d8; --yellow:#ffcf22; --red:#c8382f; --green:#16824a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Saans, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 20px; }
+  h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); letter-spacing: -.02em; line-height: 1.05; }
+  h1 span { background: linear-gradient(transparent 62%, var(--yellow) 62%); }
+  .lede { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  form { display: grid; gap: 12px; }
+  .prompt { display: flex; gap: 10px; }
+  .prompt input { flex: 1; min-width: 0; font: inherit; font-size: 20px; padding: 12px 18px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+  .prompt input:focus { outline: 3px solid var(--yellow); outline-offset: 1px; }
+  button { font: inherit; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  button.primary { background: var(--ink); color: #fff; font-size: 18px; padding: 10px 24px; font-weight: 700; }
+  button:disabled { opacity: .5; cursor: progress; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 15px; }
+  .opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .opts select { font: inherit; padding: 3px 8px; border-radius: 8px; border: 1.5px solid var(--ink); background: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { font-size: 14px; background: #f1eee6; border-color: transparent; }
+  .chips button:hover { border-color: var(--ink); }
+  .result { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .result { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+  .stage { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; min-height: 320px; display: grid; place-items: center; overflow: hidden; }
+  .stage .art { width: 100%; }
+  .stage .art svg { display: block; width: 100%; height: auto; max-height: 64vh; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; clip-path: inset(0 100% 0 0); pointer-events: none; }
+  .watch { font-size: 56px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .watch small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; text-align: center; }
+  .error { color: var(--red); font-weight: 600; text-align: center; padding: 20px; }
+  .error small { display: block; color: var(--muted); font-weight: 400; margin-top: 4px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 15px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .big { font-size: 34px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); font-size: 13px; }
+  h2 { margin: 0 0 8px; font-size: 18px; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.req { white-space: normal; min-width: 180px; }
+  .ok { color: var(--green); } .bad { color: var(--red); }
+  input[type="range"] { width: 100%; accent-color: var(--ink); }
+  /* Animation styles after the drawing is done */
+  .art svg { transform-box: view-box; transform-origin: 50% 50%; }
+  .anim-bounce svg { animation: bounce 1.4s cubic-bezier(.3,0,.3,1) infinite; }
+  .anim-pulse svg { animation: pulse 1.6s ease-in-out infinite; }
+  .anim-spin svg { animation: spin 3.2s cubic-bezier(.6,0,.2,1) infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0) scale(1,1); } 30% { transform: translateY(-6%) scale(.97,1.03); } 55% { transform: translateY(0) scale(1.04,.96); } 70% { transform: translateY(-1.5%); } }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  @keyframes spin { 0% { transform: rotate(0); } 45%,100% { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .art svg { animation: none !important; } }
+  /* Make it move */
+  .sandbox { display: block; width: 100%; border: 0; max-height: 64vh; background: #fff; }
+  .aform { display: flex; gap: 8px; flex-wrap: wrap; }
+  .aform input { flex: 1 1 260px; min-width: 0; font: inherit; font-size: 17px; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 999px; }
+  .aform select { font: inherit; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--ink); background: #fff; }
+  .astatus { font-weight: 600; min-height: 1.5em; margin: 10px 0 4px; }
+  .astatus.ok { color: var(--green); } .astatus.bad { color: var(--red); }
+  pre.code { max-height: 340px; overflow: auto; background: #f6f4ee; border-radius: 10px; padding: 12px; font: 12.5px/1.5 ui-monospace, Menlo, monospace; white-space: pre; margin: 8px 0 0; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>F13 <span>playground</span></h1>
+    <p class="lede">Type anything. F13's Espresso model draws it as one vector picture, the page draws it in like it's being sketched, and every run is timed.</p>
+  </header>
+
+  <section class="card">
+    <form id="form" autocomplete="off">
+      <div class="prompt">
+        <input id="q" name="q" maxlength="500" placeholder='e.g. "animate a logo of a pear"' aria-label="What should F13 draw?" required>
+        <button class="primary" id="go" type="submit">Draw</button>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="rewrite" checked> Let Gemini rewrite my wish</label>
+        <label><input type="checkbox" id="labels"> Labels</label>
+        <label>Language <select id="lang">
+          <option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option>
+          <option value="fr">Français</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option>
+        </select></label>
+        <label><input type="checkbox" id="photo"> Photo</label>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="muted" style="margin:0">Labels and language apply to drawings; diagrams carry their own English labels. Photo works for drawings and diagrams. F13 allows 2 requests a second.</p>
+    </form>
+  </section>
+
+  <section class="result">
+    <div class="card">
+      <div class="stage" id="stage"><p class="muted">Your picture appears here.</p></div>
+      <div class="row" style="margin-top:12px">
+        <button id="replay" disabled>Replay animation</button>
+        <button id="download" disabled>Download SVG</button>
+        <div id="wipe" style="flex:1; min-width:180px; display:none"><input type="range" id="range" min="0" max="100" value="0" aria-label="Drawing to photo"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>This run</h2>
+      <div class="big" id="total">–</div>
+      <p class="muted" style="margin:0 0 12px">from pressing Draw to having the picture (round trip)</p>
+      <dl id="metrics"></dl>
+    </div>
+  </section>
+
+  <section class="card" id="acard" hidden>
+    <h2>Make it move</h2>
+    <p class="muted" style="margin:0 0 10px">Say what should happen. Gemini writes the animation code for this drawing's parts; it runs in a sandbox
+      (an isolated frame with no network and no access to this page). If the code crashes, Gemini sees the error and fixes it.</p>
+    <form class="aform" id="aform" autocomplete="off">
+      <input id="wish" maxlength="300" placeholder="e.g. ride to the right with the wheels rolling" aria-label="How should it move?">
+      <select id="amodel" aria-label="Gemini model">
+        <option value="gemini-4-hydrogen">Hydrogen · fast</option>
+        <option value="gemini-4-carbon">Carbon · best</option>
+        <option value="gemini-4-argon">Argon</option>
+      </select>
+      <button class="primary" id="ago" type="submit">Animate</button>
+      <button type="button" id="astop" disabled>Stop</button>
+    </form>
+    <div class="chips" id="achips" style="margin-top:10px"></div>
+    <div class="astatus" id="astatus"></div>
+    <details id="acodewrap" hidden><summary>See the code Gemini wrote</summary><pre class="code" id="acode"></pre></details>
+    <p class="muted" style="margin:10px 0 0" id="aparts"></p>
+  </section>
+
+  <section class="card">
+    <h2>Timing so far</h2>
+    <div class="tablewrap"><table id="summary"></table></div>
+    <h2 style="margin-top:16px">All runs</h2>
+    <div class="tablewrap"><table id="runs"></table></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const SHAPES = "path, polygon, polyline, line, circle, ellipse, rect";
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const CHIPS = [
+  ["animate a logo of a pear", true],
+  ["the human heart, labelled", false],
+  ["a red fox", false],
+  ["map of Germany with Berlin marked", false],
+  ["bar chart of votes: Yes 412, No 288", false],
+  ["a friendly dragon", false],
+];
+for (const [text, rewrite] of CHIPS) {
+  $("#chips").append(el("button", { type: "button", textContent: text, onclick: () => { $("#q").value = text; $("#rewrite").checked = rewrite; $("#form").requestSubmit(); } }));
+}
+
+// F13 SVGs are untrusted: parse, strip anything executable, then insert (SECURITY.md).
+function safeSvg(text) {
+  const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+  const svg = doc.documentElement;
+  if (svg.nodeName.toLowerCase() !== "svg" || doc.querySelector("parsererror")) throw new Error("not an SVG");
+  svg.querySelectorAll("script, foreignObject, iframe, object, embed, a").forEach((n) => n.remove());
+  for (const node of [svg, ...svg.querySelectorAll("*")]) {
+    for (const a of [...node.attributes]) {
+      const v = a.value.trim().toLowerCase();
+      if (a.name.toLowerCase().startsWith("on") || v.startsWith("javascript:") || (/href$/i.test(a.name) && !v.startsWith("#"))) node.removeAttribute(a.name);
+    }
+  }
+  return document.importNode(svg, true);
+}
+
+// Draw a picture in like a sketch: trace each outline, then fade its fill in, part by part.
+function drawOn(svg, kind) {
+  if (reduceMotion) return Promise.resolve();
+  const vb = svg.viewBox.baseVal;
+  const width = Math.max(vb?.width || 600, vb?.height || 600) / 300;
+  let groups;
+  const comps = [...svg.querySelectorAll('g[id^="component-"]')];
+  if (comps.length) groups = comps.map((g) => [...g.querySelectorAll(SHAPES)]);
+  else {
+    const all = [...svg.querySelectorAll(SHAPES)].filter((s) => !s.closest("g[data-labels]"));
+    const chunk = Math.max(1, Math.ceil(all.length / 60));
+    groups = [];
+    for (let i = 0; i < all.length; i += chunk) groups.push(all.slice(i, i + chunk));
+  }
+  const labelNodes = [...svg.querySelectorAll("g[data-labels] > *, text")];
+  labelNodes.forEach((n) => (n.style.opacity = 0));
+  const total = Math.min(3600, 400 + groups.length * 160);
+  const stagger = groups.length > 1 ? (total - 900) / (groups.length - 1) : 0;
+  const runs = [];
+  groups.forEach((shapes, i) => {
+    for (const s of shapes) {
+      let len = 0;
+      try { len = s.getTotalLength(); } catch {}
+      const delay = i * stagger;
+      if (!len || len > 20000) { runs.push(s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay, fill: "both" }).finished); continue; }
+      const cs = getComputedStyle(s);
+      const hadStroke = cs.stroke !== "none" && parseFloat(cs.strokeWidth) > 0;
+      if (!hadStroke) { s.style.stroke = "#141414"; s.style.strokeWidth = width; }
+      s.style.strokeDasharray = len;
+      const a = s.animate([
+        { strokeDashoffset: len, fillOpacity: 0, strokeOpacity: 1 },
+        { strokeDashoffset: 0, fillOpacity: 0, strokeOpacity: 1, offset: 0.6 },
+        { strokeDashoffset: 0, fillOpacity: 1, strokeOpacity: hadStroke ? 1 : 0 },
+      ], { duration: 900, delay, easing: "ease-in-out", fill: "both" });
+      runs.push(a.finished.then(() => { s.style.strokeDasharray = ""; if (!hadStroke) { s.style.stroke = ""; s.style.strokeWidth = ""; } a.cancel(); }));
+    }
+  });
+  labelNodes.forEach((n, i) => {
+    runs.push(n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: total * 0.75 + i * 45, fill: "forwards" }).finished
+      .then(() => { n.style.opacity = ""; }));
+  });
+  return Promise.all(runs);
+}
+
+// ── State ────────────────────────────────────────────────────────────────────
+let last = null; // { data, cleanSvg }
+let busy = false;
+
+function stopwatch() {
+  const t0 = performance.now();
+  const node = el("div", { className: "watch" }, el("span", { textContent: "0.0 s" }), el("small", { textContent: "F13 is drawing…" }));
+  $("#stage").replaceChildren(node);
+  let raf = requestAnimationFrame(function tick() { node.firstChild.textContent = `${((performance.now() - t0) / 1000).toFixed(1)} s`; raf = requestAnimationFrame(tick); });
+  return () => cancelAnimationFrame(raf);
+}
+
+const fmtMs = (ms) => ms == null ? "–" : ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(2)} s`;
+
+function showMetrics(data, roundTrip) {
+  $("#total").textContent = fmtMs(roundTrip);
+  const rows = [
+    ["F13 drawing", fmtMs(data.timings?.f13Ms)],
+    ["Gemini rewrite", data.timings?.geminiMs == null ? "off" : `${fmtMs(data.timings.geminiMs)}${data.geminiModel ? ` (${data.geminiModel})` : ""}`],
+    ["Server total", fmtMs(data.timings?.serverMs)],
+    ["Round trip", fmtMs(roundTrip)],
+  ];
+  if (!data.error) {
+    rows.push(["Size", `${(data.bytes / 1024).toFixed(1)} KB`], ["Kind", data.kind],
+      ["Parts", data.parts.count ? `${data.parts.count} (${data.parts.names.slice(0, 8).join(", ")}${data.parts.names.length > 8 ? ", …" : ""})` : "–"],
+      ["Labels", data.labels.length ? `${data.labels.length} (${data.labels.slice(0, 6).join(", ")}${data.labels.length > 6 ? ", …" : ""})` : "–"],
+      ["Animation", data.animation], ["Photo", data.photo ? "yes" : "no"]);
+  }
+  rows.push(["Sent to F13", `"${data.request ?? ""}"`]);
+  if (data.why) rows.push(["Why", data.why]);
+  $("#metrics").replaceChildren(...rows.flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", { textContent: v })]));
+}
+
+async function render(data) {
+  const art = el("div", { className: "art" });
+  const svg = safeSvg(data.svg);
+  const clean = new XMLSerializer().serializeToString(svg);
+  svg.removeAttribute("width"); svg.removeAttribute("height");
+  art.append(svg);
+  const nodes = [art];
+  if (data.photo) nodes.push(el("img", { className: "photo", id: "photo-img", alt: "Photo F13 returned for this picture", src: `data:image/png;base64,${data.photo}` }));
+  $("#stage").replaceChildren(...nodes);
+  $("#wipe").style.display = data.photo ? "" : "none";
+  $("#range").value = 0;
+  last = { data, clean };
+  $("#replay").disabled = false; $("#download").disabled = false;
+  setupAnimate(svg);
+  await drawOn(svg, data.kind);
+  if (data.animation && !["draw", "none"].includes(data.animation)) art.classList.add(`anim-${data.animation}`);
+}
+
+async function submit(e) {
+  e?.preventDefault();
+  if (busy) return;
+  const request = $("#q").value.trim();
+  if (!request) return;
+  busy = true; $("#go").disabled = true;
+  stopAnimation(); artNode = null; $("#acard").hidden = true;
+  const stop = stopwatch();
+  const t0 = performance.now();
+  let data;
+  try {
+    const res = await fetch("/api/draw", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ request, rewrite: $("#rewrite").checked, labels: $("#labels").checked, language: $("#lang").value, photo: $("#photo").checked }),
+    });
+    data = await res.json().catch(() => ({ error: { code: "bad_response", message: "The server answered something that is not JSON." } }));
+  } catch {
+    data = { error: { code: "offline", message: "Could not reach the playground server. Is `npm run playground` running?" } };
+  }
+  const roundTrip = Math.round(performance.now() - t0);
+  stop();
+  busy = false; $("#go").disabled = false;
+  showMetrics(data, roundTrip);
+  refreshHistory(); // update the timing tables right away, not after the animation
+  if (data.error) {
+    $("#stage").replaceChildren(el("div", { className: "error" }, document.createTextNode(data.error.message || "Something went wrong."),
+      el("small", { textContent: `${data.error.code ?? "error"} · after ${fmtMs(data.timings?.f13Ms ?? roundTrip)}` })));
+    $("#replay").disabled = true; $("#download").disabled = true; $("#wipe").style.display = "none";
+  } else {
+    await render(data).catch(() => $("#stage").replaceChildren(el("div", { className: "error", textContent: "The picture could not be shown safely." })));
+  }
+}
+
+// ── Make it move: Gemini writes code, the sandbox runs it ───────────────────
+let meta = null, frameEl = null, artNode = null, abusy = false, waiters = [];
+const round = (v) => Math.round(v * 10) / 10;
+function partName(g) { const w = document.createTreeWalker(g, NodeFilter.SHOW_COMMENT); const c = w.nextNode(); return c ? c.nodeValue.trim() : ""; }
+function suggestions(names) {
+  const has = (re) => names.some((n) => re.test(n));
+  const s = [];
+  if (has(/tire|tyre|wheel|rim/i)) s.push("ride to the right with the wheels rolling", "pop a wheelie and roll away");
+  if (has(/\bwings?\b/i)) s.push("flap the wings and fly across the screen");
+  if (has(/sail|blade|propeller|rotor|vane/i)) s.push("spin the sails in a strong wind");
+  if (has(/\btail\b(?!\s*(light|lamp|pipe|pole))/i)) s.push("wag the tail happily");
+  if (has(/\b(legs?|paws?|foot|feet)\b/i)) s.push("walk to the right");
+  if (has(/\bhead\b(?!\s*(tube|light|lamp|set|band))/i)) s.push("nod the head to a beat");
+  if (has(/\beyes?\b/i)) s.push("blink and look around");
+  s.push("bounce like a cartoon", "fall apart into pieces and snap back together", "dance to an upbeat song");
+  return [...new Set(s)].slice(0, 7);
+}
+function setupAnimate(svg) {
+  stopAnimation();
+  const vb = svg.viewBox.baseVal;
+  const parts = [...svg.querySelectorAll('g[id^="component-"]')].map((g) => {
+    const b = g.getBBox();
+    return { id: +g.id.replace("component-", "") || 0, name: partName(g).slice(0, 60), box: { x: round(b.x), y: round(b.y), width: round(b.width), height: round(b.height) } };
+  });
+  meta = { viewBox: { x: vb.x, y: vb.y, width: vb.width, height: vb.height }, parts };
+  const counts = parts.reduce((m, p) => m.set(p.name, (m.get(p.name) || 0) + 1), new Map());
+  $("#aparts").textContent = parts.length
+    ? `Parts F13 gave us (${parts.length}): ${[...counts].map(([n, c]) => (c > 1 ? `${n} ×${c}` : n)).join(", ")}`
+    : "This picture has no named parts (a diagram, map or chart), so the animation can only move the picture as a whole.";
+  $("#achips").replaceChildren(...suggestions([...counts.keys()]).map((t) => el("button", { type: "button", textContent: t, onclick: () => { $("#wish").value = t; $("#aform").requestSubmit(); } })));
+  $("#astatus").textContent = ""; $("#astatus").className = "astatus";
+  $("#acodewrap").hidden = true;
+  $("#acard").hidden = false;
+}
+function stopAnimation() {
+  waiters.forEach((w) => w({ ok: false, error: "stopped" })); waiters = [];
+  if (frameEl) { frameEl.remove(); frameEl = null; }
+  if (artNode && !$("#stage").contains(artNode)) $("#stage").prepend(artNode);
+  $("#astop").disabled = true;
+}
+// Run code in a fresh sandbox frame; resolves when it has animated for 1.5 s without errors, or when it fails.
+function runInSandbox(svgText, code) {
+  stopAnimation();
+  artNode = $("#stage .art");
+  const v = meta.viewBox;
+  frameEl = el("iframe", { className: "sandbox", title: "Animation sandbox", src: "/sandbox.html", referrerPolicy: "no-referrer" });
+  frameEl.setAttribute("sandbox", "allow-scripts");
+  frameEl.style.aspectRatio = `${v.width} / ${v.height}`;
+  if (artNode) artNode.remove();
+  $("#stage").prepend(frameEl);
+  $("#astop").disabled = false;
+  const me = frameEl;
+  return new Promise((resolve) => {
+    const done = (r) => { clearTimeout(timer); waiters = waiters.filter((w) => w !== done); resolve(r); };
+    const timer = setTimeout(() => done({ ok: false, error: "The animation did not answer within 8 s (it may be stuck)." }), 8000);
+    waiters.push(done);
+    me.addEventListener("load", () => me.contentWindow?.postMessage({ type: "run", svg: svgText, code }, "*"), { once: true });
+    me.onmsg = (d) => { if (d.type === "running") done({ ok: true }); if (d.type === "error") done({ ok: false, error: d.message || "error" }); };
+  });
+}
+addEventListener("message", (e) => {
+  if (!frameEl || e.source !== frameEl.contentWindow || !e.data || e.data.src !== "f13-sandbox") return;
+  frameEl.onmsg?.(e.data);
+  if (e.data.type === "error" && !abusy) { $("#astatus").className = "astatus bad"; $("#astatus").textContent = `The animation stopped: ${e.data.message}`; }
+});
+async function askGemini(body) {
+  try {
+    const res = await fetch("/api/animate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    return await res.json();
+  } catch { return { error: { code: "offline", message: "Could not reach the playground server." } }; }
+}
+async function animateSubmit(e) {
+  e?.preventDefault();
+  if (abusy || !last || !meta) return;
+  const wish = $("#wish").value.trim();
+  if (!wish) return;
+  abusy = true; $("#ago").disabled = true;
+  const status = $("#astatus"), model = $("#amodel").value, label = $("#amodel").selectedOptions[0].textContent.split(" ·")[0];
+  const t0 = performance.now();
+  let raf = requestAnimationFrame(function tick() { status.textContent = `Gemini ${label} is writing the animation… ${((performance.now() - t0) / 1000).toFixed(1)} s`; raf = requestAnimationFrame(tick); });
+  status.className = "astatus";
+  let res = await askGemini({ wish, model, parts: meta.parts, viewBox: meta.viewBox });
+  cancelAnimationFrame(raf);
+  const fixes = [];
+  let firstMs = res.timings?.geminiMs;
+  for (let attempt = 1; ; attempt++) {
+    if (res.error) { status.className = "astatus bad"; status.textContent = `✗ ${res.error.message}`; break; }
+    $("#acode").textContent = res.code; $("#acodewrap").hidden = false;
+    status.textContent = `Running ${res.lines} lines in the sandbox…`;
+    const out = await runInSandbox(last.clean, res.code);
+    if (out.error === "stopped") { status.textContent = "Stopped."; break; }
+    if (out.ok) {
+      status.className = "astatus ok";
+      status.textContent = `✓ ${res.summary} Gemini ${label} wrote ${res.lines} lines in ${fmtMs(firstMs)}` +
+        (fixes.length ? ` and fixed ${fixes.length} error${fixes.length > 1 ? "s" : ""} (${fixes.map(fmtMs).join(", ")})` : "") +
+        ` · ${fmtMs(Math.round(performance.now() - t0))} from asking to moving.`;
+      break;
+    }
+    if (attempt > 2) { status.className = "astatus bad"; status.textContent = `✗ Still failing after 2 fixes: ${out.error}`; break; }
+    status.textContent = `The code failed (${out.error}). Gemini is fixing it…`;
+    res = await askGemini({ wish, model, parts: meta.parts, viewBox: meta.viewBox, previous: { code: res.code.slice(0, 12000), error: String(out.error).slice(0, 600) } });
+    if (!res.error) fixes.push(res.timings?.geminiMs);
+  }
+  abusy = false; $("#ago").disabled = false;
+  refreshHistory();
+}
+$("#aform").addEventListener("submit", animateSubmit);
+$("#astop").addEventListener("click", () => { stopAnimation(); $("#astatus").textContent = "Stopped."; $("#astatus").className = "astatus"; });
+
+// ── Timing tables ────────────────────────────────────────────────────────────
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
+async function refreshHistory() {
+  let runs = [];
+  try { runs = (await (await fetch("/api/history")).json()).runs ?? []; } catch { return; }
+  const ok = runs.filter((r) => r.status === 200 && r.f13Ms != null);
+  const kinds = [...new Set(ok.map((r) => r.kind))];
+  const head = el("tr", {}, ...["Kind", "Runs", "F13 min", "F13 median", "F13 max", "Gemini median"].map((h) => el("th", { textContent: h })));
+  const body = kinds.map((k) => {
+    const rs = ok.filter((r) => r.kind === k), f = rs.map((r) => r.f13Ms), g = rs.map((r) => r.geminiMs).filter((x) => x != null);
+    return el("tr", {}, ...[k, rs.length, fmtMs(Math.min(...f)), fmtMs(median(f)), fmtMs(Math.max(...f)), g.length ? fmtMs(median(g)) : "–"].map((v) => el("td", { textContent: String(v) })));
+  });
+  $("#summary").replaceChildren(head, ...(body.length ? body : [el("tr", {}, el("td", { colSpan: 6, className: "muted", textContent: "No successful runs yet." }))]));
+  const rhead = el("tr", {}, ...["Time", "Request sent", "Kind", "F13", "Gemini", "Total", "Size", "Status"].map((h) => el("th", { textContent: h })));
+  const rrows = runs.map((r) => el("tr", {},
+    el("td", { textContent: new Date(r.at).toLocaleTimeString() }),
+    el("td", { className: "req", textContent: r.request + (r.rewrite && r.wish !== r.request ? `  ← "${r.wish}"` : "") }),
+    el("td", { textContent: r.kind ?? "–" }),
+    el("td", { textContent: fmtMs(r.f13Ms) }),
+    el("td", { textContent: fmtMs(r.geminiMs) }),
+    el("td", { textContent: fmtMs(r.serverMs) }),
+    el("td", { textContent: r.bytes ? `${(r.bytes / 1024).toFixed(0)} KB` : "–" }),
+    el("td", { className: r.status === 200 ? "ok" : "bad", textContent: r.status === 200 ? "ok" : `${r.status} ${r.code ?? ""}` }),
+  ));
+  $("#runs").replaceChildren(rhead, ...rrows);
+}
+
+// ── Controls ─────────────────────────────────────────────────────────────────
+$("#form").addEventListener("submit", submit);
+$("#replay").addEventListener("click", () => last && render(last.data));
+$("#download").addEventListener("click", () => {
+  if (!last) return;
+  const name = (last.data.request || "f13").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "f13";
+  const url = URL.createObjectURL(new Blob([last.clean], { type: "image/svg+xml" }));
+  const a = el("a", { href: url, download: `${name}.svg` });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$("#range").addEventListener("input", () => { const p = $("#photo-img"); if (p) p.style.clipPath = `inset(0 ${100 - $("#range").value}% 0 0)`; });
+refreshHistory();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+const cloudMatches = api.byName("ejecta-cloud");
+const cloud2Matches = api.byName("ejecta-cloud-2");
+
+const mainCloud = cloudMatches.filter((p) => p.part_key === "ejecta-cloud");
+const outerCloud = cloud2Matches.filter((p) => p.part_key === "ejecta-cloud-2");
+
+const targetMain = mainCloud.length ? mainCloud : (cloudMatches.length ? cloudMatches : (parts.length ? parts : api.root));
+const targetOuter = outerCloud.length ? outerCloud : (cloud2Matches.length ? cloud2Matches : targetMain);
+
+api.loop((t) => {
+  const glowWave = api.wave(t, 5.5);
+  const driftX = api.wave(t, 14.0) * 10;
+  const driftY = api.wave(t + 2.5, 16.0) * 7;
+  const thinWave = api.wave(t, 9.0);
+
+  if (Array.isArray(targetMain)) {
+    for (const p of targetMain) {
+      api.set(p, {
+        scale: 1 + glowWave * 0.03,
+        about: [p.cx, p.cy],
+        opacity: 0.88 + glowWave * 0.12
+      });
+    }
+  } else {
+    api.set(targetMain, {
+      scale: 1 + glowWave * 0.03,
+      opacity: 0.88 + glowWave * 0.12
+    });
+  }
+
+  if (Array.isArray(targetOuter)) {
+    for (const p of targetOuter) {
+      api.set(p, {
+        x: driftX,
+        y: driftY,
+        scale: 1 + thinWave * 0.04,
+        about: [p.cx, p.cy],
+        opacity: 0.72 + thinWave * 0.22
+      });
+    }
+  } else {
+    api.set(targetOuter, {
+      x: driftX,
+      y: driftY,
+      scale: 1 + thinWave * 0.04,
+      opacity: 0.72 + thinWave * 0.22
+    });
+  }
+});

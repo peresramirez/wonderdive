@@ -1,0 +1,38 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const centralOrange = pick("central-orange-cloud-band");
+const upperStorm = pick("upper-white-storm-band");
+const centralPale = pick("central-pale-cloud-band");
+const smallCloud = pick("small-pale-cloud");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const w = Math.sin(u * Math.PI * 2);
+
+  for (const p of centralOrange) {
+    api.set(p, {
+      scaleX: 1 + 0.012 * w,
+      scaleY: 1 + 0.008 * w,
+      opacity: 0.92 + 0.08 * w,
+      about: [p.cx, p.cy]
+    });
+  }
+
+  for (const p of upperStorm) {
+    api.set(p, {
+      opacity: 0.86 + 0.14 * Math.sin(u * Math.PI * 2 + 1.0)
+    });
+  }
+
+  for (const p of centralPale) {
+    api.set(p, {
+      opacity: 0.86 + 0.14 * Math.sin(u * Math.PI * 2 + 2.0)
+    });
+  }
+
+  for (const p of smallCloud) {
+    api.set(p, {
+      x: 6 * w
+    });
+  }
+});

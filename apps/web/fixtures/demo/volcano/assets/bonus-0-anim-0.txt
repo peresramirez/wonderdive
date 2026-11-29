@@ -1,0 +1,44 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const outerCore = pick('outer-core');
+const dot1 = pick('flow-dot-1');
+const dot2 = pick('flow-dot-2');
+const dot3 = pick('flow-dot-3');
+const dot4 = pick('flow-dot-4');
+const dot5 = pick('flow-dot-5');
+const dot6 = pick('flow-dot-6');
+
+const interp3 = (p0x, p0y, p1x, p1y, p2x, p2y, u) => {
+  if (u < 0.5) {
+    const k = u * 2.0;
+    return [p0x + (p1x - p0x) * k, p0y + (p1y - p0y) * k];
+  }
+  const k = (u - 0.5) * 2.0;
+  return [p1x + (p2x - p1x) * k, p1y + (p2y - p1y) * k];
+};
+
+const moveDot = (list, p0x, p0y, p1x, p1y, p2x, p2y, u) => {
+  for (const d of list) {
+    const pos = interp3(p0x, p0y, p1x, p1y, p2x, p2y, u);
+    api.set(d, {
+      x: pos[0] - d.cx,
+      y: pos[1] - d.cy,
+      opacity: Math.sin(u * Math.PI) * 0.92
+    });
+  }
+};
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const glowVal = 0.86 + 0.14 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2.0));
+  for (const c of outerCore) {
+    api.set(c, { opacity: glowVal });
+  }
+
+  moveDot(dot1, -30.0, -20.0, -55.0, -85.0, -35.0, -150.0, phase);
+  moveDot(dot2, 30.0, -20.0, 55.0, -85.0, 35.0, -150.0, (phase + 0.17) % 1.0);
+  moveDot(dot3, -30.0, -20.0, -55.0, -85.0, -35.0, -150.0, (phase + 0.5) % 1.0);
+  moveDot(dot4, 30.0, -20.0, 55.0, -85.0, 35.0, -150.0, (phase + 0.67) % 1.0);
+  moveDot(dot5, 0.0, -20.0, -12.0, -85.0, 0.0, -155.0, (phase + 0.33) % 1.0);
+  moveDot(dot6, 0.0, -20.0, 12.0, -85.0, 0.0, -155.0, (phase + 0.83) % 1.0);
+});

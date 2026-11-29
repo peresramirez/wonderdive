@@ -1,0 +1,58 @@
+# gitleaks config: the default rules plus the keys this project uses.
+title = "wonderdive"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "f13-espresso-key"
+description = "F13 Espresso API key"
+regex = '''f13_esp_[A-Za-z0-9_]{20,}'''
+keywords = ["f13_esp_"]
+
+[[rules]]
+id = "google-ai-studio-key-aq"
+description = "Google AI Studio / Gemini API key (AQ. format)"
+regex = '''\bAQ\.[A-Za-z0-9_\-]{30,}'''
+keywords = ["aq."]
+
+[[rules]]
+id = "gemini-key-assignment"
+description = "A Gemini / Google key assigned in code or config"
+regex = '''(?i)(gemini|google)[_-]?(api)?[_-]?key\s*[:=]\s*["']?[A-Za-z0-9_\-\.]{30,}'''
+keywords = ["gemini", "google"]
+
+[[rules]]
+id = "tavily-key"
+description = "Tavily API key"
+regex = '''tvly-[A-Za-z0-9_\-]{20,}'''
+keywords = ["tvly-"]
+
+[[rules]]
+id = "gradium-key"
+description = "Gradium API key"
+regex = '''\bgsk_[A-Za-z0-9]{32,}'''
+keywords = ["gsk_"]
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret API key (sb_secret_)"
+regex = '''\bsb_secret_[A-Za-z0-9_\-]{20,}'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "supabase-service-role-assignment"
+description = "Supabase service-role key assigned in code or config"
+regex = '''(?i)service[_-]?role[_-]?key\s*[:=]\s*["']?eyJ[A-Za-z0-9_\-\.]{40,}'''
+keywords = ["service_role", "service-role", "servicerole"]
+
+[[rules]]
+id = "postgres-url-with-password"
+description = "Postgres connection string with an inline password"
+regex = '''postgres(?:ql)?://[^:\s/]+:[^@\s]{8,}@'''
+keywords = ["postgres"]
+
+[allowlist]
+description = "Placeholders and docs"
+paths = ['''\.env\.example$''', '''package-lock\.json$''']
+regexes = ['''YOUR_API_KEY''', '''<your key>''']

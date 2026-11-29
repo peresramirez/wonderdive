@@ -1,0 +1,60 @@
+<section class="band journey" id="how" aria-labelledby="journey-heading"><div class="wrap">
+  <h2 id="journey-heading">How Wonderdive works</h2>
+  <p class="lead">Bring something you want to understand. Watch it draw itself, talk to a voice guide, and earn points for what you remember.</p>
+  <div class="j-layout">
+    <div class="j-rail">
+      <button type="button" class="j-mobile-menu" id="j-menu" aria-expanded="false" aria-controls="j-tabs"></button>
+      <div class="j-tabs" id="j-tabs" role="tablist" aria-label="How a lesson works" aria-orientation="vertical"></div>
+    </div>
+    <div class="j-book" id="j-panel" role="tabpanel" tabindex="0" aria-labelledby="j-tab-0">
+      <div class="j-running"><span>Sample lesson <i> / </i> The lower back</span><span id="j-count"></span></div>
+      <div class="j-scene" id="j-scene">
+        <div class="j-intake" id="j-intake" aria-label="Example: adding materials to a lesson question">
+          <h3>Start with what you have.</h3>
+          <div class="j-sources">
+            <div class="j-file photo"><div class="j-file-art">__LUMBAR__</div><div><b>Spine photo</b><small>JPG image</small></div></div>
+            <div class="j-file pdf"><div class="j-file-art"><span>PDF</span></div><div><b>Worksheet</b><small>PDF file</small></div></div>
+            <div class="j-file audio"><div class="j-file-art"><span class="j-sound-bars" aria-hidden="true"></span></div><div><b>Voice note</b><small>Audio file</small></div></div>
+            <div class="j-file link"><div class="j-file-art"><span aria-hidden="true">↗</span></div><div><b>AAOS article</b><small>Web link</small></div></div>
+          </div>
+          <div class="j-chat-example">
+            <div class="j-chatline"><b>Your question</b><span aria-hidden="true" id="j-intake-status">Draft</span></div>
+            <div class="j-attached" aria-hidden="true"><span>Spine.jpg</span><span>Worksheet.pdf</span><span>Voice.m4a</span></div>
+            <span class="j-url" aria-hidden="true">orthoinfo.aaos.org/…/herniated-disk</span>
+            <div class="j-prompt"><p>Why can a problem in my back make my leg hurt?</p><span class="j-send" aria-hidden="true">↑</span></div>
+          </div>
+          <div class="j-receipt"><i aria-hidden="true"></i><span id="j-intake-note">Add your materials and a question to one message.</span></div>
+          <p class="sr">A spine image, worksheet and voice recording attach to the chat. An article link is pasted as text. The learner sends the question with these materials to start a lesson.</p>
+        </div>
+        <div class="j-figure" id="j-figure">
+          <div class="j-object" data-art="spine">__LUMBAR__</div>
+          <div class="j-object" data-art="inside" hidden>__DISCTOP__</div>
+          <div class="j-object" data-art="cup" hidden>__TROPHY__</div>
+          <span id="j-tag" class="j-tag"></span>
+          <button id="part-cue" class="part-cue" type="button" aria-label="Explore outer ring" aria-haspopup="dialog" hidden><i aria-hidden="true"></i><span>Tap here</span></button>
+          <aside id="part-example" class="part-paper" aria-label="Example part explanation" hidden></aside>
+        </div>
+        <div class="j-card">
+          <span id="j-speaker"></span>
+          <h3 id="j-line"></h3>
+          <p id="j-sub"></p>
+          <div id="part-tools" hidden><label class="j-partpick">Find a part <select id="part-pick"><option value="">Choose a part…</option></select></label></div>
+          <div id="quiz-actions" class="quiz-actions" hidden></div>
+          <div class="j-chips" id="j-chips" hidden></div>
+          <div class="j-scores" id="j-scores" hidden><div><span>Mila</span><b>30 pts</b></div><div><span>Alex</span><b>25 pts</b></div></div>
+          <button class="j-listen" id="j-listen" type="button" hidden><span class="j-speaker-icon" aria-hidden="true"><i></i></span><span id="j-audio-label">Hear audio</span></button>
+          <small class="j-block-note" id="j-block-note" hidden></small>
+        </div>
+        <section id="share-flow" class="share-flow" aria-label="How friends join a shared lesson" hidden>
+          <small id="share-track"></small>
+          <section data-share><span class="share-initial">M</span><h3>Mila sent you a lesson.</h3><p>Inside a spinal disc · shared invite</p><button type="button" id="open-invite">Open invite →</button></section>
+          <section data-share hidden><h3>What should we call you?</h3><p>Use a nickname to enter the shared lesson. No account needed.</p><form id="guest-form"><label for="guest-name">Your nickname</label><div><input id="guest-name" maxlength="24" required autocomplete="off" placeholder="e.g. Alex"><button type="submit">Join lesson →</button></div></form></section>
+          <section data-share hidden class="mini-play"><div class="mini-screen"><b tabindex="-1" id="guest-heading"></b><div id="play-art">__LUMBAR__</div><small>Inside a spinal disc</small></div><div id="play-ranks" class="rank-board"></div></section>
+        </section>
+      </div>
+      <template id="part-template"><div class="part-head"><span>Voice guide</span><button type="button" class="part-close" aria-label="Close part explanation">×</button></div><h4></h4><blockquote></blockquote><p class="part-answer"></p><button type="button" class="part-listen" aria-pressed="false"><span class="j-speaker-icon" aria-hidden="true"><i></i></span><span>Hear audio</span></button></template>
+      <dialog id="part-modal" class="part-paper" aria-labelledby="part-title"></dialog>
+      <div class="j-foot"><div class="j-track" aria-hidden="true"><i id="j-progress"></i></div><div class="j-controls"><button id="j-play" type="button">Pause tour</button><button id="j-replay" type="button">Replay step</button><button id="j-next" type="button">Next step →</button></div></div>
+    </div>
+  </div>
+</div></section>

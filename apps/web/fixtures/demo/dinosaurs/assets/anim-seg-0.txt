@@ -1,0 +1,34 @@
+const hindFound = api.byName('hind leg bone');
+const hindTargets = hindFound.length ? hindFound : (parts.length ? [parts[0]] : api.root);
+const limbFound = api.byName('lizard leg');
+const limbTargets = limbFound.length ? limbFound : (parts.length ? [parts[0]] : api.root);
+
+api.loop((t) => {
+  if (Array.isArray(hindTargets)) {
+    hindTargets.forEach((p, idx) => {
+      const phase = idx * 0.45;
+      const swing = 9 * api.wave(t + phase, 3.2);
+      api.set(p, {
+        rotate: swing,
+        about: [p.cx, p.box.y]
+      });
+    });
+  } else {
+    api.set(hindTargets, { rotate: 6 * api.wave(t, 3.2) });
+  }
+
+  if (Array.isArray(limbTargets)) {
+    limbTargets.forEach((p, idx) => {
+      const w = api.wave(t + idx * 0.35, 3.2);
+      api.set(p, {
+        scaleX: 1 + 0.06 * w,
+        scaleY: 1 - 0.03 * w,
+        rotate: 4 * w,
+        about: [p.cx, p.box.y]
+      });
+    });
+  } else {
+    const w = api.wave(t, 3.2);
+    api.set(limbTargets, { scaleX: 1 + 0.04 * w });
+  }
+});

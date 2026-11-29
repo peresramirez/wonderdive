@@ -1,0 +1,178 @@
+[
+  {
+    "name": "heartbeat-chambers-and-valves",
+    "description": "Coherent cardiac cycle: atria contract first, ventricles pump next, valves hinge open one-way without back-swing, and blood droplets travel along the aorta while labels stay still.",
+    "input": {
+      "wish": "Show the heartbeat: atria contract first, one-way valves hinge open, ventricles pump blood up the aorta",
+      "narration": "First the upper atria squeeze blood through one-way valves into the ventricles, which then contract powerfully to surge blood out through the aorta.",
+      "viewBox": { "x": 0, "y": 0, "width": 900, "height": 900 },
+      "parts": [
+        { "id": 1, "name": "right atrium", "part_key": "right-atrium", "role": "part", "box": { "x": 210, "y": 290, "width": 180, "height": 170 }, "cx": 300, "cy": 375 },
+        { "id": 2, "name": "left atrium", "part_key": "left-atrium", "role": "part", "box": { "x": 510, "y": 290, "width": 175, "height": 165 }, "cx": 597.5, "cy": 372.5 },
+        { "id": 3, "name": "right ventricle", "part_key": "right-ventricle", "role": "part", "box": { "x": 240, "y": 470, "width": 210, "height": 260 }, "cx": 345, "cy": 600 },
+        { "id": 4, "name": "left ventricle", "part_key": "left-ventricle", "role": "part", "box": { "x": 460, "y": 470, "width": 230, "height": 280 }, "cx": 575, "cy": 610 },
+        { "id": 5, "name": "bicuspid valve", "part_key": "bicuspid-valve", "role": "part", "box": { "x": 495, "y": 445, "width": 75, "height": 38 }, "cx": 532.5, "cy": 464 },
+        { "id": 6, "name": "tricuspid valve", "part_key": "tricuspid-valve", "role": "part", "box": { "x": 330, "y": 445, "width": 75, "height": 38 }, "cx": 367.5, "cy": 464 },
+        { "id": 7, "name": "aorta", "part_key": "aorta", "role": "part", "box": { "x": 385, "y": 110, "width": 160, "height": 210 }, "cx": 465, "cy": 215 },
+        { "id": 906, "name": "flow dot 6", "part_key": "flow-dot-6", "role": "carrier", "box": { "x": 446, "y": 446, "width": 8, "height": 8 }, "cx": 450, "cy": 450 }
+      ]
+    },
+    "output": {
+      "plan": [
+        {
+          "part_key": "right-atrium",
+          "motion": "pump",
+          "pivot": [300, 375],
+          "path": [],
+          "why": "Narrator describes the upper atria squeezing blood downward first."
+        },
+        {
+          "part_key": "left-atrium",
+          "motion": "pump",
+          "pivot": [597.5, 372.5],
+          "path": [],
+          "why": "Contracts in unison with the right atrium at the start of the beat."
+        },
+        {
+          "part_key": "bicuspid-valve",
+          "motion": "hinge-open-close",
+          "pivot": [495, 445],
+          "path": [],
+          "why": "Swings open one-way into the ventricle during atrial filling, then snaps shut."
+        },
+        {
+          "part_key": "tricuspid-valve",
+          "motion": "hinge-open-close",
+          "pivot": [405, 445],
+          "path": [],
+          "why": "Swings open one-way on its hinge and closes cleanly when ventricles contract."
+        },
+        {
+          "part_key": "right-ventricle",
+          "motion": "pump",
+          "pivot": [345, 600],
+          "path": [],
+          "why": "Contracts powerfully right after atrial filling."
+        },
+        {
+          "part_key": "left-ventricle",
+          "motion": "pump",
+          "pivot": [575, 610],
+          "path": [],
+          "why": "Contracts powerfully to eject blood into the aorta."
+        },
+        {
+          "part_key": "aorta",
+          "motion": "pulse-scale",
+          "pivot": [465, 300],
+          "path": [],
+          "why": "Expands elastically as the ventricular surge enters the aorta."
+        },
+        {
+          "part_key": "flow-dot-6",
+          "motion": "flow-along-path",
+          "pivot": [],
+          "path": [[520, 480], [475, 290], [455, 135]],
+          "why": "Shows oxygenated blood surging upward out through the aortic arch."
+        }
+      ],
+      "summary": "Atria contract first as one-way valves hinge open, followed by ventricular contraction and blood flowing up the aorta.",
+      "code": "const pick = (key) => parts.filter((p) => p.part_key === key);\nconst atria = pick(\"right-atrium\").concat(pick(\"left-atrium\"));\nconst ventricles = pick(\"right-ventricle\").concat(pick(\"left-ventricle\"));\nconst bicuspid = pick(\"bicuspid-valve\");\nconst tricuspid = pick(\"tricuspid-valve\");\nconst aorta = pick(\"aorta\");\nconst bloodDot = pick(\"flow-dot-6\");\nconst LOOP = 4.0;\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const atrialSqueeze = u < 0.30 ? Math.sin((u / 0.30) * Math.PI) : 0;\n  const ventSqueeze = u >= 0.28 && u < 0.72 ? Math.sin(((u - 0.28) / 0.44) * Math.PI) : 0;\n\n  for (const a of atria) {\n    api.set(a, { scaleX: 1 - 0.06 * atrialSqueeze, scaleY: 1 - 0.05 * atrialSqueeze, about: [a.cx, a.cy] });\n  }\n  for (const v of ventricles) {\n    api.set(v, { scaleX: 1 - 0.075 * ventSqueeze, scaleY: 1 - 0.05 * ventSqueeze, about: [v.cx, v.cy] });\n  }\n  // Valves open one-way during atrial filling (0..12 deg) and never swing backward past 0\n  for (const bv of bicuspid) {\n    api.set(bv, { rotate: atrialSqueeze * 12, about: api.pivot(bv, api.body) });\n  }\n  for (const tv of tricuspid) {\n    api.set(tv, { rotate: -atrialSqueeze * 12, about: api.pivot(tv, api.body) });\n  }\n  for (const ao of aorta) {\n    api.set(ao, { scaleX: 1 + 0.04 * ventSqueeze, scaleY: 1 + 0.025 * ventSqueeze, about: api.pivot(ao, api.body) });\n  }\n  for (const dot of bloodDot) {\n    const s = u < 0.5 ? u / 0.5 : (u - 0.5) / 0.5;\n    const px = s < 0.5 ? 520 + (475 - 520) * (s * 2) : 475 + (455 - 475) * ((s - 0.5) * 2);\n    const py = s < 0.5 ? 480 + (290 - 480) * (s * 2) : 290 + (135 - 290) * ((s - 0.5) * 2);\n    api.set(dot, { x: px - dot.cx, y: py - dot.cy, opacity: Math.sin(s * Math.PI) * 0.92 });\n  }\n});"
+    }
+  },
+  {
+    "name": "leaf-cross-section-transport",
+    "description": "Inside a Plant Leaf: water dots rise in xylem, sugar dots travel along phloem, CO2 enters via stoma as guard cells open, and chloroplasts softly glow while the leaf body stays completely still.",
+    "input": {
+      "wish": "Water flows up the xylem, sugar flows down the phloem, CO2 enters through the stoma as guard cells open, and chloroplasts gently glow",
+      "narration": "Guard cells bow apart to open the stoma for carbon dioxide, veins bring water up the xylem and carry sugars away in the phloem, and chloroplasts glow as they capture light.",
+      "viewBox": { "x": -168, "y": -39, "width": 640, "height": 301 },
+      "parts": [
+        { "id": 1, "name": "air space", "part_key": "air-space", "role": "backdrop", "box": { "x": 0, "y": 22, "width": 300, "height": 164 }, "cx": 150, "cy": 104 },
+        { "id": 4, "name": "chloroplast", "part_key": "chloroplast", "role": "part", "box": { "x": 3, "y": 33, "width": 292, "height": 150 }, "cx": 149, "cy": 108 },
+        { "id": 6, "name": "xylem", "part_key": "xylem", "role": "part", "box": { "x": 154, "y": 107, "width": 37, "height": 25 }, "cx": 172.5, "cy": 119.5 },
+        { "id": 7, "name": "phloem", "part_key": "phloem", "role": "part", "box": { "x": 155, "y": 131, "width": 33, "height": 22 }, "cx": 171.5, "cy": 142 },
+        { "id": 10, "name": "stoma", "part_key": "stoma", "role": "part", "box": { "x": 244, "y": 186, "width": 12, "height": 22 }, "cx": 250, "cy": 197 },
+        { "id": 11, "name": "guard cell", "part_key": "guard-cell", "role": "part", "box": { "x": 227, "y": 185, "width": 46, "height": 20 }, "cx": 250, "cy": 195 },
+        { "id": 901, "name": "flow dot 1", "part_key": "flow-dot-1", "role": "carrier", "box": { "x": 148, "y": 108, "width": 8, "height": 8 }, "cx": 152, "cy": 112 },
+        { "id": 904, "name": "flow dot 4", "part_key": "flow-dot-4", "role": "carrier", "box": { "x": 148, "y": 108, "width": 8, "height": 8 }, "cx": 152, "cy": 112 },
+        { "id": 905, "name": "flow dot 5", "part_key": "flow-dot-5", "role": "carrier", "box": { "x": 148, "y": 108, "width": 8, "height": 8 }, "cx": 152, "cy": 112 }
+      ]
+    },
+    "output": {
+      "plan": [
+        {
+          "part_key": "guard-cell",
+          "motion": "hinge-open-close",
+          "pivot": [250, 195],
+          "path": [],
+          "why": "Guard cells bow gently outward to open the stoma pore for gas exchange."
+        },
+        {
+          "part_key": "flow-dot-5",
+          "motion": "flow-along-path",
+          "pivot": [],
+          "path": [[250, 214], [250, 166]],
+          "why": "CO2 enters upward through the open stoma into the spongy air space."
+        },
+        {
+          "part_key": "flow-dot-4",
+          "motion": "flow-along-path",
+          "pivot": [],
+          "path": [[173, 130], [173, 108]],
+          "why": "Water moves upward through the xylem vessels."
+        },
+        {
+          "part_key": "flow-dot-1",
+          "motion": "flow-along-path",
+          "pivot": [],
+          "path": [[171, 133], [171, 153]],
+          "why": "Sugars travel along the phloem beneath the xylem."
+        },
+        {
+          "part_key": "chloroplast",
+          "motion": "glow",
+          "pivot": [],
+          "path": [],
+          "why": "Chloroplasts shimmer gently in opacity without moving the leaf geometry."
+        }
+      ],
+      "summary": "Guard cells open the stoma as CO2 enters, water rises in the xylem, sugar moves along the phloem, and chloroplasts gently glow.",
+      "code": "const pick = (key) => parts.filter((p) => p.part_key === key);\nconst guardCells = pick(\"guard-cell\");\nconst chloroplasts = pick(\"chloroplast\");\nconst sugarDot = pick(\"flow-dot-1\");\nconst waterDot = pick(\"flow-dot-4\");\nconst co2Dot = pick(\"flow-dot-5\");\nconst LOOP = 4.0;\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const gap = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n\n  for (const g of guardCells) {\n    api.set(g, { scaleX: 1 + 0.06 * gap, scaleY: 1 - 0.02 * gap, about: [250, 195] });\n  }\n  for (const c of chloroplasts) {\n    api.set(c, { opacity: 0.84 + 0.16 * gap });\n  }\n  for (const d of co2Dot) {\n    const py = 214 + (166 - 214) * u;\n    api.set(d, { x: 250 - d.cx, y: py - d.cy, opacity: Math.sin(u * Math.PI) * 0.92 });\n  }\n  for (const w of waterDot) {\n    const uw = (u + 0.33) % 1;\n    const py = 130 + (108 - 130) * uw;\n    api.set(w, { x: 173 - w.cx, y: py - w.cy, opacity: Math.sin(uw * Math.PI) * 0.92 });\n  }\n  for (const s of sugarDot) {\n    const us = (u + 0.66) % 1;\n    const py = 133 + (153 - 133) * us;\n    api.set(s, { x: 171 - s.cx, y: py - s.cy, opacity: Math.sin(us * Math.PI) * 0.92 });\n  }\n});"
+    }
+  },
+  {
+    "name": "meshing-bike-gears",
+    "description": "Two meshing gears turning smoothly in opposite directions around their own hub centres with physical 1:2 gear ratio over a seamless 4.0s loop.",
+    "input": {
+      "wish": "Turn the large driving gear clockwise and the smaller meshing driven gear counter-clockwise at twice the speed",
+      "narration": "When the large 24-tooth driving gear turns once clockwise, its teeth push the smaller 12-tooth gear twice as fast in the opposite direction.",
+      "viewBox": { "x": 0, "y": 0, "width": 800, "height": 500 },
+      "parts": [
+        { "id": 1, "name": "mounting plate", "part_key": "mounting-plate", "role": "backdrop", "box": { "x": 60, "y": 70, "width": 680, "height": 360 }, "cx": 400, "cy": 250 },
+        { "id": 2, "name": "driving gear", "part_key": "driving-gear", "role": "part", "box": { "x": 160, "y": 110, "width": 280, "height": 280 }, "cx": 300, "cy": 250 },
+        { "id": 3, "name": "driven gear", "part_key": "driven-gear", "role": "part", "box": { "x": 440, "y": 180, "width": 140, "height": 140 }, "cx": 510, "cy": 250 }
+      ]
+    },
+    "output": {
+      "plan": [
+        {
+          "part_key": "driving-gear",
+          "motion": "rotate-about-pivot",
+          "pivot": [300, 250],
+          "path": [],
+          "why": "Large 24-tooth driving gear turns clockwise once per 4.0s loop around its hub."
+        },
+        {
+          "part_key": "driven-gear",
+          "motion": "rotate-about-pivot",
+          "pivot": [510, 250],
+          "path": [],
+          "why": "Meshing 12-tooth driven gear turns counter-clockwise at 2x speed around its hub."
+        }
+      ],
+      "summary": "The large driving gear rotates clockwise while the smaller meshing gear spins counter-clockwise at twice the angular speed.",
+      "code": "const pick = (key) => parts.filter((p) => p.part_key === key);\nconst driveClusters = api.clusters(pick(\"driving-gear\"));\nconst drivenClusters = api.clusters(pick(\"driven-gear\"));\nconst LOOP = 4.0;\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const driveDeg = u * 360;\n  const drivenDeg = -u * 720;\n\n  for (const c of driveClusters) {\n    api.set(c, { rotate: driveDeg, about: [c.cx, c.cy] });\n  }\n  for (const c of drivenClusters) {\n    api.set(c, { rotate: drivenDeg, about: [c.cx, c.cy] });\n  }\n});"
+    }
+  }
+]

@@ -1,0 +1,31 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const outerCore = pick("outer-core");
+
+const dots = [
+  { list: pick("flow-dot-1"), x0: -20.0, y0: -25.0, x1: -130.0, y1: -150.0, phase: 0.0 },
+  { list: pick("flow-dot-2"), x0: 0.0, y0: -30.0, x1: 0.0, y1: -180.0, phase: 0.167 },
+  { list: pick("flow-dot-3"), x0: 20.0, y0: -25.0, x1: 130.0, y1: -150.0, phase: 0.333 },
+  { list: pick("flow-dot-4"), x0: -20.0, y0: -25.0, x1: -130.0, y1: -150.0, phase: 0.5 },
+  { list: pick("flow-dot-5"), x0: 0.0, y0: -30.0, x1: 0.0, y1: -180.0, phase: 0.667 },
+  { list: pick("flow-dot-6"), x0: 20.0, y0: -25.0, x1: 130.0, y1: -150.0, phase: 0.833 }
+];
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const pulse = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+
+  for (const core of outerCore) {
+    api.set(core, { opacity: 0.85 + 0.15 * pulse });
+  }
+
+  for (const item of dots) {
+    const u = (phase + item.phase) % 1.0;
+    const px = item.x0 + (item.x1 - item.x0) * u;
+    const py = item.y0 + (item.y1 - item.y0) * u;
+    const alpha = Math.sin(u * Math.PI) * 0.92;
+    for (const dot of item.list) {
+      api.set(dot, { x: px - dot.cx, y: py - dot.cy, opacity: alpha });
+    }
+  }
+});

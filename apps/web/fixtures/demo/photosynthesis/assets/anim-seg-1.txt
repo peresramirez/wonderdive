@@ -1,0 +1,46 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const waterPath = [[-121.94, 24.64], [-65.0, 5.0], [-9.74, -17.13]];
+const co2Path = [[-11.15, 52.57], [-11.15, 18.0], [-9.74, -17.13]];
+const o2Path = [[-9.74, -17.13], [44.0, -44.0], [98.31, -71.19]];
+
+const samplePath = (pts, u) => {
+  const seg = u * 2.0;
+  if (seg < 1.0) {
+    const p0 = pts[0];
+    const p1 = pts[1];
+    return [p0[0] + (p1[0] - p0[0]) * seg, p0[1] + (p1[1] - p0[1]) * seg];
+  }
+  const f = seg - 1.0;
+  const p1 = pts[1];
+  const p2 = pts[2];
+  return [p1[0] + (p2[0] - p1[0]) * f, p1[1] + (p2[1] - p1[1]) * f];
+};
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2.0);
+
+  const animateDot = (key, pts, phase) => {
+    const du = (u + phase) % 1.0;
+    const pos = samplePath(pts, du);
+    const op = Math.sin(du * Math.PI) * 0.92;
+    for (const dot of pick(key)) {
+      api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: op });
+    }
+  };
+
+  animateDot('flow-dot-1', waterPath, 0.0);
+  animateDot('flow-dot-2', waterPath, 0.5);
+  animateDot('flow-dot-3', co2Path, 0.25);
+  animateDot('flow-dot-4', o2Path, 0.75);
+
+  for (const p of pick('light')) {
+    api.set(p, { opacity: 0.84 + 0.16 * wave });
+  }
+  for (const p of pick('water')) {
+    const s = 1.0 + 0.04 * wave;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+});

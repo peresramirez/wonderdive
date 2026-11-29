@@ -1,0 +1,63 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const groundmass = pick("magma-groundmass");
+const plag2 = pick("plagioclase-crystal-2");
+const dots = [
+  ...pick("flow-dot-1"),
+  ...pick("flow-dot-2"),
+  ...pick("flow-dot-3"),
+  ...pick("flow-dot-4"),
+  ...pick("flow-dot-5"),
+  ...pick("flow-dot-6")
+];
+const waypoints = [
+  [510, 310],
+  [560, 390],
+  [600, 460],
+  [650, 505],
+  [710, 525]
+];
+const segCount = 4;
+const sampleWaypoints = (u) => {
+  const scaled = u * segCount;
+  const segIdx = Math.min(segCount - 1, Math.floor(scaled));
+  const frac = scaled - segIdx;
+  let ax = 510;
+  let ay = 310;
+  let bx = 710;
+  let by = 525;
+  waypoints.forEach((pt, idx) => {
+    if (idx === segIdx) {
+      ax = pt[0];
+      ay = pt[1];
+    }
+    if (idx === segIdx + 1) {
+      bx = pt[0];
+      by = pt[1];
+    }
+  });
+  return [ax + (bx - ax) * frac, ay + (by - ay) * frac];
+};
+const dotCount = dots.length || 1;
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = Math.sin(2 * Math.PI * u);
+  for (const gm of groundmass) {
+    api.set(gm, { opacity: 0.9 + 0.08 * wave });
+  }
+  for (const crystal of plag2) {
+    api.set(crystal, {
+      scale: 1 + 0.025 * wave,
+      about: [705.7, 627.0]
+    });
+  }
+  dots.forEach((dot, idx) => {
+    const du = (u + idx / dotCount) % 1;
+    const pos = sampleWaypoints(du);
+    api.set(dot, {
+      x: pos[0] - dot.cx,
+      y: pos[1] - dot.cy,
+      opacity: Math.sin(du * Math.PI) * 0.92
+    });
+  });
+});

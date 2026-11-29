@@ -1,0 +1,40 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const moon = pick("moon");
+const earth = pick("earth");
+const sunlight = pick("sunlight");
+const phaseKeys = [
+  "new-moon",
+  "waxing-crescent",
+  "first-quarter",
+  "waxing-gibbous",
+  "full-moon",
+  "waning-gibbous",
+  "third-quarter"
+];
+const phaseParts = phaseKeys.map((k, idx) => ({
+  items: pick(k),
+  phaseOffset: idx / 8
+}));
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const angle = u * 360;
+  for (const p of moon) {
+    api.set(p, { rotate: -angle, about: [0, 0] });
+  }
+  for (const p of earth) {
+    api.set(p, { rotate: angle, about: [0, 0] });
+  }
+  const sunGlow = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(u * Math.PI * 2));
+  for (const p of sunlight) {
+    api.set(p, { opacity: sunGlow });
+  }
+  for (const entry of phaseParts) {
+    const wave = 0.5 + 0.5 * Math.cos((u - entry.phaseOffset) * Math.PI * 2);
+    const op = 0.82 + 0.18 * wave;
+    for (const p of entry.items) {
+      api.set(p, { opacity: op });
+    }
+  }
+});

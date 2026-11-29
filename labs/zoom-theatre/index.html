@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journey into a heartbeat · zoom theatre</title>
+<style>
+  :root { --bg:#0e0e0d; --panel:#181714; --ink:#f4f1ea; --muted:#a39e94; --line:#2f2c27; --yellow:#ffcf22; --screen:#fffdf8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: radial-gradient(ellipse at 50% 20%, #24221e 0%, var(--bg) 65%); color: var(--ink);
+         font: 16px/1.5 Saans, "Helvetica Neue", Helvetica, Arial, sans-serif; overflow-x: hidden; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 16px 16px 24px; display: grid; gap: 12px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  .credit { color: var(--muted); font-size: 13px; }
+  .theatre { display: grid; gap: 12px; }
+  @media (min-width: 1000px) { .theatre { grid-template-columns: minmax(0, 1fr) 240px; } }
+
+  .screen { position: relative; aspect-ratio: 16 / 9; background: var(--screen); border-radius: 16px; overflow: hidden; isolation: isolate;
+            box-shadow: 0 0 0 1px #00000050, 0 40px 90px -30px #000, 0 0 140px -50px #ffcf2240; }
+  .layer { position: absolute; inset: 0; }
+  .layer svg { width: 100%; height: 100%; display: block; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; z-index: 6; box-shadow: inset 0 0 0 0 #0000; transition: box-shadow .35s; }
+  .screen.is-paused .vignette { box-shadow: inset 0 0 120px 10px #11111033; }
+  .badge { position: absolute; top: 12px; left: 50%; transform: translate(-50%, -8px); z-index: 7; background: #141414e8; color: #fff;
+           font-size: 13px; padding: 5px 12px; border-radius: 99px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; white-space: nowrap; }
+  .screen.is-paused .badge { opacity: 1; transform: translate(-50%, 0); }
+  .badge b { color: var(--yellow); }
+  .tag { position: absolute; left: 12px; bottom: 10px; z-index: 6; font-size: 12px; color: #6b6b6b; background: #fffdf8e0; padding: 3px 9px; border-radius: 99px; pointer-events: none; }
+
+  .ring { fill: none; stroke: var(--yellow); stroke-width: 3; pointer-events: none; transform-box: fill-box; transform-origin: center;
+          animation: ring 1.3s ease-out infinite; vector-effect: non-scaling-stroke; }
+  @keyframes ring { from { transform: scale(.5); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+  .hot text { font-weight: 700; fill: #000 !important; }
+  .hot line, .hot polyline, .hot path { stroke: #e0a800 !important; stroke-width: 2.2 !important; }
+  .hot circle:not(.ring) { fill: #e0a800 !important; }
+
+  .tip { position: absolute; z-index: 8; max-width: 290px; background: #141414f2; color: #fff; padding: 10px 12px; border-radius: 12px; font-size: 14px;
+         line-height: 1.4; pointer-events: none; opacity: 0; transform: translateY(4px) scale(.98); transition: opacity .14s, transform .14s; }
+  .tip.show { opacity: 1; transform: none; }
+  .tip b { color: var(--yellow); display: block; font-size: 13px; margin-bottom: 2px; }
+  .tip small { color: #bdbdbd; display: block; margin-top: 6px; }
+  .info { position: absolute; z-index: 9; width: 290px; background: #141414f5; color: #fff; border-radius: 14px; padding: 12px 12px 12px;
+          font-size: 14px; line-height: 1.45; box-shadow: 0 14px 40px -12px #000b; opacity: 0; transform: translateY(6px) scale(.97);
+          pointer-events: none; transition: opacity .15s, transform .15s; }
+  .info.show { opacity: 1; transform: none; pointer-events: auto; }
+  .info header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .info .i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); color: #141414; display: grid; place-items: center;
+             font: italic 800 14px Georgia, "Times New Roman", serif; }
+  .info header b { flex: 1; color: var(--yellow); font-size: 15px; }
+  .info .x { border: 0; background: none; color: #aaa; font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer; }
+  .info .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .info .acts button { font-size: 13.5px; padding: 6px 12px; border-color: #ffffff55; color: #fff; display: inline-flex; gap: 6px; align-items: center; }
+  .info .acts button.on { background: #ffffff1f; border-color: var(--yellow); }
+  .info .acts button.dive { background: var(--yellow); border-color: var(--yellow); color: #141414; font-weight: 700; }
+  .info p { margin: 10px 0 0; color: #ece8de; }
+  .tip .speaking, .info .speaking { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); margin-right: 6px; animation: blink .8s infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  .start, .end { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; text-align: center; padding: 24px;
+                 background: radial-gradient(ellipse at center, #141414e0, #0e0e0df5); }
+  .start h2, .end h2 { font-size: clamp(26px, 4.2vw, 48px); margin: 0 0 8px; letter-spacing: -.02em; line-height: 1.1; }
+  .start p, .end p { color: var(--muted); margin: 0 auto 20px; max-width: 560px; }
+  .end { display: none; }
+
+  .side { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 12px; align-content: start; }
+  .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .alt { font-size: 44px; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--yellow); font-variant-numeric: tabular-nums; }
+  .lvl { font-size: 15px; font-weight: 700; }
+  ol.ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+  ol.ladder li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 9px; border-radius: 8px; color: var(--muted); font-size: 13.5px; }
+  ol.ladder li b { white-space: nowrap; font-weight: 600; }
+  ol.ladder li.on { background: #ffcf221f; color: var(--ink); box-shadow: inset 3px 0 0 var(--yellow); }
+  ol.ladder li.done { color: #6b665d; }
+
+  .timeline { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+  .timeline i { height: 5px; border-radius: 99px; background: #ffffff1a; overflow: hidden; display: block; }
+  .timeline i > u { display: block; height: 100%; width: 0; background: var(--yellow); text-decoration: none; }
+  .caption { min-height: 3.1em; font-size: clamp(17px, 2vw, 22px); line-height: 1.45; text-align: center; max-width: 920px; margin: 0 auto; }
+  .caption span { color: #5f5a52; transition: color .15s; }
+  .caption span.said { color: var(--ink); }
+  .controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; font-size: 15px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+  button.primary { background: var(--yellow); color: #141414; border-color: var(--yellow); font-weight: 700; }
+  button:disabled { opacity: .35; cursor: default; }
+  .hint { color: var(--muted); font-size: 13px; text-align: center; }
+  kbd { font: 12px ui-monospace, monospace; border: 1px solid #555; border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1 id="title">Journey into a heartbeat</h1>
+    <span class="credit">pictures: F13 · story: Gemini 4 Carbon · voices: Gradium</span>
+  </div>
+
+  <div class="theatre">
+    <div class="screen" id="screen">
+      <div class="layer" id="layer-a"></div>
+      <div class="layer" id="layer-b"></div>
+      <div class="vignette"></div>
+      <div class="badge" id="badge"><b>❚❚ Paused</b> · point at a part, click it for info</div>
+      <div class="tag" id="tag"></div>
+      <div class="tip" id="tip"></div>
+      <div class="info" id="info" role="dialog" aria-label="About this part"></div>
+      <div class="start" id="start"><div>
+        <h2 id="start-title">Journey into a heartbeat</h2>
+        <p>Six dives from your whole body down to one molecule. It plays on its own; <b>move the mouse onto the picture to pause</b>, then click any part to read about it or hear it explained.</p>
+        <button class="primary" id="go">▶ Start the journey</button>
+      </div></div>
+      <div class="end" id="end"><div>
+        <h2>9 orders of magnitude</h2>
+        <p id="end-text">From 1.7 m to 1.5 nm in six dives.</p>
+        <button class="primary" id="again">↺ Dive again</button>
+      </div></div>
+    </div>
+
+    <aside class="side">
+      <div><div class="k">You are looking at</div><div class="alt" id="alt">1.7 m</div></div>
+      <div><div class="k" id="lvl-k">Level 1 of 6</div><div class="lvl" id="lvl">–</div></div>
+      <ol class="ladder" id="ladder"></ol>
+    </aside>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+  <div class="caption" id="caption" aria-live="polite"></div>
+  <div class="controls">
+    <button id="pause" disabled>❚❚ Pause</button>
+    <button id="dive" disabled>Dive now ↓</button>
+    <button id="restart" disabled>↺ Restart</button>
+  </div>
+  <div class="hint">Everything is F13 vector art: it draws itself and stays sharp at any zoom. <kbd>Space</kbd> pause · <kbd>→</kbd> dive</div>
+</div>
+
+<script src="dive.js"></script>
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const L = DIVE.levels;
+const TIMES = ["0.7 s", "1.2 s", "1.3 s", "1.0 s", "0.8 s", "1.0 s"]; // measured F13 generation times
+const DRAW = 5.0;      // seconds for a level to draw itself
+const DIVE_T = 3.0;    // seconds for a dive
+const ZMAX = 70;       // dive deep enough that the part's own colour fills the screen
+const DRIFT = 1.22;    // gentle push-in towards the part before the dive
+const INK = "#1b1b1b";
+const SHAPES = "path, polygon, polyline, line, circle, ellipse, rect";
+const PAPER = [255, 253, 248];
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+const luma = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+// ── F13 SVG is untrusted: parse, strip anything executable, then insert ──────
+function safeSvg(text) {
+  const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+  const svg = doc.documentElement;
+  if (svg.nodeName.toLowerCase() !== "svg" || doc.querySelector("parsererror")) throw new Error("not an SVG");
+  svg.querySelectorAll("script, foreignObject, iframe, object, embed, a").forEach((n) => n.remove());
+  for (const el of [svg, ...svg.querySelectorAll("*")]) for (const a of [...el.attributes]) {
+    const v = a.value.trim().toLowerCase();
+    if (a.name.toLowerCase().startsWith("on") || v.startsWith("javascript:") || (/href$/i.test(a.name) && !v.startsWith("#"))) el.removeAttribute(a.name);
+  }
+  return document.importNode(svg, true);
+}
+const lengthOf = (el) => { try { return el.getTotalLength(); } catch { return 0; } };
+
+// ── Sound: browser-made whoosh and soft ticks (suspended while paused) ───────
+let actx = null;
+const ac = () => (actx ??= new (window.AudioContext || window.webkitAudioContext)());
+function tick(freq) {
+  try {
+    const c = ac(), o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.03, c.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.12);
+    o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + 0.13);
+  } catch {}
+}
+function whoosh(sec) {
+  try {
+    const c = ac(), len = Math.floor(c.sampleRate * sec), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (let k = 0; k < len; k++) d[k] = Math.random() * 2 - 1;
+    const src = c.createBufferSource(); src.buffer = buf;
+    const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.1;
+    bp.frequency.setValueAtTime(160, c.currentTime); bp.frequency.exponentialRampToValueAtTime(3200, c.currentTime + sec * 0.92);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.2, c.currentTime + sec * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + sec);
+    src.connect(bp).connect(g).connect(c.destination); src.start();
+  } catch {}
+}
+
+// ── A level: mount it hidden, then draw it like a stream ─────────────────────
+function build(i, layer) {
+  const lvl = L[i];
+  const svg = safeSvg(lvl.svg);
+  svg.setAttribute("width", "100%"); svg.setAttribute("height", "100%"); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  layer.replaceChildren(svg);
+  svg.querySelectorAll('[data-role="background"]').forEach((n) => n.remove()); // F13 marks its white backdrop
+  const vb0 = svg.getAttribute("viewBox").split(/[\s,]+/).map(Number);
+  const stroke = Math.max(vb0[2], vb0[3]) / 430;
+
+  const labels = [...svg.querySelectorAll("g[data-label]")].map((g) => {
+    const dot = g.querySelector("circle");
+    const texts = [...g.querySelectorAll("text")];
+    return {
+      g, slug: g.dataset.label, dot, texts,
+      name: texts.map((t) => t.textContent.trim()).join(" "),
+      x: dot ? +dot.getAttribute("cx") : null, y: dot ? +dot.getAttribute("cy") : null,
+      lines: [...g.querySelectorAll("line, polyline, path")].map((el) => ({ el, len: lengthOf(el) })),
+      last: -1, ticked: false,
+    };
+  });
+  const shapes = [...svg.querySelectorAll("path, polygon, polyline, line, circle, ellipse, rect")]
+    .filter((el) => !el.closest("g[data-label]"))
+    .map((el) => {
+      const cs = getComputedStyle(el);
+      return { el, len: lengthOf(el), hasStroke: cs.stroke !== "none" && parseFloat(cs.strokeWidth) > 0, fo: parseFloat(cs.fillOpacity) || 1, last: -1 };
+    });
+  const loose = [...svg.querySelectorAll("text")].filter((t) => !t.closest("g[data-label]"));
+
+  for (const s of shapes) {
+    if (!s.len) { s.el.style.opacity = 0; continue; }
+    s.el.style.strokeDasharray = s.len; s.el.style.strokeDashoffset = s.len; s.el.style.fillOpacity = 0;
+    if (!s.hasStroke) { s.el.style.stroke = INK; s.el.style.strokeWidth = stroke; }
+  }
+  for (const l of labels) {
+    l.texts.forEach((t) => (t.style.opacity = 0));
+    if (l.dot) l.dot.style.opacity = 0;
+    l.lines.forEach((x) => { if (x.len) { x.el.style.strokeDasharray = x.len; x.el.style.strokeDashoffset = x.len; } else x.el.style.opacity = 0; });
+  }
+  loose.forEach((t) => (t.style.opacity = 0));
+  shapes.forEach((s, k) => { s.a = 0.6 * k / Math.max(1, shapes.length); s.b = Math.min(0.78, s.a + 0.2); });
+  labels.forEach((l, j) => { l.a = 0.55 + 0.38 * j / Math.max(1, labels.length); l.b = l.a + 0.09; });
+
+  const door = i < L.length - 1 ? labels.find((l) => l.slug === lvl.diveInto && l.x != null) : null;
+  if (door) {
+    const ring = document.createElementNS(NS, "circle");
+    ring.setAttribute("class", "ring"); ring.setAttribute("cx", door.x); ring.setAttribute("cy", door.y); ring.setAttribute("r", "9");
+    ring.style.opacity = 0; door.ring = ring; door.g.append(ring);
+  }
+  const anchor = door ? { x: door.x, y: door.y } : { x: vb0[0] + vb0[2] / 2, y: vb0[1] + vb0[3] / 2 };
+  return { i, svg, layer, vb0, labels, shapes, loose, door, anchor, drawStart: null, p: -1, z: 1 };
+}
+
+function setDraw(rt, p) {
+  if (p === rt.p) return;
+  rt.p = p;
+  for (const s of rt.shapes) {
+    const u = clamp((p - s.a) / (s.b - s.a));
+    if (u === s.last) continue;
+    s.last = u;
+    if (!s.len) { s.el.style.opacity = u; continue; }
+    const fill = clamp((u - 0.4) / 0.6);
+    s.el.style.strokeDashoffset = s.len * (1 - clamp(u / 0.6));
+    s.el.style.fillOpacity = fill * s.fo;
+    if (!s.hasStroke) s.el.style.strokeOpacity = 1 - fill;
+  }
+  rt.labels.forEach((l, j) => {
+    const u = clamp((p - l.a) / (l.b - l.a));
+    if (u === l.last) return;
+    l.last = u;
+    if (u > 0 && !l.ticked) { l.ticked = true; tick(740 + 70 * (j % 7)); }
+    l.lines.forEach((x) => { if (x.len) x.el.style.strokeDashoffset = x.len * (1 - clamp(u / 0.6)); else x.el.style.opacity = u; });
+    if (l.dot) l.dot.style.opacity = clamp((u - 0.4) / 0.3);
+    l.texts.forEach((t) => (t.style.opacity = clamp((u - 0.45) / 0.55)));
+    if (l.ring) l.ring.style.opacity = u >= 1 ? 1 : 0;
+  });
+  const lt = clamp((p - 0.82) / 0.18);
+  rt.loose.forEach((t) => (t.style.opacity = lt));
+}
+
+// Fixed-point zoom on the part's anchor: it stays where it is on screen while everything grows around it.
+function setCam(rt, z) {
+  const [x0, y0, w0, h0] = rt.vb0, { x: ax, y: ay } = rt.anchor, s = 1 / z;
+  rt.svg.setAttribute("viewBox", `${ax - (ax - x0) * s} ${ay - (ay - y0) * s} ${w0 * s} ${h0 * s}`);
+  rt.z = z;
+}
+
+// ── Theatre state: one clock (vt) drives drawing, camera and dives ───────────
+const S = { vt: 0, speed: 0, target: 0, started: false, userPaused: false, hoverPaused: false, armed: false, ended: false,
+            front: null, next: null, phase: "idle", narrStart: 0, narrDur: 9, narrEnd: null, diveStart: 0, zFrom: 1, audio: null, outro: false };
+const voices = L.map((l) => Object.assign(new Audio(l.audio), { preload: "auto" }));
+const outroVoice = Object.assign(new Audio(DIVE.outroAudio), { preload: "auto" });
+let layerA = $("#layer-a"), layerB = $("#layer-b");
+
+// Hover-pause switches on 1 s after a start or a click, so the click itself doesn't pause the show.
+let armTimer = 0;
+function armSoon() { S.armed = false; clearTimeout(armTimer); armTimer = setTimeout(() => (S.armed = true), 1000); }
+function playing() { return S.started && !S.ended && !S.userPaused && !S.hoverPaused; }
+function sync() {
+  const on = playing();
+  S.target = on ? 1 : 0;
+  if (S.audio) { if (on) S.audio.play().catch(() => {}); else S.audio.pause(); }
+  if (actx) on ? actx.resume() : actx.suspend();
+  $("#screen").classList.toggle("is-paused", S.started && !S.ended && !on);
+  $("#pause").textContent = S.userPaused ? "▶ Play" : "❚❚ Pause";
+  if (on) { clearHot(); closeInfo(); }
+}
+
+function speak(audio, text) {
+  if (S.audio && S.audio !== audio) S.audio.pause();
+  S.audio = audio; audio.currentTime = 0;
+  const words = text.split(/\s+/);
+  const cap = $("#caption");
+  cap.replaceChildren(...words.map((w) => Object.assign(document.createElement("span"), { textContent: w + " " })));
+  audio.ontimeupdate = () => {
+    const n = Math.floor((audio.currentTime / (audio.duration || 1)) * words.length * 1.03);
+    cap.querySelectorAll("span").forEach((s, k) => s.classList.toggle("said", k <= n));
+  };
+  if (playing()) audio.play().catch(() => {});
+}
+
+function enterLevel(rt) {
+  S.front = rt; S.phase = "narrate"; S.narrStart = S.vt; S.narrEnd = null;
+  const a = voices[rt.i];
+  S.narrDur = isFinite(a.duration) && a.duration > 0 ? a.duration : 9;
+  a.onended = () => { cap(); S.narrEnd = S.vt + 0.35; };
+  speak(a, L[rt.i].narration);
+  $("#tag").textContent = `F13 · "${L[rt.i].request}" · drawn in ${TIMES[rt.i]}`;
+  $("#lvl-k").textContent = `Level ${rt.i + 1} of ${L.length}`;
+  $("#lvl").textContent = ladderName(rt.i);
+  [...$("#ladder").children].forEach((li, k) => { li.classList.toggle("on", k === rt.i); li.classList.toggle("done", k < rt.i); });
+  $("#dive").disabled = rt.i >= L.length - 1;
+}
+const cap = () => $("#caption").querySelectorAll("span").forEach((s) => s.classList.add("said"));
+
+// The colour of the part under the dive point: at the end of the dive it fills the whole screen.
+function partColor(f, x, y) {
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (!f.svg.contains(el) || !el.matches(SHAPES) || el.closest("g[data-label]")) continue;
+    const cs = getComputedStyle(el), m = cs.fill.match(/rgba?\(([^)]+)\)/);
+    if (!m || parseFloat(cs.fillOpacity) === 0) continue;
+    const [r, g, b, a = 1] = m[1].split(",").map(Number);
+    if (a === 0) continue;
+    return [r, g, b];
+  }
+  return PAPER;
+}
+
+function startDive() {
+  if (S.phase !== "narrate" || S.front.i >= L.length - 1) return;
+  const f = S.front;
+  S.audio?.pause(); S.audio = null;           // the old line must not resume after the dive
+  S.phase = "dive"; S.diveStart = S.vt; S.zFrom = f.z;
+  setDraw(f, 1);
+  const pt = f.svg.createSVGPoint(); pt.x = f.anchor.x; pt.y = f.anchor.y;
+  const sp = pt.matrixTransform(f.svg.getScreenCTM()), sr = stageEl.getBoundingClientRect();
+  S.ox = sp.x - sr.left; S.oy = sp.y - sr.top;
+  S.partRGB = partColor(f, sp.x, sp.y);       // the colour that will fill the screen at the end of the dive
+  // Keep every line as thin on screen as it is now while the camera zooms in (no fat outlines).
+  const k = f.svg.getScreenCTM().a;
+  for (const el of f.svg.querySelectorAll(SHAPES)) {
+    el.style.strokeDasharray = "none"; el.style.strokeDashoffset = "0";
+    const w = parseFloat(getComputedStyle(el).strokeWidth) || 0;
+    if (w) { el.style.strokeWidth = `${w * k}px`; el.style.vectorEffect = "non-scaling-stroke"; }
+  }
+  whoosh(DIVE_T);
+}
+
+function finishDive() {
+  const old = S.front;
+  stageEl.style.background = rgb(S.partRGB);                 // we are inside the part now: same colour, seamless
+  old.layer.replaceChildren();
+  Object.assign(old.layer.style, { zIndex: 1, opacity: 0, transform: "none", pointerEvents: "none" });
+  const back = old.layer === layerA ? layerB : layerA;
+  Object.assign(back.style, { zIndex: 2, opacity: 1, transform: "scale(1.06)", transformOrigin: "50% 50%", pointerEvents: "auto" });
+  const n = build(old.i + 1, back);
+  n.drawStart = S.vt; n.arrive = S.vt;                       // then the next level draws itself on that colour
+  n.bgFrom = S.partRGB; n.bgTo = mix(PAPER, S.partRGB, 0.13);
+  enterLevel(n);
+}
+
+function startOutro() {
+  S.outro = true;
+  outroVoice.onended = () => {
+    S.ended = true; sync();
+    $("#end-text").textContent = `${L[0].scale} → ${L[L.length - 1].scale} in ${L.length - 1} dives. ${DIVE.outro}`;
+    $("#end").style.display = "grid";
+  };
+  speak(outroVoice, DIVE.outro);
+}
+
+// ── Per-frame update ─────────────────────────────────────────────────────────
+function toMeters(s) {
+  const m = String(s).replace(",", ".").match(/([\d.]+)\s*(nm|µm|μm|um|mm|cm|m)\b/);
+  if (!m) return null;
+  return parseFloat(m[1]) * { nm: 1e-9, "µm": 1e-6, "μm": 1e-6, um: 1e-6, mm: 1e-3, cm: 1e-2, m: 1 }[m[2]];
+}
+function fmt(m) {
+  const f = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toString());
+  if (m >= 1) return `${f(m)} m`; if (m >= 0.01) return `${f(m * 100)} cm`; if (m >= 1e-3) return `${f(m * 1e3)} mm`;
+  if (m >= 1e-6) return `${f(m * 1e6)} µm`; return `${f(m * 1e9)} nm`;
+}
+const METERS = L.map((l) => toMeters(l.scale));
+
+function update() {
+  const f = S.front;
+  if (!f) return;
+  setDraw(f, clamp((S.vt - f.drawStart) / DRAW));
+  if (f.arrive != null) {                                    // settle in and let the colour soften to a tint
+    const a = clamp((S.vt - f.arrive) / 1.6), e = 1 - Math.pow(1 - a, 3);
+    f.layer.style.transform = a < 1 ? `scale(${1.06 - 0.06 * e})` : "none";
+    stageEl.style.background = rgb(mix(f.bgFrom, f.bgTo, e));
+    if (a >= 1) f.arrive = null;
+  }
+  let alt = METERS[f.i], prog = 0;
+  if (S.phase === "narrate") {
+    const u = clamp((S.vt - S.narrStart) / (S.narrDur + 0.4));
+    // Hold the full picture while it draws and the narrator talks, then push in gently towards the part.
+    const push = clamp((u - 0.5) / 0.5);
+    if (f.door) setCam(f, 1 + (DRIFT - 1) * push * push * (3 - 2 * push));
+    prog = u * 0.85;
+    if (S.narrEnd != null && S.vt >= S.narrEnd) {
+      if (f.i < L.length - 1) startDive(); else if (!S.outro) startOutro();
+    }
+  }
+  if (S.phase === "dive") {
+    const u = clamp((S.vt - S.diveStart) / DIVE_T);
+    const uz = clamp(u / 0.82);
+    const k = 0.1 * uz + 0.9 * uz * uz * uz;                  // moving from the first frame, then accelerating
+    const z = S.zFrom * Math.pow(ZMAX / S.zFrom, k);
+    setCam(f, z);
+    const fade = clamp(1 - (z - S.zFrom) / 1.4);
+    f.labels.forEach((l) => (l.g.style.opacity = fade));
+    f.loose.forEach((t) => (t.style.opacity = Math.min(+t.style.opacity || 0, fade)));
+    f.svg.style.strokeOpacity = clamp(1 - (uz - 0.5) / 0.4); // outlines melt away: only the part's colour is left
+    const a = METERS[f.i], b = METERS[f.i + 1];
+    if (a && b) alt = Math.pow(10, Math.log10(a) + (Math.log10(b) - Math.log10(a)) * k);
+    prog = 0.85 + 0.15 * u;
+    if (u >= 1) finishDive();
+  }
+  if (alt) $("#alt").textContent = fmt(alt);
+  [...$("#timeline").children].forEach((seg, k) => (seg.firstChild.style.width = `${(k < f.i ? 1 : k === f.i ? prog : 0) * 100}%`));
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  S.speed += (S.target - S.speed) * Math.min(1, dt * 12);       // ease into pause / play like a video
+  if (S.speed < 0.002 && S.target === 0) S.speed = 0;
+  S.vt += dt * S.speed;
+  update();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ── Hover pauses and highlights; click a part for its info card (listen / read) ──
+const tip = $("#tip"), info = $("#info"), stageEl = $("#screen");
+let hot = null, infoPart = null, partVoice = null;
+function clearHot() {
+  if (hot && hot !== infoPart) hot.g.classList.remove("hot");
+  hot = null; tip.classList.remove("show");
+}
+function textBox(l) {
+  if (!l.box) { const b = l.texts.map((t) => t.getBBox()); l.box = b.length ? { x: Math.min(...b.map((r) => r.x)), y: Math.min(...b.map((r) => r.y)), x2: Math.max(...b.map((r) => r.x + r.width)), y2: Math.max(...b.map((r) => r.y + r.height)) } : null; }
+  return l.box;
+}
+function probe(e) {
+  if (!S.hoverPaused || S.phase !== "narrate" || !S.front || e.target.closest?.("#info")) return;
+  const f = S.front, pt = f.svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(f.svg.getScreenCTM().inverse());
+  const vbw = +f.svg.getAttribute("viewBox").split(/[\s,]+/)[2];
+  let best = null, bd = Infinity;
+  for (const l of f.labels) {
+    const b = textBox(l);
+    if (b && p.x >= b.x - 4 && p.x <= b.x2 + 4 && p.y >= b.y - 4 && p.y <= b.y2 + 4) { best = l; bd = 0; break; }
+    if (l.x != null) { const d = Math.hypot(l.x - p.x, l.y - p.y); if (d < bd) { bd = d; best = l; } }
+  }
+  if (best && bd < vbw * 0.14) setHot(best, e); else clearHot();
+}
+function setHot(l, e) {
+  placeTip(e);
+  if (hot === l) return;
+  clearHot(); hot = l; l.g.classList.add("hot");
+  if (infoPart === l) return;                      // its card is already open
+  tip.replaceChildren(Object.assign(document.createElement("b"), { textContent: l.name }), Object.assign(document.createElement("small"), { textContent: "Click for info" }));
+  tip.classList.add("show"); placeTip(e);
+}
+function placeTip(e) {
+  const r = stageEl.getBoundingClientRect();
+  tip.style.left = `${Math.max(8, Math.min(e.clientX - r.left + 16, r.width - 300))}px`;
+  tip.style.top = `${Math.max(8, Math.min(e.clientY - r.top + 16, r.height - tip.offsetHeight - 10))}px`;
+}
+
+// The info card: nothing plays until you press Listen.
+function stopVoice() {
+  partVoice?.pause(); partVoice = null;
+  const b = info.querySelector('[data-act="listen"]');
+  if (b) { b.classList.remove("on"); b.lastChild.textContent = "Listen"; b.querySelector(".speaking")?.remove(); }
+}
+function closeInfo() {
+  stopVoice();
+  if (infoPart && infoPart !== hot) infoPart.g.classList.remove("hot");
+  infoPart = null; info.classList.remove("show");
+}
+const make = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+function openInfo(l) {
+  closeInfo();
+  infoPart = l; l.g.classList.add("hot"); tip.classList.remove("show");
+  const lvl = L[S.front.i];
+  const note = (lvl.parts || []).find((p) => p.slug === l.slug)?.note || "There is no note for this part yet.";
+  const src = lvl.partAudio?.[l.slug];
+  const isDoor = S.front.door === l;
+  const text = make("p", { textContent: note, hidden: true });
+  const listen = make("button", { type: "button", title: "Hear the assistant explain it" }, "🔊 ", make("span", { textContent: "Listen" }));
+  listen.dataset.act = "listen";
+  listen.onclick = () => {
+    if (partVoice) return stopVoice();
+    partVoice = new Audio(src);
+    partVoice.onended = stopVoice;
+    partVoice.play().catch(stopVoice);
+    listen.classList.add("on"); listen.lastChild.textContent = "Stop";
+    listen.prepend(make("span", { className: "speaking" }));
+  };
+  const read = make("button", { type: "button", title: "Read what it does" }, "Aa ", make("span", { textContent: "Read" }));
+  read.onclick = () => { text.hidden = !text.hidden; read.classList.toggle("on", !text.hidden); };
+  const acts = make("div", { className: "acts" }, ...(src ? [listen] : []), read);
+  if (isDoor) {
+    const dive = make("button", { type: "button", className: "dive", textContent: "Dive in ↓" });
+    dive.onclick = () => { closeInfo(); clearHot(); S.hoverPaused = false; armSoon(); sync(); startDive(); };
+    acts.append(dive);
+  }
+  const close = make("button", { type: "button", className: "x", title: "Close", textContent: "×" });
+  close.onclick = closeInfo;
+  info.replaceChildren(make("header", {}, make("span", { className: "i", textContent: "i" }), make("b", { textContent: l.name }), close), acts, text);
+  // Place the card beside the part, inside the screen.
+  const r = stageEl.getBoundingClientRect();
+  const pt = S.front.svg.createSVGPoint(); pt.x = l.x ?? 0; pt.y = l.y ?? 0;
+  const sp = pt.matrixTransform(S.front.svg.getScreenCTM());
+  const x = sp.x - r.left, y = sp.y - r.top, w = 290;
+  info.style.left = `${Math.max(8, Math.min(x + w + 24 < r.width ? x + 18 : x - w - 18, r.width - w - 8))}px`;
+  info.style.top = `${Math.max(8, Math.min(y - 24, r.height - 190))}px`;
+  info.classList.add("show");
+}
+stageEl.addEventListener("pointerenter", () => { if (S.started && S.armed && !S.ended) { S.hoverPaused = true; sync(); } });
+stageEl.addEventListener("pointerleave", () => { S.armed = true; if (S.hoverPaused) { S.hoverPaused = false; sync(); } });
+stageEl.addEventListener("pointermove", (e) => { if (S.started && S.armed && !S.ended && !S.hoverPaused) { S.hoverPaused = true; sync(); } probe(e); });
+stageEl.addEventListener("click", (e) => {
+  if (e.target.closest?.("#info, .start, .end")) return;
+  if (hot && S.phase === "narrate") openInfo(hot); else closeInfo();
+});
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeInfo(); });
+
+// ── Controls ─────────────────────────────────────────────────────────────────
+const ladderName = (i) => L[i].request.replace(/^(the |a |an )/i, "").replace(/, labelled$/i, "").replace(/^structure of an? /i, "");
+$("#title").textContent = DIVE.title; $("#start-title").textContent = DIVE.title;
+$("#ladder").replaceChildren(...L.map((l, i) => { const li = document.createElement("li"); li.append(Object.assign(document.createElement("span"), { textContent: `${i + 1}. ${ladderName(i)}` }), Object.assign(document.createElement("b"), { textContent: l.scale })); return li; }));
+$("#timeline").replaceChildren(...L.map(() => { const i = document.createElement("i"); i.append(document.createElement("u")); return i; }));
+
+function begin() {
+  ac(); actx.resume();
+  clearHot();
+  voices.forEach((v) => { v.pause(); v.currentTime = 0; }); outroVoice.pause();
+  Object.assign(S, { vt: 0, speed: 1, target: 1, started: true, userPaused: false, hoverPaused: false, armed: false, ended: false, next: null, outro: false });
+  $("#start").style.display = "none"; $("#end").style.display = "none";
+  layerB.replaceChildren(); Object.assign(layerB.style, { zIndex: 1, opacity: 0, transform: "none" });
+  stageEl.style.background = rgb(PAPER);
+  Object.assign(layerA.style, { zIndex: 2, opacity: 1, transform: "none" });
+  const rt = build(0, layerA); rt.drawStart = 0;
+  enterLevel(rt); sync(); armSoon();
+  ["#pause", "#restart"].forEach((s) => ($(s).disabled = false));
+}
+$("#go").onclick = begin; $("#again").onclick = begin; $("#restart").onclick = begin;
+$("#pause").onclick = () => { if (!S.started) return; S.userPaused = !S.userPaused; sync(); };
+$("#dive").onclick = () => { if (S.started && !S.ended) { S.userPaused = false; S.hoverPaused = false; armSoon(); sync(); startDive(); } };
+addEventListener("keydown", (e) => {
+  if (!S.started || e.target.closest?.("button")) return;
+  if (e.code === "Space") { e.preventDefault(); S.userPaused = !S.userPaused; sync(); }
+  if (e.code === "ArrowRight") $("#dive").click();
+});
+// The first picture, fully drawn, behind the start screen.
+{ const rt = build(0, layerA); setDraw(rt, 1); }
+</script>
+</body>
+</html>

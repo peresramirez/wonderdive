@@ -1,0 +1,35 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const starch = pick("starch-grain");
+const grana = pick("grana");
+const lamellae = pick("intergranal-lamellae");
+const thylakoid = pick("thylakoid");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const phase = u * Math.PI * 2;
+  const s = Math.sin(phase);
+  const c = Math.cos(phase);
+
+  for (const p of starch) {
+    api.set(p, {
+      y: s * 2.5,
+      x: c * 1.5,
+      rotate: s * 1.5,
+      about: [p.cx, p.cy]
+    });
+  }
+
+  const glowVal = 0.88 + 0.12 * (0.5 + 0.5 * s);
+  for (const p of grana) {
+    api.set(p, { opacity: glowVal });
+  }
+  for (const p of thylakoid) {
+    api.set(p, { opacity: glowVal });
+  }
+
+  const lamGlow = 0.86 + 0.14 * (0.5 + 0.5 * c);
+  for (const p of lamellae) {
+    api.set(p, { opacity: lamGlow });
+  }
+});

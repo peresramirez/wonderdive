@@ -1,0 +1,23 @@
+/* Scope these roles to the landing and theatre chrome, never to generated lesson art. */
+.field-guide {
+  --fg-paper: #f7f1df;
+  --fg-sheet: #fffdf4;
+  --fg-ink: #23362d;
+  --fg-muted: #576457;
+  --fg-forest: #245642;
+  --fg-ochre: #e8bb60;
+  --fg-russet: #a43e2f;
+  --fg-line: #bdb9a5;
+  --fg-focus: #245642;
+  --fg-heading: Georgia, "Times New Roman", serif;
+  --fg-body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --fg-label: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --fg-page-max: 76rem;
+  --fg-sheet-radius: .65rem;
+  --fg-control-radius: .5rem;
+  --fg-target: 2.75rem;
+  --fg-reveal-time: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-guide { --fg-reveal-time: 0ms; }
+}

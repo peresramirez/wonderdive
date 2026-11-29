@@ -1,0 +1,1265 @@
+[
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-photosynthesis",
+    "job_id": "job-demo-photo-xylem",
+    "source": "part",
+    "part_key": "water",
+    "title": "How Xylem Pulls Water Up Tall Trees",
+    "segments": [
+      {
+        "id": "bonus-job-demo-photo-xylem-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 11200,
+        "status": "ready",
+        "narration": "How does water climb fifteen meters without a mechanical heart? Evaporation from sunlit leaves tugs unbroken chains of water molecules upward through tough lignified walls.",
+        "svg": "/v1/demo/photosynthesis/assets/bonus-0-scene.svg",
+        "audio": "/v1/demo/photosynthesis/assets/bonus-0-seg-0.mp3",
+        "captions": [
+          {
+            "w": "How does water climb fifteen meters without a",
+            "t": 0,
+            "d": 2480
+          },
+          {
+            "w": "mechanical",
+            "t": 2480,
+            "d": 640
+          },
+          {
+            "w": "heart?",
+            "t": 3120,
+            "d": 880
+          },
+          {
+            "w": "Evaporation",
+            "t": 4000,
+            "d": 720
+          },
+          {
+            "w": "from",
+            "t": 4720,
+            "d": 240
+          },
+          {
+            "w": "sunlit",
+            "t": 4960,
+            "d": 480
+          },
+          {
+            "w": "leaves",
+            "t": 5440,
+            "d": 320
+          },
+          {
+            "w": "tugs",
+            "t": 5760,
+            "d": 480
+          },
+          {
+            "w": "unbroken",
+            "t": 6240,
+            "d": 560
+          },
+          {
+            "w": "chains",
+            "t": 6800,
+            "d": 400
+          },
+          {
+            "w": "of",
+            "t": 7200,
+            "d": 160
+          },
+          {
+            "w": "water",
+            "t": 7360,
+            "d": 320
+          },
+          {
+            "w": "molecules",
+            "t": 7680,
+            "d": 880
+          },
+          {
+            "w": "upward",
+            "t": 8560,
+            "d": 400
+          },
+          {
+            "w": "through",
+            "t": 8960,
+            "d": 240
+          },
+          {
+            "w": "tough",
+            "t": 9200,
+            "d": 320
+          },
+          {
+            "w": "lignified",
+            "t": 9520,
+            "d": 560
+          },
+          {
+            "w": "walls.",
+            "t": 10080,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:lignified-wall",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "step_reveal"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 3498,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/photosynthesis/assets/bonus-0-anim-0.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst walls = pick(\"lignified-wall\");\nconst dotKeys = [\n  \"flow-dot-1\",\n  \"flow-dot-2\",\n  \"flow-dot-3\",\n  \"flow-dot-4\",\n  \"flow-dot-5\",\n  \"flow-dot-6\"\n];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wallOpacity = 0.88 + 0.12 * (0.5 - 0.5 * Math.cos(2 * Math.PI * u));\n  for (const w of walls) {\n    api.set(w, { opacity: wallOpacity });\n  }\n  dotKeys.forEach((key, idx) => {\n    const dots = pick(key);\n    const phase = (u + idx / 6) % 1;\n    const px = -75;\n    const py = 165 - 330 * phase;\n    const alpha = Math.sin(phase * Math.PI) * 0.92;\n    for (const dot of dots) {\n      api.set(dot, { x: px - dot.cx, y: py - dot.cy, opacity: alpha });\n    }\n  });\n});",
+        "highlights": [
+          {
+            "part": "lignified-wall",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-photo-xylem-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 11200,
+        "duration_ms": 9840,
+        "status": "ready",
+        "narration": "Right next door, living companion cells power sieve tubes that send sweet sap back down. Together these twin pipelines keep roots and highest branches connected.",
+        "svg": "/v1/demo/photosynthesis/assets/bonus-0-scene.svg",
+        "audio": "/v1/demo/photosynthesis/assets/bonus-0-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Right next door, living companion cells power sieve",
+            "t": 0,
+            "d": 2880
+          },
+          {
+            "w": "tubes",
+            "t": 2880,
+            "d": 720
+          },
+          {
+            "w": "that",
+            "t": 3600,
+            "d": 160
+          },
+          {
+            "w": "send",
+            "t": 3760,
+            "d": 240
+          },
+          {
+            "w": "sweet",
+            "t": 4000,
+            "d": 240
+          },
+          {
+            "w": "sap",
+            "t": 4240,
+            "d": 320
+          },
+          {
+            "w": "back",
+            "t": 4560,
+            "d": 240
+          },
+          {
+            "w": "down.",
+            "t": 4800,
+            "d": 880
+          },
+          {
+            "w": "Together",
+            "t": 5680,
+            "d": 320
+          },
+          {
+            "w": "these",
+            "t": 6000,
+            "d": 240
+          },
+          {
+            "w": "twin",
+            "t": 6240,
+            "d": 240
+          },
+          {
+            "w": "pipelines",
+            "t": 6480,
+            "d": 640
+          },
+          {
+            "w": "keep",
+            "t": 7120,
+            "d": 240
+          },
+          {
+            "w": "roots",
+            "t": 7360,
+            "d": 320
+          },
+          {
+            "w": "and",
+            "t": 7680,
+            "d": 160
+          },
+          {
+            "w": "highest",
+            "t": 7840,
+            "d": 400
+          },
+          {
+            "w": "branches",
+            "t": 8240,
+            "d": 480
+          },
+          {
+            "w": "connected.",
+            "t": 8720,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:companion-cell",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 3498,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/photosynthesis/assets/bonus-0-anim-1.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst companion = pick('companion-cell');\nconst mito = pick('mitochondrion');\nconst plasmo = pick('plasmodesmata');\nconst sapDots = [pick('flow-dot-1'), pick('flow-dot-2'), pick('flow-dot-3')].flat();\nconst waterDots = [pick('flow-dot-4'), pick('flow-dot-5'), pick('flow-dot-6')].flat();\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const wave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);\n  const fastWave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 4);\n\n  for (const p of companion) {\n    api.set(p, { opacity: 0.85 + 0.15 * wave });\n  }\n\n  for (const p of mito) {\n    const s = 0.96 + 0.08 * fastWave;\n    api.set(p, { scale: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of plasmo) {\n    api.set(p, { opacity: 0.82 + 0.18 * fastWave });\n  }\n\n  sapDots.forEach((dot, idx) => {\n    const u = (phase + idx / 3) % 1;\n    const py = -155.0 + 310.0 * u;\n    api.set(dot, {\n      x: 75.0 - dot.cx,\n      y: py - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n\n  waterDots.forEach((dot, idx) => {\n    const u = (phase + idx / 3) % 1;\n    const py = 155.0 - 310.0 * u;\n    api.set(dot, {\n      x: -75.0 - dot.cx,\n      y: py - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n});",
+        "highlights": [
+          {
+            "part": "companion-cell",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-2",
+      "at_end": false,
+      "reason": "Directly explains how the whole tree in Chapter 0 lifts soil water all the way up to high leaves without a mechanical pump."
+    },
+    "sources": [
+      {
+        "title": "How Trees Lift Water | EarthDate",
+        "url": "https://www.earthdate.org/episodes/how-trees-lift-water",
+        "snippet": "Trees perform photosynthesis in their leaves, which requires water. The hydrogen in water goes to form carbohydrates—sugar, the food for the tree. The oxygen is exhaled through pores in the leaves. Water also evaporates, or transpires, through these pores. It’s this transpiration from the leaves that pulls water up the trunk and branches to them. [...]…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-xylem"
+      },
+      {
+        "title": "Xylem Transport: How Water Climbs to the Canopy",
+        "url": "https://sciencereader.com/glossary/xylem-transport-in-plants",
+        "snippet": "water enters at the roots, but photosynthesis happens in the leaves, sometimes more than 100 meters above the ground. Xylem is the tissue that solves this problem. Height reached by Hyperion, the tallest coast redwood, near the physical limit of xylem transport. It forms a continuous column of water from root to canopy, held together by the molecular…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-xylem"
+      },
+      {
+        "title": "explain how water moves upward in the xylem - Brainly.in",
+        "url": "https://brainly.in/question/61183284",
+        "snippet": "Water molecules are attracted to each other due to hydrogen bonding. This property, called cohesion, allows water molecules to stick together, forming a continuous column of water in the xylem. When water evaporates from the leaves, the cohesive forces help maintain the integrity of this water column, preventing it from breaking. Water also adheres to the…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-xylem"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-photosynthesis",
+    "job_id": "job-demo-photo-stomata",
+    "source": "part",
+    "part_key": "guard-cell",
+    "title": "Stomata & Guard Cells Breathing CO2",
+    "segments": [
+      {
+        "id": "bonus-job-demo-photo-stomata-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 9680,
+        "status": "ready",
+        "narration": "On the leaf underside, twin kidney-shaped guard cells frame each microscopic stoma pore. In morning light they pump in water and bow their inner walls apart.",
+        "svg": "/v1/demo/photosynthesis/assets/bonus-1-scene.svg",
+        "audio": "/v1/demo/photosynthesis/assets/bonus-1-seg-0.mp3",
+        "captions": [
+          {
+            "w": "On the leaf underside, twin kidney-shaped",
+            "t": 0,
+            "d": 2560
+          },
+          {
+            "w": "guard",
+            "t": 2560,
+            "d": 320
+          },
+          {
+            "w": "cells",
+            "t": 2880,
+            "d": 400
+          },
+          {
+            "w": "frame",
+            "t": 3280,
+            "d": 320
+          },
+          {
+            "w": "each",
+            "t": 3600,
+            "d": 240
+          },
+          {
+            "w": "microscopic",
+            "t": 3840,
+            "d": 720
+          },
+          {
+            "w": "stoma",
+            "t": 4560,
+            "d": 320
+          },
+          {
+            "w": "pore.",
+            "t": 4880,
+            "d": 960
+          },
+          {
+            "w": "In",
+            "t": 5840,
+            "d": 160
+          },
+          {
+            "w": "morning",
+            "t": 6000,
+            "d": 320
+          },
+          {
+            "w": "light",
+            "t": 6320,
+            "d": 320
+          },
+          {
+            "w": "they",
+            "t": 6640,
+            "d": 160
+          },
+          {
+            "w": "pump",
+            "t": 6800,
+            "d": 240
+          },
+          {
+            "w": "in",
+            "t": 7040,
+            "d": 160
+          },
+          {
+            "w": "water",
+            "t": 7200,
+            "d": 400
+          },
+          {
+            "w": "and",
+            "t": 7600,
+            "d": 160
+          },
+          {
+            "w": "bow",
+            "t": 7760,
+            "d": 240
+          },
+          {
+            "w": "their",
+            "t": 8000,
+            "d": 160
+          },
+          {
+            "w": "inner",
+            "t": 8160,
+            "d": 240
+          },
+          {
+            "w": "walls",
+            "t": 8400,
+            "d": 320
+          },
+          {
+            "w": "apart.",
+            "t": 8720,
+            "d": 560
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:guard-cell",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "step_reveal"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 3498,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/photosynthesis/assets/bonus-1-anim-0.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst guardCells = pick('guard-cell');\nconst innerWalls = pick('inner-wall');\nconst stomas = pick('stoma');\nconst chloroplasts = pick('chloroplast');\nconst dots = [\n  ...pick('flow-dot-1'),\n  ...pick('flow-dot-2'),\n  ...pick('flow-dot-3'),\n  ...pick('flow-dot-4'),\n  ...pick('flow-dot-5'),\n  ...pick('flow-dot-6')\n];\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const hingeAmt = 0.5 - 0.5 * Math.cos(Math.PI * 2 * phase);\n\n  for (const gc of guardCells) {\n    api.set(gc, {\n      scaleX: 1 + 0.06 * hingeAmt,\n      scaleY: 1,\n      about: [0, 0]\n    });\n  }\n\n  for (const iw of innerWalls) {\n    api.set(iw, {\n      scaleX: 1 + 0.08 * hingeAmt,\n      scaleY: 1,\n      about: [0, 0]\n    });\n  }\n\n  for (const st of stomas) {\n    api.set(st, {\n      scaleX: 1 + 0.15 * hingeAmt,\n      scaleY: 1,\n      about: [0, 0]\n    });\n  }\n\n  for (const ch of chloroplasts) {\n    api.set(ch, {\n      opacity: 0.85 + 0.15 * hingeAmt\n    });\n  }\n\n  dots.forEach((dot, idx) => {\n    const u = (phase + idx / 6) % 1;\n    const py = 75 - 140 * u;\n    const px = Math.sin(u * Math.PI * 2) * 3;\n    api.set(dot, {\n      x: px - dot.cx,\n      y: py - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n});",
+        "highlights": [
+          {
+            "part": "guard-cell",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-photo-stomata-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 9680,
+        "duration_ms": 11360,
+        "status": "ready",
+        "narration": "Fresh carbon dioxide rushes inside for waiting chloroplasts while oxygen slips effortlessly out. When hot drought strikes, guard cells deflate and seal shut to save water.",
+        "svg": "/v1/demo/photosynthesis/assets/bonus-1-scene.svg",
+        "audio": "/v1/demo/photosynthesis/assets/bonus-1-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Fresh carbon dioxide rushes inside for",
+            "t": 0,
+            "d": 2640
+          },
+          {
+            "w": "waiting",
+            "t": 2640,
+            "d": 320
+          },
+          {
+            "w": "chloroplasts",
+            "t": 2960,
+            "d": 1040
+          },
+          {
+            "w": "while",
+            "t": 4000,
+            "d": 240
+          },
+          {
+            "w": "oxygen",
+            "t": 4240,
+            "d": 480
+          },
+          {
+            "w": "slips",
+            "t": 4720,
+            "d": 400
+          },
+          {
+            "w": "effortlessly",
+            "t": 5120,
+            "d": 640
+          },
+          {
+            "w": "out.",
+            "t": 5760,
+            "d": 880
+          },
+          {
+            "w": "When",
+            "t": 6640,
+            "d": 160
+          },
+          {
+            "w": "hot",
+            "t": 6800,
+            "d": 240
+          },
+          {
+            "w": "drought",
+            "t": 7040,
+            "d": 480
+          },
+          {
+            "w": "strikes,",
+            "t": 7520,
+            "d": 720
+          },
+          {
+            "w": "guard",
+            "t": 8240,
+            "d": 320
+          },
+          {
+            "w": "cells",
+            "t": 8560,
+            "d": 320
+          },
+          {
+            "w": "deflate",
+            "t": 8880,
+            "d": 480
+          },
+          {
+            "w": "and",
+            "t": 9360,
+            "d": 160
+          },
+          {
+            "w": "seal",
+            "t": 9520,
+            "d": 240
+          },
+          {
+            "w": "shut",
+            "t": 9760,
+            "d": 240
+          },
+          {
+            "w": "to",
+            "t": 10000,
+            "d": 160
+          },
+          {
+            "w": "save",
+            "t": 10160,
+            "d": 240
+          },
+          {
+            "w": "water.",
+            "t": 10400,
+            "d": 560
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:epidermal-cell",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 3498,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/photosynthesis/assets/bonus-1-anim-1.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst guardCells = pick(\"guard-cell\");\nconst innerWalls = pick(\"inner-wall\");\nconst chloroplasts = pick(\"chloroplast\");\nconst co2Dots = [pick(\"flow-dot-1\"), pick(\"flow-dot-2\"), pick(\"flow-dot-3\")];\nconst o2Dots = [pick(\"flow-dot-4\"), pick(\"flow-dot-5\"), pick(\"flow-dot-6\")];\n\nconst moveDot = (dot, u, yStart, yEnd) => {\n  const py = yStart + (yEnd - yStart) * u;\n  const px = Math.sin(u * Math.PI * 2) * 4;\n  api.set(dot, {\n    x: px - dot.cx,\n    y: py - dot.cy,\n    opacity: Math.sin(u * Math.PI) * 0.92\n  });\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const openVal = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);\n  const scaleVal = 1 + 0.06 * openVal;\n\n  for (const gc of guardCells) {\n    api.set(gc, { scaleX: scaleVal, about: [0, 0] });\n  }\n  for (const iw of innerWalls) {\n    api.set(iw, { scaleX: scaleVal, about: [0, 0] });\n  }\n  for (const ch of chloroplasts) {\n    api.set(ch, { opacity: 0.84 + 0.16 * openVal });\n  }\n\n  co2Dots.forEach((group, idx) => {\n    const u = (phase + idx / 3) % 1;\n    for (const dot of group) {\n      moveDot(dot, u, 90, -45);\n    }\n  });\n\n  o2Dots.forEach((group, idx) => {\n    const u = (phase + idx / 3) % 1;\n    for (const dot of group) {\n      moveDot(dot, u, -45, 90);\n    }\n  });\n});",
+        "highlights": [
+          {
+            "part": "epidermal-cell",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-5",
+      "at_end": false,
+      "reason": "Zooms straight onto the leaf's microscopic breathing valves introduced in Chapter 1 to show how plants balance CO2 intake against drying out."
+    },
+    "sources": [
+      {
+        "title": "How Stomata Decide When to Breathe and When to Close – Botany with Parul",
+        "url": "https://botanywithparul.com/how-stomata-decide-when-to-breathe-and-when-to-close",
+        "snippet": "move potassium and other ions inside, causing water to flow in. Carbon dioxide rushes in, photosynthesis begins, and sugars start to form. But as the temperature rises and the air gets drier, the plant faces a dilemma: keep the stomata open for photosynthesis or close them to save water. This delicate balance between breathing and surviving defines a…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-stomata"
+      },
+      {
+        "title": "CO2 and the opening of stomata? – PLANT STOMATA ENCYCLOPEDIA",
+        "url": "https://plantstomata.wordpress.com/2017/09/26/co2-and-the-opening-of-stomata",
+        "snippet": "pumps ions back out, by contrast, water starts to flow out and the guard cell begins to shrink until it looks like a letter I. Now there is no opening left between the two guard cells so the stomatal pore is closed. ### CO2 SENSING. Falling carbon dioxide concentrations trigger a biochemical pathway that makes the guard cells shrink so the stomata…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-stomata"
+      },
+      {
+        "title": "Stomata & Guard Cells | Free Notes & Practice – Biology: Cambridge International A Level",
+        "url": "https://senecalearning.com/en-gb/revision-notes/international-a-level/biology/cambridge-international/14-5-1-stomata-and-guard-cells",
+        "snippet": "tend to close at night to prevent excessive water loss. There is also no sunlight at night, so the plant has no requirement for carbon dioxide for respiration. ### Guard cells. Two guard cells form a stomatal aperture. Guard cells have a thick cell wall in their middle portion. So, when guard cells are full of water (turgid) they bend away from the thick…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-stomata"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-photosynthesis",
+    "job_id": "job-demo-photo-vacuole",
+    "source": "part",
+    "part_key": "vacuole",
+    "title": "Vacuole Turgor Pressure in Leaves",
+    "segments": [
+      {
+        "id": "bonus-job-demo-photo-vacuole-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 10720,
+        "status": "ready",
+        "narration": "Without wooden bones inside soft leaf blades, plants rely on hydraulic turgor pressure. This huge central vacuole swells with water like an inflated inner tube.",
+        "svg": "/v1/demo/photosynthesis/assets/bonus-2-scene.svg",
+        "audio": "/v1/demo/photosynthesis/assets/bonus-2-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Without wooden bones inside soft leaf blades,",
+            "t": 0,
+            "d": 3200
+          },
+          {
+            "w": "plants",
+            "t": 3200,
+            "d": 400
+          },
+          {
+            "w": "rely",
+            "t": 3600,
+            "d": 320
+          },
+          {
+            "w": "on",
+            "t": 3920,
+            "d": 160
+          },
+          {
+            "w": "hydraulic",
+            "t": 4080,
+            "d": 560
+          },
+          {
+            "w": "turgor",
+            "t": 4640,
+            "d": 480
+          },
+          {
+            "w": "pressure.",
+            "t": 5120,
+            "d": 1040
+          },
+          {
+            "w": "This",
+            "t": 6160,
+            "d": 240
+          },
+          {
+            "w": "huge",
+            "t": 6400,
+            "d": 400
+          },
+          {
+            "w": "central",
+            "t": 6800,
+            "d": 480
+          },
+          {
+            "w": "vacuole",
+            "t": 7280,
+            "d": 480
+          },
+          {
+            "w": "swells",
+            "t": 7760,
+            "d": 480
+          },
+          {
+            "w": "with",
+            "t": 8240,
+            "d": 160
+          },
+          {
+            "w": "water",
+            "t": 8400,
+            "d": 320
+          },
+          {
+            "w": "like",
+            "t": 8720,
+            "d": 160
+          },
+          {
+            "w": "an",
+            "t": 8880,
+            "d": 160
+          },
+          {
+            "w": "inflated",
+            "t": 9040,
+            "d": 480
+          },
+          {
+            "w": "inner",
+            "t": 9520,
+            "d": 240
+          },
+          {
+            "w": "tube.",
+            "t": 9760,
+            "d": 560
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:vacuole",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "step_reveal"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 4575,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/photosynthesis/assets/bonus-2-anim-0.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst vacuole = pick('vacuole');\nconst tonoplast = pick('tonoplast');\nconst dot1 = pick('flow-dot-1');\nconst dot2 = pick('flow-dot-2');\nconst dot3 = pick('flow-dot-3');\nconst dot4 = pick('flow-dot-4');\nconst dot5 = pick('flow-dot-5');\nconst dot6 = pick('flow-dot-6');\n\nconst moveDot = (list, u, x0, y0, x1, y1, x2, y2) => {\n  const op = Math.sin(u * Math.PI) * 0.92;\n  let px = x0;\n  let py = y0;\n  if (u < 0.5) {\n    const k = u * 2.0;\n    px = x0 + (x1 - x0) * k;\n    py = y0 + (y1 - y0) * k;\n  } else {\n    const k = (u - 0.5) * 2.0;\n    px = x1 + (x2 - x1) * k;\n    py = y1 + (y2 - y1) * k;\n  }\n  for (const d of list) {\n    api.set(d, { x: px - d.cx, y: py - d.cy, opacity: op });\n  }\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const swell = 1.0 + 0.035 * Math.sin(phase * Math.PI * 2.0);\n  for (const v of vacuole) {\n    api.set(v, { scale: swell, about: [v.cx, v.cy] });\n  }\n  for (const m of tonoplast) {\n    api.set(m, { scale: swell, about: [m.cx, m.cy] });\n  }\n  moveDot(dot1, phase, -110, -18, -42, -9, 26, -1);\n  moveDot(dot2, (phase + 0.333) % 1.0, -110, -18, -42, -9, 26, -1);\n  moveDot(dot3, (phase + 0.667) % 1.0, -110, -18, -42, -9, 26, -1);\n  moveDot(dot4, phase, 122, 42, 75, 20, 27, -1);\n  moveDot(dot5, (phase + 0.333) % 1.0, 122, 42, 75, 20, 27, -1);\n  moveDot(dot6, (phase + 0.667) % 1.0, 122, 42, 75, 20, 27, -1);\n});",
+        "highlights": [
+          {
+            "part": "vacuole",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-photo-vacuole-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 10720,
+        "duration_ms": 11040,
+        "status": "ready",
+        "narration": "Outward water force pushes the flexible cell membrane tight against the tough cellulose cell wall. Millions of pressurized cells hold green leaves flat toward the sun.",
+        "svg": "/v1/demo/photosynthesis/assets/bonus-2-scene.svg",
+        "audio": "/v1/demo/photosynthesis/assets/bonus-2-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Outward water force pushes the flexible cell membrane",
+            "t": 0,
+            "d": 3520
+          },
+          {
+            "w": "tight",
+            "t": 3520,
+            "d": 480
+          },
+          {
+            "w": "against",
+            "t": 4000,
+            "d": 400
+          },
+          {
+            "w": "the",
+            "t": 4400,
+            "d": 80
+          },
+          {
+            "w": "tough",
+            "t": 4480,
+            "d": 320
+          },
+          {
+            "w": "cellulose",
+            "t": 4800,
+            "d": 560
+          },
+          {
+            "w": "cell",
+            "t": 5360,
+            "d": 320
+          },
+          {
+            "w": "wall.",
+            "t": 5680,
+            "d": 880
+          },
+          {
+            "w": "Millions",
+            "t": 6560,
+            "d": 480
+          },
+          {
+            "w": "of",
+            "t": 7040,
+            "d": 160
+          },
+          {
+            "w": "pressurized",
+            "t": 7200,
+            "d": 640
+          },
+          {
+            "w": "cells",
+            "t": 7840,
+            "d": 400
+          },
+          {
+            "w": "hold",
+            "t": 8240,
+            "d": 320
+          },
+          {
+            "w": "green",
+            "t": 8560,
+            "d": 320
+          },
+          {
+            "w": "leaves",
+            "t": 8880,
+            "d": 400
+          },
+          {
+            "w": "flat",
+            "t": 9280,
+            "d": 400
+          },
+          {
+            "w": "toward",
+            "t": 9680,
+            "d": 240
+          },
+          {
+            "w": "the",
+            "t": 9920,
+            "d": 160
+          },
+          {
+            "w": "sun.",
+            "t": 10080,
+            "d": 560
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:cell-wall",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 4575,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/photosynthesis/assets/bonus-2-anim-1.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst vacuole = pick('vacuole');\nconst tonoplast = pick('tonoplast');\nconst chloroplast = pick('chloroplast');\nconst dots = [\n  { list: pick('flow-dot-1'), x0: 26.83, y0: -1.17, x1: 135.0, y1: -1.17, phase: 0.0 },\n  { list: pick('flow-dot-2'), x0: 26.83, y0: -1.17, x1: 26.83, y1: -110.0, phase: 0.16 },\n  { list: pick('flow-dot-3'), x0: 26.83, y0: -1.17, x1: 26.83, y1: 108.0, phase: 0.33 },\n  { list: pick('flow-dot-4'), x0: 26.83, y0: -1.17, x1: -60.0, y1: -70.0, phase: 0.5 },\n  { list: pick('flow-dot-5'), x0: 26.83, y0: -1.17, x1: -60.0, y1: 70.0, phase: 0.66 },\n  { list: pick('flow-dot-6'), x0: 26.83, y0: -1.17, x1: 115.0, y1: 65.0, phase: 0.83 }\n];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const pulse = 1.0 + 0.03 * Math.sin(u * Math.PI * 2);\n  const glowVal = 0.86 + 0.14 * (0.5 - 0.5 * Math.cos(u * Math.PI * 2));\n\n  for (const p of vacuole) {\n    api.set(p, { scale: pulse, about: [26.83, -1.17] });\n  }\n  for (const p of tonoplast) {\n    api.set(p, { scale: pulse, about: [26.83, -1.17] });\n  }\n  for (const p of chloroplast) {\n    api.set(p, { opacity: glowVal });\n  }\n  for (const d of dots) {\n    const du = (u + d.phase) % 1.0;\n    const px = d.x0 + (d.x1 - d.x0) * du;\n    const py = d.y0 + (d.y1 - d.y0) * du;\n    const op = Math.sin(du * Math.PI) * 0.92;\n    for (const dot of d.list) {\n      api.set(dot, { x: px - dot.cx, y: py - dot.cy, opacity: op });\n    }\n  }\n});",
+        "highlights": [
+          {
+            "part": "cell-wall",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-8",
+      "at_end": false,
+      "reason": "Builds on Chapter 2's mesophyll cell tour to reveal how water pressure inside the central vacuole keeps soft leaves angled toward sunlight."
+    },
+    "sources": [
+      {
+        "title": "Plant vs Animal Cell: Cell Wall, Central Vacolue, Chloroplast",
+        "url": "https://www.anec.org/en/biology/plant-cell-vs-animal-cell-9-326.htm",
+        "snippet": "A juicy central vacuole occupies most of the cytoplasm volume, sometimes up to 90%. They expand outward and press against cell wall. Water is an incompressible fluid, and could withstand strong external pressure. At this point, the cell is turgid to make plant leaves upright. When it’s thirsty, water is released from vacuole for photosynthesis and…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-vacuole"
+      },
+      {
+        "title": "The Central Vacuole and Turgor Pressure | Bohrium",
+        "url": "http://scipedia.bohrium.com/en/sciencepedia/feynman/comparative_zoology_and_botany_undergraduate-the_central_vacuole_and_turgor_pressure",
+        "snippet": "Here is where a plant cell reveals its genius. An animal cell, like a red blood cell, in the same situation would simply continue to swell until it burst. But a plant cell is encased in a strong, semi-rigid cell wall​. As the vacuole inflates, the cell wall pushes back. This inward-directed mechanical pressure is the turgor pressure, . The pressure builds…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-vacuole"
+      },
+      {
+        "title": "Medium",
+        "url": "https://medium.com/@botanybreakdown/how-celery-leaves-flex-with-turgor-pressure-fa0b0f4afe4b",
+        "snippet": "The structural foundation of this process is inside the individual plant cells. Each cell contains a large central storage compartment called a vacuole, which holds water and dissolved nutrients. When a plant is well-watered, moisture moves into the vacuole through osmosis, causing the compartment to expand. As the vacuole swells, it pushes outward…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-vacuole"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-photosynthesis",
+    "job_id": "job-demo-photo-calvin",
+    "source": "part",
+    "part_key": "stroma",
+    "title": "The Calvin Cycle Spinning Sugar",
+    "segments": [
+      {
+        "id": "bonus-job-demo-photo-calvin-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 11520,
+        "status": "ready",
+        "narration": "Out in the chloroplast stroma, the spinning Calvin cycle puts solar energy to work. Enzyme machinery grabs incoming carbon dioxide and attaches it onto five-carbon RuBP.",
+        "svg": "/v1/demo/photosynthesis/assets/bonus-3-scene.svg",
+        "audio": "/v1/demo/photosynthesis/assets/bonus-3-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Out in the chloroplast stroma, the spinning",
+            "t": 0,
+            "d": 2400
+          },
+          {
+            "w": "Calvin",
+            "t": 2400,
+            "d": 400
+          },
+          {
+            "w": "cycle",
+            "t": 2800,
+            "d": 400
+          },
+          {
+            "w": "puts",
+            "t": 3200,
+            "d": 320
+          },
+          {
+            "w": "solar",
+            "t": 3520,
+            "d": 320
+          },
+          {
+            "w": "energy",
+            "t": 3840,
+            "d": 400
+          },
+          {
+            "w": "to",
+            "t": 4240,
+            "d": 160
+          },
+          {
+            "w": "work.",
+            "t": 4400,
+            "d": 880
+          },
+          {
+            "w": "Enzyme",
+            "t": 5280,
+            "d": 480
+          },
+          {
+            "w": "machinery",
+            "t": 5760,
+            "d": 560
+          },
+          {
+            "w": "grabs",
+            "t": 6320,
+            "d": 400
+          },
+          {
+            "w": "incoming",
+            "t": 6720,
+            "d": 480
+          },
+          {
+            "w": "carbon",
+            "t": 7200,
+            "d": 400
+          },
+          {
+            "w": "dioxide",
+            "t": 7600,
+            "d": 960
+          },
+          {
+            "w": "and",
+            "t": 8560,
+            "d": 160
+          },
+          {
+            "w": "attaches",
+            "t": 8720,
+            "d": 480
+          },
+          {
+            "w": "it",
+            "t": 9200,
+            "d": 160
+          },
+          {
+            "w": "onto",
+            "t": 9360,
+            "d": 240
+          },
+          {
+            "w": "five-carbon",
+            "t": 9600,
+            "d": 800
+          },
+          {
+            "w": "RuBP.",
+            "t": 10400,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:calvin-cycle",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "step_reveal"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 4575,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/photosynthesis/assets/bonus-3-anim-0.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst fixation = pick(\"fixation\");\nconst reduction = pick(\"reduction\");\nconst regeneration = pick(\"regeneration\");\nconst dots = [\n  ...pick(\"flow-dot-1\"),\n  ...pick(\"flow-dot-2\"),\n  ...pick(\"flow-dot-3\"),\n  ...pick(\"flow-dot-4\"),\n  ...pick(\"flow-dot-5\"),\n  ...pick(\"flow-dot-6\")\n];\nconst waypoints = [\n  [0.0, 0.0],\n  [184.0, 2.69],\n  [184.0, 124.0],\n  [0.0, 120.33],\n  [-184.0, 124.0],\n  [-184.0, 2.69],\n  [0.0, 0.0]\n];\nconst segCount = 6;\nconst samplePath = (u) => {\n  const scaled = (u % 1) * segCount;\n  const segIdx = Math.floor(scaled);\n  const frac = scaled - segIdx;\n  let p0 = [0.0, 0.0];\n  let p1 = [0.0, 0.0];\n  waypoints.forEach((pt, idx) => {\n    if (idx === segIdx) p0 = pt;\n    if (idx === segIdx + 1) p1 = pt;\n  });\n  return [p0[0] + (p1[0] - p0[0]) * frac, p0[1] + (p1[1] - p0[1]) * frac];\n};\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const pulse = (phase) => 1 + 0.04 * (0.5 - 0.5 * Math.cos(2 * Math.PI * (u - phase)));\n  for (const p of fixation) {\n    const s = pulse(0.0);\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n  for (const p of reduction) {\n    const s = pulse(0.33);\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n  for (const p of regeneration) {\n    const s = pulse(0.67);\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n  dots.forEach((dot, idx) => {\n    const du = (u + idx / 6) % 1;\n    const pos = samplePath(du);\n    api.set(dot, {\n      x: pos[0] - dot.cx,\n      y: pos[1] - dot.cy,\n      opacity: 0.85\n    });\n  });\n});",
+        "highlights": [
+          {
+            "part": "calvin-cycle",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-photo-calvin-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 11520,
+        "duration_ms": 11360,
+        "status": "ready",
+        "narration": "Fresh ATP and NADPH power reduction into energetic three-carbon triose phosphate sugars. Most molecules regenerate the cycle while surplus sugar exits to build glucose.",
+        "svg": "/v1/demo/photosynthesis/assets/bonus-3-scene.svg",
+        "audio": "/v1/demo/photosynthesis/assets/bonus-3-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Fresh ATP and NADPH power reduction",
+            "t": 0,
+            "d": 2560
+          },
+          {
+            "w": "into",
+            "t": 2560,
+            "d": 240
+          },
+          {
+            "w": "energetic",
+            "t": 2800,
+            "d": 560
+          },
+          {
+            "w": "three-carbon",
+            "t": 3360,
+            "d": 640
+          },
+          {
+            "w": "triose",
+            "t": 4000,
+            "d": 640
+          },
+          {
+            "w": "phosphate",
+            "t": 4640,
+            "d": 560
+          },
+          {
+            "w": "sugars.",
+            "t": 5200,
+            "d": 1040
+          },
+          {
+            "w": "Most",
+            "t": 6240,
+            "d": 240
+          },
+          {
+            "w": "molecules",
+            "t": 6480,
+            "d": 560
+          },
+          {
+            "w": "regenerate",
+            "t": 7040,
+            "d": 560
+          },
+          {
+            "w": "the",
+            "t": 7600,
+            "d": 80
+          },
+          {
+            "w": "cycle",
+            "t": 7680,
+            "d": 560
+          },
+          {
+            "w": "while",
+            "t": 8240,
+            "d": 240
+          },
+          {
+            "w": "surplus",
+            "t": 8480,
+            "d": 560
+          },
+          {
+            "w": "sugar",
+            "t": 9040,
+            "d": 320
+          },
+          {
+            "w": "exits",
+            "t": 9360,
+            "d": 480
+          },
+          {
+            "w": "to",
+            "t": 9840,
+            "d": 80
+          },
+          {
+            "w": "build",
+            "t": 9920,
+            "d": 320
+          },
+          {
+            "w": "glucose.",
+            "t": 10240,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:regeneration",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 4575,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/photosynthesis/assets/bonus-3-anim-1.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst regen = pick('regeneration');\nconst reduc = pick('reduction');\nconst fix = pick('fixation');\n\nconst cycleSegs = [\n  { x0: 0, y0: 0, x1: 184, y1: 0 },\n  { x0: 184, y0: 0, x1: 184, y1: 124 },\n  { x0: 184, y0: 124, x1: 0, y1: 124 },\n  { x0: 0, y0: 124, x1: -184, y1: 124 },\n  { x0: -184, y0: 124, x1: -184, y1: 0 },\n  { x0: -184, y0: 0, x1: 0, y1: 0 }\n];\n\nconst exitSegs = [\n  { x0: 184, y0: 124, x1: 0, y1: 124 },\n  { x0: 0, y0: 124, x1: 0, y1: 185 }\n];\n\nconst sampleSegs = (segs, segCount, u) => {\n  const pos = u * segCount;\n  let idx = 0;\n  let px = 0;\n  let py = 0;\n  for (const seg of segs) {\n    if (pos >= idx && pos <= idx + 1) {\n      const f = pos - idx;\n      px = seg.x0 + (seg.x1 - seg.x0) * f;\n      py = seg.y0 + (seg.y1 - seg.y0) * f;\n    }\n    idx += 1;\n  }\n  return { px, py };\n};\n\nconst cycleDots = [\n  { list: pick('flow-dot-1'), offset: 0.0 },\n  { list: pick('flow-dot-2'), offset: 0.25 },\n  { list: pick('flow-dot-3'), offset: 0.5 },\n  { list: pick('flow-dot-4'), offset: 0.75 }\n];\n\nconst exitDots = [\n  { list: pick('flow-dot-5'), offset: 0.1 },\n  { list: pick('flow-dot-6'), offset: 0.6 }\n];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const ang = 2 * Math.PI * u;\n\n  for (const p of regen) {\n    const s = 1 + 0.035 * Math.sin(ang);\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of reduc) {\n    const s = 1 + 0.025 * Math.sin(ang - 2 * Math.PI * 0.33);\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of fix) {\n    api.set(p, { opacity: 0.88 + 0.12 * Math.sin(ang) });\n  }\n\n  for (const item of cycleDots) {\n    const du = (u + item.offset) % 1.0;\n    const pt = sampleSegs(cycleSegs, 6, du);\n    for (const dot of item.list) {\n      api.set(dot, {\n        x: pt.px - dot.cx,\n        y: pt.py - dot.cy,\n        opacity: 0.85\n      });\n    }\n  }\n\n  for (const item of exitDots) {\n    const du = (u + item.offset) % 1.0;\n    const pt = sampleSegs(exitSegs, 2, du);\n    const fade = Math.sin(du * Math.PI) * 0.92;\n    for (const dot of item.list) {\n      api.set(dot, {\n        x: pt.px - dot.cx,\n        y: pt.py - dot.cy,\n        opacity: fade\n      });\n    }\n  }\n});",
+        "highlights": [
+          {
+            "part": "regeneration",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-11",
+      "at_end": false,
+      "reason": "Completes the chloroplast story after Chapter 3 by showing how enzymes floating in the stroma turn captured carbon dioxide into actual sugar."
+    },
+    "sources": [
+      {
+        "title": "How does the Calvin-Benson cycle turn carbon dioxide into sugar? | Britannica",
+        "url": "https://www.britannica.com/science/How-does-the-Calvin-Benson-cycle-turn-carbon-dioxide-into-sugar",
+        "snippet": "- Carboxylation: The enzyme ribulose 1,5-bisphosphate carboxylase (Rubisco) catalyzes the addition of carbon dioxide to the five-carbon compound ribulose 1,5-bisphosphate (RuBP). This creates an unstable six-carbon compound that immediately splits into two molecules of the three-carbon acid PGA.2 - Reduction: Using energy from ATP and reducing power from…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-calvin"
+      },
+      {
+        "title": "Calvin cycle - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Calvin-Benson_Cycle",
+        "snippet": "(ATP and NADPH) of the light-dependent reactions and carry out further chemical processes on them. The Calvin cycle uses the chemical energy of ATP and the reducing power of NADPH from the light-dependent reactions to produce sugars for the plant to use. These substrates undergo a series of oxidoreduction (redox) reactions to produce sugars in a stepwise…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-calvin"
+      },
+      {
+        "title": "Calvin Cycle in Chloroplast: Easy Explanation! - askpro.blog",
+        "url": "https://askpro.blog/calvin-cycle-chloroplast-explanation",
+        "snippet": "in chloroplast\" because it catalyzes the critical carbon fixation step. The primary goal of the Calvin cycle in chloroplasts is to convert carbon dioxide from the atmosphere into glucose, a sugar molecule. The cycle uses ATP and NADPH, produced during the light-dependent reactions of photosynthesis, to power this carbon fixation process. The Calvin cycle…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-photo-calvin"
+      }
+    ]
+  }
+]

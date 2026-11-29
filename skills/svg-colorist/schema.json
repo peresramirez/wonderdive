@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SvgColoristOutput",
+  "description": "Semantic palette token assignments for named F13 SVG parts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assignments"],
+  "properties": {
+    "assignments": {
+      "type": "array",
+      "description": "List mapping each input part_key to one fixed palette token.",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["part_key", "token"],
+        "properties": {
+          "part_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Exact part_key from the input parts list."
+          },
+          "token": {
+            "type": "string",
+            "enum": [
+              "leaf",
+              "chlorophyll",
+              "water",
+              "oxygen",
+              "carbon_dioxide",
+              "sunlight",
+              "glucose",
+              "blood_rich",
+              "blood_poor",
+              "muscle",
+              "magma",
+              "earth",
+              "rock",
+              "cell",
+              "violet",
+              "neutral"
+            ],
+            "description": "Semantic token from the fixed 16-token Field Guide palette."
+          }
+        }
+      }
+    }
+  }
+}

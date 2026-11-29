@@ -1,0 +1,84 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const batholiths = [
+  ...pick('batholith'),
+  ...pick('batholith-2'),
+  ...pick('batholith-3')
+];
+
+const sillDots = [
+  ...pick('flow-dot-1'),
+  ...pick('flow-dot-2')
+];
+
+const dikeDots = [
+  ...pick('flow-dot-3'),
+  ...pick('flow-dot-4')
+];
+
+const sillPath = [
+  [438.6, 454.05],
+  [515.85, 342.7],
+  [470.1, 241.8],
+  [347.5, 274.8]
+];
+
+const dikePath = [
+  [825.39, 396.76],
+  [803.9, 256.8],
+  [801.95, 228.7]
+];
+
+function samplePath4(pts, u) {
+  const s = u * 3;
+  if (s < 1) {
+    const f = s;
+    return [pts[0][0] + (pts[1][0] - pts[0][0]) * f, pts[0][1] + (pts[1][1] - pts[0][1]) * f];
+  }
+  if (s < 2) {
+    const f = s - 1;
+    return [pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f];
+  }
+  const f = s - 2;
+  return [pts[2][0] + (pts[3][0] - pts[2][0]) * f, pts[2][1] + (pts[3][1] - pts[2][1]) * f];
+}
+
+function samplePath3(pts, u) {
+  const s = u * 2;
+  if (s < 1) {
+    const f = s;
+    return [pts[0][0] + (pts[1][0] - pts[0][0]) * f, pts[0][1] + (pts[1][1] - pts[0][1]) * f];
+  }
+  const f = s - 1;
+  return [pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f];
+}
+
+api.loop((t) => {
+  const phase = ((t % LOOP) + LOOP) % LOOP / LOOP;
+  const glowVal = 0.86 + 0.14 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));
+
+  for (const b of batholiths) {
+    api.set(b, { opacity: glowVal });
+  }
+
+  sillDots.forEach((dot, idx) => {
+    const u = (phase + idx * 0.5) % 1.0;
+    const pt = samplePath4(sillPath, u);
+    api.set(dot, {
+      x: pt[0] - dot.cx,
+      y: pt[1] - dot.cy,
+      opacity: Math.sin(u * Math.PI) * 0.9
+    });
+  });
+
+  dikeDots.forEach((dot, idx) => {
+    const u = (phase + idx * 0.5) % 1.0;
+    const pt = samplePath3(dikePath, u);
+    api.set(dot, {
+      x: pt[0] - dot.cx,
+      y: pt[1] - dot.cy,
+      opacity: Math.sin(u * Math.PI) * 0.9
+    });
+  });
+});

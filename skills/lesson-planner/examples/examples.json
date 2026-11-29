@@ -1,0 +1,922 @@
+[
+  {
+    "name": "heartbeat-teen",
+    "description": "6-scene teen biology lesson split into 11 segments (5-10 s each) with spatial zoom_dive transitions at scene boundaries and 2 checkpoints.",
+    "input": {
+      "prompt": "How does the human heart pump blood from the whole body down to cellular energy?",
+      "audience": "teen",
+      "language": "en"
+    },
+    "output": {
+      "title": "Journey Into a Heartbeat",
+      "audience": "teen",
+      "language": "en",
+      "complexity": "medium",
+      "outro": "Trillions of ATP molecules fire together inside heart muscle cells to power every single beat.",
+      "scenes": [
+        {
+          "idx": 0,
+          "title": "Human Circulatory System",
+          "f13_request": "the human circulatory system, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "1.7 m",
+          "dive_into": "heart",
+          "transition": "zoom_dive",
+          "parts": [
+            {
+              "part_key": "lung",
+              "name": "Lung",
+              "note": "Adds fresh oxygen to blood and removes carbon dioxide."
+            },
+            {
+              "part_key": "heart",
+              "name": "Heart",
+              "note": "Muscular double pump pushing blood to the lungs and body."
+            },
+            {
+              "part_key": "aorta",
+              "name": "Aorta",
+              "note": "Largest artery carrying oxygen-rich blood out to the body."
+            }
+          ]
+        },
+        {
+          "idx": 1,
+          "title": "Chambers and One-Way Valves",
+          "f13_request": "the human heart, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "12 cm",
+          "dive_into": "left-ventricle",
+          "transition": "zoom_dive",
+          "parts": [
+            {
+              "part_key": "right-atrium",
+              "name": "Right atrium",
+              "note": "Receives oxygen-poor blood returning from the body."
+            },
+            {
+              "part_key": "left-atrium",
+              "name": "Left atrium",
+              "note": "Receives freshly oxygenated blood arriving from the lungs."
+            },
+            {
+              "part_key": "bicuspid-valve",
+              "name": "Bicuspid valve",
+              "note": "One-way valve preventing backflow into the left atrium."
+            },
+            {
+              "part_key": "left-ventricle",
+              "name": "Left ventricle",
+              "note": "Thickest muscular chamber pumping oxygenated blood into the aorta."
+            }
+          ]
+        },
+        {
+          "idx": 2,
+          "title": "Myocardium Heart Wall",
+          "f13_request": "cross-section of the heart wall layers, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "2 cm",
+          "dive_into": "myocardium",
+          "transition": "zoom_dive",
+          "parts": [
+            {
+              "part_key": "epicardium",
+              "name": "Epicardium",
+              "note": "Protective outer layer cushioning the beating heart."
+            },
+            {
+              "part_key": "myocardium",
+              "name": "Myocardium",
+              "note": "Thick middle layer of contracting cardiac muscle tissue."
+            },
+            {
+              "part_key": "coronary-artery",
+              "name": "Coronary artery",
+              "note": "Dedicated vessel delivering oxygen straight to heart muscle."
+            }
+          ]
+        },
+        {
+          "idx": 3,
+          "title": "Cardiac Muscle Cell",
+          "f13_request": "a cardiac muscle cell, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "100 µm",
+          "dive_into": "mitochondrion",
+          "transition": "zoom_dive",
+          "parts": [
+            {
+              "part_key": "intercalated-disc",
+              "name": "Intercalated disc",
+              "note": "Junction locking heart cells together and passing electrical signals fast."
+            },
+            {
+              "part_key": "striations",
+              "name": "Striations",
+              "note": "Sliding protein bands that pull the muscle cell shorter."
+            },
+            {
+              "part_key": "mitochondrion",
+              "name": "Mitochondrion",
+              "note": "Organelle generating non-stop chemical fuel for contraction."
+            }
+          ]
+        },
+        {
+          "idx": 4,
+          "title": "Mitochondrion Powerhouse",
+          "f13_request": "a mitochondrion, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "1 µm",
+          "dive_into": "cristae",
+          "transition": "zoom_dive",
+          "parts": [
+            {
+              "part_key": "outer-membrane",
+              "name": "Outer membrane",
+              "note": "Smooth outer boundary letting small fuel molecules enter."
+            },
+            {
+              "part_key": "inner-membrane",
+              "name": "Inner membrane",
+              "note": "Folded barrier studded with enzymes that manufacture ATP."
+            },
+            {
+              "part_key": "cristae",
+              "name": "Cristae",
+              "note": "Deep folds expanding surface area for ATP production."
+            }
+          ]
+        },
+        {
+          "idx": 5,
+          "title": "ATP Synthase Turbine",
+          "f13_request": "ATP synthase enzyme in mitochondrial membrane, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "10 nm",
+          "dive_into": "",
+          "transition": "fade",
+          "parts": [
+            {
+              "part_key": "proton-channel",
+              "name": "Proton channel",
+              "note": "Membrane pore funneling hydrogen ions down their gradient."
+            },
+            {
+              "part_key": "rotor-stalk",
+              "name": "Rotor stalk",
+              "note": "Spinning molecular axle driven by flowing protons."
+            },
+            {
+              "part_key": "catalytic-head",
+              "name": "Catalytic head",
+              "note": "Enzyme crown snapping phosphate onto ADP to form ATP."
+            }
+          ]
+        }
+      ],
+      "segments": [
+        {
+          "id": "seg-0",
+          "idx": 0,
+          "scene": 0,
+          "start_ms": 0,
+          "duration_ms": 7500,
+          "narration": "Rivers of blood race constantly between your lungs and every living cell. Let's dive straight into the muscular engine driving it all: your heart.",
+          "animation_wish": "Rhythmic lub-dub pulse on the heart while gently expanding and contracting the lungs.",
+          "camera": {
+            "hold": "full",
+            "push_to": "part:heart",
+            "dive_at_end": true,
+            "zoom": 1.25,
+            "transition": "zoom_dive"
+          },
+          "highlights": [
+            { "part": "lung", "at": 1500, "duration_ms": 1500 },
+            { "part": "heart", "at": 5000, "duration_ms": 1800 }
+          ]
+        },
+        {
+          "id": "seg-1",
+          "idx": 1,
+          "scene": 1,
+          "start_ms": 7500,
+          "duration_ms": 7200,
+          "narration": "Inside, oxygen-poor blood enters the right atrium while freshly oxygenated blood from the lungs fills the left atrium.",
+          "animation_wish": "Alternating gentle contraction of the right and left atria with subtle valve motion.",
+          "camera": {
+            "hold": "full",
+            "push_to": "part:left-atrium",
+            "dive_at_end": false,
+            "zoom": 1.15,
+            "transition": "step_reveal"
+          },
+          "highlights": [
+            { "part": "right-atrium", "at": 1600, "duration_ms": 1600 },
+            { "part": "left-atrium", "at": 4600, "duration_ms": 1800 }
+          ]
+        },
+        {
+          "id": "seg-2",
+          "idx": 2,
+          "scene": 1,
+          "start_ms": 14700,
+          "duration_ms": 7800,
+          "narration": "Four one-way valves snap shut to stop backflow as the thick wall of the left ventricle blasts blood outward.",
+          "animation_wish": "Strong ventricular squeeze with hinged bicuspid valve swing.",
+          "camera": {
+            "hold": "part",
+            "push_to": "part:left-ventricle",
+            "dive_at_end": true,
+            "zoom": 1.35,
+            "transition": "zoom_dive"
+          },
+          "highlights": [
+            { "part": "bicuspid-valve", "at": 1400, "duration_ms": 1500 },
+            { "part": "left-ventricle", "at": 5100, "duration_ms": 2000 }
+          ]
+        },
+        {
+          "id": "seg-3",
+          "idx": 3,
+          "scene": 2,
+          "start_ms": 22500,
+          "duration_ms": 7000,
+          "narration": "Slicing into the chamber wall reveals three layers, fed nonstop with oxygen by branching coronary arteries.",
+          "animation_wish": "Rhythmic blood pulse travelling along the coronary artery across the epicardium.",
+          "camera": {
+            "hold": "full",
+            "push_to": "part:coronary-artery",
+            "dive_at_end": false,
+            "zoom": 1.18,
+            "transition": "pan"
+          },
+          "highlights": [
+            { "part": "epicardium", "at": 1400, "duration_ms": 1400 },
+            { "part": "coronary-artery", "at": 4200, "duration_ms": 1800 }
+          ]
+        },
+        {
+          "id": "seg-4",
+          "idx": 4,
+          "scene": 2,
+          "start_ms": 29500,
+          "duration_ms": 7200,
+          "narration": "The thick middle layer is the myocardium, packed with tireless muscle fibres. Let's zoom right into the myocardium.",
+          "animation_wish": "Elastic thickening and relaxation wave across the myocardium muscle layer.",
+          "camera": {
+            "hold": "part",
+            "push_to": "part:myocardium",
+            "dive_at_end": true,
+            "zoom": 1.35,
+            "transition": "zoom_dive"
+          },
+          "highlights": [
+            { "part": "myocardium", "at": 3600, "duration_ms": 2200 }
+          ]
+        },
+        {
+          "id": "seg-5",
+          "idx": 5,
+          "scene": 3,
+          "start_ms": 36700,
+          "duration_ms": 7400,
+          "narration": "Branching cardiac muscle cells lock tightly together at intercalated discs so electrical signals flash from cell to cell.",
+          "animation_wish": "Quick travelling pulse from the intercalated disc across the muscle striations.",
+          "camera": {
+            "hold": "full",
+            "push_to": "part:intercalated-disc",
+            "dive_at_end": false,
+            "zoom": 1.18,
+            "transition": "step_reveal"
+          },
+          "highlights": [
+            { "part": "intercalated-disc", "at": 1800, "duration_ms": 1800 },
+            { "part": "striations", "at": 4500, "duration_ms": 1800 }
+          ]
+        },
+        {
+          "id": "seg-6",
+          "idx": 6,
+          "scene": 3,
+          "start_ms": 44100,
+          "duration_ms": 7500,
+          "narration": "Sliding protein striations pull each cell shorter, demanding huge energy supplied by rows of mitochondria. Dive inside one mitochondrion.",
+          "animation_wish": "Horizontal shortening wave of striations while mitochondria glow rhythmically.",
+          "camera": {
+            "hold": "part",
+            "push_to": "part:mitochondrion",
+            "dive_at_end": true,
+            "zoom": 1.35,
+            "transition": "zoom_dive"
+          },
+          "highlights": [
+            { "part": "striations", "at": 1500, "duration_ms": 1500 },
+            { "part": "mitochondrion", "at": 4900, "duration_ms": 1900 }
+          ]
+        },
+        {
+          "id": "seg-7",
+          "idx": 7,
+          "scene": 4,
+          "start_ms": 51600,
+          "duration_ms": 7100,
+          "narration": "A smooth outer membrane surrounds the organelle while fuel molecules cross inside to power cellular respiration.",
+          "animation_wish": "Gentle breathing expansion of the outer and inner mitochondrial membranes.",
+          "camera": {
+            "hold": "full",
+            "push_to": "part:outer-membrane",
+            "dive_at_end": false,
+            "zoom": 1.15,
+            "transition": "step_reveal"
+          },
+          "highlights": [
+            { "part": "outer-membrane", "at": 1600, "duration_ms": 1600 },
+            { "part": "inner-membrane", "at": 4200, "duration_ms": 1800 }
+          ]
+        },
+        {
+          "id": "seg-8",
+          "idx": 8,
+          "scene": 4,
+          "start_ms": 58700,
+          "duration_ms": 7400,
+          "narration": "Its inner membrane folds into deep cristae ridges to pack in thousands of enzymes. Let's dive onto those cristae folds.",
+          "animation_wish": "Sequential wave shimmer rippling across the cristae folds.",
+          "camera": {
+            "hold": "part",
+            "push_to": "part:cristae",
+            "dive_at_end": true,
+            "zoom": 1.35,
+            "transition": "zoom_dive"
+          },
+          "highlights": [
+            { "part": "cristae", "at": 3800, "duration_ms": 2200 }
+          ]
+        },
+        {
+          "id": "seg-9",
+          "idx": 9,
+          "scene": 5,
+          "start_ms": 66100,
+          "duration_ms": 7200,
+          "narration": "Along every crista ridge, hydrogen protons rush through the proton channel and spin the tiny rotor stalk like a waterwheel.",
+          "animation_wish": "Steady rotational oscillation on the rotor stalk with pulsing proton channel.",
+          "camera": {
+            "hold": "full",
+            "push_to": "part:rotor-stalk",
+            "dive_at_end": false,
+            "zoom": 1.18,
+            "transition": "step_reveal"
+          },
+          "highlights": [
+            { "part": "proton-channel", "at": 1500, "duration_ms": 1600 },
+            { "part": "rotor-stalk", "at": 4300, "duration_ms": 1800 }
+          ]
+        },
+        {
+          "id": "seg-10",
+          "idx": 10,
+          "scene": 5,
+          "start_ms": 73300,
+          "duration_ms": 7600,
+          "narration": "Each turn of the catalytic head snaps a phosphate group onto ADP, forging fresh ATP molecules for the very next heartbeat.",
+          "animation_wish": "Energetic rhythmic pulse on the catalytic head synced with rotor motion.",
+          "camera": {
+            "hold": "part",
+            "push_to": "part:catalytic-head",
+            "dive_at_end": false,
+            "zoom": 1.22,
+            "transition": "fade"
+          },
+          "highlights": [
+            { "part": "catalytic-head", "at": 2400, "duration_ms": 2400 }
+          ]
+        }
+      ],
+      "checkpoints": [
+        {
+          "quiz_id": "quiz-1",
+          "after_scene": 1,
+          "after_segment": 2,
+          "about_scene": 1,
+          "kind": "multiple_choice",
+          "question": "Earlier inside the heart, freshly oxygenated blood arrived from the lungs. Which chamber receives that oxygen-rich blood first?",
+          "options": ["Left atrium", "Right atrium", "Left ventricle", "Aorta"],
+          "answer": "Left atrium",
+          "points": 10,
+          "replay": { "scene_idx": 1, "segment_idx": 1, "t": 7.5 }
+        },
+        {
+          "quiz_id": "quiz-2",
+          "after_scene": 5,
+          "after_segment": 10,
+          "about_scene": 3,
+          "kind": "multiple_choice",
+          "question": "In the cardiac muscle cell chapter, which specialised junctions pass electrical signals rapidly from cell to cell?",
+          "options": ["Intercalated discs", "Outer membranes", "Bicuspid valves", "Cristae"],
+          "answer": "Intercalated discs",
+          "points": 15,
+          "replay": { "scene_idx": 3, "segment_idx": 5, "t": 36.7 }
+        }
+      ]
+    }
+  },
+  {
+    "name": "pythagorean-theorem-teen",
+    "description": "5-scene math proof split into 10 segments using step_reveal, morph, pan, and fade transitions (never zoom_dive).",
+    "input": {
+      "prompt": "Why does the Pythagorean theorem work?",
+      "audience": "teen",
+      "language": "en"
+    },
+    "output": {
+      "title": "Seeing Why a² + b² = c² Works",
+      "audience": "teen",
+      "language": "en",
+      "complexity": "low",
+      "outro": "Because moving those four identical triangles never changes total area, the two leg squares always equal the hypotenuse square.",
+      "scenes": [
+        {
+          "idx": 0,
+          "title": "Anatomy of a Right Triangle",
+          "f13_request": "right triangle with legs a and b and hypotenuse c, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "geometry",
+          "dive_into": "hypotenuse",
+          "transition": "step_reveal",
+          "parts": [
+            { "part_key": "right-angle", "name": "Right angle", "note": "Exact 90-degree corner anchoring legs a and b." },
+            { "part_key": "leg-a", "name": "Leg a", "note": "Shorter vertical side adjacent to the right angle." },
+            { "part_key": "hypotenuse", "name": "Hypotenuse c", "note": "Longest side directly opposite the 90-degree angle." }
+          ]
+        },
+        {
+          "idx": 1,
+          "title": "Turning Side Lengths Into Squares",
+          "f13_request": "Pythagorean theorem right triangle with three squares on sides, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "area squares",
+          "dive_into": "square-c",
+          "transition": "step_reveal",
+          "parts": [
+            { "part_key": "square-a", "name": "Square a²", "note": "Square of area a times a built on leg a." },
+            { "part_key": "square-b", "name": "Square b²", "note": "Square of area b times b built on leg b." },
+            { "part_key": "square-c", "name": "Square c²", "note": "Tilted square of area c times c built on hypotenuse c." }
+          ]
+        },
+        {
+          "idx": 2,
+          "title": "Four Triangles Frame Tilted c²",
+          "f13_request": "Pythagorean proof square with four right triangles and inner c squared, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "(a+b)² frame",
+          "dive_into": "tilted-square",
+          "transition": "morph",
+          "parts": [
+            { "part_key": "outer-frame", "name": "Outer (a+b) square", "note": "Large square container with side length a plus b." },
+            { "part_key": "corner-triangles", "name": "Four right triangles", "note": "Four identical copies of our a-b-c right triangle." },
+            { "part_key": "tilted-square", "name": "Inner c² area", "note": "Central tilted square whose four sides each equal c." }
+          ]
+        },
+        {
+          "idx": 3,
+          "title": "Rearranging Into a² and b²",
+          "f13_request": "rearranged Pythagorean proof showing squares a squared and b squared, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "rearranged area",
+          "dive_into": "square-a-part",
+          "transition": "step_reveal",
+          "parts": [
+            { "part_key": "paired-rectangles", "name": "Two a×b rectangles", "note": "Same four triangles paired into two neat rectangles." },
+            { "part_key": "square-a-part", "name": "Uncovered a²", "note": "Empty square region with side length a." },
+            { "part_key": "square-b-part", "name": "Uncovered b²", "note": "Empty square region with side length b." }
+          ]
+        },
+        {
+          "idx": 4,
+          "title": "3-4-5 Shortcut in Action",
+          "f13_request": "bar chart comparing areas 9, 16, and 25 in a 3-4-5 triangle",
+          "f13_kind": "chart",
+          "f13_labels": false,
+          "scale": "9 + 16 = 25",
+          "dive_into": "",
+          "transition": "fade",
+          "parts": [
+            { "part_key": "area-9", "name": "3² = 9", "note": "Nine unit squares built on the side of length 3." },
+            { "part_key": "area-16", "name": "4² = 16", "note": "Sixteen unit squares built on the side of length 4." },
+            { "part_key": "area-25", "name": "5² = 25", "note": "Twenty-five unit squares matching 9 plus 16 exactly." }
+          ]
+        }
+      ],
+      "segments": [
+        {
+          "id": "seg-0",
+          "idx": 0,
+          "scene": 0,
+          "start_ms": 0,
+          "duration_ms": 7200,
+          "narration": "Every right triangle has a crisp ninety-degree corner between two legs a and b, facing one longest slanted side c called the hypotenuse.",
+          "animation_wish": "Sequentially pulse the right-angle marker, leg a, and hypotenuse c in clean rhythm.",
+          "camera": { "hold": "full", "push_to": "part:hypotenuse", "dive_at_end": false, "zoom": 1.08, "transition": "step_reveal" },
+          "highlights": [
+            { "part": "right-angle", "at": 1400, "duration_ms": 1400 },
+            { "part": "hypotenuse", "at": 4500, "duration_ms": 1800 }
+          ]
+        },
+        {
+          "id": "seg-1",
+          "idx": 1,
+          "scene": 1,
+          "start_ms": 7200,
+          "duration_ms": 6800,
+          "narration": "Instead of treating a squared and b squared as dry algebra, picture literal squares growing outward from each shorter leg.",
+          "animation_wish": "Gently scale and highlight square-a then square-b in alternating rhythm.",
+          "camera": { "hold": "full", "push_to": "part:square-a", "dive_at_end": false, "zoom": 1.1, "transition": "step_reveal" },
+          "highlights": [
+            { "part": "square-a", "at": 1500, "duration_ms": 1600 },
+            { "part": "square-b", "at": 4100, "duration_ms": 1600 }
+          ]
+        },
+        {
+          "id": "seg-2",
+          "idx": 2,
+          "scene": 1,
+          "start_ms": 14000,
+          "duration_ms": 6800,
+          "narration": "The theorem claims those two smaller squares have the exact same combined area as the tilted square c squared on the hypotenuse.",
+          "animation_wish": "Pulse square-a and square-b together, answered by a warm pulse on square-c.",
+          "camera": { "hold": "full", "push_to": "part:square-c", "dive_at_end": false, "zoom": 1.12, "transition": "step_reveal" },
+          "highlights": [
+            { "part": "square-c", "at": 2600, "duration_ms": 2200 }
+          ]
+        },
+        {
+          "id": "seg-3",
+          "idx": 3,
+          "scene": 2,
+          "start_ms": 20800,
+          "duration_ms": 7400,
+          "narration": "To prove why without messy algebra, place four identical copies of our triangle around the corners of a big square with side a plus b.",
+          "animation_wish": "Subtle inward settle of the four corner triangles around the outer frame.",
+          "camera": { "hold": "full", "push_to": "part:corner-triangles", "dive_at_end": false, "zoom": 1.08, "transition": "step_reveal" },
+          "highlights": [
+            { "part": "outer-frame", "at": 1200, "duration_ms": 1500 },
+            { "part": "corner-triangles", "at": 4200, "duration_ms": 1800 }
+          ]
+        },
+        {
+          "id": "seg-4",
+          "idx": 4,
+          "scene": 2,
+          "start_ms": 28200,
+          "duration_ms": 7000,
+          "narration": "Because every triangle's two acute angles add up to ninety degrees, the uncovered diamond in the middle is a true square of area c squared.",
+          "animation_wish": "Highlight and gently breathe the central tilted c-squared square.",
+          "camera": { "hold": "part", "push_to": "part:tilted-square", "dive_at_end": false, "zoom": 1.16, "transition": "morph" },
+          "highlights": [
+            { "part": "tilted-square", "at": 2200, "duration_ms": 2400 }
+          ]
+        },
+        {
+          "id": "seg-5",
+          "idx": 5,
+          "scene": 3,
+          "start_ms": 35200,
+          "duration_ms": 7200,
+          "narration": "Now slide those exact same four triangles inside the same outer box so they pair up into two neat a-by-b rectangles.",
+          "animation_wish": "Gentle horizontal and vertical glide on paired-rectangles showing how the triangles lock together.",
+          "camera": { "hold": "full", "push_to": "part:paired-rectangles", "dive_at_end": false, "zoom": 1.1, "transition": "pan" },
+          "highlights": [
+            { "part": "paired-rectangles", "at": 2000, "duration_ms": 2200 }
+          ]
+        },
+        {
+          "id": "seg-6",
+          "idx": 6,
+          "scene": 3,
+          "start_ms": 42400,
+          "duration_ms": 7400,
+          "narration": "Neither the outer box nor the four triangles changed size, so the leftover uncovered space must still have the exact same area!",
+          "animation_wish": "Alternating pulse between uncovered square-a-part and square-b-part.",
+          "camera": { "hold": "full", "push_to": "part:square-a-part", "dive_at_end": false, "zoom": 1.12, "transition": "step_reveal" },
+          "highlights": [
+            { "part": "square-a-part", "at": 1800, "duration_ms": 1800 },
+            { "part": "square-b-part", "at": 4400, "duration_ms": 1800 }
+          ]
+        },
+        {
+          "id": "seg-7",
+          "idx": 7,
+          "scene": 3,
+          "start_ms": 49800,
+          "duration_ms": 6600,
+          "narration": "Look at those two uncovered corners: one measures a by a and the other measures b by b, proving a squared plus b squared equals c squared.",
+          "animation_wish": "Synchronized celebratory pulse on both uncovered squares.",
+          "camera": { "hold": "part", "push_to": "part:square-b-part", "dive_at_end": false, "zoom": 1.14, "transition": "step_reveal" },
+          "highlights": [
+            { "part": "square-a-part", "at": 1400, "duration_ms": 1600 },
+            { "part": "square-b-part", "at": 3600, "duration_ms": 1800 }
+          ]
+        },
+        {
+          "id": "seg-8",
+          "idx": 8,
+          "scene": 4,
+          "start_ms": 56400,
+          "duration_ms": 6800,
+          "narration": "Test it with numbers: a triangle with legs three and four gives nine plus sixteen, which adds up to twenty-five.",
+          "animation_wish": "Grow chart bars 9, 16, and 25 smoothly upward from their baseline in sequence.",
+          "camera": { "hold": "full", "push_to": "part:area-16", "dive_at_end": false, "zoom": 1.06, "transition": "pan" },
+          "highlights": [
+            { "part": "area-9", "at": 1200, "duration_ms": 1500 },
+            { "part": "area-16", "at": 3600, "duration_ms": 1600 }
+          ]
+        },
+        {
+          "id": "seg-9",
+          "idx": 9,
+          "scene": 4,
+          "start_ms": 63200,
+          "duration_ms": 6800,
+          "narration": "Take the square root of twenty-five and the diagonal hypotenuse is effortlessly five—true for every flat right triangle in the universe.",
+          "animation_wish": "Highlight the tall 25 bar with a smooth rhythmic pulse while 9 and 16 shimmer in sync.",
+          "camera": { "hold": "full", "push_to": "part:area-25", "dive_at_end": false, "zoom": 1.08, "transition": "fade" },
+          "highlights": [
+            { "part": "area-25", "at": 1800, "duration_ms": 2400 }
+          ]
+        }
+      ],
+      "checkpoints": [
+        {
+          "quiz_id": "quiz-1",
+          "after_scene": 2,
+          "after_segment": 4,
+          "about_scene": 2,
+          "kind": "multiple_choice",
+          "question": "When four identical a-b-c right triangles sit in the corners of an (a + b) square, what is the area of the uncovered tilted square in the middle?",
+          "options": ["c²", "a + b", "2ab", "a² - b²"],
+          "answer": "c²",
+          "points": 10,
+          "replay": { "scene_idx": 2, "segment_idx": 4, "t": 28.2 }
+        },
+        {
+          "quiz_id": "quiz-2",
+          "after_scene": 4,
+          "after_segment": 9,
+          "about_scene": 3,
+          "kind": "multiple_choice",
+          "question": "Why does sliding the four triangles into two rectangles prove that a² + b² equals c²?",
+          "options": [
+            "Neither the outer square nor the four triangles change area, so the uncovered space stays equal",
+            "The triangles shrink by half when paired into rectangles",
+            "Only 3-4-5 triangles fit inside an (a + b) square",
+            "The right angle stretches to 100 degrees"
+          ],
+          "answer": "Neither the outer square nor the four triangles change area, so the uncovered space stays equal",
+          "points": 15,
+          "replay": { "scene_idx": 3, "segment_idx": 6, "t": 42.4 }
+        }
+      ]
+    }
+  },
+  {
+    "name": "volcano-kid",
+    "description": "Playful 5-scene kid lesson split into 10 segments (5-10 s each) with 2 checkpoints.",
+    "input": {
+      "prompt": "Why do volcanoes erupt?",
+      "audience": "kid",
+      "language": "en"
+    },
+    "output": {
+      "title": "Inside a Rumbling Volcano",
+      "audience": "kid",
+      "language": "en",
+      "complexity": "low",
+      "outro": "Cooling lava hardens into brand-new rock, building the volcano taller after every big blast!",
+      "scenes": [
+        {
+          "idx": 0,
+          "title": "A Peek Under the Volcano",
+          "f13_request": "cross-section of a volcano, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "3 km",
+          "dive_into": "magma-chamber",
+          "transition": "zoom_dive",
+          "parts": [
+            { "part_key": "crater", "name": "Crater", "note": "Bowl-shaped opening at the very top of the volcano." },
+            { "part_key": "main-vent", "name": "Main vent", "note": "Rocky chimney pipe carrying melted rock upward." },
+            { "part_key": "magma-chamber", "name": "Magma chamber", "note": "Giant underground pool of super-hot melted rock." }
+          ]
+        },
+        {
+          "idx": 1,
+          "title": "Giant Moving Earth Plates",
+          "f13_request": "tectonic plates colliding and melting rock underground, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "50 km",
+          "dive_into": "melting-zone",
+          "transition": "zoom_dive",
+          "parts": [
+            { "part_key": "ocean-plate", "name": "Ocean plate", "note": "Heavy slab of crust sliding deep under its neighbour." },
+            { "part_key": "melting-zone", "name": "Melting zone", "note": "Super-hot pocket where sinking rock melts into magma." }
+          ]
+        },
+        {
+          "idx": 2,
+          "title": "Fizzy Gas Bubbles",
+          "f13_request": "underground magma chamber with gas bubbles, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "500 m",
+          "dive_into": "gas-bubble",
+          "transition": "zoom_dive",
+          "parts": [
+            { "part_key": "magma", "name": "Magma", "note": "Melted liquid rock while it is still trapped underground." },
+            { "part_key": "gas-bubble", "name": "Gas bubble", "note": "Expanding steam and gas pushing magma up like fizzy soda." },
+            { "part_key": "rock-crust", "name": "Rock crust", "note": "Solid ceiling of rock holding the hot pool below." }
+          ]
+        },
+        {
+          "idx": 3,
+          "title": "Up the Rocky Chimney",
+          "f13_request": "volcanic main vent pipe with rising magma, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "150 m",
+          "dive_into": "rising-magma",
+          "transition": "zoom_dive",
+          "parts": [
+            { "part_key": "vent-wall", "name": "Vent wall", "note": "Strong stone walls guiding hot magma toward the sky." },
+            { "part_key": "rising-magma", "name": "Rising magma", "note": "Foamy melted rock rushing upward under pressure." }
+          ]
+        },
+        {
+          "idx": 4,
+          "title": "Blast Off at the Crater",
+          "f13_request": "erupting volcanic crater with lava flow and ash cloud, labelled",
+          "f13_kind": "diagram",
+          "f13_labels": false,
+          "scale": "100 m",
+          "dive_into": "",
+          "transition": "fade",
+          "parts": [
+            { "part_key": "lava-flow", "name": "Lava flow", "note": "Glowing melted rock pouring down the outside of the mountain." },
+            { "part_key": "ash-cloud", "name": "Ash cloud", "note": "Tiny bits of blasted rock floating high into the sky." }
+          ]
+        }
+      ],
+      "segments": [
+        {
+          "id": "seg-0",
+          "idx": 0,
+          "scene": 0,
+          "start_ms": 0,
+          "duration_ms": 6800,
+          "narration": "Deep beneath this tall volcano hides a sizzling secret! Let's dive down into the giant magma chamber underground.",
+          "animation_wish": "Warm glow pulsing gently inside the underground magma chamber.",
+          "camera": { "hold": "full", "push_to": "part:magma-chamber", "dive_at_end": true, "zoom": 1.3, "transition": "zoom_dive" },
+          "highlights": [{ "part": "magma-chamber", "at": 3800, "duration_ms": 2000 }]
+        },
+        {
+          "id": "seg-1",
+          "idx": 1,
+          "scene": 1,
+          "start_ms": 6800,
+          "duration_ms": 6600,
+          "narration": "Earth's rocky shell is broken into giant puzzle pieces called plates that slowly push and slide.",
+          "animation_wish": "Slow steady downward glide on the ocean plate.",
+          "camera": { "hold": "full", "push_to": "part:ocean-plate", "dive_at_end": false, "zoom": 1.12, "transition": "pan" },
+          "highlights": [{ "part": "ocean-plate", "at": 1800, "duration_ms": 1800 }]
+        },
+        {
+          "id": "seg-2",
+          "idx": 2,
+          "scene": 1,
+          "start_ms": 13400,
+          "duration_ms": 6800,
+          "narration": "Where one heavy plate sinks deep, fierce heat melts rock into glowing liquid! Dive into the melting zone.",
+          "animation_wish": "Pulsing orange glow in the melting zone pocket.",
+          "camera": { "hold": "part", "push_to": "part:melting-zone", "dive_at_end": true, "zoom": 1.32, "transition": "zoom_dive" },
+          "highlights": [{ "part": "melting-zone", "at": 3400, "duration_ms": 2000 }]
+        },
+        {
+          "id": "seg-3",
+          "idx": 3,
+          "scene": 2,
+          "start_ms": 20200,
+          "duration_ms": 6600,
+          "narration": "That melted rock collects in a big underground pool called magma, lighter than the solid rock around it.",
+          "animation_wish": "Gentle swirling wave motion across the magma pool.",
+          "camera": { "hold": "full", "push_to": "part:magma", "dive_at_end": false, "zoom": 1.15, "transition": "step_reveal" },
+          "highlights": [{ "part": "magma", "at": 1800, "duration_ms": 1800 }]
+        },
+        {
+          "id": "seg-4",
+          "idx": 4,
+          "scene": 2,
+          "start_ms": 26800,
+          "duration_ms": 7200,
+          "narration": "Just like a shaken fizzy drink, trapped gas bubbles swell inside the magma! Let's zoom into a rising gas bubble.",
+          "animation_wish": "Gas bubbles bobbing and expanding upward toward the rock crust.",
+          "camera": { "hold": "part", "push_to": "part:gas-bubble", "dive_at_end": true, "zoom": 1.35, "transition": "zoom_dive" },
+          "highlights": [{ "part": "gas-bubble", "at": 4200, "duration_ms": 1800 }]
+        },
+        {
+          "id": "seg-5",
+          "idx": 5,
+          "scene": 3,
+          "start_ms": 34000,
+          "duration_ms": 6500,
+          "narration": "When gas pressure grows super strong, it cracks open a rocky chimney pipe called the main vent.",
+          "animation_wish": "Subtle rumble vibration on the vent walls.",
+          "camera": { "hold": "full", "push_to": "part:vent-wall", "dive_at_end": false, "zoom": 1.15, "transition": "pan" },
+          "highlights": [{ "part": "vent-wall", "at": 1800, "duration_ms": 1600 }]
+        },
+        {
+          "id": "seg-6",
+          "idx": 6,
+          "scene": 3,
+          "start_ms": 40500,
+          "duration_ms": 6900,
+          "narration": "Foamy rising magma rockets up that chimney faster and faster! Follow the rising magma to the top.",
+          "animation_wish": "Upward surging wave on the rising magma column.",
+          "camera": { "hold": "part", "push_to": "part:rising-magma", "dive_at_end": true, "zoom": 1.3, "transition": "zoom_dive" },
+          "highlights": [{ "part": "rising-magma", "at": 3200, "duration_ms": 2000 }]
+        },
+        {
+          "id": "seg-7",
+          "idx": 7,
+          "scene": 4,
+          "start_ms": 47400,
+          "duration_ms": 6800,
+          "narration": "Whoosh! Once magma bursts out into the open air, scientists give it a brand-new name: lava!",
+          "animation_wish": "Bright lava flow pulsing down the slope.",
+          "camera": { "hold": "full", "push_to": "part:lava-flow", "dive_at_end": false, "zoom": 1.15, "transition": "step_reveal" },
+          "highlights": [{ "part": "lava-flow", "at": 2000, "duration_ms": 1800 }]
+        },
+        {
+          "id": "seg-8",
+          "idx": 8,
+          "scene": 4,
+          "start_ms": 54200,
+          "duration_ms": 6600,
+          "narration": "Popping gas blasts tiny bits of rock high into the sky to form a billowy grey ash cloud.",
+          "animation_wish": "Ash cloud drifting and expanding gently upward.",
+          "camera": { "hold": "full", "push_to": "part:ash-cloud", "dive_at_end": false, "zoom": 1.15, "transition": "pan" },
+          "highlights": [{ "part": "ash-cloud", "at": 2200, "duration_ms": 2000 }]
+        },
+        {
+          "id": "seg-9",
+          "idx": 9,
+          "scene": 4,
+          "start_ms": 60800,
+          "duration_ms": 6800,
+          "narration": "As the glowing lava cools down, it hardens into solid stone layers that build the mountain even taller.",
+          "animation_wish": "Gentle settling glow across the lava flow and volcano cone.",
+          "camera": { "hold": "full", "push_to": "part:lava-flow", "dive_at_end": false, "zoom": 1.1, "transition": "fade" },
+          "highlights": [{ "part": "lava-flow", "at": 2000, "duration_ms": 2200 }]
+        }
+      ],
+      "checkpoints": [
+        {
+          "quiz_id": "quiz-1",
+          "after_scene": 2,
+          "after_segment": 4,
+          "about_scene": 2,
+          "kind": "multiple_choice",
+          "question": "Earlier inside the magma chamber, what acted like a shaken fizzy drink to push melted rock upward?",
+          "options": ["Expanding gas bubbles", "Cold rainwater", "Ocean waves", "Tree roots"],
+          "answer": "Expanding gas bubbles",
+          "points": 10,
+          "replay": { "scene_idx": 2, "segment_idx": 4, "t": 26.8 }
+        },
+        {
+          "quiz_id": "quiz-2",
+          "after_scene": 4,
+          "after_segment": 9,
+          "about_scene": 4,
+          "kind": "multiple_choice",
+          "question": "What do scientists call melted rock once it bursts out of the crater into the open air?",
+          "options": ["Lava", "Glacier ice", "Sandstone", "Thunder"],
+          "answer": "Lava",
+          "points": 10,
+          "replay": { "scene_idx": 4, "segment_idx": 7, "t": 47.4 }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,20 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const jupiters = pick('jupiter');
+const belts = pick('asteroid-belt');
+const suns = pick('sun');
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = Math.sin(u * Math.PI * 2);
+  const cosWave = Math.cos(u * Math.PI * 2);
+  for (const p of jupiters) {
+    const s = 1 + 0.06 * wave;
+    api.set(p, { scale: s, about: [p.cx, p.cy] });
+  }
+  for (const p of belts) {
+    api.set(p, { scaleX: 1 + 0.04 * wave, scaleY: 1 + 0.03 * cosWave, about: [p.cx, p.cy] });
+  }
+  for (const p of suns) {
+    api.set(p, { opacity: 0.9 + 0.1 * wave });
+  }
+});

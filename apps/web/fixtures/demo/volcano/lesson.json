@@ -1,0 +1,2887 @@
+{
+  "id": "demo-volcano",
+  "title": "Inside an Erupting Volcano",
+  "prompt": "Explain how volcanoes erupt, diving from Earth's internal layers down to magma chambers, growing crystals, and expanding gas bubbles.",
+  "audience": "teen",
+  "style": "cutout",
+  "language": "en",
+  "voice_id": "Bla6SbVMczYnOhfK",
+  "speaking_rate": null,
+  "presentation_profile": {
+    "voice_id": "Bla6SbVMczYnOhfK",
+    "language": "en",
+    "audience": "teen",
+    "visual_style": "cutout",
+    "speaking_rate": null
+  },
+  "status": "ready",
+  "visibility": "unlisted",
+  "share_slug": "volcano-demo",
+  "outro": "From shifting tectonic plates thousands of kilometres wide down to microscopic gas bubbles, trapped pressure shapes every volcanic eruption on Earth.",
+  "scenes": [
+    {
+      "idx": 0,
+      "title": "Earth's Internal Layers",
+      "f13_request": "internal layers of the Earth, labelled",
+      "svg_url": "/v1/demo/volcano/assets/scenes-0.svg",
+      "scale": "6,370 km",
+      "dive_into": "mantle",
+      "transition": "zoom_dive",
+      "narration": "Every volcanic eruption on Earth begins thousands of kilometers beneath your feet. Our planet's thin, brittle rocky crust floats atop a vast, churning interior. Deep inside, the scorching iron inner core and liquid outer core radiate tremendous heat outward. That relentless thermal engine keeps Earth geologically alive. Heated from below, solid rock in the thick mantle creeps upward in slow convection currents. Let us dive into the mantle where plates collide.",
+      "audio_url": "/v1/demo/volcano/assets/audio-seg-0.mp3",
+      "animation_code": "const LOOP = 4.0; const pick = (k) => parts.filter((p) => p.part_key === k); const crust = pick('crust'); const mantle = pick('mantle'); const outerCore = pick('outer-core'); const dots = ['flow-dot-1', 'flow-dot-2', 'flow-dot-3', 'flow-dot-4', 'flow-dot-5'].map((k) => pick(k)[0]).filter(Boolean); const sampleY = (u) => -30 + u * (-195 - (-30)); api.loop((t) => { const u = (t % LOOP) / LOOP; const wave = Math.sin(u * 2 * Math.PI); for (const p of crust) { api.set(p, { y: wave * 1.5 }); } for (const p of mantle) { const s = 1 + 0.012 * wave; api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] }); } for (const p of outerCore) { api.set(p, { opacity: 0.88 + 0.12 * (0.5 + 0.5 * wave) }); } dots.forEach((dot, idx) => { const du = (u + idx / 5) % 1; const py = sampleY(du); api.set(dot, { x: 11 - dot.cx, y: py - dot.cy, opacity: Math.sin(du * Math.PI) * 0.92 }); }); });",
+      "parts": [
+        {
+          "part_key": "crust",
+          "scene_idx": 0,
+          "name": "Crust",
+          "note": "Earth's thin, brittle outer shell of solid rock where oceans, continents, and volcanoes sit.",
+          "note_audio_url": "/v1/demo/volcano/assets/ask-0-crust.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "mantle",
+          "scene_idx": 0,
+          "name": "Mantle",
+          "note": "Thick layer of superheated silicate rock slowly churning over millions of years beneath the crust.",
+          "note_audio_url": "/v1/demo/volcano/assets/ask-1-mantle.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "outer-core",
+          "scene_idx": 0,
+          "name": "Outer core",
+          "note": "Swirling ocean of liquid iron and nickel whose intense heat drives mantle motion above.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "inner-core",
+          "scene_idx": 0,
+          "name": "Inner core",
+          "note": "Solid sphere of iron and nickel squeezed by crushing pressure at Earth's scorching center.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "title": "Subduction Zone & Rising Melt",
+      "f13_request": "tectonic plate subduction zone, labelled",
+      "svg_url": "/v1/demo/volcano/assets/scenes-1.svg",
+      "scale": "120 km",
+      "dive_into": "volcano",
+      "transition": "zoom_dive",
+      "narration": "Where tectonic plates collide, a dense oceanic plate plunges beneath a lighter continental plate. As it sinks, it drags seawater locked inside seafloor minerals. Around one hundred kilometers down, crushing heat squeezes that water out into the hot mantle wedge. Water lowers the rock's melting temperature, creating magma. Because liquid magma is less dense than solid surrounding rock, it rises buoyantly through fractures. Now dive into the volcano forming high above.",
+      "audio_url": "/v1/demo/volcano/assets/audio-seg-3.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst dots = [pick('flow-dot-1')[0], pick('flow-dot-2')[0]].filter(Boolean);\nconst pts = [[-120, 52], [-18, 52], [40, 85], [110, 135]];\n\nconst sample = (u) => {\n  const s = u * 3;\n  if (s < 1) {\n    return [\n      pts[0][0] + (pts[1][0] - pts[0][0]) * s,\n      pts[0][1] + (pts[1][1] - pts[0][1]) * s\n    ];\n  }\n  if (s < 2) {\n    const f = s - 1;\n    return [\n      pts[1][0] + (pts[2][0] - pts[1][0]) * f,\n      pts[1][1] + (pts[2][1] - pts[1][1]) * f\n    ];\n  }\n  const f = s - 2;\n  return [\n    pts[2][0] + (pts[3][0] - pts[2][0]) * f,\n    pts[2][1] + (pts[3][1] - pts[2][1]) * f\n  ];\n};\n\napi.loop((t) => {\n  const baseU = (t % LOOP) / LOOP;\n  dots.forEach((dot, idx) => {\n    const u = (baseU + idx * 0.5) % 1;\n    const pos = sample(u);\n    api.set(dot, {\n      x: pos[0] - dot.cx,\n      y: pos[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n});",
+      "parts": [
+        {
+          "part_key": "mantle",
+          "scene_idx": 1,
+          "name": "Mantle",
+          "note": "Hot solid rock wedge where released seawater triggers partial melting into rising magma.",
+          "note_audio_url": "/v1/demo/volcano/assets/ask-1-mantle.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "sea",
+          "scene_idx": 1,
+          "name": "Sea",
+          "note": "Ocean water above the subduction zone that hydrates minerals in the seafloor crust.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "continental-plate",
+          "scene_idx": 1,
+          "name": "Continental plate",
+          "note": "Thick, buoyant slab of crust that overrides the sinking oceanic plate during collision.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "volcano",
+          "scene_idx": 1,
+          "name": "Volcano",
+          "note": "Surface mountain built where buoyant magma breaks through the overriding continental crust.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "magma",
+          "scene_idx": 1,
+          "name": "Magma",
+          "note": "Buoyant molten rock carrying dissolved gases upward from the melting mantle wedge.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "oceanic-plate",
+          "scene_idx": 1,
+          "name": "Oceanic plate",
+          "note": "Cold, dense seafloor slab diving deep into the mantle and carrying trapped seawater.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "trench",
+          "scene_idx": 1,
+          "name": "Trench",
+          "note": "Deep seafloor chasm marking the exact boundary where the oceanic plate bends downward.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "plate-movement",
+          "scene_idx": 1,
+          "name": "Plate movement",
+          "note": "Tectonic convergence pushing the dense oceanic slab steadily beneath the continental margin.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "title": "Stratovolcano Cross-Section",
+      "f13_request": "cross-section of an erupting volcano, labelled",
+      "svg_url": "/v1/demo/volcano/assets/scenes-2.svg",
+      "scale": "4 km",
+      "dive_into": "magma-chamber",
+      "transition": "zoom_dive",
+      "narration": "Over thousands of years, repeated eruptions build a towering stratovolcano. Its steep cone grows from alternating layers of hardened lava flows and settled ash. Inside the mountain, pressurized melt blasts up the main vent toward the summit crater. Smaller branches feed side vents and build a secondary cone. Above the peak, shattered rock and gas billow into a towering ash cloud. Let us dive into the magma chamber feeding the entire system.",
+      "audio_url": "/v1/demo/volcano/assets/audio-seg-6.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst layers = pick(\"layers\");\nconst ashCloud = pick(\"ash-cloud\");\nconst magmaChamber = pick(\"magma-chamber\");\nconst lavaFlow = pick(\"lava-flow\");\n\nconst mainDots = [\"flow-dot-1\", \"flow-dot-2\", \"flow-dot-3\"]\n  .map((k) => pick(k)[0])\n  .filter((d) => d);\nconst sideDots = [\"flow-dot-4\", \"flow-dot-5\", \"flow-dot-6\"]\n  .map((k) => pick(k)[0])\n  .filter((d) => d);\n\nconst lerpPt = (a, b, s) => [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];\nconst samplePath = (p0, p1, p2, u) => {\n  if (u < 0.5) {\n    return lerpPt(p0, p1, u * 2.0);\n  }\n  return lerpPt(p1, p2, (u - 0.5) * 2.0);\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const wave = Math.sin(phase * 2.0 * Math.PI);\n  const pulse = 0.5 - 0.5 * Math.cos(phase * 2.0 * Math.PI);\n\n  for (const p of layers) {\n    api.set(p, { opacity: 0.84 + 0.16 * pulse });\n  }\n\n  for (const p of ashCloud) {\n    api.set(p, {\n      y: -3.5 * wave,\n      opacity: 0.88 + 0.12 * pulse\n    });\n  }\n\n  for (const p of magmaChamber) {\n    api.set(p, { opacity: 0.85 + 0.15 * pulse });\n  }\n\n  for (const p of lavaFlow) {\n    api.set(p, { opacity: 0.84 + 0.16 * (1.0 - pulse) });\n  }\n\n  mainDots.forEach((dot, idx) => {\n    const u = (phase + idx / 3.0) % 1.0;\n    const pt = samplePath([151.0, 240.0], [151.0, 166.5], [151.0, 95.0], u);\n    api.set(dot, {\n      x: pt[0] - dot.cx,\n      y: pt[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n\n  sideDots.forEach((dot, idx) => {\n    const u = (phase + idx / 3.0) % 1.0;\n    const pt = samplePath([151.0, 210.0], [195.0, 165.0], [225.0, 130.0], u);\n    api.set(dot, {\n      x: pt[0] - dot.cx,\n      y: pt[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n});",
+      "parts": [
+        {
+          "part_key": "ash-cloud",
+          "scene_idx": 2,
+          "name": "Ash cloud",
+          "note": "Billowing plume of pulverized volcanic glass, rock fragments, and hot expanding gases.",
+          "note_audio_url": "/v1/demo/volcano/assets/ask-2-ash-cloud.mp3",
+          "has_explainer": true
+        },
+        {
+          "part_key": "crater",
+          "scene_idx": 2,
+          "name": "Crater",
+          "note": "Bowl-shaped summit opening blasted clear at the top of the central volcanic conduit.",
+          "note_audio_url": "/v1/demo/volcano/assets/ask-3-crater.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "main-vent",
+          "scene_idx": 2,
+          "name": "Main vent",
+          "note": "Primary vertical pipe channeling pressurized magma from deep underground to the summit.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "side-vent",
+          "scene_idx": 2,
+          "name": "Side vent",
+          "note": "Branching fracture allowing magma and gas to escape through the volcano's flank.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "secondary-cone",
+          "scene_idx": 2,
+          "name": "Secondary cone",
+          "note": "Smaller parasitic cone built on the slope by eruptions from a side vent.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "layers",
+          "scene_idx": 2,
+          "name": "Layers of ash and lava",
+          "note": "Alternating strata of hardened lava flows and settled ash that build steep slopes.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "lava-flow",
+          "scene_idx": 2,
+          "name": "Lava flow",
+          "note": "Molten rock pouring down the mountainside once magmadegasses and spills over.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "magma-chamber",
+          "scene_idx": 2,
+          "name": "Magma chamber",
+          "note": "Underground reservoir where rising molten rock collects and pressurizes before an eruption.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "title": "Pressurized Magma Chamber",
+      "f13_request": "magma chamber plumbing beneath a volcano, labelled",
+      "svg_url": "/v1/demo/volcano/assets/scenes-3.svg",
+      "scale": "1.5 km",
+      "dive_into": "magma-chamber",
+      "transition": "zoom_dive",
+      "narration": "Kilometers beneath the volcano, molten rock stalls inside a vast underground magma chamber. Heavy layers of bedrock press down tightly from every side. As fresh buoyant melt keeps arriving from below, internal pressure climbs dramatically. Eventually the chamber cracks its roof rock and forces open the main vent. Yet what happens inside this waiting melt determines whether lava oozes calmly or explodes. Dive into the magma chamber to inspect its microscopic crystals.",
+      "audio_url": "/v1/demo/volcano/assets/audio-seg-9.mp3",
+      "animation_code": "const LOOP = 4.0; const pick = (k) => parts.filter((p) => p.part_key === k); const chambers = pick('magma-chamber'); const layersList = pick('layers'); const dots = [pick('flow-dot-1')[0], pick('flow-dot-2')[0], pick('flow-dot-3')[0]].filter(Boolean); const way = [[135.0, 175.0], [151.0, 165.0], [167.0, 175.0], [151.0, 185.0], [135.0, 175.0]]; const samplePath = (u) => { const seg = u * 4.0; if (seg < 1.0) { const f = seg; return [way[0][0] + (way[1][0] - way[0][0]) * f, way[0][1] + (way[1][1] - way[0][1]) * f]; } if (seg < 2.0) { const f = seg - 1.0; return [way[1][0] + (way[2][0] - way[1][0]) * f, way[1][1] + (way[2][1] - way[1][1]) * f]; } if (seg < 3.0) { const f = seg - 2.0; return [way[2][0] + (way[3][0] - way[2][0]) * f, way[2][1] + (way[3][1] - way[2][1]) * f]; } const f = seg - 3.0; return [way[3][0] + (way[4][0] - way[3][0]) * f, way[3][1] + (way[4][1] - way[3][1]) * f]; }; api.loop((t) => { const u = (t % LOOP) / LOOP; const phase = u * Math.PI * 2; const pulse = Math.sin(phase); for (const c of chambers) { api.set(c, { scale: 1 + 0.025 * pulse, opacity: 0.92 + 0.08 * pulse, about: [c.cx, c.cy] }); } for (const l of layersList) { api.set(l, { y: 1.5 * (-pulse) }); } dots.forEach((dot, idx) => { const du = (u + idx * 0.333) % 1.0; const pt = samplePath(du); api.set(dot, { x: pt[0] - dot.cx, y: pt[1] - dot.cy, opacity: 0.75 + 0.2 * Math.sin(du * Math.PI * 2) }); }); });",
+      "parts": [
+        {
+          "part_key": "ash-cloud",
+          "scene_idx": 3,
+          "name": "Ash cloud",
+          "note": "Explosive plume fed whenever chamber overpressure blasts fragmented magma out the crater.",
+          "note_audio_url": "/v1/demo/volcano/assets/ask-2-ash-cloud.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "crater",
+          "scene_idx": 3,
+          "name": "Crater",
+          "note": "Summit exit point where decompressing magma bursts violently into the atmosphere.",
+          "note_audio_url": "/v1/demo/volcano/assets/ask-3-crater.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "main-vent",
+          "scene_idx": 3,
+          "name": "Main vent",
+          "note": "Fractured rock pathway opened when chamber pressure exceeds the strength of overlying stone.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "side-vent",
+          "scene_idx": 3,
+          "name": "Side vent",
+          "note": "Flank outlet relieving underground pressure along weaker fractures in the volcanic cone.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "secondary-cone",
+          "scene_idx": 3,
+          "name": "Secondary cone",
+          "note": "Flank vent mound formed when pressurized melt detours away from the central pipe.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "layers",
+          "scene_idx": 3,
+          "name": "Layers of ash and lava",
+          "note": "Heavy overburden of old lava and ash pressing down on the reservoir below.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "lava-flow",
+          "scene_idx": 3,
+          "name": "Lava flow",
+          "note": "Outpouring of molten silicate rock escaping once the chamber ruptures to the surface.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "magma-chamber",
+          "scene_idx": 3,
+          "name": "Magma chamber",
+          "note": "Pressurized crustal storage zone where fresh melt accumulates and volatile gases concentrate.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "title": "Growing Silicate Crystals",
+      "f13_request": "porphyritic igneous rock crystals in magma, labelled",
+      "svg_url": "/v1/demo/volcano/assets/scenes-4.svg",
+      "scale": "2 mm",
+      "dive_into": "plagioclase-crystal-2",
+      "transition": "zoom_dive",
+      "narration": "Zooming down to millimeters, magma is not pure liquid at all. As it cools underground, sharp pyroxene crystals and blocky plagioclase crystals steadily grow. These early minerals leave extra silica behind in the liquid magma groundmass, tangling into sticky chains. Dive into the plagioclase crystal edge to see trapped gases.",
+      "audio_url": "/v1/demo/volcano/assets/audio-seg-12.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst magma = pick(\"magma-groundmass\");\nconst crystals = [\n  { list: pick(\"pyroxene-crystal\"), phase: 0.0 },\n  { list: pick(\"pyroxene-crystal-2\"), phase: 0.15 },\n  { list: pick(\"pyroxene-crystal-3\"), phase: 0.3 },\n  { list: pick(\"plagioclase-crystal-2\"), phase: 0.1 },\n  { list: pick(\"plagioclase-crystal-3\"), phase: 0.25 },\n  { list: pick(\"plagioclase-crystal-4\"), phase: 0.4 }\n];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const glowWave = 0.5 - 0.5 * Math.cos(2 * Math.PI * u);\n  for (const m of magma) {\n    api.set(m, { opacity: 0.86 + 0.14 * glowWave });\n  }\n  for (const item of crystals) {\n    const phaseU = (u + item.phase) % 1.0;\n    const s = 0.94 + 0.12 * (0.5 - 0.5 * Math.cos(2 * Math.PI * phaseU));\n    for (const c of item.list) {\n      api.set(c, { scaleX: s, scaleY: s, about: [c.cx, c.cy] });\n    }\n  }\n});",
+      "parts": [
+        {
+          "part_key": "magma-groundmass",
+          "scene_idx": 4,
+          "name": "Magma groundmass",
+          "note": "Magma groundmass plays an essential structural role inside growing silicate crystals at the 2 mm scale.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "pyroxene-crystal",
+          "scene_idx": 4,
+          "name": "Pyroxene crystal",
+          "note": "Pyroxene crystal plays an essential structural role inside growing silicate crystals at the 2 mm scale.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "plagioclase-crystal",
+          "scene_idx": 4,
+          "name": "Plagioclase crystal",
+          "note": "plagioclase crystal works inside growing silicate crystals at the 2 mm scale.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "plagioclase-crystal-2",
+          "scene_idx": 4,
+          "name": "plagioclase crystal",
+          "note": "plagioclase crystal plays an essential structural role inside growing silicate crystals at the 2 mm scale.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "title": "Expanding Volcanic Gas Bubbles",
+      "f13_request": "volcanic gas bubbles nucleating in magma, labelled",
+      "svg_url": "/v1/demo/volcano/assets/scenes-5.svg",
+      "scale": "100 µm",
+      "dive_into": null,
+      "transition": "pan",
+      "narration": "As magma races upward and overhead pressure drops, dissolved water and sulfur gases flash into vapor. Each microscopic lava bubble expands rapidly inside molten lava. In runny magma, bubbles escape gently, but sticky silica-rich melt traps them tight. Expanding gas shatters molten lava into outer volcanic rock and explosive ash.",
+      "audio_url": "/v1/demo/volcano/assets/audio-seg-14.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst twoPi = Math.PI * 2;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst bubbleKeys = [\n  \"lava-bubble-2\",\n  \"lava-bubble-3\",\n  \"lava-bubble-4\",\n  \"lava-bubble-5\",\n  \"lava-bubble-6\"\n];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n\n  pick(\"molten-lava\").forEach((p) => {\n    const g = 0.88 + 0.12 * Math.sin(u * twoPi);\n    api.set(p, { opacity: g });\n  });\n\n  bubbleKeys.forEach((key, idx) => {\n    pick(key).forEach((p) => {\n      const phase = (u + idx * 0.2) % 1.0;\n      const s = 0.86 + 0.28 * (0.5 - 0.5 * Math.cos(phase * twoPi));\n      api.set(p, {\n        scale: s,\n        about: [p.cx, p.cy]\n      });\n    });\n  });\n\n  const animateCarrier = (key, xPos, offset) => {\n    pick(key).forEach((dot) => {\n      const f = (u + offset) % 1.0;\n      const yPos = 480 - f * 280;\n      const alpha = Math.sin(f * Math.PI) * 0.92;\n      api.set(dot, {\n        x: xPos - dot.cx,\n        y: yPos - dot.cy,\n        opacity: alpha\n      });\n    });\n  };\n\n  animateCarrier(\"flow-dot-1\", 430, 0.0);\n  animateCarrier(\"flow-dot-2\", 580, 0.5);\n});",
+      "parts": [
+        {
+          "part_key": "molten-lava",
+          "scene_idx": 5,
+          "name": "Molten lava",
+          "note": "Molten lava plays an essential structural role inside expanding volcanic gas bubbles at the 100 µm scale.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "outer-volcanic-rock",
+          "scene_idx": 5,
+          "name": "Outer volcanic rock",
+          "note": "Outer volcanic rock plays an essential structural role inside expanding volcanic gas bubbles at the 100 µm scale.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "lava-bubble",
+          "scene_idx": 5,
+          "name": "Lava bubble",
+          "note": "Lava bubble plays an essential structural role inside expanding volcanic gas bubbles at the 100 µm scale.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "seg-0",
+      "idx": 0,
+      "scene": 0,
+      "start_ms": 0,
+      "duration_ms": 11120,
+      "status": "ready",
+      "narration": "Every volcanic eruption on Earth begins thousands of kilometers beneath your feet. Our planet's thin, brittle rocky crust floats atop a vast, churning interior.",
+      "svg": "/v1/demo/volcano/assets/scenes-0.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-0.mp3",
+      "captions": [
+        {
+          "w": "Every volcanic eruption on Earth begins thousands",
+          "t": 0,
+          "d": 2800
+        },
+        {
+          "w": "of",
+          "t": 2800,
+          "d": 160
+        },
+        {
+          "w": "kilometers",
+          "t": 2960,
+          "d": 720
+        },
+        {
+          "w": "beneath",
+          "t": 3680,
+          "d": 320
+        },
+        {
+          "w": "your",
+          "t": 4000,
+          "d": 160
+        },
+        {
+          "w": "feet.",
+          "t": 4160,
+          "d": 880
+        },
+        {
+          "w": "Our",
+          "t": 5040,
+          "d": 160
+        },
+        {
+          "w": "planet's",
+          "t": 5200,
+          "d": 480
+        },
+        {
+          "w": "thin,",
+          "t": 5680,
+          "d": 720
+        },
+        {
+          "w": "brittle",
+          "t": 6400,
+          "d": 400
+        },
+        {
+          "w": "rocky",
+          "t": 6800,
+          "d": 400
+        },
+        {
+          "w": "crust",
+          "t": 7200,
+          "d": 480
+        },
+        {
+          "w": "floats",
+          "t": 7680,
+          "d": 560
+        },
+        {
+          "w": "atop",
+          "t": 8240,
+          "d": 400
+        },
+        {
+          "w": "a",
+          "t": 8640,
+          "d": 80
+        },
+        {
+          "w": "vast,",
+          "t": 8720,
+          "d": 880
+        },
+        {
+          "w": "churning",
+          "t": 9600,
+          "d": 400
+        },
+        {
+          "w": "interior.",
+          "t": 10000,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:crust",
+        "dive_at_end": false,
+        "zoom": 1.15,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3261,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-0.txt"
+      },
+      "animation_code": "const LOOP = 4.0; const pick = (k) => parts.filter((p) => p.part_key === k); const crust = pick('crust'); const mantle = pick('mantle'); const outerCore = pick('outer-core'); const dots = ['flow-dot-1', 'flow-dot-2', 'flow-dot-3', 'flow-dot-4', 'flow-dot-5'].map((k) => pick(k)[0]).filter(Boolean); const sampleY = (u) => -30 + u * (-195 - (-30)); api.loop((t) => { const u = (t % LOOP) / LOOP; const wave = Math.sin(u * 2 * Math.PI); for (const p of crust) { api.set(p, { y: wave * 1.5 }); } for (const p of mantle) { const s = 1 + 0.012 * wave; api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] }); } for (const p of outerCore) { api.set(p, { opacity: 0.88 + 0.12 * (0.5 + 0.5 * wave) }); } dots.forEach((dot, idx) => { const du = (u + idx / 5) % 1; const py = sampleY(du); api.set(dot, { x: 11 - dot.cx, y: py - dot.cy, opacity: Math.sin(du * Math.PI) * 0.92 }); }); });",
+      "highlights": [
+        {
+          "part": "crust",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-1",
+      "idx": 1,
+      "scene": 0,
+      "start_ms": 11120,
+      "duration_ms": 11120,
+      "status": "ready",
+      "narration": "Deep inside, the scorching iron inner core and liquid outer core radiate tremendous heat outward. That relentless thermal engine keeps Earth geologically alive.",
+      "svg": "/v1/demo/volcano/assets/scenes-0.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-1.mp3",
+      "captions": [
+        {
+          "w": "Deep inside, the scorching iron inner core",
+          "t": 0,
+          "d": 3280
+        },
+        {
+          "w": "and",
+          "t": 3280,
+          "d": 240
+        },
+        {
+          "w": "liquid",
+          "t": 3520,
+          "d": 400
+        },
+        {
+          "w": "outer",
+          "t": 3920,
+          "d": 320
+        },
+        {
+          "w": "core",
+          "t": 4240,
+          "d": 480
+        },
+        {
+          "w": "radiate",
+          "t": 4720,
+          "d": 560
+        },
+        {
+          "w": "tremendous",
+          "t": 5280,
+          "d": 560
+        },
+        {
+          "w": "heat",
+          "t": 5840,
+          "d": 240
+        },
+        {
+          "w": "outward.",
+          "t": 6080,
+          "d": 1040
+        },
+        {
+          "w": "That",
+          "t": 7120,
+          "d": 240
+        },
+        {
+          "w": "relentless",
+          "t": 7360,
+          "d": 560
+        },
+        {
+          "w": "thermal",
+          "t": 7920,
+          "d": 400
+        },
+        {
+          "w": "engine",
+          "t": 8320,
+          "d": 400
+        },
+        {
+          "w": "keeps",
+          "t": 8720,
+          "d": 240
+        },
+        {
+          "w": "Earth",
+          "t": 8960,
+          "d": 320
+        },
+        {
+          "w": "geologically",
+          "t": 9280,
+          "d": 720
+        },
+        {
+          "w": "alive.",
+          "t": 10000,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:outer-core",
+        "dive_at_end": false,
+        "zoom": 1.6,
+        "transition": "pan"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3261,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-1.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst outerCore = pick(\"outer-core\");\n\nconst dots = [\n  { list: pick(\"flow-dot-1\"), x0: -20.0, y0: -25.0, x1: -130.0, y1: -150.0, phase: 0.0 },\n  { list: pick(\"flow-dot-2\"), x0: 0.0, y0: -30.0, x1: 0.0, y1: -180.0, phase: 0.167 },\n  { list: pick(\"flow-dot-3\"), x0: 20.0, y0: -25.0, x1: 130.0, y1: -150.0, phase: 0.333 },\n  { list: pick(\"flow-dot-4\"), x0: -20.0, y0: -25.0, x1: -130.0, y1: -150.0, phase: 0.5 },\n  { list: pick(\"flow-dot-5\"), x0: 0.0, y0: -30.0, x1: 0.0, y1: -180.0, phase: 0.667 },\n  { list: pick(\"flow-dot-6\"), x0: 20.0, y0: -25.0, x1: 130.0, y1: -150.0, phase: 0.833 }\n];\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const pulse = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);\n\n  for (const core of outerCore) {\n    api.set(core, { opacity: 0.85 + 0.15 * pulse });\n  }\n\n  for (const item of dots) {\n    const u = (phase + item.phase) % 1.0;\n    const px = item.x0 + (item.x1 - item.x0) * u;\n    const py = item.y0 + (item.y1 - item.y0) * u;\n    const alpha = Math.sin(u * Math.PI) * 0.92;\n    for (const dot of item.list) {\n      api.set(dot, { x: px - dot.cx, y: py - dot.cy, opacity: alpha });\n    }\n  }\n});",
+      "highlights": [
+        {
+          "part": "outer-core",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-2",
+      "idx": 2,
+      "scene": 0,
+      "start_ms": 22240,
+      "duration_ms": 8960,
+      "status": "ready",
+      "narration": "Heated from below, solid rock in the thick mantle creeps upward in slow convection currents. Let us dive into the mantle where plates collide.",
+      "svg": "/v1/demo/volcano/assets/scenes-0.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-2.mp3",
+      "captions": [
+        {
+          "w": "Heated from below, solid rock in the thick mantle",
+          "t": 0,
+          "d": 2640
+        },
+        {
+          "w": "creeps",
+          "t": 2640,
+          "d": 480
+        },
+        {
+          "w": "upward",
+          "t": 3120,
+          "d": 480
+        },
+        {
+          "w": "in",
+          "t": 3600,
+          "d": 160
+        },
+        {
+          "w": "slow",
+          "t": 3760,
+          "d": 400
+        },
+        {
+          "w": "convection",
+          "t": 4160,
+          "d": 480
+        },
+        {
+          "w": "currents.",
+          "t": 4640,
+          "d": 1200
+        },
+        {
+          "w": "Let",
+          "t": 5840,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 6000,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 6160,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 6480,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 6640,
+          "d": 160
+        },
+        {
+          "w": "mantle",
+          "t": 6800,
+          "d": 400
+        },
+        {
+          "w": "where",
+          "t": 7200,
+          "d": 240
+        },
+        {
+          "w": "plates",
+          "t": 7440,
+          "d": 400
+        },
+        {
+          "w": "collide.",
+          "t": 7840,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:mantle",
+        "dive_at_end": true,
+        "zoom": 1.8,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3261,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-2.txt"
+      },
+      "animation_code": "const LOOP = 4.0; const pick = (k) => parts.filter((p) => p.part_key === k); const mantle = pick(\"mantle\"); const outerCore = pick(\"outer-core\"); const leftDots = [pick(\"flow-dot-1\"), pick(\"flow-dot-2\"), pick(\"flow-dot-3\")]; const rightDots = [pick(\"flow-dot-4\"), pick(\"flow-dot-5\"), pick(\"flow-dot-6\")]; const leftPath = [[-30, -120], [-50, -185], [-110, -165]]; const rightPath = [[30, -120], [50, -185], [110, -165]]; const samplePath = (pts, u) => { const s = u * 2; if (s <= 1) { return [pts[0][0] + (pts[1][0] - pts[0][0]) * s, pts[0][1] + (pts[1][1] - pts[0][1]) * s]; } const s2 = s - 1; return [pts[1][0] + (pts[2][0] - pts[1][0]) * s2, pts[1][1] + (pts[2][1] - pts[1][1]) * s2]; }; api.loop((t) => { const phase = (t % LOOP) / LOOP; const glowA = 0.88 + 0.12 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2)); const glowB = 0.85 + 0.15 * (0.5 + 0.5 * Math.cos(phase * Math.PI * 2)); for (const p of mantle) { api.set(p, { opacity: glowA }); } for (const p of outerCore) { api.set(p, { opacity: glowB }); } leftDots.forEach((group, idx) => { const u = (phase + idx / 3) % 1; const pt = samplePath(leftPath, u); const op = Math.sin(u * Math.PI) * 0.92; for (const dot of group) { api.set(dot, { x: pt[0] - dot.cx, y: pt[1] - dot.cy, opacity: op }); } }); rightDots.forEach((group, idx) => { const u = (phase + idx / 3) % 1; const pt = samplePath(rightPath, u); const op = Math.sin(u * Math.PI) * 0.92; for (const dot of group) { api.set(dot, { x: pt[0] - dot.cx, y: pt[1] - dot.cy, opacity: op }); } }); });",
+      "highlights": [
+        {
+          "part": "mantle",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-3",
+      "idx": 3,
+      "scene": 1,
+      "start_ms": 31200,
+      "duration_ms": 11360,
+      "status": "ready",
+      "narration": "Where tectonic plates collide, a dense oceanic plate plunges beneath a lighter continental plate. As it sinks, it drags seawater locked inside seafloor minerals.",
+      "svg": "/v1/demo/volcano/assets/scenes-1.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-3.mp3",
+      "captions": [
+        {
+          "w": "Where tectonic plates collide, a dense oceanic",
+          "t": 0,
+          "d": 3200
+        },
+        {
+          "w": "plate",
+          "t": 3200,
+          "d": 320
+        },
+        {
+          "w": "plunges",
+          "t": 3520,
+          "d": 960
+        },
+        {
+          "w": "beneath",
+          "t": 4480,
+          "d": 320
+        },
+        {
+          "w": "a",
+          "t": 4800,
+          "d": 80
+        },
+        {
+          "w": "lighter",
+          "t": 4880,
+          "d": 400
+        },
+        {
+          "w": "continental",
+          "t": 5280,
+          "d": 640
+        },
+        {
+          "w": "plate.",
+          "t": 5920,
+          "d": 880
+        },
+        {
+          "w": "As",
+          "t": 6800,
+          "d": 160
+        },
+        {
+          "w": "it",
+          "t": 6960,
+          "d": 160
+        },
+        {
+          "w": "sinks,",
+          "t": 7120,
+          "d": 640
+        },
+        {
+          "w": "it",
+          "t": 7760,
+          "d": 80
+        },
+        {
+          "w": "drags",
+          "t": 7840,
+          "d": 400
+        },
+        {
+          "w": "seawater",
+          "t": 8240,
+          "d": 480
+        },
+        {
+          "w": "locked",
+          "t": 8720,
+          "d": 400
+        },
+        {
+          "w": "inside",
+          "t": 9120,
+          "d": 400
+        },
+        {
+          "w": "seafloor",
+          "t": 9520,
+          "d": 640
+        },
+        {
+          "w": "minerals.",
+          "t": 10160,
+          "d": 800
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:oceanic-plate",
+        "dive_at_end": false,
+        "zoom": 1.35,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 19704,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-3.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst dots = [pick('flow-dot-1')[0], pick('flow-dot-2')[0]].filter(Boolean);\nconst pts = [[-120, 52], [-18, 52], [40, 85], [110, 135]];\n\nconst sample = (u) => {\n  const s = u * 3;\n  if (s < 1) {\n    return [\n      pts[0][0] + (pts[1][0] - pts[0][0]) * s,\n      pts[0][1] + (pts[1][1] - pts[0][1]) * s\n    ];\n  }\n  if (s < 2) {\n    const f = s - 1;\n    return [\n      pts[1][0] + (pts[2][0] - pts[1][0]) * f,\n      pts[1][1] + (pts[2][1] - pts[1][1]) * f\n    ];\n  }\n  const f = s - 2;\n  return [\n    pts[2][0] + (pts[3][0] - pts[2][0]) * f,\n    pts[2][1] + (pts[3][1] - pts[2][1]) * f\n  ];\n};\n\napi.loop((t) => {\n  const baseU = (t % LOOP) / LOOP;\n  dots.forEach((dot, idx) => {\n    const u = (baseU + idx * 0.5) % 1;\n    const pos = sample(u);\n    api.set(dot, {\n      x: pos[0] - dot.cx,\n      y: pos[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "oceanic-plate",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-4",
+      "idx": 4,
+      "scene": 1,
+      "start_ms": 42560,
+      "duration_ms": 10960,
+      "status": "ready",
+      "narration": "Around one hundred kilometers down, crushing heat squeezes that water out into the hot mantle wedge. Water lowers the rock's melting temperature, creating magma.",
+      "svg": "/v1/demo/volcano/assets/scenes-1.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-4.mp3",
+      "captions": [
+        {
+          "w": "Around one hundred kilometers down, crushing heat",
+          "t": 0,
+          "d": 3200
+        },
+        {
+          "w": "squeezes",
+          "t": 3200,
+          "d": 640
+        },
+        {
+          "w": "that",
+          "t": 3840,
+          "d": 240
+        },
+        {
+          "w": "water",
+          "t": 4080,
+          "d": 400
+        },
+        {
+          "w": "out",
+          "t": 4480,
+          "d": 160
+        },
+        {
+          "w": "into",
+          "t": 4640,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 4800,
+          "d": 160
+        },
+        {
+          "w": "hot",
+          "t": 4960,
+          "d": 240
+        },
+        {
+          "w": "mantle",
+          "t": 5200,
+          "d": 400
+        },
+        {
+          "w": "wedge.",
+          "t": 5600,
+          "d": 1200
+        },
+        {
+          "w": "Water",
+          "t": 6800,
+          "d": 320
+        },
+        {
+          "w": "lowers",
+          "t": 7120,
+          "d": 400
+        },
+        {
+          "w": "the",
+          "t": 7520,
+          "d": 160
+        },
+        {
+          "w": "rock's",
+          "t": 7680,
+          "d": 400
+        },
+        {
+          "w": "melting",
+          "t": 8080,
+          "d": 400
+        },
+        {
+          "w": "temperature,",
+          "t": 8480,
+          "d": 960
+        },
+        {
+          "w": "creating",
+          "t": 9440,
+          "d": 480
+        },
+        {
+          "w": "magma.",
+          "t": 9920,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:magma",
+        "dive_at_end": false,
+        "zoom": 1.85,
+        "transition": "pan"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3261,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-4.txt"
+      },
+      "animation_code": "const LOOP = 4.0; const pick = (k) => parts.filter((p) => p.part_key === k); const magmaParts = pick('magma'); const dots = [...pick('flow-dot-1'), ...pick('flow-dot-2'), ...pick('flow-dot-3'), ...pick('flow-dot-4'), ...pick('flow-dot-5'), ...pick('flow-dot-6')]; const samplePath = (u) => { if (u < 0.25) { const s = u / 0.25; return [85 + 17 * s, 145 - 45 * s]; } if (u < 0.5) { const s = (u - 0.25) / 0.25; return [102 + 8 * s, 100 - 55 * s]; } if (u < 0.75) { const s = (u - 0.5) / 0.25; return [110, 45 - 55 * s]; } const s = (u - 0.75) / 0.25; return [110, -10 - 35 * s]; }; api.loop((t) => { const phase = (((t % LOOP) + LOOP) % LOOP) / LOOP; const glowVal = 0.88 + 0.12 * Math.sin(phase * Math.PI * 2); for (const m of magmaParts) { api.set(m, { opacity: glowVal }); } dots.forEach((dot, idx) => { const u = (phase + idx / 6) % 1; const pt = samplePath(u); api.set(dot, { x: pt[0] - dot.cx, y: pt[1] - dot.cy, opacity: Math.sin(u * Math.PI) * 0.92 }); }); });",
+      "highlights": [
+        {
+          "part": "magma",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-5",
+      "idx": 5,
+      "scene": 1,
+      "start_ms": 53520,
+      "duration_ms": 9440,
+      "status": "ready",
+      "narration": "Because liquid magma is less dense than solid surrounding rock, it rises buoyantly through fractures. Now dive into the volcano forming high above.",
+      "svg": "/v1/demo/volcano/assets/scenes-1.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-5.mp3",
+      "captions": [
+        {
+          "w": "Because liquid magma is less dense than solid",
+          "t": 0,
+          "d": 2640
+        },
+        {
+          "w": "surrounding",
+          "t": 2640,
+          "d": 560
+        },
+        {
+          "w": "rock,",
+          "t": 3200,
+          "d": 800
+        },
+        {
+          "w": "it",
+          "t": 4000,
+          "d": 160
+        },
+        {
+          "w": "rises",
+          "t": 4160,
+          "d": 400
+        },
+        {
+          "w": "buoyantly",
+          "t": 4560,
+          "d": 640
+        },
+        {
+          "w": "through",
+          "t": 5200,
+          "d": 240
+        },
+        {
+          "w": "fractures.",
+          "t": 5440,
+          "d": 1040
+        },
+        {
+          "w": "Now",
+          "t": 6480,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 6640,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 6960,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 7120,
+          "d": 80
+        },
+        {
+          "w": "volcano",
+          "t": 7200,
+          "d": 640
+        },
+        {
+          "w": "forming",
+          "t": 7840,
+          "d": 400
+        },
+        {
+          "w": "high",
+          "t": 8240,
+          "d": 240
+        },
+        {
+          "w": "above.",
+          "t": 8480,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:volcano",
+        "dive_at_end": true,
+        "zoom": 1.85,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 23345,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-5.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst magma = pick('magma');\nconst dots = [pick('flow-dot-1')[0], pick('flow-dot-2')[0]].filter(Boolean);\nconst path = [[110.09, 150.0], [110.09, 57.33], [110.0, -45.0]];\n\nconst samplePath = (u) => {\n  const s = u * 2.0;\n  if (s <= 1.0) {\n    return [\n      path[0][0] + (path[1][0] - path[0][0]) * s,\n      path[0][1] + (path[1][1] - path[0][1]) * s\n    ];\n  }\n  const s2 = s - 1.0;\n  return [\n    path[1][0] + (path[2][0] - path[1][0]) * s2,\n    path[1][1] + (path[2][1] - path[1][1]) * s2\n  ];\n};\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const glowVal = 0.88 + 0.12 * (0.5 - 0.5 * Math.cos(u * Math.PI * 2.0));\n  for (const m of magma) {\n    api.set(m, { opacity: glowVal });\n  }\n  dots.forEach((dot, idx) => {\n    const phase = (u + idx * 0.5) % 1.0;\n    const pos = samplePath(phase);\n    const fade = Math.sin(phase * Math.PI) * 0.92;\n    api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: fade });\n  });\n});",
+      "highlights": [
+        {
+          "part": "volcano",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-6",
+      "idx": 6,
+      "scene": 2,
+      "start_ms": 62960,
+      "duration_ms": 10720,
+      "status": "ready",
+      "narration": "Over thousands of years, repeated eruptions build a towering stratovolcano. Its steep cone grows from alternating layers of hardened lava flows and settled ash.",
+      "svg": "/v1/demo/volcano/assets/scenes-2.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-6.mp3",
+      "captions": [
+        {
+          "w": "Over thousands of years, repeated eruptions",
+          "t": 0,
+          "d": 2800
+        },
+        {
+          "w": "build",
+          "t": 2800,
+          "d": 240
+        },
+        {
+          "w": "a",
+          "t": 3040,
+          "d": 160
+        },
+        {
+          "w": "towering",
+          "t": 3200,
+          "d": 560
+        },
+        {
+          "w": "stratovolcano.",
+          "t": 3760,
+          "d": 1680
+        },
+        {
+          "w": "Its",
+          "t": 5440,
+          "d": 240
+        },
+        {
+          "w": "steep",
+          "t": 5680,
+          "d": 320
+        },
+        {
+          "w": "cone",
+          "t": 6000,
+          "d": 320
+        },
+        {
+          "w": "grows",
+          "t": 6320,
+          "d": 320
+        },
+        {
+          "w": "from",
+          "t": 6640,
+          "d": 160
+        },
+        {
+          "w": "alternating",
+          "t": 6800,
+          "d": 560
+        },
+        {
+          "w": "layers",
+          "t": 7360,
+          "d": 400
+        },
+        {
+          "w": "of",
+          "t": 7760,
+          "d": 160
+        },
+        {
+          "w": "hardened",
+          "t": 7920,
+          "d": 400
+        },
+        {
+          "w": "lava",
+          "t": 8320,
+          "d": 320
+        },
+        {
+          "w": "flows",
+          "t": 8640,
+          "d": 640
+        },
+        {
+          "w": "and",
+          "t": 9280,
+          "d": 160
+        },
+        {
+          "w": "settled",
+          "t": 9440,
+          "d": 320
+        },
+        {
+          "w": "ash.",
+          "t": 9760,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:layers",
+        "dive_at_end": false,
+        "zoom": 1.25,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 7214,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-6.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst layers = pick(\"layers\");\nconst ashCloud = pick(\"ash-cloud\");\nconst magmaChamber = pick(\"magma-chamber\");\nconst lavaFlow = pick(\"lava-flow\");\n\nconst mainDots = [\"flow-dot-1\", \"flow-dot-2\", \"flow-dot-3\"]\n  .map((k) => pick(k)[0])\n  .filter((d) => d);\nconst sideDots = [\"flow-dot-4\", \"flow-dot-5\", \"flow-dot-6\"]\n  .map((k) => pick(k)[0])\n  .filter((d) => d);\n\nconst lerpPt = (a, b, s) => [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];\nconst samplePath = (p0, p1, p2, u) => {\n  if (u < 0.5) {\n    return lerpPt(p0, p1, u * 2.0);\n  }\n  return lerpPt(p1, p2, (u - 0.5) * 2.0);\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const wave = Math.sin(phase * 2.0 * Math.PI);\n  const pulse = 0.5 - 0.5 * Math.cos(phase * 2.0 * Math.PI);\n\n  for (const p of layers) {\n    api.set(p, { opacity: 0.84 + 0.16 * pulse });\n  }\n\n  for (const p of ashCloud) {\n    api.set(p, {\n      y: -3.5 * wave,\n      opacity: 0.88 + 0.12 * pulse\n    });\n  }\n\n  for (const p of magmaChamber) {\n    api.set(p, { opacity: 0.85 + 0.15 * pulse });\n  }\n\n  for (const p of lavaFlow) {\n    api.set(p, { opacity: 0.84 + 0.16 * (1.0 - pulse) });\n  }\n\n  mainDots.forEach((dot, idx) => {\n    const u = (phase + idx / 3.0) % 1.0;\n    const pt = samplePath([151.0, 240.0], [151.0, 166.5], [151.0, 95.0], u);\n    api.set(dot, {\n      x: pt[0] - dot.cx,\n      y: pt[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n\n  sideDots.forEach((dot, idx) => {\n    const u = (phase + idx / 3.0) % 1.0;\n    const pt = samplePath([151.0, 210.0], [195.0, 165.0], [225.0, 130.0], u);\n    api.set(dot, {\n      x: pt[0] - dot.cx,\n      y: pt[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "layers",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-7",
+      "idx": 7,
+      "scene": 2,
+      "start_ms": 73680,
+      "duration_ms": 9360,
+      "status": "ready",
+      "narration": "Inside the mountain, pressurized melt blasts up the main vent toward the summit crater. Smaller branches feed side vents and build a secondary cone.",
+      "svg": "/v1/demo/volcano/assets/scenes-2.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-7.mp3",
+      "captions": [
+        {
+          "w": "Inside the mountain, pressurized melt blasts",
+          "t": 0,
+          "d": 2880
+        },
+        {
+          "w": "up",
+          "t": 2880,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 3040,
+          "d": 80
+        },
+        {
+          "w": "main",
+          "t": 3120,
+          "d": 240
+        },
+        {
+          "w": "vent",
+          "t": 3360,
+          "d": 320
+        },
+        {
+          "w": "toward",
+          "t": 3680,
+          "d": 240
+        },
+        {
+          "w": "the",
+          "t": 3920,
+          "d": 80
+        },
+        {
+          "w": "summit",
+          "t": 4000,
+          "d": 320
+        },
+        {
+          "w": "crater.",
+          "t": 4320,
+          "d": 1200
+        },
+        {
+          "w": "Smaller",
+          "t": 5520,
+          "d": 400
+        },
+        {
+          "w": "branches",
+          "t": 5920,
+          "d": 480
+        },
+        {
+          "w": "feed",
+          "t": 6400,
+          "d": 240
+        },
+        {
+          "w": "side",
+          "t": 6640,
+          "d": 320
+        },
+        {
+          "w": "vents",
+          "t": 6960,
+          "d": 400
+        },
+        {
+          "w": "and",
+          "t": 7360,
+          "d": 160
+        },
+        {
+          "w": "build",
+          "t": 7520,
+          "d": 240
+        },
+        {
+          "w": "a",
+          "t": 7760,
+          "d": 80
+        },
+        {
+          "w": "secondary",
+          "t": 7840,
+          "d": 560
+        },
+        {
+          "w": "cone.",
+          "t": 8400,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:main-vent",
+        "dive_at_end": false,
+        "zoom": 1.75,
+        "transition": "pan"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 7214,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-7.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst mainDots = [\"flow-dot-1\", \"flow-dot-2\", \"flow-dot-3\", \"flow-dot-4\"];\nconst sideDots = [\"flow-dot-5\", \"flow-dot-6\"];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = Math.sin(u * Math.PI * 2);\n\n  for (const p of pick(\"main-vent\")) {\n    api.set(p, { opacity: 0.88 + 0.12 * (0.5 + 0.5 * wave) });\n  }\n  for (const p of pick(\"side-vent\")) {\n    api.set(p, { opacity: 0.85 + 0.15 * (0.5 - 0.5 * wave) });\n  }\n  for (const p of pick(\"ash-cloud\")) {\n    api.set(p, { y: -3.5 * wave, opacity: 0.9 + 0.1 * (0.5 + 0.5 * wave) });\n  }\n\n  mainDots.forEach((key, idx) => {\n    const phase = (u + idx * 0.25) % 1.0;\n    const px = 151.0;\n    const py = 250.0 + (110.0 - 250.0) * phase;\n    for (const dot of pick(key)) {\n      api.set(dot, {\n        x: px - dot.cx,\n        y: py - dot.cy,\n        opacity: Math.sin(phase * Math.PI) * 0.92\n      });\n    }\n  });\n\n  sideDots.forEach((key, idx) => {\n    const phase = (u + idx * 0.5) % 1.0;\n    const px = 151.0 + (235.0 - 151.0) * phase;\n    const py = 210.0 + (165.0 - 210.0) * phase;\n    for (const dot of pick(key)) {\n      api.set(dot, {\n        x: px - dot.cx,\n        y: py - dot.cy,\n        opacity: Math.sin(phase * Math.PI) * 0.9\n      });\n    }\n  });\n});",
+      "highlights": [
+        {
+          "part": "main-vent",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-8",
+      "idx": 8,
+      "scene": 2,
+      "start_ms": 83040,
+      "duration_ms": 9520,
+      "status": "ready",
+      "narration": "Above the peak, shattered rock and gas billow into a towering ash cloud. Let us dive into the magma chamber feeding the entire system.",
+      "svg": "/v1/demo/volcano/assets/scenes-2.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-8.mp3",
+      "captions": [
+        {
+          "w": "Above the peak, shattered rock",
+          "t": 0,
+          "d": 1824
+        },
+        {
+          "w": "and",
+          "t": 1824,
+          "d": 365
+        },
+        {
+          "w": "gas",
+          "t": 2189,
+          "d": 451
+        },
+        {
+          "w": "billow",
+          "t": 2640,
+          "d": 560
+        },
+        {
+          "w": "into",
+          "t": 3200,
+          "d": 240
+        },
+        {
+          "w": "a",
+          "t": 3440,
+          "d": 80
+        },
+        {
+          "w": "towering",
+          "t": 3520,
+          "d": 480
+        },
+        {
+          "w": "ash",
+          "t": 4000,
+          "d": 320
+        },
+        {
+          "w": "cloud.",
+          "t": 4320,
+          "d": 1200
+        },
+        {
+          "w": "Let",
+          "t": 5520,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 5680,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 5840,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 6160,
+          "d": 240
+        },
+        {
+          "w": "the",
+          "t": 6400,
+          "d": 80
+        },
+        {
+          "w": "magma",
+          "t": 6480,
+          "d": 480
+        },
+        {
+          "w": "chamber",
+          "t": 6960,
+          "d": 480
+        },
+        {
+          "w": "feeding",
+          "t": 7440,
+          "d": 320
+        },
+        {
+          "w": "the",
+          "t": 7760,
+          "d": 160
+        },
+        {
+          "w": "entire",
+          "t": 7920,
+          "d": 560
+        },
+        {
+          "w": "system.",
+          "t": 8480,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:magma-chamber",
+        "dive_at_end": true,
+        "zoom": 1.85,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 7214,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-8.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst magmaChambers = pick(\"magma-chamber\");\nconst ashClouds = pick(\"ash-cloud\");\nconst lavaFlows = pick(\"lava-flow\");\nconst dots = [\n  ...pick(\"flow-dot-1\"),\n  ...pick(\"flow-dot-2\"),\n  ...pick(\"flow-dot-3\"),\n  ...pick(\"flow-dot-4\"),\n  ...pick(\"flow-dot-5\"),\n  ...pick(\"flow-dot-6\")\n];\n\nconst sampleVentPath = (u) => {\n  const scaled = u * 3;\n  const seg = Math.min(2, Math.floor(scaled));\n  const f = scaled - seg;\n  let x0 = 151.0;\n  let y0 = 230.0;\n  let x1 = 151.0;\n  let y1 = 185.0;\n  if (seg === 1) {\n    y0 = 185.0;\n    y1 = 140.0;\n  } else if (seg === 2) {\n    y0 = 140.0;\n    y1 = 95.0;\n  }\n  return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f];\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const theta = phase * Math.PI * 2;\n\n  for (const mc of magmaChambers) {\n    const s = 1 + 0.025 * Math.sin(theta);\n    api.set(mc, {\n      scaleX: s,\n      scaleY: s,\n      about: [mc.cx, mc.cy]\n    });\n  }\n\n  for (const ac of ashClouds) {\n    api.set(ac, {\n      y: -4.0 * Math.sin(theta),\n      opacity: 0.9 + 0.1 * Math.cos(theta)\n    });\n  }\n\n  for (const lf of lavaFlows) {\n    api.set(lf, {\n      opacity: 0.88 + 0.12 * Math.sin(theta)\n    });\n  }\n\n  dots.forEach((dot, idx) => {\n    const u = (phase + idx / 6) % 1;\n    const pt = sampleVentPath(u);\n    api.set(dot, {\n      x: pt[0] - dot.cx,\n      y: pt[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "magma-chamber",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-9",
+      "idx": 9,
+      "scene": 3,
+      "start_ms": 92560,
+      "duration_ms": 9920,
+      "status": "ready",
+      "narration": "Kilometers beneath the volcano, molten rock stalls inside a vast underground magma chamber. Heavy layers of bedrock press down tightly from every side.",
+      "svg": "/v1/demo/volcano/assets/scenes-3.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-9.mp3",
+      "captions": [
+        {
+          "w": "Kilometers beneath the volcano, molten rock",
+          "t": 0,
+          "d": 2720
+        },
+        {
+          "w": "stalls",
+          "t": 2720,
+          "d": 480
+        },
+        {
+          "w": "inside",
+          "t": 3200,
+          "d": 400
+        },
+        {
+          "w": "a",
+          "t": 3600,
+          "d": 80
+        },
+        {
+          "w": "vast",
+          "t": 3680,
+          "d": 400
+        },
+        {
+          "w": "underground",
+          "t": 4080,
+          "d": 560
+        },
+        {
+          "w": "magma",
+          "t": 4640,
+          "d": 480
+        },
+        {
+          "w": "chamber.",
+          "t": 5120,
+          "d": 1040
+        },
+        {
+          "w": "Heavy",
+          "t": 6160,
+          "d": 240
+        },
+        {
+          "w": "layers",
+          "t": 6400,
+          "d": 320
+        },
+        {
+          "w": "of",
+          "t": 6720,
+          "d": 160
+        },
+        {
+          "w": "bedrock",
+          "t": 6880,
+          "d": 560
+        },
+        {
+          "w": "press",
+          "t": 7440,
+          "d": 320
+        },
+        {
+          "w": "down",
+          "t": 7760,
+          "d": 320
+        },
+        {
+          "w": "tightly",
+          "t": 8080,
+          "d": 320
+        },
+        {
+          "w": "from",
+          "t": 8400,
+          "d": 240
+        },
+        {
+          "w": "every",
+          "t": 8640,
+          "d": 320
+        },
+        {
+          "w": "side.",
+          "t": 8960,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:magma-chamber",
+        "dive_at_end": false,
+        "zoom": 1.7,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 7214,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-9.txt"
+      },
+      "animation_code": "const LOOP = 4.0; const pick = (k) => parts.filter((p) => p.part_key === k); const chambers = pick('magma-chamber'); const layersList = pick('layers'); const dots = [pick('flow-dot-1')[0], pick('flow-dot-2')[0], pick('flow-dot-3')[0]].filter(Boolean); const way = [[135.0, 175.0], [151.0, 165.0], [167.0, 175.0], [151.0, 185.0], [135.0, 175.0]]; const samplePath = (u) => { const seg = u * 4.0; if (seg < 1.0) { const f = seg; return [way[0][0] + (way[1][0] - way[0][0]) * f, way[0][1] + (way[1][1] - way[0][1]) * f]; } if (seg < 2.0) { const f = seg - 1.0; return [way[1][0] + (way[2][0] - way[1][0]) * f, way[1][1] + (way[2][1] - way[1][1]) * f]; } if (seg < 3.0) { const f = seg - 2.0; return [way[2][0] + (way[3][0] - way[2][0]) * f, way[2][1] + (way[3][1] - way[2][1]) * f]; } const f = seg - 3.0; return [way[3][0] + (way[4][0] - way[3][0]) * f, way[3][1] + (way[4][1] - way[3][1]) * f]; }; api.loop((t) => { const u = (t % LOOP) / LOOP; const phase = u * Math.PI * 2; const pulse = Math.sin(phase); for (const c of chambers) { api.set(c, { scale: 1 + 0.025 * pulse, opacity: 0.92 + 0.08 * pulse, about: [c.cx, c.cy] }); } for (const l of layersList) { api.set(l, { y: 1.5 * (-pulse) }); } dots.forEach((dot, idx) => { const du = (u + idx * 0.333) % 1.0; const pt = samplePath(du); api.set(dot, { x: pt[0] - dot.cx, y: pt[1] - dot.cy, opacity: 0.75 + 0.2 * Math.sin(du * Math.PI * 2) }); }); });",
+      "highlights": [
+        {
+          "part": "magma-chamber",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-10",
+      "idx": 10,
+      "scene": 3,
+      "start_ms": 102480,
+      "duration_ms": 9760,
+      "status": "ready",
+      "narration": "As fresh buoyant melt keeps arriving from below, internal pressure climbs dramatically. Eventually the chamber cracks its roof rock and forces open the main vent.",
+      "svg": "/v1/demo/volcano/assets/scenes-3.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-10.mp3",
+      "captions": [
+        {
+          "w": "As fresh buoyant melt keeps arriving from",
+          "t": 0,
+          "d": 2006
+        },
+        {
+          "w": "below,",
+          "t": 2006,
+          "d": 1034
+        },
+        {
+          "w": "internal",
+          "t": 3040,
+          "d": 400
+        },
+        {
+          "w": "pressure",
+          "t": 3440,
+          "d": 400
+        },
+        {
+          "w": "climbs",
+          "t": 3840,
+          "d": 400
+        },
+        {
+          "w": "dramatically.",
+          "t": 4240,
+          "d": 1200
+        },
+        {
+          "w": "Eventually",
+          "t": 5440,
+          "d": 480
+        },
+        {
+          "w": "the",
+          "t": 5920,
+          "d": 160
+        },
+        {
+          "w": "chamber",
+          "t": 6080,
+          "d": 400
+        },
+        {
+          "w": "cracks",
+          "t": 6480,
+          "d": 320
+        },
+        {
+          "w": "its",
+          "t": 6800,
+          "d": 160
+        },
+        {
+          "w": "roof",
+          "t": 6960,
+          "d": 320
+        },
+        {
+          "w": "rock",
+          "t": 7280,
+          "d": 400
+        },
+        {
+          "w": "and",
+          "t": 7680,
+          "d": 160
+        },
+        {
+          "w": "forces",
+          "t": 7840,
+          "d": 400
+        },
+        {
+          "w": "open",
+          "t": 8240,
+          "d": 240
+        },
+        {
+          "w": "the",
+          "t": 8480,
+          "d": 80
+        },
+        {
+          "w": "main",
+          "t": 8560,
+          "d": 240
+        },
+        {
+          "w": "vent.",
+          "t": 8800,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:main-vent",
+        "dive_at_end": false,
+        "zoom": 1.85,
+        "transition": "pan"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3432,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-10.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst chambers = pick(\"magma-chamber\");\nconst vents = pick(\"main-vent\");\nconst dots = [\"flow-dot-1\", \"flow-dot-2\", \"flow-dot-3\"].map((k) => pick(k)[0]).filter((d) => Boolean(d));\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n\n  for (const ch of chambers) {\n    const s = 0.98 + 0.05 * wave;\n    api.set(ch, { scaleX: s, scaleY: s, about: [ch.cx, ch.cy] });\n  }\n\n  for (const v of vents) {\n    api.set(v, { opacity: 0.84 + 0.16 * wave });\n  }\n\n  dots.forEach((dot, idx) => {\n    const phase = (u + idx / 3) % 1.0;\n    const py = 260.0 + (70.0 - 260.0) * phase;\n    const px = 151.0;\n    api.set(dot, {\n      x: px - dot.cx,\n      y: py - dot.cy,\n      opacity: Math.sin(phase * Math.PI) * 0.92\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "main-vent",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-11",
+      "idx": 11,
+      "scene": 3,
+      "start_ms": 112240,
+      "duration_ms": 10080,
+      "status": "ready",
+      "narration": "Yet what happens inside this waiting melt determines whether lava oozes calmly or explodes. Dive into the magma chamber to inspect its microscopic crystals.",
+      "svg": "/v1/demo/volcano/assets/scenes-3.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-11.mp3",
+      "captions": [
+        {
+          "w": "Yet what happens inside this waiting melt",
+          "t": 0,
+          "d": 2006
+        },
+        {
+          "w": "determines",
+          "t": 2006,
+          "d": 794
+        },
+        {
+          "w": "whether",
+          "t": 2800,
+          "d": 240
+        },
+        {
+          "w": "lava",
+          "t": 3040,
+          "d": 400
+        },
+        {
+          "w": "oozes",
+          "t": 3440,
+          "d": 400
+        },
+        {
+          "w": "calmly",
+          "t": 3840,
+          "d": 560
+        },
+        {
+          "w": "or",
+          "t": 4400,
+          "d": 240
+        },
+        {
+          "w": "explodes.",
+          "t": 4640,
+          "d": 1040
+        },
+        {
+          "w": "Dive",
+          "t": 5680,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 6000,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 6160,
+          "d": 160
+        },
+        {
+          "w": "magma",
+          "t": 6320,
+          "d": 400
+        },
+        {
+          "w": "chamber",
+          "t": 6720,
+          "d": 480
+        },
+        {
+          "w": "to",
+          "t": 7200,
+          "d": 160
+        },
+        {
+          "w": "inspect",
+          "t": 7360,
+          "d": 480
+        },
+        {
+          "w": "its",
+          "t": 7840,
+          "d": 240
+        },
+        {
+          "w": "microscopic",
+          "t": 8080,
+          "d": 800
+        },
+        {
+          "w": "crystals.",
+          "t": 8880,
+          "d": 800
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:magma-chamber",
+        "dive_at_end": true,
+        "zoom": 1.85,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3432,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-11.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst chamber = pick('magma-chamber');\nconst ash = pick('ash-cloud');\nconst dots = [\n  ...pick('flow-dot-1'),\n  ...pick('flow-dot-2'),\n  ...pick('flow-dot-3'),\n  ...pick('flow-dot-4')\n];\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const wave = Math.sin(phase * Math.PI * 2);\n\n  for (const c of chamber) {\n    api.set(c, { opacity: 0.91 + 0.09 * wave });\n  }\n\n  for (const a of ash) {\n    api.set(a, { y: -2.5 * wave });\n  }\n\n  dots.forEach((dot, idx) => {\n    const u = (phase + idx * 0.25) % 1.0;\n    const px = 151.0 + 4.0 * Math.sin(u * Math.PI * 2 + idx);\n    const py = 215.0 + (110.0 - 215.0) * u;\n    api.set(dot, {\n      x: px - dot.cx,\n      y: py - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.9\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "magma-chamber",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-12",
+      "idx": 12,
+      "scene": 4,
+      "start_ms": 122320,
+      "duration_ms": 11040,
+      "status": "ready",
+      "narration": "Zooming down to millimeters, magma is not pure liquid at all. As it cools underground, sharp pyroxene crystals and blocky plagioclase crystals steadily grow.",
+      "svg": "/v1/demo/volcano/assets/scenes-4.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-12.mp3",
+      "captions": [
+        {
+          "w": "Zooming down to millimeters, magma is not pure",
+          "t": 0,
+          "d": 3120
+        },
+        {
+          "w": "liquid",
+          "t": 3120,
+          "d": 400
+        },
+        {
+          "w": "at",
+          "t": 3520,
+          "d": 160
+        },
+        {
+          "w": "all.",
+          "t": 3680,
+          "d": 880
+        },
+        {
+          "w": "As",
+          "t": 4560,
+          "d": 80
+        },
+        {
+          "w": "it",
+          "t": 4640,
+          "d": 160
+        },
+        {
+          "w": "cools",
+          "t": 4800,
+          "d": 320
+        },
+        {
+          "w": "underground,",
+          "t": 5120,
+          "d": 880
+        },
+        {
+          "w": "sharp",
+          "t": 6000,
+          "d": 320
+        },
+        {
+          "w": "pyroxene",
+          "t": 6320,
+          "d": 640
+        },
+        {
+          "w": "crystals",
+          "t": 6960,
+          "d": 720
+        },
+        {
+          "w": "and",
+          "t": 7680,
+          "d": 160
+        },
+        {
+          "w": "blocky",
+          "t": 7840,
+          "d": 400
+        },
+        {
+          "w": "plagioclase",
+          "t": 8240,
+          "d": 800
+        },
+        {
+          "w": "crystals",
+          "t": 9040,
+          "d": 640
+        },
+        {
+          "w": "steadily",
+          "t": 9680,
+          "d": 480
+        },
+        {
+          "w": "grow.",
+          "t": 10160,
+          "d": 480
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:pyroxene-crystal",
+        "dive_at_end": false,
+        "zoom": 1.35,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3432,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-12.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst magma = pick(\"magma-groundmass\");\nconst crystals = [\n  { list: pick(\"pyroxene-crystal\"), phase: 0.0 },\n  { list: pick(\"pyroxene-crystal-2\"), phase: 0.15 },\n  { list: pick(\"pyroxene-crystal-3\"), phase: 0.3 },\n  { list: pick(\"plagioclase-crystal-2\"), phase: 0.1 },\n  { list: pick(\"plagioclase-crystal-3\"), phase: 0.25 },\n  { list: pick(\"plagioclase-crystal-4\"), phase: 0.4 }\n];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const glowWave = 0.5 - 0.5 * Math.cos(2 * Math.PI * u);\n  for (const m of magma) {\n    api.set(m, { opacity: 0.86 + 0.14 * glowWave });\n  }\n  for (const item of crystals) {\n    const phaseU = (u + item.phase) % 1.0;\n    const s = 0.94 + 0.12 * (0.5 - 0.5 * Math.cos(2 * Math.PI * phaseU));\n    for (const c of item.list) {\n      api.set(c, { scaleX: s, scaleY: s, about: [c.cx, c.cy] });\n    }\n  }\n});",
+      "highlights": [
+        {
+          "part": "pyroxene-crystal",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-13",
+      "idx": 13,
+      "scene": 4,
+      "start_ms": 133360,
+      "duration_ms": 10640,
+      "status": "ready",
+      "narration": "These early minerals leave extra silica behind in the liquid magma groundmass, tangling into sticky chains. Dive into the plagioclase crystal edge to see trapped gases.",
+      "svg": "/v1/demo/volcano/assets/scenes-4.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-13.mp3",
+      "captions": [
+        {
+          "w": "These early minerals leave extra silica behind in the",
+          "t": 0,
+          "d": 2880
+        },
+        {
+          "w": "liquid",
+          "t": 2880,
+          "d": 320
+        },
+        {
+          "w": "magma",
+          "t": 3200,
+          "d": 320
+        },
+        {
+          "w": "groundmass,",
+          "t": 3520,
+          "d": 1200
+        },
+        {
+          "w": "tangling",
+          "t": 4720,
+          "d": 480
+        },
+        {
+          "w": "into",
+          "t": 5200,
+          "d": 240
+        },
+        {
+          "w": "sticky",
+          "t": 5440,
+          "d": 320
+        },
+        {
+          "w": "chains.",
+          "t": 5760,
+          "d": 1040
+        },
+        {
+          "w": "Dive",
+          "t": 6800,
+          "d": 240
+        },
+        {
+          "w": "into",
+          "t": 7040,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 7200,
+          "d": 160
+        },
+        {
+          "w": "plagioclase",
+          "t": 7360,
+          "d": 720
+        },
+        {
+          "w": "crystal",
+          "t": 8080,
+          "d": 400
+        },
+        {
+          "w": "edge",
+          "t": 8480,
+          "d": 400
+        },
+        {
+          "w": "to",
+          "t": 8880,
+          "d": 80
+        },
+        {
+          "w": "see",
+          "t": 8960,
+          "d": 160
+        },
+        {
+          "w": "trapped",
+          "t": 9120,
+          "d": 400
+        },
+        {
+          "w": "gases.",
+          "t": 9520,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:plagioclase-crystal-2",
+        "dive_at_end": true,
+        "zoom": 1.85,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3432,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-13.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst groundmass = pick(\"magma-groundmass\");\nconst plag2 = pick(\"plagioclase-crystal-2\");\nconst dots = [\n  ...pick(\"flow-dot-1\"),\n  ...pick(\"flow-dot-2\"),\n  ...pick(\"flow-dot-3\"),\n  ...pick(\"flow-dot-4\"),\n  ...pick(\"flow-dot-5\"),\n  ...pick(\"flow-dot-6\")\n];\nconst waypoints = [\n  [510, 310],\n  [560, 390],\n  [600, 460],\n  [650, 505],\n  [710, 525]\n];\nconst segCount = 4;\nconst sampleWaypoints = (u) => {\n  const scaled = u * segCount;\n  const segIdx = Math.min(segCount - 1, Math.floor(scaled));\n  const frac = scaled - segIdx;\n  let ax = 510;\n  let ay = 310;\n  let bx = 710;\n  let by = 525;\n  waypoints.forEach((pt, idx) => {\n    if (idx === segIdx) {\n      ax = pt[0];\n      ay = pt[1];\n    }\n    if (idx === segIdx + 1) {\n      bx = pt[0];\n      by = pt[1];\n    }\n  });\n  return [ax + (bx - ax) * frac, ay + (by - ay) * frac];\n};\nconst dotCount = dots.length || 1;\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = Math.sin(2 * Math.PI * u);\n  for (const gm of groundmass) {\n    api.set(gm, { opacity: 0.9 + 0.08 * wave });\n  }\n  for (const crystal of plag2) {\n    api.set(crystal, {\n      scale: 1 + 0.025 * wave,\n      about: [705.7, 627.0]\n    });\n  }\n  dots.forEach((dot, idx) => {\n    const du = (u + idx / dotCount) % 1;\n    const pos = sampleWaypoints(du);\n    api.set(dot, {\n      x: pos[0] - dot.cx,\n      y: pos[1] - dot.cy,\n      opacity: Math.sin(du * Math.PI) * 0.92\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "plagioclase-crystal-2",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-14",
+      "idx": 14,
+      "scene": 5,
+      "start_ms": 144000,
+      "duration_ms": 11760,
+      "status": "ready",
+      "narration": "As magma races upward and overhead pressure drops, dissolved water and sulfur gases flash into vapor. Each microscopic lava bubble expands rapidly inside molten lava.",
+      "svg": "/v1/demo/volcano/assets/scenes-5.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-14.mp3",
+      "captions": [
+        {
+          "w": "As magma races upward and overhead pressure drops,",
+          "t": 0,
+          "d": 3280
+        },
+        {
+          "w": "dissolved",
+          "t": 3280,
+          "d": 480
+        },
+        {
+          "w": "water",
+          "t": 3760,
+          "d": 400
+        },
+        {
+          "w": "and",
+          "t": 4160,
+          "d": 160
+        },
+        {
+          "w": "sulfur",
+          "t": 4320,
+          "d": 320
+        },
+        {
+          "w": "gases",
+          "t": 4640,
+          "d": 480
+        },
+        {
+          "w": "flash",
+          "t": 5120,
+          "d": 400
+        },
+        {
+          "w": "into",
+          "t": 5520,
+          "d": 240
+        },
+        {
+          "w": "vapor.",
+          "t": 5760,
+          "d": 1040
+        },
+        {
+          "w": "Each",
+          "t": 6800,
+          "d": 240
+        },
+        {
+          "w": "microscopic",
+          "t": 7040,
+          "d": 720
+        },
+        {
+          "w": "lava",
+          "t": 7760,
+          "d": 400
+        },
+        {
+          "w": "bubble",
+          "t": 8160,
+          "d": 320
+        },
+        {
+          "w": "expands",
+          "t": 8480,
+          "d": 560
+        },
+        {
+          "w": "rapidly",
+          "t": 9040,
+          "d": 560
+        },
+        {
+          "w": "inside",
+          "t": 9600,
+          "d": 720
+        },
+        {
+          "w": "molten",
+          "t": 10320,
+          "d": 480
+        },
+        {
+          "w": "lava.",
+          "t": 10800,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:outer-volcanic-rock",
+        "dive_at_end": false,
+        "zoom": 1.4,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3432,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-14.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst twoPi = Math.PI * 2;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst bubbleKeys = [\n  \"lava-bubble-2\",\n  \"lava-bubble-3\",\n  \"lava-bubble-4\",\n  \"lava-bubble-5\",\n  \"lava-bubble-6\"\n];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n\n  pick(\"molten-lava\").forEach((p) => {\n    const g = 0.88 + 0.12 * Math.sin(u * twoPi);\n    api.set(p, { opacity: g });\n  });\n\n  bubbleKeys.forEach((key, idx) => {\n    pick(key).forEach((p) => {\n      const phase = (u + idx * 0.2) % 1.0;\n      const s = 0.86 + 0.28 * (0.5 - 0.5 * Math.cos(phase * twoPi));\n      api.set(p, {\n        scale: s,\n        about: [p.cx, p.cy]\n      });\n    });\n  });\n\n  const animateCarrier = (key, xPos, offset) => {\n    pick(key).forEach((dot) => {\n      const f = (u + offset) % 1.0;\n      const yPos = 480 - f * 280;\n      const alpha = Math.sin(f * Math.PI) * 0.92;\n      api.set(dot, {\n        x: xPos - dot.cx,\n        y: yPos - dot.cy,\n        opacity: alpha\n      });\n    });\n  };\n\n  animateCarrier(\"flow-dot-1\", 430, 0.0);\n  animateCarrier(\"flow-dot-2\", 580, 0.5);\n});",
+      "highlights": [
+        {
+          "part": "outer-volcanic-rock",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-15",
+      "idx": 15,
+      "scene": 5,
+      "start_ms": 155760,
+      "duration_ms": 11840,
+      "status": "ready",
+      "narration": "In runny magma, bubbles escape gently, but sticky silica-rich melt traps them tight. Expanding gas shatters molten lava into outer volcanic rock and explosive ash.",
+      "svg": "/v1/demo/volcano/assets/scenes-5.svg",
+      "audio": "/v1/demo/volcano/assets/audio-seg-15.mp3",
+      "captions": [
+        {
+          "w": "In runny magma, bubbles escape gently,",
+          "t": 0,
+          "d": 2960
+        },
+        {
+          "w": "but",
+          "t": 2960,
+          "d": 160
+        },
+        {
+          "w": "sticky",
+          "t": 3120,
+          "d": 400
+        },
+        {
+          "w": "silica-rich",
+          "t": 3520,
+          "d": 880
+        },
+        {
+          "w": "melt",
+          "t": 4400,
+          "d": 400
+        },
+        {
+          "w": "traps",
+          "t": 4800,
+          "d": 320
+        },
+        {
+          "w": "them",
+          "t": 5120,
+          "d": 240
+        },
+        {
+          "w": "tight.",
+          "t": 5360,
+          "d": 880
+        },
+        {
+          "w": "Expanding",
+          "t": 6240,
+          "d": 560
+        },
+        {
+          "w": "gas",
+          "t": 6800,
+          "d": 320
+        },
+        {
+          "w": "shatters",
+          "t": 7120,
+          "d": 480
+        },
+        {
+          "w": "molten",
+          "t": 7600,
+          "d": 400
+        },
+        {
+          "w": "lava",
+          "t": 8000,
+          "d": 400
+        },
+        {
+          "w": "into",
+          "t": 8400,
+          "d": 240
+        },
+        {
+          "w": "outer",
+          "t": 8640,
+          "d": 320
+        },
+        {
+          "w": "volcanic",
+          "t": 8960,
+          "d": 560
+        },
+        {
+          "w": "rock",
+          "t": 9520,
+          "d": 480
+        },
+        {
+          "w": "and",
+          "t": 10000,
+          "d": 160
+        },
+        {
+          "w": "explosive",
+          "t": 10160,
+          "d": 720
+        },
+        {
+          "w": "ash.",
+          "t": 10880,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:outer-volcanic-rock",
+        "dive_at_end": false,
+        "zoom": 1.85,
+        "transition": "fade"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 8855,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/anim-seg-15.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst stepPath = (pts, u) => {\n  const segs = pts.length - 1;\n  const scaled = u * segs;\n  if (scaled < 1) {\n    const f = scaled;\n    return [pts[0][0] + (pts[1][0] - pts[0][0]) * f, pts[0][1] + (pts[1][1] - pts[0][1]) * f];\n  }\n  const f = scaled - 1;\n  return [pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f];\n};\n\nconst lava = pick(\"molten-lava\");\nconst rock2 = pick(\"outer-volcanic-rock-2\");\nconst rock3 = pick(\"outer-volcanic-rock-3\");\nconst b2 = pick(\"lava-bubble-2\");\nconst b3 = pick(\"lava-bubble-3\");\nconst b4 = pick(\"lava-bubble-4\");\nconst dot1 = pick(\"flow-dot-1\");\n\nconst bubblePts = [[512.0, 440.0], [512.0, 344.0], [512.0, 210.0]];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n  const fastWave = 0.5 - 0.5 * Math.cos(u * Math.PI * 4);\n\n  for (const p of lava) {\n    api.set(p, { opacity: 0.86 + 0.14 * wave });\n  }\n\n  for (const p of rock2) {\n    const s = 1 + 0.025 * wave;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of rock3) {\n    api.set(p, { x: 3.0 * wave, y: -4.0 * wave });\n  }\n\n  for (const p of b2) {\n    const s = 1 + 0.12 * wave;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of b3) {\n    const s = 1 + 0.14 * fastWave;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of b4) {\n    const s = 1 + 0.12 * wave;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const d of dot1) {\n    const pt = stepPath(bubblePts, u);\n    api.set(d, {\n      x: pt[0] - d.cx,\n      y: pt[1] - d.cy,\n      opacity: Math.sin(u * Math.PI) * 0.9\n    });\n  }\n});",
+      "highlights": [
+        {
+          "part": "outer-volcanic-rock",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "part_key": "crust",
+      "scene_idx": 0,
+      "name": "Crust",
+      "note": "Earth's thin, brittle outer shell of solid rock where oceans, continents, and volcanoes sit.",
+      "note_audio_url": "/v1/demo/volcano/assets/ask-0-crust.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "mantle",
+      "scene_idx": 0,
+      "name": "Mantle",
+      "note": "Thick layer of superheated silicate rock slowly churning over millions of years beneath the crust.",
+      "note_audio_url": "/v1/demo/volcano/assets/ask-1-mantle.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "outer-core",
+      "scene_idx": 0,
+      "name": "Outer core",
+      "note": "Swirling ocean of liquid iron and nickel whose intense heat drives mantle motion above.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "inner-core",
+      "scene_idx": 0,
+      "name": "Inner core",
+      "note": "Solid sphere of iron and nickel squeezed by crushing pressure at Earth's scorching center.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "mantle",
+      "scene_idx": 1,
+      "name": "Mantle",
+      "note": "Hot solid rock wedge where released seawater triggers partial melting into rising magma.",
+      "note_audio_url": "/v1/demo/volcano/assets/ask-1-mantle.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "sea",
+      "scene_idx": 1,
+      "name": "Sea",
+      "note": "Ocean water above the subduction zone that hydrates minerals in the seafloor crust.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "continental-plate",
+      "scene_idx": 1,
+      "name": "Continental plate",
+      "note": "Thick, buoyant slab of crust that overrides the sinking oceanic plate during collision.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "volcano",
+      "scene_idx": 1,
+      "name": "Volcano",
+      "note": "Surface mountain built where buoyant magma breaks through the overriding continental crust.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "magma",
+      "scene_idx": 1,
+      "name": "Magma",
+      "note": "Buoyant molten rock carrying dissolved gases upward from the melting mantle wedge.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "oceanic-plate",
+      "scene_idx": 1,
+      "name": "Oceanic plate",
+      "note": "Cold, dense seafloor slab diving deep into the mantle and carrying trapped seawater.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "trench",
+      "scene_idx": 1,
+      "name": "Trench",
+      "note": "Deep seafloor chasm marking the exact boundary where the oceanic plate bends downward.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "plate-movement",
+      "scene_idx": 1,
+      "name": "Plate movement",
+      "note": "Tectonic convergence pushing the dense oceanic slab steadily beneath the continental margin.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "ash-cloud",
+      "scene_idx": 2,
+      "name": "Ash cloud",
+      "note": "Billowing plume of pulverized volcanic glass, rock fragments, and hot expanding gases.",
+      "note_audio_url": "/v1/demo/volcano/assets/ask-2-ash-cloud.mp3",
+      "has_explainer": true
+    },
+    {
+      "part_key": "crater",
+      "scene_idx": 2,
+      "name": "Crater",
+      "note": "Bowl-shaped summit opening blasted clear at the top of the central volcanic conduit.",
+      "note_audio_url": "/v1/demo/volcano/assets/ask-3-crater.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "main-vent",
+      "scene_idx": 2,
+      "name": "Main vent",
+      "note": "Primary vertical pipe channeling pressurized magma from deep underground to the summit.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "side-vent",
+      "scene_idx": 2,
+      "name": "Side vent",
+      "note": "Branching fracture allowing magma and gas to escape through the volcano's flank.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "secondary-cone",
+      "scene_idx": 2,
+      "name": "Secondary cone",
+      "note": "Smaller parasitic cone built on the slope by eruptions from a side vent.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "layers",
+      "scene_idx": 2,
+      "name": "Layers of ash and lava",
+      "note": "Alternating strata of hardened lava flows and settled ash that build steep slopes.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "lava-flow",
+      "scene_idx": 2,
+      "name": "Lava flow",
+      "note": "Molten rock pouring down the mountainside once magmadegasses and spills over.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "magma-chamber",
+      "scene_idx": 2,
+      "name": "Magma chamber",
+      "note": "Underground reservoir where rising molten rock collects and pressurizes before an eruption.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "ash-cloud",
+      "scene_idx": 3,
+      "name": "Ash cloud",
+      "note": "Explosive plume fed whenever chamber overpressure blasts fragmented magma out the crater.",
+      "note_audio_url": "/v1/demo/volcano/assets/ask-2-ash-cloud.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "crater",
+      "scene_idx": 3,
+      "name": "Crater",
+      "note": "Summit exit point where decompressing magma bursts violently into the atmosphere.",
+      "note_audio_url": "/v1/demo/volcano/assets/ask-3-crater.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "main-vent",
+      "scene_idx": 3,
+      "name": "Main vent",
+      "note": "Fractured rock pathway opened when chamber pressure exceeds the strength of overlying stone.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "side-vent",
+      "scene_idx": 3,
+      "name": "Side vent",
+      "note": "Flank outlet relieving underground pressure along weaker fractures in the volcanic cone.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "secondary-cone",
+      "scene_idx": 3,
+      "name": "Secondary cone",
+      "note": "Flank vent mound formed when pressurized melt detours away from the central pipe.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "layers",
+      "scene_idx": 3,
+      "name": "Layers of ash and lava",
+      "note": "Heavy overburden of old lava and ash pressing down on the reservoir below.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "lava-flow",
+      "scene_idx": 3,
+      "name": "Lava flow",
+      "note": "Outpouring of molten silicate rock escaping once the chamber ruptures to the surface.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "magma-chamber",
+      "scene_idx": 3,
+      "name": "Magma chamber",
+      "note": "Pressurized crustal storage zone where fresh melt accumulates and volatile gases concentrate.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "magma-groundmass",
+      "scene_idx": 4,
+      "name": "Magma groundmass",
+      "note": "Magma groundmass plays an essential structural role inside growing silicate crystals at the 2 mm scale.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "pyroxene-crystal",
+      "scene_idx": 4,
+      "name": "Pyroxene crystal",
+      "note": "Pyroxene crystal plays an essential structural role inside growing silicate crystals at the 2 mm scale.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "plagioclase-crystal",
+      "scene_idx": 4,
+      "name": "Plagioclase crystal",
+      "note": "plagioclase crystal works inside growing silicate crystals at the 2 mm scale.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "plagioclase-crystal-2",
+      "scene_idx": 4,
+      "name": "plagioclase crystal",
+      "note": "plagioclase crystal plays an essential structural role inside growing silicate crystals at the 2 mm scale.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "molten-lava",
+      "scene_idx": 5,
+      "name": "Molten lava",
+      "note": "Molten lava plays an essential structural role inside expanding volcanic gas bubbles at the 100 µm scale.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "outer-volcanic-rock",
+      "scene_idx": 5,
+      "name": "Outer volcanic rock",
+      "note": "Outer volcanic rock plays an essential structural role inside expanding volcanic gas bubbles at the 100 µm scale.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "lava-bubble",
+      "scene_idx": 5,
+      "name": "Lava bubble",
+      "note": "Lava bubble plays an essential structural role inside expanding volcanic gas bubbles at the 100 µm scale.",
+      "note_audio_url": null,
+      "has_explainer": false
+    }
+  ],
+  "checkpoints": [
+    {
+      "quiz_id": "volcano-quiz-1",
+      "after_scene": 1,
+      "after_segment": 5,
+      "about_scene": 1,
+      "kind": "multiple_choice",
+      "question": "At a subduction zone, what lowers the melting temperature of hot mantle rock to create magma?",
+      "options": [
+        "Water released from the sinking oceanic slab",
+        "Sunlight warming the ocean floor",
+        "Wind erosion on the mountain peak",
+        "Solidification of the inner core"
+      ],
+      "points": 10,
+      "replay": {
+        "scene_idx": 1,
+        "segment_idx": 3,
+        "t": 31.2
+      },
+      "audio_url": null
+    },
+    {
+      "quiz_id": "volcano-quiz-2",
+      "after_scene": 3,
+      "after_segment": 11,
+      "about_scene": 2,
+      "kind": "multiple_choice",
+      "question": "What builds the tall, steep cone of a stratovolcano over many eruptions?",
+      "options": [
+        "Alternating layers of hardened lava and volcanic ash",
+        "A single hollow bubble of pure gas",
+        "Sand dunes blown in from nearby deserts",
+        "Frozen sheets of ocean ice"
+      ],
+      "points": 15,
+      "replay": {
+        "scene_idx": 2,
+        "segment_idx": 6,
+        "t": 63.0
+      },
+      "audio_url": null
+    },
+    {
+      "quiz_id": "volcano-quiz-3",
+      "after_scene": 5,
+      "after_segment": 15,
+      "about_scene": 5,
+      "kind": "multiple_choice",
+      "question": "Why does sticky, silica-rich magma erupt much more explosively than runny magma?",
+      "options": [
+        "Expanding gas bubbles cannot escape easily until pressure shatters the magma",
+        "Silica crystals absorb all dissolved gases harmlessly",
+        "Sticky magma is much colder than ice",
+        "Runny magma has no minerals inside it"
+      ],
+      "points": 15,
+      "replay": {
+        "scene_idx": 5,
+        "segment_idx": 14,
+        "t": 144.0
+      },
+      "audio_url": null
+    }
+  ],
+  "sources": [
+    {
+      "id": null,
+      "title": "Did You Know? Trivia and more about heating, thermal materials, climate change, global warming, decarbonization and fun science facts.…",
+      "url": "https://mhi-inc.com/did-you-know-did-you-know-trivia-and-more-about-heating-thermal-materials-and-fun-science-facts",
+      "snippet": "- As glaciers and ice sheets melt, the pressure on the Earth’s surface decreases. This can produce more molten rock, or magma, in the mantle. - Reducing pressure lowers the melting temperature, making it easier for more deeply buried magma chambers to escape their confinement and erupt. - Volcano Steaming of a rock can reduce its melting point. [...]…",
+      "domain": "None",
+      "used_for": "lesson"
+    },
+    {
+      "id": null,
+      "title": "Welcome | Lunar and Planetary Laboratory & Department of Planetary Sciences",
+      "url": "https://lpl.arizona.edu/digitalsignage",
+      "snippet": "Dr. Hamilton's research focuses on geological surface processes to better understand the evolution of the Earth and other planetary bodies. His specialty relates to volcanology and specifically to lava flows, magma-water interactions, and explosive eruptions using a combination of field observations, remote sensing, geospatial analysis, machine learning…",
+      "domain": "None",
+      "used_for": "lesson"
+    },
+    {
+      "id": null,
+      "title": "Scottish Geologist",
+      "url": "https://www.scottishgeologist.co.uk/",
+      "snippet": "Over five days you'll discover how volcanoes erupt, how magma moves through the crust and how millions of years of erosion have exposed the hidden plumbing system beneath one of Britain's greatest volcanic provinces. By the end of the expedition you'll understand not only how Mull, Staffa and Ardnamurchan formed—but how volcanoes work anywhere on Earth.…",
+      "domain": "None",
+      "used_for": "lesson"
+    },
+    {
+      "id": null,
+      "title": "Minerals of the Lake Superior Region - Lake Superior Magazine",
+      "url": "https://www.lakesuperior.com/the-lake/natural-world/lake-superior-minerals",
+      "snippet": "How it got there: PGEs typically occur in layered igneous rocks that formed deep below the Earth’s surface. Similarity in their melting temperatures and high densities cause them to crystallize from a cooling magma at about the same time and settle into layers with other high-temperature minerals. PGEs may be associated with some massive sulfide deposits.…",
+      "domain": "None",
+      "used_for": "lesson"
+    }
+  ]
+}

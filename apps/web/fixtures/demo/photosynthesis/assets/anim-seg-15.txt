@@ -1,0 +1,66 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const atpSynthase = pick('atp-synthase');
+const nadpReductase = pick('nadp-reductase');
+const protonDots = [pick('flow-dot-1'), pick('flow-dot-2'), pick('flow-dot-3')].flat();
+const electronDots = [pick('flow-dot-4'), pick('flow-dot-5'), pick('flow-dot-6')].flat();
+
+const protonPath = [
+  [458.82, 60.0],
+  [458.82, 20.0],
+  [458.82, -20.0],
+  [449.82, -70.0]
+];
+const electronPath = [
+  [240.08, -20.0],
+  [274.08, -30.0],
+  [325.33, -40.0],
+  [325.33, -89.31]
+];
+
+const sample4 = (pts, u) => {
+  const seg = u * 3;
+  if (seg < 1) {
+    const f = seg;
+    return [pts[0][0] + (pts[1][0] - pts[0][0]) * f, pts[0][1] + (pts[1][1] - pts[0][1]) * f];
+  }
+  if (seg < 2) {
+    const f = seg - 1;
+    return [pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f];
+  }
+  const f = seg - 2;
+  return [pts[2][0] + (pts[3][0] - pts[2][0]) * f, pts[2][1] + (pts[3][1] - pts[2][1]) * f];
+};
+
+api.loop((t) => {
+  const phase = ((t % LOOP) + LOOP) % LOOP / LOOP;
+  const pulseA = 1 + 0.04 * Math.sin(phase * Math.PI * 4);
+  const pulseB = 1 + 0.035 * Math.sin(phase * Math.PI * 4 + Math.PI * 0.5);
+
+  for (const p of atpSynthase) {
+    api.set(p, { scaleX: pulseA, scaleY: pulseA, about: [p.cx, p.cy] });
+  }
+  for (const p of nadpReductase) {
+    api.set(p, { scaleX: pulseB, scaleY: pulseB, about: [p.cx, p.cy] });
+  }
+
+  protonDots.forEach((dot, idx) => {
+    const u = (phase + idx / 3) % 1;
+    const pos = sample4(protonPath, u);
+    api.set(dot, {
+      x: pos[0] - dot.cx,
+      y: pos[1] - dot.cy,
+      opacity: Math.sin(u * Math.PI) * 0.92
+    });
+  });
+
+  electronDots.forEach((dot, idx) => {
+    const u = (phase + idx / 3 + 0.16) % 1;
+    const pos = sample4(electronPath, u);
+    api.set(dot, {
+      x: pos[0] - dot.cx,
+      y: pos[1] - dot.cy,
+      opacity: Math.sin(u * Math.PI) * 0.92
+    });
+  });
+});

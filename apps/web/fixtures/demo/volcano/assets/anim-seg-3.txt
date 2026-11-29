@@ -1,0 +1,39 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const dots = [pick('flow-dot-1')[0], pick('flow-dot-2')[0]].filter(Boolean);
+const pts = [[-120, 52], [-18, 52], [40, 85], [110, 135]];
+
+const sample = (u) => {
+  const s = u * 3;
+  if (s < 1) {
+    return [
+      pts[0][0] + (pts[1][0] - pts[0][0]) * s,
+      pts[0][1] + (pts[1][1] - pts[0][1]) * s
+    ];
+  }
+  if (s < 2) {
+    const f = s - 1;
+    return [
+      pts[1][0] + (pts[2][0] - pts[1][0]) * f,
+      pts[1][1] + (pts[2][1] - pts[1][1]) * f
+    ];
+  }
+  const f = s - 2;
+  return [
+    pts[2][0] + (pts[3][0] - pts[2][0]) * f,
+    pts[2][1] + (pts[3][1] - pts[2][1]) * f
+  ];
+};
+
+api.loop((t) => {
+  const baseU = (t % LOOP) / LOOP;
+  dots.forEach((dot, idx) => {
+    const u = (baseU + idx * 0.5) % 1;
+    const pos = sample(u);
+    api.set(dot, {
+      x: pos[0] - dot.cx,
+      y: pos[1] - dot.cy,
+      opacity: Math.sin(u * Math.PI) * 0.92
+    });
+  });
+});

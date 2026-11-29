@@ -1,0 +1,35 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const hbKeys = [
+  "hemoglobin-molecule",
+  "hemoglobin-molecule-2",
+  "hemoglobin-molecule-3",
+  "hemoglobin-molecule-4",
+  "hemoglobin-molecule-5",
+  "hemoglobin-molecule-6",
+  "hemoglobin-molecule-7"
+];
+const hbParts = [];
+hbKeys.forEach((k, idx) => {
+  const found = pick(k);
+  found.forEach((p) => {
+    hbParts.push({ part: p, phase: (idx * Math.PI * 2) / 7 });
+  });
+});
+const oxygenParts = pick("oxygen-molecule");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const angle = u * Math.PI * 2;
+  hbParts.forEach((item) => {
+    const s = 1 + 0.045 * Math.sin(angle + item.phase);
+    api.set(item.part, {
+      scale: s,
+      about: [item.part.cx, item.part.cy]
+    });
+  });
+  oxygenParts.forEach((p) => {
+    const op = 0.85 + 0.15 * Math.sin(angle);
+    api.set(p, { opacity: op });
+  });
+});

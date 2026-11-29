@@ -1,0 +1,38 @@
+const tailFound = api.byName('tail');
+const tailTarget = tailFound.length ? tailFound : (parts.length ? parts : api.root);
+const tailPivot = tailFound.length ? api.pivot(tailFound[0]) : [api.body.cx, api.body.cy];
+
+const headFound = api.byName('head');
+const eyeFound = api.byName('eye');
+const teethFound = api.byName('teeth');
+const jawFound = api.byName('lower jaw');
+const headGroup = headFound.concat(eyeFound, teethFound, jawFound);
+const headTarget = headGroup.length ? headGroup : (parts.length ? parts : api.root);
+const headPivot = headFound.length ? api.pivot(headFound[0]) : [api.body.cx, api.body.cy];
+
+const armFound = api.byName('arm');
+const armTarget = armFound.length ? armFound : (parts.length ? parts : api.root);
+const armPivot = armFound.length ? api.pivot(armFound[0]) : [api.body.cx, api.body.cy];
+
+api.loop((t) => {
+  const sway = api.wave(t, 3.6);
+  const twitch = api.wave(t, 0.75) * 0.6 + api.wave(t, 1.35) * 0.4;
+
+  api.set(tailTarget, {
+    rotate: sway * 4.5,
+    y: -sway * 3.0,
+    about: tailPivot
+  });
+
+  api.set(headTarget, {
+    rotate: -sway * 2.8,
+    y: sway * 2.5,
+    about: headPivot
+  });
+
+  api.set(armTarget, {
+    rotate: twitch * 5.0,
+    x: twitch * 1.5,
+    about: armPivot
+  });
+});

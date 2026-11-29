@@ -1,0 +1,33 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const grana = pick("grana");
+const lamellae = pick("intergranal-lamellae");
+const thylakoids = pick("thylakoid");
+const starch = pick("starch-grain");
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const twoPi = Math.PI * 2;
+
+  grana.forEach((p) => {
+    const offset = (p.cx + 120) / 240;
+    const wave = 0.5 + 0.5 * Math.sin(twoPi * (phase - offset * 0.5));
+    api.set(p, { opacity: 0.84 + 0.16 * wave });
+  });
+
+  lamellae.forEach((p) => {
+    const offset = (p.cx + 100) / 200;
+    const wave = 0.5 + 0.5 * Math.sin(twoPi * (phase - offset * 0.5 - 0.25));
+    api.set(p, { opacity: 0.80 + 0.20 * wave });
+  });
+
+  thylakoids.forEach((p) => {
+    const wave = 0.5 + 0.5 * Math.sin(twoPi * phase);
+    api.set(p, { opacity: 0.84 + 0.16 * wave });
+  });
+
+  starch.forEach((p) => {
+    const s = 1.0 + 0.025 * (0.5 - 0.5 * Math.cos(twoPi * phase));
+    api.set(p, { scale: s, about: [p.cx, p.cy] });
+  });
+});

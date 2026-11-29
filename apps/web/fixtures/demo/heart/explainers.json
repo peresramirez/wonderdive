@@ -1,0 +1,1572 @@
+[
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-heart",
+    "job_id": "job-demo-explainer-rbc",
+    "source": "part",
+    "part_key": "lung",
+    "title": "How Lungs Load Oxygen Into Blood",
+    "segments": [
+      {
+        "id": "bonus-job-demo-explainer-rbc-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 9120,
+        "status": "ready",
+        "narration": "Deep inside your lungs sit millions of tiny air sacs called alveoli. Waste carbon dioxide slips into this open space so you can breathe it out.",
+        "svg": "/v1/demo/assets/bonus-0-scene.svg",
+        "audio": "/v1/demo/assets/bonus-0-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Deep inside your lungs sit millions of tiny air sacs",
+            "t": 0,
+            "d": 3040
+          },
+          {
+            "w": "called",
+            "t": 3040,
+            "d": 320
+          },
+          {
+            "w": "alveoli.",
+            "t": 3360,
+            "d": 1200
+          },
+          {
+            "w": "Waste",
+            "t": 4560,
+            "d": 320
+          },
+          {
+            "w": "carbon",
+            "t": 4880,
+            "d": 400
+          },
+          {
+            "w": "dioxide",
+            "t": 5280,
+            "d": 560
+          },
+          {
+            "w": "slips",
+            "t": 5840,
+            "d": 320
+          },
+          {
+            "w": "into",
+            "t": 6160,
+            "d": 160
+          },
+          {
+            "w": "this",
+            "t": 6320,
+            "d": 240
+          },
+          {
+            "w": "open",
+            "t": 6560,
+            "d": 320
+          },
+          {
+            "w": "space",
+            "t": 6880,
+            "d": 560
+          },
+          {
+            "w": "so",
+            "t": 7440,
+            "d": 160
+          },
+          {
+            "w": "you",
+            "t": 7600,
+            "d": 80
+          },
+          {
+            "w": "can",
+            "t": 7680,
+            "d": 160
+          },
+          {
+            "w": "breathe",
+            "t": 7840,
+            "d": 320
+          },
+          {
+            "w": "it",
+            "t": 8160,
+            "d": 80
+          },
+          {
+            "w": "out.",
+            "t": 8240,
+            "d": 480
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:alveolus",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 11661,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/assets/bonus-0-anim-0.txt"
+        },
+        "animation_code": "const matched = api.byName(\"Interalveolar septum\");\nconst primary = matched.length ? matched : parts.slice(0, 1);\napi.loop((t) => {\n  const beat = api.wave(t, 2.4);\n  if (primary.length) {\n    api.set(primary, {\n      scale: 1 + 0.04 * beat,\n      opacity: 0.9 + 0.1 * beat\n    });\n  }\n});",
+        "highlights": [
+          {
+            "part": "alveolus",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-explainer-rbc-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 9120,
+        "duration_ms": 10320,
+        "status": "ready",
+        "narration": "Meanwhile, fresh oxygen crosses paper-thin capillary walls right beside the air sac. Waiting red blood cells lock onto that oxygen and brighten instantly to scarlet red.",
+        "svg": "/v1/demo/assets/bonus-0-scene.svg",
+        "audio": "/v1/demo/assets/bonus-0-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Meanwhile, fresh oxygen crosses paper-thin",
+            "t": 0,
+            "d": 2640
+          },
+          {
+            "w": "capillary",
+            "t": 2640,
+            "d": 560
+          },
+          {
+            "w": "walls",
+            "t": 3200,
+            "d": 480
+          },
+          {
+            "w": "right",
+            "t": 3680,
+            "d": 240
+          },
+          {
+            "w": "beside",
+            "t": 3920,
+            "d": 320
+          },
+          {
+            "w": "the",
+            "t": 4240,
+            "d": 160
+          },
+          {
+            "w": "air",
+            "t": 4400,
+            "d": 160
+          },
+          {
+            "w": "sac.",
+            "t": 4560,
+            "d": 880
+          },
+          {
+            "w": "Waiting",
+            "t": 5440,
+            "d": 320
+          },
+          {
+            "w": "red",
+            "t": 5760,
+            "d": 240
+          },
+          {
+            "w": "blood",
+            "t": 6000,
+            "d": 240
+          },
+          {
+            "w": "cells",
+            "t": 6240,
+            "d": 320
+          },
+          {
+            "w": "lock",
+            "t": 6560,
+            "d": 240
+          },
+          {
+            "w": "onto",
+            "t": 6800,
+            "d": 240
+          },
+          {
+            "w": "that",
+            "t": 7040,
+            "d": 160
+          },
+          {
+            "w": "oxygen",
+            "t": 7200,
+            "d": 560
+          },
+          {
+            "w": "and",
+            "t": 7760,
+            "d": 160
+          },
+          {
+            "w": "brighten",
+            "t": 7920,
+            "d": 400
+          },
+          {
+            "w": "instantly",
+            "t": 8320,
+            "d": 560
+          },
+          {
+            "w": "to",
+            "t": 8880,
+            "d": 160
+          },
+          {
+            "w": "scarlet",
+            "t": 9040,
+            "d": 400
+          },
+          {
+            "w": "red.",
+            "t": 9440,
+            "d": 480
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:red-blood-cell",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 11661,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/assets/bonus-0-anim-1.txt"
+        },
+        "animation_code": "const matched = api.byName(\"Interalveolar septum\");\nconst primary = matched.length ? matched : parts.slice(0, 1);\napi.loop((t) => {\n  const beat = api.wave(t, 2.4);\n  if (primary.length) {\n    api.set(primary, {\n      scale: 1 + 0.04 * beat,\n      opacity: 0.9 + 0.1 * beat\n    });\n  }\n});",
+        "highlights": [
+          {
+            "part": "red-blood-cell",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-1",
+      "at_end": false,
+      "reason": "Zooms directly into the lung from Chapter 0 to reveal how pulmonary circulation picks up fresh oxygen."
+    },
+    "sources": [
+      {
+        "title": "How Red Blood Cells Carry Oxygen and Carbon Dioxide | Britannica",
+        "url": "https://www.britannica.com/video/Lungs-help-blood-cells-body-oxygen/-68485",
+        "snippet": ". . . back to a lung, back into the capillaries surrounding an alveolus, where it releases its load of carbon dioxide and picks up a new load of oxygen. We'll start here, on the right side of the heart. Our journey begins with a heartbeat. \\[Music in] The first destination is a lung. Here the pathway branches again and again, leading the blood through the…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-explainer-rbc"
+      },
+      {
+        "title": "How red blood cells carry oxygen and carbon dioxide | Britannica",
+        "url": "https://web.archive.org/web/20221013231740/https://www.britannica.com/video/72993/Lungs-help-blood-cells-body-oxygen",
+        "snippet": "cell and that we're going to follow along as it travels through a typical circuit. Our journey begins with a heartbeat. Inside an alveolus our oxygen molecule dissolves into the film of moisture and diffuses across the thin respiratory membrane, entering a capillary . . just as the red blood cell sweeps past the same alveolus. Our oxygen molecule, as well…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-explainer-rbc"
+      },
+      {
+        "title": "Gas Exchange in Alveoli: Oxygen and Carbon Dioxide Diffusion : Medical Illustration",
+        "url": "https://www.doereport.com/gas-exchange-in-alveoli-oxygen-and-carbon-dioxide-diffusion/view-item?ItemID=6311",
+        "snippet": "Powered by Medical Legal Art. # Gas Exchange in Alveoli: Oxygen and Carbon Dioxide Diffusion. This medical illustration shows a microscopic view of gas exchange in the alveoli of the lungs. The interiors of several alveoli are depicted, with red blood cells traveling through capillaries along the alveolar walls. Oxygen molecules (red particles) are shown…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-explainer-rbc"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-heart",
+    "job_id": "job-demo-heart-coronary",
+    "source": "part",
+    "part_key": "aorta",
+    "title": "Coronary Arteries Feeding the Heart",
+    "segments": [
+      {
+        "id": "bonus-job-demo-heart-coronary-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 9760,
+        "status": "ready",
+        "narration": "Heart walls are far too thick to soak up oxygen straight from the chambers inside. Instead, dedicated coronary arteries branch right off the base of the aorta.",
+        "svg": "/v1/demo/assets/bonus-1-scene.svg",
+        "audio": "/v1/demo/assets/bonus-1-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Heart walls are far too thick to soak up oxygen",
+            "t": 0,
+            "d": 2880
+          },
+          {
+            "w": "straight",
+            "t": 2880,
+            "d": 400
+          },
+          {
+            "w": "from",
+            "t": 3280,
+            "d": 160
+          },
+          {
+            "w": "the",
+            "t": 3440,
+            "d": 160
+          },
+          {
+            "w": "chambers",
+            "t": 3600,
+            "d": 400
+          },
+          {
+            "w": "inside.",
+            "t": 4000,
+            "d": 1040
+          },
+          {
+            "w": "Instead,",
+            "t": 5040,
+            "d": 720
+          },
+          {
+            "w": "dedicated",
+            "t": 5760,
+            "d": 560
+          },
+          {
+            "w": "coronary",
+            "t": 6320,
+            "d": 560
+          },
+          {
+            "w": "arteries",
+            "t": 6880,
+            "d": 560
+          },
+          {
+            "w": "branch",
+            "t": 7440,
+            "d": 480
+          },
+          {
+            "w": "right",
+            "t": 7920,
+            "d": 160
+          },
+          {
+            "w": "off",
+            "t": 8080,
+            "d": 160
+          },
+          {
+            "w": "the",
+            "t": 8240,
+            "d": 80
+          },
+          {
+            "w": "base",
+            "t": 8320,
+            "d": 320
+          },
+          {
+            "w": "of",
+            "t": 8640,
+            "d": 80
+          },
+          {
+            "w": "the",
+            "t": 8720,
+            "d": 80
+          },
+          {
+            "w": "aorta.",
+            "t": 8800,
+            "d": 560
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:aorta",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 11661,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/assets/bonus-1-anim-0.txt"
+        },
+        "animation_code": "const matched = api.byName(\"Aorta\");\nconst primary = matched.length ? matched : parts.slice(0, 1);\napi.loop((t) => {\n  const beat = api.wave(t, 2.4);\n  if (primary.length) {\n    api.set(primary, {\n      scale: 1 + 0.04 * beat,\n      opacity: 0.9 + 0.1 * beat\n    });\n  }\n});",
+        "highlights": [
+          {
+            "part": "aorta",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-heart-coronary-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 9760,
+        "duration_ms": 11600,
+        "status": "ready",
+        "narration": "Between every contraction, these surface vessels rush fresh, oxygen-rich blood deep into the working muscle. Without this private fuel line, heart cells would tire within seconds.",
+        "svg": "/v1/demo/assets/bonus-1-scene.svg",
+        "audio": "/v1/demo/assets/bonus-1-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Between every contraction, these surface vessels",
+            "t": 0,
+            "d": 2960
+          },
+          {
+            "w": "rush",
+            "t": 2960,
+            "d": 320
+          },
+          {
+            "w": "fresh,",
+            "t": 3280,
+            "d": 880
+          },
+          {
+            "w": "oxygen-rich",
+            "t": 4160,
+            "d": 880
+          },
+          {
+            "w": "blood",
+            "t": 5040,
+            "d": 400
+          },
+          {
+            "w": "deep",
+            "t": 5440,
+            "d": 240
+          },
+          {
+            "w": "into",
+            "t": 5680,
+            "d": 160
+          },
+          {
+            "w": "the",
+            "t": 5840,
+            "d": 80
+          },
+          {
+            "w": "working",
+            "t": 5920,
+            "d": 320
+          },
+          {
+            "w": "muscle.",
+            "t": 6240,
+            "d": 1040
+          },
+          {
+            "w": "Without",
+            "t": 7280,
+            "d": 240
+          },
+          {
+            "w": "this",
+            "t": 7520,
+            "d": 240
+          },
+          {
+            "w": "private",
+            "t": 7760,
+            "d": 400
+          },
+          {
+            "w": "fuel",
+            "t": 8160,
+            "d": 240
+          },
+          {
+            "w": "line,",
+            "t": 8400,
+            "d": 640
+          },
+          {
+            "w": "heart",
+            "t": 9040,
+            "d": 240
+          },
+          {
+            "w": "cells",
+            "t": 9280,
+            "d": 320
+          },
+          {
+            "w": "would",
+            "t": 9600,
+            "d": 160
+          },
+          {
+            "w": "tire",
+            "t": 9760,
+            "d": 400
+          },
+          {
+            "w": "within",
+            "t": 10160,
+            "d": 240
+          },
+          {
+            "w": "seconds.",
+            "t": 10400,
+            "d": 800
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:coronary-artery",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 11661,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/assets/bonus-1-anim-1.txt"
+        },
+        "animation_code": "const matched = api.byName(\"Aorta\");\nconst primary = matched.length ? matched : parts.slice(0, 1);\napi.loop((t) => {\n  const beat = api.wave(t, 2.4);\n  if (primary.length) {\n    api.set(primary, {\n      scale: 1 + 0.04 * beat,\n      opacity: 0.9 + 0.1 * beat\n    });\n  }\n});",
+        "highlights": [
+          {
+            "part": "coronary-artery",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-3",
+      "at_end": false,
+      "reason": "Branches directly off Chapter 1's aorta to show how the heart muscle feeds itself oxygen-rich blood."
+    },
+    "sources": [
+      {
+        "title": "Coronary Arteries | The Texas Heart Institute®",
+        "url": "https://www.texasheart.org/heart-health/heart-information-center/topics/the-coronary-arteries",
+        "snippet": "The heart muscle, like every other organ or tissue in your body, needs oxygen-rich blood to survive. Blood is supplied to the heart by its own vascular system, called coronary circulation. The aorta (the main blood supplier to the body) branches off into two main coronary blood vessels (also called arteries). These coronary arteries branch off into…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-coronary"
+      },
+      {
+        "title": "Coronary Arteries and Heart Function Information",
+        "url": "https://www.columbiadoctors.org/health-library/article/coronary-arteries-heart-function",
+        "snippet": "If your coronary arteries aren't able to dilate properly, your heart muscle may not be able to get the amount of oxygen it needs to work as it should. ## Anatomy of the coronary arteries Your left ventricle pumps blood into the main artery of your body, called the aorta. Close to the heart, the two main coronary arteries branch off of your aorta. [...]…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-coronary"
+      },
+      {
+        "title": "Coronary Arteries | The Texas Heart Institute®",
+        "url": "https://texasheartstag.wpengine.com/heart-health/heart-information-center/topics/the-coronary-arteries",
+        "snippet": "The heart muscle, like every other organ or tissue in your body, needs oxygen-rich blood to survive. Blood is supplied to the heart by its own vascular system, called coronary circulation. The aorta (the main blood supplier to the body) branches off into two main coronary blood vessels (also called arteries). These coronary arteries branch off into…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-coronary"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-heart",
+    "job_id": "job-demo-heart-ecg",
+    "source": "part",
+    "part_key": "right-bundle-branch",
+    "title": "Reading an ECG Wave (P-QRS-T)",
+    "segments": [
+      {
+        "id": "bonus-job-demo-heart-ecg-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 9600,
+        "status": "ready",
+        "narration": "Doctors read your heart's electrical wave as a glowing trace called an electrocardiogram. The small P bump shows the upper atria firing first to push blood downward.",
+        "svg": "/v1/demo/assets/bonus-2-scene.svg",
+        "audio": "/v1/demo/assets/bonus-2-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Doctors read your heart's electrical wave as",
+            "t": 0,
+            "d": 2189
+          },
+          {
+            "w": "a",
+            "t": 2189,
+            "d": 131
+          },
+          {
+            "w": "glowing",
+            "t": 2320,
+            "d": 400
+          },
+          {
+            "w": "trace",
+            "t": 2720,
+            "d": 400
+          },
+          {
+            "w": "called",
+            "t": 3120,
+            "d": 320
+          },
+          {
+            "w": "an",
+            "t": 3440,
+            "d": 160
+          },
+          {
+            "w": "electrocardiogram.",
+            "t": 3600,
+            "d": 1360
+          },
+          {
+            "w": "The",
+            "t": 4960,
+            "d": 160
+          },
+          {
+            "w": "small",
+            "t": 5120,
+            "d": 320
+          },
+          {
+            "w": "P",
+            "t": 5440,
+            "d": 240
+          },
+          {
+            "w": "bump",
+            "t": 5680,
+            "d": 320
+          },
+          {
+            "w": "shows",
+            "t": 6000,
+            "d": 240
+          },
+          {
+            "w": "the",
+            "t": 6240,
+            "d": 160
+          },
+          {
+            "w": "upper",
+            "t": 6400,
+            "d": 240
+          },
+          {
+            "w": "atria",
+            "t": 6640,
+            "d": 480
+          },
+          {
+            "w": "firing",
+            "t": 7120,
+            "d": 480
+          },
+          {
+            "w": "first",
+            "t": 7600,
+            "d": 400
+          },
+          {
+            "w": "to",
+            "t": 8000,
+            "d": 80
+          },
+          {
+            "w": "push",
+            "t": 8080,
+            "d": 240
+          },
+          {
+            "w": "blood",
+            "t": 8320,
+            "d": 240
+          },
+          {
+            "w": "downward.",
+            "t": 8560,
+            "d": 640
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:ecg",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 11661,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/assets/bonus-2-anim-0.txt"
+        },
+        "animation_code": "const foundEcg = api.byName(\"ecg\").filter((p) => p.part_key === \"ecg\");\nconst ecgList = foundEcg.length ? foundEcg : (parts.length ? [parts[0]] : [api.root]);\nconst firstHalf = ecgList[0];\nconst center = firstHalf.cx !== undefined ? [firstHalf.cx, firstHalf.cy] : [api.body.cx, api.body.cy];\n\napi.loop((t) => {\n  const wave = 0.5 + 0.5 * api.wave(t, 2.4);\n  const glow = api.ease.inOut(wave);\n  api.set(firstHalf, {\n    opacity: 0.72 + 0.28 * glow,\n    scale: 1 + 0.012 * glow,\n    about: center\n  });\n});",
+        "highlights": [
+          {
+            "part": "ecg",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-heart-ecg-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 9600,
+        "duration_ms": 11360,
+        "status": "ready",
+        "narration": "Next comes the tall, sharp QRS spike as the powerful ventricles contract together. Finally, the smooth T wave marks the muscle recharging for its very next beat.",
+        "svg": "/v1/demo/assets/bonus-2-scene.svg",
+        "audio": "/v1/demo/assets/bonus-2-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Next comes the tall, sharp QRS spike as the",
+            "t": 0,
+            "d": 3680
+          },
+          {
+            "w": "powerful",
+            "t": 3680,
+            "d": 480
+          },
+          {
+            "w": "ventricles",
+            "t": 4160,
+            "d": 640
+          },
+          {
+            "w": "contract",
+            "t": 4800,
+            "d": 480
+          },
+          {
+            "w": "together.",
+            "t": 5280,
+            "d": 1040
+          },
+          {
+            "w": "Finally,",
+            "t": 6320,
+            "d": 640
+          },
+          {
+            "w": "the",
+            "t": 6960,
+            "d": 80
+          },
+          {
+            "w": "smooth",
+            "t": 7040,
+            "d": 400
+          },
+          {
+            "w": "T",
+            "t": 7440,
+            "d": 240
+          },
+          {
+            "w": "wave",
+            "t": 7680,
+            "d": 400
+          },
+          {
+            "w": "marks",
+            "t": 8080,
+            "d": 320
+          },
+          {
+            "w": "the",
+            "t": 8400,
+            "d": 160
+          },
+          {
+            "w": "muscle",
+            "t": 8560,
+            "d": 320
+          },
+          {
+            "w": "recharging",
+            "t": 8880,
+            "d": 640
+          },
+          {
+            "w": "for",
+            "t": 9520,
+            "d": 160
+          },
+          {
+            "w": "its",
+            "t": 9680,
+            "d": 160
+          },
+          {
+            "w": "very",
+            "t": 9840,
+            "d": 320
+          },
+          {
+            "w": "next",
+            "t": 10160,
+            "d": 320
+          },
+          {
+            "w": "beat.",
+            "t": 10480,
+            "d": 480
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:ecg",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 11661,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/assets/bonus-2-anim-1.txt"
+        },
+        "animation_code": "const ecgFound = api.byName(\"ecg\").filter((p) => p.part_key === \"ecg\");\nconst target = ecgFound.length ? ecgFound : (parts.length ? parts : api.root);\n\napi.loop((t) => {\n  if (Array.isArray(target)) {\n    target.forEach((p, idx) => {\n      const phase = t - idx * 0.2;\n      const pulse = 0.5 + 0.5 * api.wave(phase, 0.8);\n      const alpha = 0.6 + 0.4 * api.ease.inOut(pulse);\n      api.set(p, { opacity: alpha });\n    });\n  } else {\n    const pulse = 0.5 + 0.5 * api.wave(t, 0.8);\n    api.set(target, { opacity: 0.6 + 0.4 * api.ease.inOut(pulse) });\n  }\n});",
+        "highlights": [
+          {
+            "part": "ecg",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-7",
+      "at_end": false,
+      "reason": "Extends Chapter 3's electrical conduction pathway by showing how doctors read those exact impulses on a screen."
+    },
+    "sources": [
+      {
+        "title": "Is the T wave higher than the QRS complex in this ECG reading? - Answers",
+        "url": "https://www.answers.com/biology/Is-the-t-wave-higher-than-the-qrs-complex-in-this-ecg-reading",
+        "snippet": "indicating the recovery phase before the next heartbeat. ### What is the ECG of a normal human? A normal ECG of a human will show a P wave, QRS complex, and T wave. The P wave represents atrial depolarization, the QRS complex represents ventricular depolarization, and the T wave represents ventricular repolarization. These waves correspond to the…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-ecg"
+      },
+      {
+        "title": "Why T wave is in same direction of QRS wave in ECG? - Answers",
+        "url": "https://www.answers.com/physics/Why_T_wave_is_in_same_direction_of_QRS_wave_in_ECG",
+        "snippet": "QRS complex (ventricular depolarization), and T wave (ventricular repolarization). Each of these waves represents different electrical activity of the heart during a cardiac cycle. ### What are the three characteristic waves a normal ecg has? A normal ECG consists of three characteristic waves: the P wave, representing atrial depolarization; the QRS…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-ecg"
+      },
+      {
+        "title": "Why is the R wave taller than the P wave on the ECG graph cycle? - Answers",
+        "url": "https://www.answers.com/biology/Why_is_the_R_wave_taller_than_the_P_wave_on_the_ECG_graph_cycle",
+        "snippet": "of the heart firing and causing the atria to contract in. order to fill the ventricles. ### What happens during the T wave of the cardiac cycle? During the T wave of the cardiac cycle, the ventricles of the heart repolarize, meaning they reset their electrical charge in preparation for the next heartbeat. This phase represents the relaxation and recovery…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-ecg"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-heart",
+    "job_id": "job-demo-heart-vein-valves",
+    "source": "part",
+    "part_key": "smooth-muscle",
+    "title": "How Leg Muscles Pump Veins Uphill",
+    "segments": [
+      {
+        "id": "bonus-job-demo-heart-vein-valves-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 10480,
+        "status": "ready",
+        "narration": "By the time blood enters your leg veins, the heart's push has faded to low pressure. Whenever you walk, flexing skeletal muscles squeeze the vein walls inward.",
+        "svg": "/v1/demo/assets/bonus-3-scene.svg",
+        "audio": "/v1/demo/assets/bonus-3-seg-0.mp3",
+        "captions": [
+          {
+            "w": "By the time blood enters your leg veins, the heart's",
+            "t": 0,
+            "d": 3200
+          },
+          {
+            "w": "push",
+            "t": 3200,
+            "d": 320
+          },
+          {
+            "w": "has",
+            "t": 3520,
+            "d": 160
+          },
+          {
+            "w": "faded",
+            "t": 3680,
+            "d": 400
+          },
+          {
+            "w": "to",
+            "t": 4080,
+            "d": 160
+          },
+          {
+            "w": "low",
+            "t": 4240,
+            "d": 240
+          },
+          {
+            "w": "pressure.",
+            "t": 4480,
+            "d": 1040
+          },
+          {
+            "w": "Whenever",
+            "t": 5520,
+            "d": 320
+          },
+          {
+            "w": "you",
+            "t": 5840,
+            "d": 160
+          },
+          {
+            "w": "walk,",
+            "t": 6000,
+            "d": 640
+          },
+          {
+            "w": "flexing",
+            "t": 6640,
+            "d": 480
+          },
+          {
+            "w": "skeletal",
+            "t": 7120,
+            "d": 480
+          },
+          {
+            "w": "muscles",
+            "t": 7600,
+            "d": 480
+          },
+          {
+            "w": "squeeze",
+            "t": 8080,
+            "d": 480
+          },
+          {
+            "w": "the",
+            "t": 8560,
+            "d": 160
+          },
+          {
+            "w": "vein",
+            "t": 8720,
+            "d": 240
+          },
+          {
+            "w": "walls",
+            "t": 8960,
+            "d": 400
+          },
+          {
+            "w": "inward.",
+            "t": 9360,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:skeletal-muscle",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 11661,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/assets/bonus-3-anim-0.txt"
+        },
+        "animation_code": "const muscles = api.byName('Skeletal muscle'); const walls = api.byName('Vein wall'); const blood = api.byName('Blood'); const valves = api.byName('Valve'); const muscleTarget = muscles.length ? muscles : (parts.length ? parts : api.root); const wallTarget = walls.length ? walls : (parts.length ? parts : api.root); const bloodTarget = blood.length ? blood : (parts.length ? parts : api.root); const valveTarget = valves.length ? valves : (parts.length ? parts : api.root); api.loop((t) => { const phase = (api.wave(t, 3.0) + 1) * 0.5; const squeeze = api.ease.inOut(phase); for (const m of muscleTarget) { const dir = m.cx < 0 ? 1 : -1; api.set(m, { x: dir * 4 * squeeze, scaleX: 1 + 0.08 * squeeze, scaleY: 1 - 0.04 * squeeze, about: [m.cx, m.cy] }); } for (const w of wallTarget) { const dir = w.cx < 0 ? 1 : -1; api.set(w, { x: dir * 2.5 * squeeze, scaleX: 1 - 0.05 * squeeze, about: [w.cx, w.cy] }); } for (const b of bloodTarget) { api.set(b, { y: -8 * squeeze, scaleY: 1 + 0.04 * squeeze, about: [b.cx, b.cy] }); } for (const v of valveTarget) { api.set(v, { y: -2 * squeeze, scaleY: 1 + 0.03 * squeeze, about: [v.cx, v.cy] }); } });",
+        "highlights": [
+          {
+            "part": "skeletal-muscle",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-heart-vein-valves-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 10480,
+        "duration_ms": 10240,
+        "status": "ready",
+        "narration": "That squeeze drives blood upward toward your chest like toothpaste from a tube. Tiny pocket valves snap shut behind each surge so gravity cannot pull blood backward.",
+        "svg": "/v1/demo/assets/bonus-3-scene.svg",
+        "audio": "/v1/demo/assets/bonus-3-seg-1.mp3",
+        "captions": [
+          {
+            "w": "That squeeze drives blood upward toward",
+            "t": 0,
+            "d": 1459
+          },
+          {
+            "w": "your",
+            "t": 1459,
+            "d": 365
+          },
+          {
+            "w": "chest",
+            "t": 1824,
+            "d": 736
+          },
+          {
+            "w": "like",
+            "t": 2560,
+            "d": 240
+          },
+          {
+            "w": "toothpaste",
+            "t": 2800,
+            "d": 720
+          },
+          {
+            "w": "from",
+            "t": 3520,
+            "d": 160
+          },
+          {
+            "w": "a",
+            "t": 3680,
+            "d": 160
+          },
+          {
+            "w": "tube.",
+            "t": 3840,
+            "d": 1040
+          },
+          {
+            "w": "Tiny",
+            "t": 4880,
+            "d": 320
+          },
+          {
+            "w": "pocket",
+            "t": 5200,
+            "d": 400
+          },
+          {
+            "w": "valves",
+            "t": 5600,
+            "d": 480
+          },
+          {
+            "w": "snap",
+            "t": 6080,
+            "d": 320
+          },
+          {
+            "w": "shut",
+            "t": 6400,
+            "d": 240
+          },
+          {
+            "w": "behind",
+            "t": 6640,
+            "d": 320
+          },
+          {
+            "w": "each",
+            "t": 6960,
+            "d": 240
+          },
+          {
+            "w": "surge",
+            "t": 7200,
+            "d": 480
+          },
+          {
+            "w": "so",
+            "t": 7680,
+            "d": 160
+          },
+          {
+            "w": "gravity",
+            "t": 7840,
+            "d": 480
+          },
+          {
+            "w": "cannot",
+            "t": 8320,
+            "d": 320
+          },
+          {
+            "w": "pull",
+            "t": 8640,
+            "d": 240
+          },
+          {
+            "w": "blood",
+            "t": 8880,
+            "d": 240
+          },
+          {
+            "w": "backward.",
+            "t": 9120,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:valve",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 11661,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/assets/bonus-3-anim-1.txt"
+        },
+        "animation_code": "const foundValves = api.byName(\"valve\"); const valves = foundValves.length ? foundValves : (parts.length ? parts : api.root); const foundBlood = api.byName(\"blood\"); const blood = foundBlood.length ? foundBlood : (parts.length ? parts : api.root); const foundMuscle = api.byName(\"muscle\"); const muscles = foundMuscle.length ? foundMuscle : (parts.length ? parts : api.root); api.loop((t) => { const w = api.wave(t, 2.6); const rise = api.ease.inOut(Math.max(0, w)); const back = api.ease.out(Math.max(0, -w)); const flowY = -10 * rise + 3 * back; for (const b of blood) { api.set(b, { y: flowY, scaleY: 1 + 0.04 * rise, about: [b.cx, b.cy] }); } for (const m of muscles) { api.set(m, { scaleX: 1 - 0.08 * rise, scaleY: 1 + 0.04 * rise, about: [m.cx, m.cy] }); } valves.forEach((v, idx) => { const dir = idx % 2 === 0 ? 1 : -1; const swing = 12 * rise - 4 * back; api.set(v, { rotate: dir * swing, scaleX: 1 + 0.06 * rise - 0.05 * back, about: api.pivot(v, api.body) }); }); });",
+        "highlights": [
+          {
+            "part": "valve",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-9",
+      "at_end": false,
+      "reason": "Follows Chapter 4's blood vessel tour to explain how low-pressure veins return blood uphill against gravity."
+    },
+    "sources": [
+      {
+        "title": "[PDF] Waites - Leg Venous Anatomy and Physiology - Cox College",
+        "url": "https://coxcollege.edu/wp-content/uploads/2017/02/Waites-Leg-Venous-Anatomy-and-Physiology.pdf",
+        "snippet": "stopping all venous flow and actually pushing back into the legs. Expiration with the upward motion of the relaxing diaphragm produces the negative pressure to suck blood up from the legs. • Vein Valves prevent backflow during venous return. 5/30/2017 4 Calf Pump: The contracting calf muscles squeeze the deep veins and propel the blood up the leg. The…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-vein-valves"
+      },
+      {
+        "title": "Best Exercises for Healthy Veins & Better Circulation",
+        "url": "https://mvmhealth.com/blog/best-exercises-for-healthy-veins",
+        "snippet": "exercises for vein health make a measurable difference. Your leg muscles, especially the calf muscles, act as a secondary pump for your venous system. Every time the calf contracts, it squeezes the veins and pushes blood upward. This is called the calf muscle pump, and it’s one of the most important mechanisms your body uses to maintain healthy venous…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-vein-valves"
+      },
+      {
+        "title": "Easy Leg Workouts for Varicose Veins",
+        "url": "https://www.veinspecialists.com/easy-leg-workouts-for-varicose-veins",
+        "snippet": "Your heart pumps the blood through the arteries to your tissues and the veins return the blood to your heart. However, healthy venous blood return from the feet to the heart depends upon clear veins, functional vein check valves, and the calf muscle pump. Exercise of the calf muscles improves your venous return while lowering the risks of blood clots and…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-vein-valves"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-heart",
+    "job_id": "job-demo-heart-mitochondria",
+    "source": "part",
+    "part_key": "mitochondrion",
+    "title": "Mitochondria Fueling Every Beat",
+    "segments": [
+      {
+        "id": "bonus-job-demo-heart-mitochondria-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 11360,
+        "status": "ready",
+        "narration": "Nearly one third of every heart muscle cell is packed with tiny power plants called mitochondria. Inside, deeply folded cristae membranes create huge workspaces for making energy.",
+        "svg": "/v1/demo/assets/bonus-4-scene.svg",
+        "audio": "/v1/demo/assets/bonus-4-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Nearly one third of every heart muscle cell is packed",
+            "t": 0,
+            "d": 2720
+          },
+          {
+            "w": "with",
+            "t": 2720,
+            "d": 240
+          },
+          {
+            "w": "tiny",
+            "t": 2960,
+            "d": 320
+          },
+          {
+            "w": "power",
+            "t": 3280,
+            "d": 320
+          },
+          {
+            "w": "plants",
+            "t": 3600,
+            "d": 560
+          },
+          {
+            "w": "called",
+            "t": 4160,
+            "d": 240
+          },
+          {
+            "w": "mitochondria.",
+            "t": 4400,
+            "d": 1520
+          },
+          {
+            "w": "Inside,",
+            "t": 5920,
+            "d": 720
+          },
+          {
+            "w": "deeply",
+            "t": 6640,
+            "d": 320
+          },
+          {
+            "w": "folded",
+            "t": 6960,
+            "d": 400
+          },
+          {
+            "w": "cristae",
+            "t": 7360,
+            "d": 400
+          },
+          {
+            "w": "membranes",
+            "t": 7760,
+            "d": 640
+          },
+          {
+            "w": "create",
+            "t": 8400,
+            "d": 400
+          },
+          {
+            "w": "huge",
+            "t": 8800,
+            "d": 320
+          },
+          {
+            "w": "workspaces",
+            "t": 9120,
+            "d": 720
+          },
+          {
+            "w": "for",
+            "t": 9840,
+            "d": 160
+          },
+          {
+            "w": "making",
+            "t": 10000,
+            "d": 320
+          },
+          {
+            "w": "energy.",
+            "t": 10320,
+            "d": 640
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:cristae",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 11661,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/assets/bonus-4-anim-0.txt"
+        },
+        "animation_code": "const cristaeFound = api.byName('cristae'); const innerFound = api.byName('inner'); const cristaeTarget = cristaeFound.length ? cristaeFound : (innerFound.length ? innerFound : (parts.length ? parts : api.root)); const innerTarget = innerFound.length ? innerFound : cristaeTarget; api.loop((t) => { const w1 = api.wave(t, 2.4); const w2 = api.wave(t + 0.6, 2.4); cristaeTarget.forEach((p) => { api.set(p, { opacity: 0.72 + 0.28 * (0.5 + 0.5 * w1), scale: 1 + 0.012 * w1, about: [p.cx, p.cy] }); }); innerTarget.forEach((p) => { api.set(p, { opacity: 0.78 + 0.22 * (0.5 + 0.5 * w2), scale: 1 + 0.008 * w2, about: [p.cx, p.cy] }); }); });",
+        "highlights": [
+          {
+            "part": "cristae",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-heart-mitochondria-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 11360,
+        "duration_ms": 11440,
+        "status": "ready",
+        "narration": "Using steady oxygen from your blood, proteins along these folds spin out fresh ATP fuel nonstop. That tireless supply powers more than two billion heartbeats across a lifetime.",
+        "svg": "/v1/demo/assets/bonus-4-scene.svg",
+        "audio": "/v1/demo/assets/bonus-4-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Using steady oxygen from your blood, proteins",
+            "t": 0,
+            "d": 2960
+          },
+          {
+            "w": "along",
+            "t": 2960,
+            "d": 320
+          },
+          {
+            "w": "these",
+            "t": 3280,
+            "d": 240
+          },
+          {
+            "w": "folds",
+            "t": 3520,
+            "d": 400
+          },
+          {
+            "w": "spin",
+            "t": 3920,
+            "d": 320
+          },
+          {
+            "w": "out",
+            "t": 4240,
+            "d": 160
+          },
+          {
+            "w": "fresh",
+            "t": 4400,
+            "d": 400
+          },
+          {
+            "w": "ATP",
+            "t": 4800,
+            "d": 480
+          },
+          {
+            "w": "fuel",
+            "t": 5280,
+            "d": 400
+          },
+          {
+            "w": "nonstop.",
+            "t": 5680,
+            "d": 1200
+          },
+          {
+            "w": "That",
+            "t": 6880,
+            "d": 160
+          },
+          {
+            "w": "tireless",
+            "t": 7040,
+            "d": 480
+          },
+          {
+            "w": "supply",
+            "t": 7520,
+            "d": 400
+          },
+          {
+            "w": "powers",
+            "t": 7920,
+            "d": 400
+          },
+          {
+            "w": "more",
+            "t": 8320,
+            "d": 240
+          },
+          {
+            "w": "than",
+            "t": 8560,
+            "d": 240
+          },
+          {
+            "w": "two",
+            "t": 8800,
+            "d": 80
+          },
+          {
+            "w": "billion",
+            "t": 8880,
+            "d": 480
+          },
+          {
+            "w": "heartbeats",
+            "t": 9360,
+            "d": 560
+          },
+          {
+            "w": "across",
+            "t": 9920,
+            "d": 320
+          },
+          {
+            "w": "a",
+            "t": 10240,
+            "d": 80
+          },
+          {
+            "w": "lifetime.",
+            "t": 10320,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:matrix",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 11661,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/assets/bonus-4-anim-1.txt"
+        },
+        "animation_code": "const cristae = api.byName(\"Oxidative phosphorylation\");\nconst matrix = api.byName(\"Link reaction\");\nconst targetCristae = cristae.length ? cristae : (parts.length ? [parts[0]] : api.root);\nconst targetMatrix = matrix.length ? matrix : (parts.length ? [parts[0]] : api.root);\n\napi.loop((t) => {\n  const pulseA = 0.5 + 0.5 * api.wave(t, 2.2);\n  const pulseB = 0.5 + 0.5 * api.wave(t + 1.1, 2.2);\n\n  if (Array.isArray(targetCristae)) {\n    targetCristae.forEach((p, idx) => {\n      const phase = idx * 0.4;\n      const w = 0.5 + 0.5 * api.wave(t + phase, 2.0);\n      api.set(p, {\n        opacity: 0.72 + 0.28 * w,\n        scale: 1 + 0.025 * w,\n        about: [p.cx, p.cy]\n      });\n    });\n  } else {\n    api.set(targetCristae, {\n      opacity: 0.75 + 0.25 * pulseA\n    });\n  }\n\n  if (Array.isArray(targetMatrix)) {\n    targetMatrix.forEach((p, idx) => {\n      const w = 0.5 + 0.5 * api.wave(t + 0.7 + idx * 0.3, 2.8);\n      api.set(p, {\n        opacity: 0.8 + 0.2 * w\n      });\n    });\n  } else {\n    api.set(targetMatrix, {\n      opacity: 0.8 + 0.2 * pulseB\n    });\n  }\n});",
+        "highlights": [
+          {
+            "part": "matrix",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-13",
+      "at_end": false,
+      "reason": "Dives inside Chapter 6's mitochondrion to uncover the cellular powerhouses fueling lifelong cardiac contractions."
+    },
+    "sources": [
+      {
+        "title": "Mitochondria and Energy: How Your Cells Make ATP (Full Guide) – Kashmiril",
+        "url": "https://kashmiril.com/blogs/journal/mitochondria-and-energy",
+        "snippet": "Cells carry anywhere from a handful to thousands of mitochondria, depending on demand. Heart muscle cells are so energy-hungry that mitochondria can fill up to about a third of their volume. Your brain's neurons and your retinas are nearly as greedy. That geography matters: when mitochondrial function fails, the earliest symptoms tend to surface in the…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-mitochondria"
+      },
+      {
+        "title": "Mitochondria are famously known as the “Powerhouses of the Cell\" | mescreen",
+        "url": "https://mescreen.com/blogs/mitochondria/mitochondria-are-famously-known-as-the-powerhouses-of-the-cell",
+        "snippet": "The inner membrane houses the electron transport chain, a key step in converting nutrients into usable energy (ATP). The inner membrane folds, called cristae, are critical. These folds pack in more proteins and enzymes needed for ATP production, making the mitochondrion far more efficient. Think of it like folding a piece of paper to fit more notes in —…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-mitochondria"
+      },
+      {
+        "title": "Mitochondria — Structure & Function — Expii",
+        "url": "https://www.expii.com/t/mitochondria-structure-function-10116",
+        "snippet": "Mitochondria honestly look like little potatoes in the cell. They're pretty plain on the outside, but inside, they have a second membrane that is highly folded. This inner membrane is very selective to even small molecules and ions. Mitochondria have inner and outer membranes. Image source: By LadyofHats \\[Public domain], via Wikimedia Commons The inner…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-heart-mitochondria"
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+const cristae = api.byName("Oxidative phosphorylation");
+const matrix = api.byName("Link reaction");
+const targetCristae = cristae.length ? cristae : (parts.length ? [parts[0]] : api.root);
+const targetMatrix = matrix.length ? matrix : (parts.length ? [parts[0]] : api.root);
+
+api.loop((t) => {
+  const pulseA = 0.5 + 0.5 * api.wave(t, 2.2);
+  const pulseB = 0.5 + 0.5 * api.wave(t + 1.1, 2.2);
+
+  if (Array.isArray(targetCristae)) {
+    targetCristae.forEach((p, idx) => {
+      const phase = idx * 0.4;
+      const w = 0.5 + 0.5 * api.wave(t + phase, 2.0);
+      api.set(p, {
+        opacity: 0.72 + 0.28 * w,
+        scale: 1 + 0.025 * w,
+        about: [p.cx, p.cy]
+      });
+    });
+  } else {
+    api.set(targetCristae, {
+      opacity: 0.75 + 0.25 * pulseA
+    });
+  }
+
+  if (Array.isArray(targetMatrix)) {
+    targetMatrix.forEach((p, idx) => {
+      const w = 0.5 + 0.5 * api.wave(t + 0.7 + idx * 0.3, 2.8);
+      api.set(p, {
+        opacity: 0.8 + 0.2 * w
+      });
+    });
+  } else {
+    api.set(targetMatrix, {
+      opacity: 0.8 + 0.2 * pulseB
+    });
+  }
+});

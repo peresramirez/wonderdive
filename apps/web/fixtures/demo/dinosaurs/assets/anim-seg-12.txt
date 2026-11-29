@@ -1,0 +1,21 @@
+const upperFound = api.byName('upper sedimentary layer');
+const secondFound = api.byName('second sedimentary layer');
+const thirdFound = api.byName('third sedimentary layer');
+
+const upper = upperFound.length ? upperFound : (parts.length ? parts[0] : api.root);
+const second = secondFound.length ? secondFound : (parts.length ? parts[0] : api.root);
+const third = thirdFound.length ? thirdFound : (parts.length ? parts[0] : api.root);
+
+const layers = [upper, second, third];
+const period = 6.0;
+
+api.loop((t) => {
+  layers.forEach((layer, idx) => {
+    const phase = t - idx * (period * 0.25);
+    const w = api.wave(phase, period);
+    const shimmer = 0.5 + 0.5 * w;
+    const op = 0.85 + 0.15 * shimmer;
+    const dy = 2.5 * w;
+    api.set(layer, { y: dy, opacity: op });
+  });
+});

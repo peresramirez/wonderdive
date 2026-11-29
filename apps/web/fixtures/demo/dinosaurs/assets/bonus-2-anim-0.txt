@@ -1,0 +1,24 @@
+const foundNeck = api.byName("neck");
+const neck = foundNeck.length ? foundNeck : (parts.length ? parts : api.root);
+const neckPivot = foundNeck.length ? api.pivot(foundNeck[0], api.body) : [api.body.cx, api.body.cy];
+const foundMouth = api.byName("mouth");
+
+api.loop((t) => {
+  const arch = 0.5 + 0.5 * api.wave(t, 4.2);
+  const angle = -4.5 * arch;
+  const pulse = 1 + 0.025 * api.wave(t, 2.1);
+
+  api.set(neck, {
+    rotate: angle,
+    about: neckPivot,
+    scaleY: pulse
+  });
+
+  if (foundMouth.length) {
+    api.set(foundMouth, {
+      rotate: angle,
+      about: neckPivot,
+      y: -1.5 * arch
+    });
+  }
+});

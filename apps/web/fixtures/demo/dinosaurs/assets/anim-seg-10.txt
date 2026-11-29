@@ -1,0 +1,42 @@
+const sacrumFound = api.byName("sacrum");
+const ischiumFound = api.byName("ischium");
+const sacrumTargets = sacrumFound.length ? sacrumFound : (parts.length ? parts : api.root);
+const ischiumTargets = ischiumFound.length ? ischiumFound : (parts.length ? parts : api.root);
+
+api.loop((t) => {
+  const w = api.wave(t, 2.8);
+  const w2 = api.wave(t - 0.35, 2.8);
+  const load = (w + 1) * 0.5;
+  const transfer = (w2 + 1) * 0.5;
+
+  if (Array.isArray(sacrumTargets)) {
+    sacrumTargets.forEach((p, idx) => {
+      const dir = idx % 2 === 0 ? 1 : -1;
+      api.set(p, {
+        y: load * 4.5,
+        rotate: w * 1.5 * dir,
+        about: [p.cx, p.cy],
+        scale: 1 + load * 0.025,
+        opacity: 0.88 + load * 0.12
+      });
+    });
+  } else {
+    api.set(sacrumTargets, { y: load * 4, opacity: 0.9 + load * 0.1 });
+  }
+
+  if (Array.isArray(ischiumTargets)) {
+    ischiumTargets.forEach((p, idx) => {
+      const piv = api.pivot(p, api.body);
+      const dir = idx % 2 === 0 ? 1 : -1;
+      api.set(p, {
+        y: transfer * 3,
+        rotate: w2 * 1.8 * dir,
+        about: piv,
+        scale: 1 + transfer * 0.03,
+        opacity: 0.88 + transfer * 0.12
+      });
+    });
+  } else {
+    api.set(ischiumTargets, { y: transfer * 3, opacity: 0.9 + transfer * 0.1 });
+  }
+});

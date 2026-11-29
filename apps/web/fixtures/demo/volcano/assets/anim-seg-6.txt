@@ -1,0 +1,67 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const layers = pick("layers");
+const ashCloud = pick("ash-cloud");
+const magmaChamber = pick("magma-chamber");
+const lavaFlow = pick("lava-flow");
+
+const mainDots = ["flow-dot-1", "flow-dot-2", "flow-dot-3"]
+  .map((k) => pick(k)[0])
+  .filter((d) => d);
+const sideDots = ["flow-dot-4", "flow-dot-5", "flow-dot-6"]
+  .map((k) => pick(k)[0])
+  .filter((d) => d);
+
+const lerpPt = (a, b, s) => [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];
+const samplePath = (p0, p1, p2, u) => {
+  if (u < 0.5) {
+    return lerpPt(p0, p1, u * 2.0);
+  }
+  return lerpPt(p1, p2, (u - 0.5) * 2.0);
+};
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const wave = Math.sin(phase * 2.0 * Math.PI);
+  const pulse = 0.5 - 0.5 * Math.cos(phase * 2.0 * Math.PI);
+
+  for (const p of layers) {
+    api.set(p, { opacity: 0.84 + 0.16 * pulse });
+  }
+
+  for (const p of ashCloud) {
+    api.set(p, {
+      y: -3.5 * wave,
+      opacity: 0.88 + 0.12 * pulse
+    });
+  }
+
+  for (const p of magmaChamber) {
+    api.set(p, { opacity: 0.85 + 0.15 * pulse });
+  }
+
+  for (const p of lavaFlow) {
+    api.set(p, { opacity: 0.84 + 0.16 * (1.0 - pulse) });
+  }
+
+  mainDots.forEach((dot, idx) => {
+    const u = (phase + idx / 3.0) % 1.0;
+    const pt = samplePath([151.0, 240.0], [151.0, 166.5], [151.0, 95.0], u);
+    api.set(dot, {
+      x: pt[0] - dot.cx,
+      y: pt[1] - dot.cy,
+      opacity: Math.sin(u * Math.PI) * 0.92
+    });
+  });
+
+  sideDots.forEach((dot, idx) => {
+    const u = (phase + idx / 3.0) % 1.0;
+    const pt = samplePath([151.0, 210.0], [195.0, 165.0], [225.0, 130.0], u);
+    api.set(dot, {
+      x: pt[0] - dot.cx,
+      y: pt[1] - dot.cy,
+      opacity: Math.sin(u * Math.PI) * 0.92
+    });
+  });
+});

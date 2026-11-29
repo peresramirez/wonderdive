@@ -1,0 +1,83 @@
+[
+  {
+    "name": "heart-scene-kid",
+    "description": "Playful kid narration with short sentences naming the dive door last.",
+    "input": {
+      "scene_idx": 1,
+      "scene_title": "Inside the Human Heart",
+      "audience": "kid",
+      "language": "en",
+      "parts": ["right-atrium", "left-atrium", "bicuspid-valve", "left-ventricle"],
+      "dive_into": "left-ventricle",
+      "segment_count": 1
+    },
+    "output": {
+      "scene_idx": 1,
+      "audience": "kid",
+      "language": "en",
+      "tone_summary": "Playful, warm storytelling with everyday imagery and short sentences.",
+      "segments": [
+        {
+          "segment_idx": 0,
+          "narration": "Four cosy rooms and tiny one-way doors keep your blood marching forward without spilling back. Let's zoom into the super-strong squeezing room, the left ventricle.",
+          "estimated_duration_s": 7.8,
+          "focus_parts": ["bicuspid-valve", "left-ventricle"]
+        }
+      ]
+    }
+  },
+  {
+    "name": "heart-scene-teen",
+    "description": "Curriculum-ready teen narration linking chambers and valves to function.",
+    "input": {
+      "scene_idx": 1,
+      "scene_title": "Inside the Human Heart",
+      "audience": "teen",
+      "language": "en",
+      "parts": ["right-atrium", "left-atrium", "bicuspid-valve", "left-ventricle"],
+      "dive_into": "left-ventricle",
+      "segment_count": 1
+    },
+    "output": {
+      "scene_idx": 1,
+      "audience": "teen",
+      "language": "en",
+      "tone_summary": "Energetic secondary-school science tone with exact chamber and valve terms.",
+      "segments": [
+        {
+          "segment_idx": 0,
+          "narration": "Oxygen-rich blood from the lungs fills the left atrium and rushes past the one-way bicuspid valve. Dive into the thick muscular wall of the left ventricle.",
+          "estimated_duration_s": 8.2,
+          "focus_parts": ["left-atrium", "bicuspid-valve", "left-ventricle"]
+        }
+      ]
+    }
+  },
+  {
+    "name": "heart-scene-adult",
+    "description": "Precise adult physiological narration with quantitative pressure context.",
+    "input": {
+      "scene_idx": 1,
+      "scene_title": "Inside the Human Heart",
+      "audience": "adult",
+      "language": "en",
+      "parts": ["right-atrium", "left-atrium", "bicuspid-valve", "left-ventricle"],
+      "dive_into": "left-ventricle",
+      "segment_count": 1
+    },
+    "output": {
+      "scene_idx": 1,
+      "audience": "adult",
+      "language": "en",
+      "tone_summary": "Concise, documentary-grade physiological precision without filler.",
+      "segments": [
+        {
+          "segment_idx": 0,
+          "narration": "Pulmonary venous return primes the left atrium before systolic contraction snaps the bicuspid valve shut against backflow. Examine the hypertrophied wall of the left ventricle.",
+          "estimated_duration_s": 8.5,
+          "focus_parts": ["left-atrium", "bicuspid-valve", "left-ventricle"]
+        }
+      ]
+    }
+  }
+]

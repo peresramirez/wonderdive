@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "after_segment_id": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Segment ID at the chosen scene boundary after the playhead, or null when at_end is true."
+    },
+    "at_end": {
+      "type": "boolean",
+      "description": "True when the bonus level plays after the final scene; false when slotted after after_segment_id."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 240,
+      "description": "One concise plain-text sentence shown in the toast explaining why the bonus level plays here or at the end."
+    }
+  },
+  "required": ["after_segment_id", "at_end", "reason"]
+}

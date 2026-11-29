@@ -1,0 +1,57 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const chloroplasts = pick('chloroplast');
+const guardCells = pick('guard-cell');
+const photonDots = [
+  { list: pick('flow-dot-1'), x: 90.0, phase: 0.0 },
+  { list: pick('flow-dot-2'), x: 150.0, phase: 0.33 },
+  { list: pick('flow-dot-3'), x: 210.0, phase: 0.66 }
+];
+const xylemDots = [
+  { list: pick('flow-dot-4'), phase: 0.0 },
+  { list: pick('flow-dot-5'), phase: 0.33 },
+  { list: pick('flow-dot-6'), phase: 0.66 }
+];
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);
+
+  for (const ch of chloroplasts) {
+    api.set(ch, { opacity: 0.84 + 0.16 * wave });
+  }
+
+  for (const gc of guardCells) {
+    api.set(gc, {
+      scaleX: 1.0 + 0.04 * wave,
+      about: [250.0, 195.0]
+    });
+  }
+
+  for (const item of photonDots) {
+    const pu = (u + item.phase) % 1.0;
+    const py = 10.0 + pu * 85.0;
+    const alpha = Math.sin(pu * Math.PI) * 0.92;
+    for (const dot of item.list) {
+      api.set(dot, {
+        x: item.x - dot.cx,
+        y: py - dot.cy,
+        opacity: alpha
+      });
+    }
+  }
+
+  for (const item of xylemDots) {
+    const xu = (u + item.phase) % 1.0;
+    const py = 130.0 - xu * 20.0;
+    const alpha = Math.sin(xu * Math.PI) * 0.92;
+    for (const dot of item.list) {
+      api.set(dot, {
+        x: 172.5 - dot.cx,
+        y: py - dot.cy,
+        opacity: alpha
+      });
+    }
+  }
+});

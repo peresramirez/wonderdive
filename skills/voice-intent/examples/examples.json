@@ -1,0 +1,161 @@
+[
+  {
+    "name": "covered-valve-question",
+    "description": "Question about a part shown in the lesson resolves its exact part_key.",
+    "input": {
+      "transcript": "What stops blood from flowing backward into the right atrium?",
+      "audience": "teen",
+      "selected_part": "",
+      "scene_idx": 1,
+      "t": 11.2,
+      "lesson": {
+        "title": "Journey Into a Heartbeat",
+        "topic": "How the human heart pumps blood",
+        "scenes": [
+          {
+            "idx": 1,
+            "title": "The human heart",
+            "narration": "Four chambers and four one-way valves beat in rhythm over a hundred thousand times a day.",
+            "parts": [
+              {
+                "badge": "D1",
+                "part_key": "right-atrium",
+                "name": "Right atrium",
+                "note": "Receives oxygen-poor blood returning from the body."
+              },
+              {
+                "badge": "D2",
+                "part_key": "tricuspid-valve",
+                "name": "Tricuspid valve",
+                "note": "Controls blood flow from the right atrium into the right ventricle."
+              },
+              {
+                "badge": "D3",
+                "part_key": "left-ventricle",
+                "name": "Left ventricle",
+                "note": "Thickest chamber that pumps oxygen-rich blood out to the whole body."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "output": {
+      "intent": "question",
+      "part_key": "tricuspid-valve",
+      "action": "none",
+      "label": "D2",
+      "navigate": null,
+      "covered_by_lesson": true,
+      "needs_research": false,
+      "search_query": "",
+      "reply": "",
+      "reason": "Asks about the valve between right atrium and right ventricle, covered by tricuspid-valve."
+    }
+  },
+  {
+    "name": "navigate-dive-badge",
+    "description": "Voice command referencing a D-badge returns navigate with action, target, label, and spoken confirmation.",
+    "input": {
+      "transcript": "Please dive into D two",
+      "audience": "teen",
+      "selected_part": "",
+      "scene_idx": 1,
+      "t": 10.5,
+      "lesson": {
+        "title": "Journey Into a Heartbeat",
+        "topic": "How the human heart pumps blood",
+        "scenes": [
+          {
+            "idx": 1,
+            "title": "The human heart",
+            "narration": "Four chambers and four one-way valves beat in rhythm over a hundred thousand times a day.",
+            "parts": [
+              {
+                "badge": "D1",
+                "part_key": "right-atrium",
+                "name": "Right atrium",
+                "note": "Receives oxygen-poor blood returning from the body."
+              },
+              {
+                "badge": "D2",
+                "part_key": "tricuspid-valve",
+                "name": "Tricuspid valve",
+                "note": "Controls blood flow from the right atrium into the right ventricle."
+              },
+              {
+                "badge": "D3",
+                "part_key": "left-ventricle",
+                "name": "Left ventricle",
+                "note": "Thickest chamber that pumps oxygen-rich blood out to the whole body."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "output": {
+      "intent": "navigate",
+      "part_key": "tricuspid-valve",
+      "action": "dive",
+      "label": "D2",
+      "navigate": {
+        "action": "dive",
+        "target": "tricuspid-valve",
+        "label": "D2"
+      },
+      "covered_by_lesson": true,
+      "needs_research": false,
+      "search_query": "",
+      "reply": "Sure, let me show you around!",
+      "reason": "Learner asked to dive into badge D2 (tricuspid-valve)."
+    }
+  },
+  {
+    "name": "explicit-create-red-blood-cell-render",
+    "description": "Explicit request to create another short video on an uncovered topic triggers render.",
+    "input": {
+      "transcript": "Create another short video about red blood cells",
+      "audience": "teen",
+      "selected_part": "",
+      "scene_idx": 1,
+      "t": 14.0,
+      "lesson": {
+        "title": "Journey Into a Heartbeat",
+        "topic": "How the human heart pumps blood",
+        "scenes": [
+          {
+            "idx": 0,
+            "title": "Human circulatory system",
+            "narration": "Rivers of blood race constantly through your body to keep every cell alive.",
+            "parts": [
+              { "badge": "D1", "part_key": "heart", "name": "Heart", "note": "Muscular pump that pushes blood." },
+              { "badge": "D2", "part_key": "lung", "name": "Lung", "note": "Adds fresh oxygen to the blood." }
+            ]
+          },
+          {
+            "idx": 3,
+            "title": "Cardiac muscle cell",
+            "narration": "Let's enter a single muscle cell to see what fuels its tireless grip.",
+            "parts": [
+              { "badge": "D1", "part_key": "nucleus", "name": "Nucleus", "note": "Holds DNA instructions." },
+              { "badge": "D2", "part_key": "striations", "name": "Striations", "note": "Protein filaments that contract." }
+            ]
+          }
+        ]
+      }
+    },
+    "output": {
+      "intent": "render",
+      "part_key": "",
+      "action": "none",
+      "label": "",
+      "navigate": null,
+      "covered_by_lesson": false,
+      "needs_research": false,
+      "search_query": "",
+      "reply": "",
+      "reason": "Learner explicitly asked to create another short video about red blood cells."
+    }
+  }
+]

@@ -1,0 +1,34 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const chamber = pick('magma-chamber');
+const ash = pick('ash-cloud');
+const dots = [
+  ...pick('flow-dot-1'),
+  ...pick('flow-dot-2'),
+  ...pick('flow-dot-3'),
+  ...pick('flow-dot-4')
+];
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const wave = Math.sin(phase * Math.PI * 2);
+
+  for (const c of chamber) {
+    api.set(c, { opacity: 0.91 + 0.09 * wave });
+  }
+
+  for (const a of ash) {
+    api.set(a, { y: -2.5 * wave });
+  }
+
+  dots.forEach((dot, idx) => {
+    const u = (phase + idx * 0.25) % 1.0;
+    const px = 151.0 + 4.0 * Math.sin(u * Math.PI * 2 + idx);
+    const py = 215.0 + (110.0 - 215.0) * u;
+    api.set(dot, {
+      x: px - dot.cx,
+      y: py - dot.cy,
+      opacity: Math.sin(u * Math.PI) * 0.9
+    });
+  });
+});

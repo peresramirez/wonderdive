@@ -1,0 +1,87 @@
+[
+  {
+    "name": "photosynthesis-leaf-overview",
+    "description": "Maps leaf, water, light, carbon dioxide, oxygen, and glucose to distinct semantic Field Guide tokens.",
+    "input": {
+      "title": "Photosynthesis in a Leaf",
+      "parts": [
+        {"part_key": "leaf", "name": "Leaf"},
+        {"part_key": "light", "name": "Light"},
+        {"part_key": "carbon-dioxide", "name": "Carbon dioxide"},
+        {"part_key": "water", "name": "Water"},
+        {"part_key": "oxygen", "name": "Oxygen"},
+        {"part_key": "glucose", "name": "Glucose"}
+      ]
+    },
+    "output": {
+      "assignments": [
+        {"part_key": "leaf", "token": "leaf"},
+        {"part_key": "light", "token": "sunlight"},
+        {"part_key": "carbon-dioxide", "token": "carbon_dioxide"},
+        {"part_key": "water", "token": "water"},
+        {"part_key": "oxygen", "token": "oxygen"},
+        {"part_key": "glucose", "token": "glucose"}
+      ]
+    }
+  },
+  {
+    "name": "human-heart-cross-section",
+    "description": "Distinguishes oxygenated left heart & pulmonary veins (blood_rich) from deoxygenated right heart & pulmonary artery (blood_poor) in a colorblind-aware pair.",
+    "input": {
+      "title": "Inside the Four-Chambered Heart",
+      "parts": [
+        {"part_key": "aorta", "name": "Aorta"},
+        {"part_key": "pulmonary-vein", "name": "Pulmonary vein"},
+        {"part_key": "left-atrium", "name": "Left atrium"},
+        {"part_key": "left-ventricle", "name": "Left ventricle"},
+        {"part_key": "pulmonary-artery", "name": "Pulmonary artery"},
+        {"part_key": "superior-vena-cava", "name": "Superior vena cava"},
+        {"part_key": "right-atrium", "name": "Right atrium"},
+        {"part_key": "right-ventricle", "name": "Right ventricle"},
+        {"part_key": "heart-muscle", "name": "Heart muscle"},
+        {"part_key": "bicuspid-valve", "name": "Bicuspid valve"}
+      ]
+    },
+    "output": {
+      "assignments": [
+        {"part_key": "aorta", "token": "blood_rich"},
+        {"part_key": "pulmonary-vein", "token": "blood_rich"},
+        {"part_key": "left-atrium", "token": "blood_rich"},
+        {"part_key": "left-ventricle", "token": "blood_rich"},
+        {"part_key": "pulmonary-artery", "token": "blood_poor"},
+        {"part_key": "superior-vena-cava", "token": "blood_poor"},
+        {"part_key": "right-atrium", "token": "blood_poor"},
+        {"part_key": "right-ventricle", "token": "blood_poor"},
+        {"part_key": "heart-muscle", "token": "muscle"},
+        {"part_key": "bicuspid-valve", "token": "violet"}
+      ]
+    }
+  },
+  {
+    "name": "subduction-zone-volcano",
+    "description": "Separates ocean water, tectonic plates, mantle, and molten magma in a subduction-zone plate.",
+    "input": {
+      "title": "Subduction Zone Feeding a Volcano",
+      "parts": [
+        {"part_key": "sea", "name": "Sea"},
+        {"part_key": "oceanic-plate", "name": "Oceanic plate"},
+        {"part_key": "continental-plate", "name": "Continental plate"},
+        {"part_key": "mantle", "name": "Mantle"},
+        {"part_key": "magma", "name": "Magma"},
+        {"part_key": "volcano", "name": "Volcano"},
+        {"part_key": "plate-movement", "name": "Plate movement"}
+      ]
+    },
+    "output": {
+      "assignments": [
+        {"part_key": "sea", "token": "water"},
+        {"part_key": "oceanic-plate", "token": "rock"},
+        {"part_key": "continental-plate", "token": "earth"},
+        {"part_key": "mantle", "token": "earth"},
+        {"part_key": "magma", "token": "magma"},
+        {"part_key": "volcano", "token": "rock"},
+        {"part_key": "plate-movement", "token": "neutral"}
+      ]
+    }
+  }
+]

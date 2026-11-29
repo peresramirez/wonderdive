@@ -1,0 +1,342 @@
+[
+  {
+    "name": "heartbeat-teen",
+    "description": "Fast 6-scene spatial anatomy outline + segment 0 manifest seed with backdrops and a multi-drawing oxygen exchange scene.",
+    "input": {
+      "prompt": "How does the human heart pump blood?",
+      "audience": "teen",
+      "language": "en"
+    },
+    "output": {
+      "title": "Journey Into a Heartbeat",
+      "audience": "teen",
+      "outline": [
+        {
+          "scene_idx": 0,
+          "title": "Human Circulatory System",
+          "goal": "Trace oxygen-poor and oxygen-rich blood loops connecting the lungs, heart, and body.",
+          "f13_request": "the human circulatory system, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "cell-interior",
+          "scale": "1.7 m",
+          "dive_into": "heart",
+          "transition": "zoom_dive"
+        },
+        {
+          "scene_idx": 1,
+          "title": "Chambers and One-Way Valves",
+          "goal": "Follow blood through the four chambers and valves out of the left ventricle.",
+          "f13_request": "the human heart, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "cell-interior",
+          "scale": "12 cm",
+          "dive_into": "left-ventricle",
+          "transition": "zoom_dive"
+        },
+        {
+          "scene_idx": 2,
+          "title": "Myocardium Heart Wall",
+          "goal": "Examine the thick muscular myocardium layer and coronary vessels feeding it with oxygen-rich red blood cells.",
+          "f13_request": "cross-section of the heart wall layers, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "cell-interior",
+          "drawings": [
+            {
+              "role": "main",
+              "request": "cross-section of the heart wall layers, labelled",
+              "place": "center",
+              "scale": 1.0
+            },
+            {
+              "role": "support",
+              "request": "a red blood cell",
+              "place": "inset",
+              "scale": 0.45
+            }
+          ],
+          "scale": "2 cm",
+          "dive_into": "myocardium",
+          "transition": "zoom_dive"
+        },
+        {
+          "scene_idx": 3,
+          "title": "Cardiac Muscle Cell",
+          "goal": "See how branching fibres and intercalated discs spread each contraction wave.",
+          "f13_request": "a cardiac muscle cell, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "cell-interior",
+          "scale": "100 µm",
+          "dive_into": "mitochondrion",
+          "transition": "zoom_dive"
+        },
+        {
+          "scene_idx": 4,
+          "title": "Mitochondrion Powerhouse",
+          "goal": "Explore the folded cristae membranes packed inside each heart muscle cell.",
+          "f13_request": "a mitochondrion, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "cell-interior",
+          "scale": "1 µm",
+          "dive_into": "cristae",
+          "transition": "zoom_dive"
+        },
+        {
+          "scene_idx": 5,
+          "title": "ATP Energy Cycle",
+          "goal": "Reveal how ATP synthase turbines spin to fuel non-stop contraction.",
+          "f13_request": "ATP synthase enzyme in mitochondrial membrane, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "lab",
+          "scale": "10 nm",
+          "dive_into": "",
+          "transition": "fade"
+        }
+      ],
+      "first_segment": {
+        "id": "seg-0",
+        "idx": 0,
+        "scene": 0,
+        "duration_s": 7.5,
+        "f13_request": "the human circulatory system, labelled",
+        "f13_kind": "diagram",
+        "backdrop": "cell-interior",
+        "narration": "Rivers of blood race constantly between your lungs and every living cell. Let's dive straight into the muscular engine driving it all: your heart.",
+        "animation_wish": "Gently pulse the heart in a lub-dub rhythm while breathing the lungs subtly.",
+        "camera": {
+          "hold": "full",
+          "push_to": "part:heart",
+          "dive_at_end": true,
+          "zoom": 1.25,
+          "transition": "zoom_dive"
+        },
+        "highlights": [
+          {
+            "part": "lung",
+            "at_ms": 1600,
+            "duration_ms": 1500
+          },
+          {
+            "part": "heart",
+            "at_ms": 5000,
+            "duration_ms": 1800
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "pythagorean-theorem-teen",
+    "description": "5-scene math geometry proof using paper/city backdrops and step_reveal/morph transitions (never zoom_dive on lines or equations).",
+    "input": {
+      "prompt": "Why does the Pythagorean theorem work?",
+      "audience": "teen",
+      "language": "en"
+    },
+    "output": {
+      "title": "Seeing Why a² + b² = c² Works",
+      "audience": "teen",
+      "outline": [
+        {
+          "scene_idx": 0,
+          "title": "The Right Triangle",
+          "goal": "Identify the right angle, the two legs a and b, and the longest side c called the hypotenuse.",
+          "f13_request": "right triangle with legs a and b and hypotenuse c, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "paper",
+          "scale": "geometry",
+          "dive_into": "hypotenuse",
+          "transition": "step_reveal"
+        },
+        {
+          "scene_idx": 1,
+          "title": "Squares Built on Every Side",
+          "goal": "Turn a², b², and c² from abstract symbols into literal geometric squares attached to each side.",
+          "f13_request": "Pythagorean theorem right triangle with three squares on sides, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "paper",
+          "scale": "area squares",
+          "dive_into": "square-c",
+          "transition": "step_reveal"
+        },
+        {
+          "scene_idx": 2,
+          "title": "Four Triangles in a Big Square",
+          "goal": "Arrange four identical right triangles inside a square of side a + b to reveal tilted area c².",
+          "f13_request": "Pythagorean proof square with four right triangles and inner c squared, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "paper",
+          "scale": "(a+b)² box",
+          "dive_into": "tilted-square",
+          "transition": "morph"
+        },
+        {
+          "scene_idx": 3,
+          "title": "Sliding the Triangles",
+          "goal": "Slide the same four triangles into two rectangles so the uncovered space splits cleanly into a² and b².",
+          "f13_request": "rearranged Pythagorean proof showing squares a squared and b squared, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "paper",
+          "scale": "rearranged area",
+          "dive_into": "square-a",
+          "transition": "step_reveal"
+        },
+        {
+          "scene_idx": 4,
+          "title": "Real-World Distance Shortcut",
+          "goal": "Apply a 3-4-5 right triangle to measure diagonal distance across a city park block.",
+          "f13_request": "3-4-5 right triangle grid measurement diagram, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "city",
+          "scale": "5 m diagonal",
+          "dive_into": "",
+          "transition": "fade"
+        }
+      ],
+      "first_segment": {
+        "id": "seg-0",
+        "idx": 0,
+        "scene": 0,
+        "duration_s": 7.2,
+        "f13_request": "right triangle with legs a and b and hypotenuse c, labelled",
+        "f13_kind": "diagram",
+        "backdrop": "paper",
+        "narration": "Every right triangle hides an exact area balance between its two shorter legs and the slanted hypotenuse across from the ninety-degree corner.",
+        "animation_wish": "Sequentially pulse the right angle, legs a and b, and hypotenuse c with a gentle glow.",
+        "camera": {
+          "hold": "full",
+          "push_to": "part:hypotenuse",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "step_reveal"
+        },
+        "highlights": [
+          {
+            "part": "right-angle",
+            "at_ms": 1400,
+            "duration_ms": 1500
+          },
+          {
+            "part": "hypotenuse",
+            "at_ms": 4400,
+            "duration_ms": 1800
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "volcano-kid",
+    "description": "Playful 5-scene kid-level storyboard with lava/soil/sky backdrops and composed eruption drawings.",
+    "input": {
+      "prompt": "Why do volcanoes erupt?",
+      "audience": "kid",
+      "language": "en"
+    },
+    "output": {
+      "title": "Inside a Rumbling Volcano",
+      "audience": "kid",
+      "outline": [
+        {
+          "scene_idx": 0,
+          "title": "The Erupting Mountain",
+          "goal": "Meet a tall volcano and peek beneath its rocky cone.",
+          "f13_request": "cross-section of a volcano, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "lava",
+          "scale": "3 km",
+          "dive_into": "magma-chamber",
+          "transition": "zoom_dive"
+        },
+        {
+          "scene_idx": 1,
+          "title": "Deep Tectonic Plates",
+          "goal": "See giant slabs of Earth's crust rub and melt rock deep underground.",
+          "f13_request": "tectonic plate subduction melting rock into magma, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "soil",
+          "scale": "50 km",
+          "dive_into": "rising-magma",
+          "transition": "pan"
+        },
+        {
+          "scene_idx": 2,
+          "title": "Bubbling Magma Chamber",
+          "goal": "Watch trapped gas bubbles swell inside hot magma like a shaken fizzy drink.",
+          "f13_request": "underground magma chamber with rising gas bubbles, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "lava",
+          "scale": "500 m",
+          "dive_into": "main-vent",
+          "transition": "zoom_dive"
+        },
+        {
+          "scene_idx": 3,
+          "title": "Racing Up the Rocky Chimney",
+          "goal": "Follow pressurized magma shooting up the main vent pipe toward the top.",
+          "f13_request": "volcanic main vent conduit with rising magma, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "lava",
+          "scale": "150 m",
+          "dive_into": "crater",
+          "transition": "zoom_dive"
+        },
+        {
+          "scene_idx": 4,
+          "title": "Lava and Ash Forming New Land",
+          "goal": "See glowing lava burst into the sky while an ash cloud drifts and cools into new volcanic rock.",
+          "f13_request": "volcanic crater erupting lava, labelled",
+          "f13_kind": "diagram",
+          "backdrop": "sky",
+          "drawings": [
+            {
+              "role": "main",
+              "request": "volcanic crater erupting lava, labelled",
+              "place": "center",
+              "scale": 1.0
+            },
+            {
+              "role": "support",
+              "request": "a dark volcanic ash cloud",
+              "place": "inset",
+              "scale": 0.5
+            },
+            {
+              "role": "support",
+              "request": "a black basalt volcanic rock",
+              "place": "right",
+              "scale": 0.45
+            }
+          ],
+          "scale": "80 m",
+          "dive_into": "",
+          "transition": "fade"
+        }
+      ],
+      "first_segment": {
+        "id": "seg-0",
+        "idx": 0,
+        "scene": 0,
+        "duration_s": 6.8,
+        "f13_request": "cross-section of a volcano, labelled",
+        "f13_kind": "diagram",
+        "backdrop": "lava",
+        "narration": "Deep under this giant mountain, melted rock is sizzling hot! Let's dive down into the hidden magma chamber to see why it blasts.",
+        "animation_wish": "Warm rhythmic pulse inside the magma chamber with gentle upward shimmer along the vent.",
+        "camera": {
+          "hold": "full",
+          "push_to": "part:magma-chamber",
+          "dive_at_end": true,
+          "zoom": 1.3,
+          "transition": "zoom_dive"
+        },
+        "highlights": [
+          {
+            "part": "magma-chamber",
+            "at_ms": 4200,
+            "duration_ms": 1800
+          }
+        ]
+      }
+    }
+  }
+]

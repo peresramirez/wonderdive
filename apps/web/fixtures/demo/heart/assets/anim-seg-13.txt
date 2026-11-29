@@ -1,0 +1,39 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const disc2 = pick("intercalated-disc-2");
+const disc3 = pick("intercalated-disc-3");
+const discSeg = pick("intercalated-disc-segment");
+const membrane = pick("cell-membrane");
+const mitoKeys = ["mitochondrion", "mitochondrion-2", "mitochondrion-3", "mitochondrion-4"];
+const mitos = [];
+for (const k of mitoKeys) {
+  for (const p of pick(k)) {
+    mitos.push(p);
+  }
+}
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const spark = 0.5 - 0.5 * Math.cos(u * Math.PI * 4);
+  const discOpacity = 0.72 + 0.28 * spark;
+
+  for (const p of disc2) {
+    api.set(p, { opacity: discOpacity });
+  }
+  for (const p of disc3) {
+    api.set(p, { opacity: discOpacity });
+  }
+  for (const p of discSeg) {
+    api.set(p, { opacity: discOpacity });
+  }
+  for (const p of membrane) {
+    api.set(p, { opacity: 0.78 + 0.22 * spark });
+  }
+
+  const pulse = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);
+  const sc = 1 + 0.035 * pulse;
+  for (const p of mitos) {
+    api.set(p, { scale: sc, about: [p.cx, p.cy] });
+  }
+});

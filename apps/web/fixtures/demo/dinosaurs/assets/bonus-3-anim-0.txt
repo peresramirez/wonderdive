@@ -1,0 +1,9 @@
+const found = api.byName("iridium");
+const layer = found.length ? found : (parts.length ? [parts[0]] : [api.root]);
+
+api.loop((t) => {
+  const glint = 0.86 + 0.14 * api.wave(t, 2.6);
+  for (const p of layer) {
+    api.set(p, { opacity: glint });
+  }
+});

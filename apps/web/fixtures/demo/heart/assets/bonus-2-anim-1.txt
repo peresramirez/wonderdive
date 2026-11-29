@@ -1,0 +1,16 @@
+const ecgFound = api.byName("ecg").filter((p) => p.part_key === "ecg");
+const target = ecgFound.length ? ecgFound : (parts.length ? parts : api.root);
+
+api.loop((t) => {
+  if (Array.isArray(target)) {
+    target.forEach((p, idx) => {
+      const phase = t - idx * 0.2;
+      const pulse = 0.5 + 0.5 * api.wave(phase, 0.8);
+      const alpha = 0.6 + 0.4 * api.ease.inOut(pulse);
+      api.set(p, { opacity: alpha });
+    });
+  } else {
+    const pulse = 0.5 + 0.5 * api.wave(t, 0.8);
+    api.set(target, { opacity: 0.6 + 0.4 * api.ease.inOut(pulse) });
+  }
+});

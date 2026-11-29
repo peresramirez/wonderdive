@@ -1,0 +1,32 @@
+const lowerJawsFound = api.byName("lower jaw");
+const lowerJaws = lowerJawsFound.length ? lowerJawsFound : (parts.length ? parts : [api.root]);
+const hinges = api.byName("jaw hinge");
+
+api.loop((t) => {
+  const waveVal = api.wave(t, 2.8);
+  const angle = (waveVal * 0.5 + 0.5) * 6;
+  for (const jaw of lowerJaws) {
+    let pivotPt = [api.body.cx, api.body.cy];
+    if (hinges.length) {
+      let bestHinge = hinges[0];
+      let bestDist = Infinity;
+      for (const h of hinges) {
+        const dx = h.cx - jaw.cx;
+        const dy = h.cy - jaw.cy;
+        const d = dx * dx + dy * dy;
+        if (d < bestDist) {
+          bestDist = d;
+          bestHinge = h;
+        }
+      }
+      pivotPt = [bestHinge.cx, bestHinge.cy];
+    } else if (jaw.box) {
+      pivotPt = api.pivot(jaw, api.body);
+    }
+    const dir = jaw.cx < api.body.cx ? -1 : 1;
+    api.set(jaw, {
+      rotate: angle * dir,
+      about: pivotPt
+    });
+  }
+});

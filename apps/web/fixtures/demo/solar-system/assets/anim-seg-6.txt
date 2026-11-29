@@ -1,0 +1,21 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const sun = pick('sun');
+const innerKeys = ['mercury', 'venus', 'earth', 'mars'];
+const innerGroups = innerKeys.map((k) => pick(k));
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const sunPulse = 1 + 0.03 * Math.sin(2 * Math.PI * u);
+  for (const s of sun) {
+    api.set(s, { scale: sunPulse, about: [s.cx, s.cy] });
+  }
+  innerGroups.forEach((group, idx) => {
+    const phase = u - idx * 0.12;
+    const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * phase);
+    const sc = 1 + 0.08 * w;
+    for (const p of group) {
+      api.set(p, { scale: sc, about: [p.cx, p.cy] });
+    }
+  });
+});

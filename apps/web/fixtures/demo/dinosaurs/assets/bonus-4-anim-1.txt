@@ -1,0 +1,26 @@
+const neckFound = api.byName("neck vertebra");
+const featherFound = api.byName("primary flight feather");
+const neckTarget = neckFound.length ? neckFound : (parts.length ? [parts[0]] : [api.root]);
+const featherTarget = featherFound.length ? featherFound : (parts.length ? [parts[0]] : [api.root]);
+
+api.loop((t) => {
+  neckTarget.forEach((p, idx) => {
+    const w = api.wave(t + idx * 0.25, 4.0);
+    const aboutPt = p === api.root ? [api.body.cx, api.body.cy] : api.pivot(p, api.body);
+    api.set(p, {
+      rotate: w * 5.5,
+      about: aboutPt,
+      y: w * 2.5
+    });
+  });
+
+  featherTarget.forEach((p, idx) => {
+    const w = api.wave(t + idx * 0.3, 2.6);
+    const aboutPt = p === api.root ? [api.body.cx, api.body.cy] : api.pivot(p, api.body);
+    api.set(p, {
+      rotate: w * 3.5,
+      about: aboutPt,
+      scaleY: 1 + w * 0.03
+    });
+  });
+});

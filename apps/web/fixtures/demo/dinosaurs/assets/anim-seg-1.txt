@@ -1,0 +1,40 @@
+const pelvisParts = api.byName("pelvis");
+const pelvisTarget = pelvisParts.length ? pelvisParts : (parts.length ? parts : api.root);
+const legParts = api.byName("hind leg bone");
+const legTarget = legParts.length ? legParts : (parts.length ? parts : api.root);
+
+let hipX = api.body.cx;
+let hipY = api.body.cy;
+if (pelvisParts.length) {
+  let sumX = 0;
+  let sumY = 0;
+  for (const p of pelvisParts) {
+    sumX += p.cx;
+    sumY += p.cy;
+  }
+  hipX = sumX / pelvisParts.length;
+  hipY = sumY / pelvisParts.length;
+}
+const hipJoint = { cx: hipX, cy: hipY };
+
+api.loop((t) => {
+  const pulse = 0.5 + 0.5 * api.wave(t, 3.0);
+  api.set(pelvisTarget, {
+    scale: 1 + 0.04 * pulse,
+    opacity: 0.82 + 0.18 * pulse
+  });
+
+  const angle = 6 * api.wave(t, 4.0);
+  if (legParts.length) {
+    legParts.forEach((p, idx) => {
+      const joint = api.pivot(p, hipJoint);
+      const dir = idx % 2 === 0 ? 1 : 0.85;
+      api.set(p, {
+        rotate: angle * dir,
+        about: joint
+      });
+    });
+  } else {
+    api.set(legTarget, { rotate: angle, about: [hipX, hipY] });
+  }
+});

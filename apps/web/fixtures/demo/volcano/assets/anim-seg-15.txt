@@ -1,0 +1,66 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const stepPath = (pts, u) => {
+  const segs = pts.length - 1;
+  const scaled = u * segs;
+  if (scaled < 1) {
+    const f = scaled;
+    return [pts[0][0] + (pts[1][0] - pts[0][0]) * f, pts[0][1] + (pts[1][1] - pts[0][1]) * f];
+  }
+  const f = scaled - 1;
+  return [pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f];
+};
+
+const lava = pick("molten-lava");
+const rock2 = pick("outer-volcanic-rock-2");
+const rock3 = pick("outer-volcanic-rock-3");
+const b2 = pick("lava-bubble-2");
+const b3 = pick("lava-bubble-3");
+const b4 = pick("lava-bubble-4");
+const dot1 = pick("flow-dot-1");
+
+const bubblePts = [[512.0, 440.0], [512.0, 344.0], [512.0, 210.0]];
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);
+  const fastWave = 0.5 - 0.5 * Math.cos(u * Math.PI * 4);
+
+  for (const p of lava) {
+    api.set(p, { opacity: 0.86 + 0.14 * wave });
+  }
+
+  for (const p of rock2) {
+    const s = 1 + 0.025 * wave;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const p of rock3) {
+    api.set(p, { x: 3.0 * wave, y: -4.0 * wave });
+  }
+
+  for (const p of b2) {
+    const s = 1 + 0.12 * wave;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const p of b3) {
+    const s = 1 + 0.14 * fastWave;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const p of b4) {
+    const s = 1 + 0.12 * wave;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const d of dot1) {
+    const pt = stepPath(bubblePts, u);
+    api.set(d, {
+      x: pt[0] - d.cx,
+      y: pt[1] - d.cy,
+      opacity: Math.sin(u * Math.PI) * 0.9
+    });
+  }
+});

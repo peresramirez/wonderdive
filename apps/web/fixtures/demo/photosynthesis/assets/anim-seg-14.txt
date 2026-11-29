@@ -1,0 +1,53 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const psii = pick('psii');
+const pq = pick('pq');
+const b6f = pick('b6f');
+const psi = pick('psi');
+const atpSynthase = pick('atp-synthase');
+const eDots = [pick('flow-dot-1'), pick('flow-dot-2'), pick('flow-dot-3')];
+const hDots = [pick('flow-dot-4'), pick('flow-dot-5'), pick('flow-dot-6')];
+
+const ePath = [[20.0, 0.0], [87.04, 0.0], [163.08, 0.0], [206.08, 30.0], [240.08, 0.0], [274.08, -30.0], [325.33, -40.0]];
+const hPath = [[458.82, 42.0], [458.82, 0.0], [458.82, -45.0]];
+
+const samplePath = (pts, u) => {
+  const n = pts.length - 1;
+  const scaled = u * n;
+  const idx = Math.min(n - 1, Math.floor(scaled));
+  const frac = scaled - idx;
+  let p0 = pts[0];
+  let p1 = pts[0];
+  pts.forEach((pt, i) => {
+    if (i === idx) p0 = pt;
+    if (i === idx + 1) p1 = pt;
+  });
+  return [p0[0] + (p1[0] - p0[0]) * frac, p0[1] + (p1[1] - p0[1]) * frac];
+};
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const twoPi = Math.PI * 2;
+
+  psii.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin(phase * twoPi) }));
+  pq.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin((phase - 0.15) * twoPi) }));
+  b6f.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin((phase - 0.3) * twoPi) }));
+  psi.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin((phase - 0.55) * twoPi) }));
+
+  const s = 1 + 0.03 * Math.sin(phase * twoPi * 2);
+  atpSynthase.forEach((p) => api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] }));
+
+  eDots.forEach((group, idx) => {
+    const u = (phase + idx / 3) % 1;
+    const pos = samplePath(ePath, u);
+    const op = Math.sin(u * Math.PI) * 0.92;
+    group.forEach((dot) => api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: op }));
+  });
+
+  hDots.forEach((group, idx) => {
+    const u = (phase + idx / 3) % 1;
+    const pos = samplePath(hPath, u);
+    const op = Math.sin(u * Math.PI) * 0.92;
+    group.forEach((dot) => api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: op }));
+  });
+});

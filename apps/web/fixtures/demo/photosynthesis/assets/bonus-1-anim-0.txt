@@ -1,0 +1,60 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const guardCells = pick('guard-cell');
+const innerWalls = pick('inner-wall');
+const stomas = pick('stoma');
+const chloroplasts = pick('chloroplast');
+const dots = [
+  ...pick('flow-dot-1'),
+  ...pick('flow-dot-2'),
+  ...pick('flow-dot-3'),
+  ...pick('flow-dot-4'),
+  ...pick('flow-dot-5'),
+  ...pick('flow-dot-6')
+];
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const hingeAmt = 0.5 - 0.5 * Math.cos(Math.PI * 2 * phase);
+
+  for (const gc of guardCells) {
+    api.set(gc, {
+      scaleX: 1 + 0.06 * hingeAmt,
+      scaleY: 1,
+      about: [0, 0]
+    });
+  }
+
+  for (const iw of innerWalls) {
+    api.set(iw, {
+      scaleX: 1 + 0.08 * hingeAmt,
+      scaleY: 1,
+      about: [0, 0]
+    });
+  }
+
+  for (const st of stomas) {
+    api.set(st, {
+      scaleX: 1 + 0.15 * hingeAmt,
+      scaleY: 1,
+      about: [0, 0]
+    });
+  }
+
+  for (const ch of chloroplasts) {
+    api.set(ch, {
+      opacity: 0.85 + 0.15 * hingeAmt
+    });
+  }
+
+  dots.forEach((dot, idx) => {
+    const u = (phase + idx / 6) % 1;
+    const py = 75 - 140 * u;
+    const px = Math.sin(u * Math.PI * 2) * 3;
+    api.set(dot, {
+      x: px - dot.cx,
+      y: py - dot.cy,
+      opacity: Math.sin(u * Math.PI) * 0.92
+    });
+  });
+});

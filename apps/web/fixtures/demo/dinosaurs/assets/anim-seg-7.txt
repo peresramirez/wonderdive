@@ -1,0 +1,21 @@
+const found = api.byName("lower");
+const jawParts = found.length ? found : (parts.length ? parts : api.root);
+const hinge = [95, 580];
+
+api.loop((t) => {
+  const u = (t % 2.6) / 2.6;
+  let angle = 0;
+  if (u < 0.45) {
+    angle = 10 * api.ease.inOut(u / 0.45);
+  } else if (u < 0.6) {
+    angle = 10;
+  } else if (u < 0.72) {
+    angle = 10 - 12 * api.ease.out((u - 0.6) / 0.12);
+  } else {
+    angle = -2 + 2 * api.ease.inOut((u - 0.72) / 0.28);
+  }
+  api.set(jawParts, {
+    rotate: angle,
+    about: hinge
+  });
+});

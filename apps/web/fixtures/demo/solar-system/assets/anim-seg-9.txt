@@ -1,0 +1,32 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const moonParts = pick("moon");
+const earthParts = pick("earth");
+const sunlightParts = pick("sunlight");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = Math.sin(2 * Math.PI * u);
+  const doubleWave = Math.sin(4 * Math.PI * u);
+
+  for (const m of moonParts) {
+    api.set(m, {
+      rotate: u * 360,
+      about: [0.0, 0.0]
+    });
+  }
+
+  for (const e of earthParts) {
+    const s = 1.0 + 0.04 * doubleWave;
+    api.set(e, {
+      scale: s,
+      about: [0.0, 0.0]
+    });
+  }
+
+  for (const s of sunlightParts) {
+    api.set(s, {
+      opacity: 0.88 + 0.12 * wave
+    });
+  }
+});

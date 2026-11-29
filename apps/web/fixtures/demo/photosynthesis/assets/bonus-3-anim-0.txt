@@ -1,0 +1,60 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const fixation = pick("fixation");
+const reduction = pick("reduction");
+const regeneration = pick("regeneration");
+const dots = [
+  ...pick("flow-dot-1"),
+  ...pick("flow-dot-2"),
+  ...pick("flow-dot-3"),
+  ...pick("flow-dot-4"),
+  ...pick("flow-dot-5"),
+  ...pick("flow-dot-6")
+];
+const waypoints = [
+  [0.0, 0.0],
+  [184.0, 2.69],
+  [184.0, 124.0],
+  [0.0, 120.33],
+  [-184.0, 124.0],
+  [-184.0, 2.69],
+  [0.0, 0.0]
+];
+const segCount = 6;
+const samplePath = (u) => {
+  const scaled = (u % 1) * segCount;
+  const segIdx = Math.floor(scaled);
+  const frac = scaled - segIdx;
+  let p0 = [0.0, 0.0];
+  let p1 = [0.0, 0.0];
+  waypoints.forEach((pt, idx) => {
+    if (idx === segIdx) p0 = pt;
+    if (idx === segIdx + 1) p1 = pt;
+  });
+  return [p0[0] + (p1[0] - p0[0]) * frac, p0[1] + (p1[1] - p0[1]) * frac];
+};
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const pulse = (phase) => 1 + 0.04 * (0.5 - 0.5 * Math.cos(2 * Math.PI * (u - phase)));
+  for (const p of fixation) {
+    const s = pulse(0.0);
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+  for (const p of reduction) {
+    const s = pulse(0.33);
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+  for (const p of regeneration) {
+    const s = pulse(0.67);
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+  dots.forEach((dot, idx) => {
+    const du = (u + idx / 6) % 1;
+    const pos = samplePath(du);
+    api.set(dot, {
+      x: pos[0] - dot.cx,
+      y: pos[1] - dot.cy,
+      opacity: 0.85
+    });
+  });
+});

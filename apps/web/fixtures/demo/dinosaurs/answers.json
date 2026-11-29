@@ -1,0 +1,234 @@
+{
+  "lesson_id": "demo-dinosaurs",
+  "select_part_prompt": {
+    "kind": "select_part",
+    "text": "Select the part you don't understand so I can give you more context.",
+    "deeper_text": null,
+    "audio_url": null,
+    "part_key": null,
+    "action": null,
+    "offer_explainer": false,
+    "job_id": null,
+    "eta_s": null,
+    "sources": []
+  },
+  "render_offer": {
+    "kind": "render_offer",
+    "text": "That is an interesting question! Let me draw that for you. Let us keep watching meanwhile.",
+    "deeper_text": null,
+    "audio_url": "/v1/demo/dinosaurs/assets/render-offer.mp3",
+    "part_key": null,
+    "action": null,
+    "offer_explainer": false,
+    "job_id": "job-demo-dino-tail",
+    "eta_s": 20,
+    "sources": []
+  },
+  "ask": {
+    "lizard-body": {
+      "kind": "answer",
+      "text": "Lizard body: Sprawling reptiles carry their torso low with limbs splayed out to the sides.",
+      "deeper_text": "Lizard body: Sprawling reptiles carry their torso low with limbs splayed out to the sides. Forget flying pterosaurs and swimming plesiosaurs, because those famous ancient reptiles were merely cousins. True dinosaurs lived on land with pillar-like legs tucked straight underneath their bodies. Unlike sprawling lizards that push sideways, an open hip socket let dinosaurs stride effortlessly upright. Let us dive into the pelvis to see how their reign",
+      "audio_url": "/v1/demo/dinosaurs/assets/ask-0-lizard-body.mp3",
+      "part_key": "lizard-body",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "The Last Days of the Dinosaurs",
+          "url": "https://www.geokniga.org/bookfiles/geokniga-thelastdaysofthedinosaursanasteroidextinctionandthebeginningofourworld-posl.pdf",
+          "snippet": "And consider the very idea of the Mesozoic era itself. Geologists and paleontologists have divided this time into three parts—the Triassic, Jurassic, and Cretaceous periods—all delimited by the occurrence of particular rock layers, species, and absolute dating techniques. Dinosaurs appeared toward the middle of the Triassic, about 235 million years ago…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "DINOSAURS IN CHINA: MINI T-REXES, EPIC BATTLES AND AMAZING DISCOVERIES | Facts and Details",
+          "url": "https://factsanddetails.com/china/cat10/sub68/item382.html",
+          "snippet": "Erenhot “The tyrants we know and love only appeared at the very end of the Cretaceous. By that time, they had developed many special traits including teeth like “knife-edged bananas”, huge hips, running feet, tiny forearms, and massive bone-crushing skulls. And they had lost their feathers, or so we thought. “The assumption has been that T. rex and its…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "title": {
+      "kind": "answer",
+      "text": "Title: Overview of the 180-million-year Mesozoic era when non-avian dinosaurs ruled Earth.",
+      "deeper_text": "Title: Overview of the 180-million-year Mesozoic era when non-avian dinosaurs ruled Earth. Dinosaurs ruled Earth for an astonishing one hundred eighty million years across three distinct geological periods. Small agile pioneers appeared in the Triassic before colossal sauropods dominated the lush Jurassic. Finally, the Cretaceous exploded with horned herds, duckbills, and fierce bone-crushing tyrants right before disaster struck. Next, step up clo",
+      "audio_url": "/v1/demo/dinosaurs/assets/ask-1-title.mp3",
+      "part_key": "title",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "The Last Days of the Dinosaurs",
+          "url": "https://www.geokniga.org/bookfiles/geokniga-thelastdaysofthedinosaursanasteroidextinctionandthebeginningofourworld-posl.pdf",
+          "snippet": "And consider the very idea of the Mesozoic era itself. Geologists and paleontologists have divided this time into three parts—the Triassic, Jurassic, and Cretaceous periods—all delimited by the occurrence of particular rock layers, species, and absolute dating techniques. Dinosaurs appeared toward the middle of the Triassic, about 235 million years ago…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "DINOSAURS IN CHINA: MINI T-REXES, EPIC BATTLES AND AMAZING DISCOVERIES | Facts and Details",
+          "url": "https://factsanddetails.com/china/cat10/sub68/item382.html",
+          "snippet": "Erenhot “The tyrants we know and love only appeared at the very end of the Cretaceous. By that time, they had developed many special traits including teeth like “knife-edged bananas”, huge hips, running feet, tiny forearms, and massive bone-crushing skulls. And they had lost their feathers, or so we thought. “The assumption has been that T. rex and its…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "head": {
+      "kind": "answer",
+      "text": "Head: Massive reinforced head built to absorb extreme shock forces while biting prey.",
+      "deeper_text": "Head: Massive reinforced head built to absorb extreme shock forces while biting prey. Tyrannosaurus rex balanced up to eight tonnes like a living horizontal seesaw over two towering hind legs. Forward-facing eyes gave this late Cretaceous apex predator lethal hawk-like depth perception. Tiny two-fingered arms kept front weight low while a stiff, muscle-packed tail countered that enormous skull. Let us dive past the tail to inspect its bone-cr",
+      "audio_url": "/v1/demo/dinosaurs/assets/ask-2-head.mp3",
+      "part_key": "head",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "The Last Days of the Dinosaurs",
+          "url": "https://www.geokniga.org/bookfiles/geokniga-thelastdaysofthedinosaursanasteroidextinctionandthebeginningofourworld-posl.pdf",
+          "snippet": "And consider the very idea of the Mesozoic era itself. Geologists and paleontologists have divided this time into three parts—the Triassic, Jurassic, and Cretaceous periods—all delimited by the occurrence of particular rock layers, species, and absolute dating techniques. Dinosaurs appeared toward the middle of the Triassic, about 235 million years ago…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "DINOSAURS IN CHINA: MINI T-REXES, EPIC BATTLES AND AMAZING DISCOVERIES | Facts and Details",
+          "url": "https://factsanddetails.com/china/cat10/sub68/item382.html",
+          "snippet": "Erenhot “The tyrants we know and love only appeared at the very end of the Cretaceous. By that time, they had developed many special traits including teeth like “knife-edged bananas”, huge hips, running feet, tiny forearms, and massive bone-crushing skulls. And they had lost their feathers, or so we thought. “The assumption has been that T. rex and its…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "skull": {
+      "kind": "answer",
+      "text": "Skull: One-and-a-half-meter fused cranium combining lightweight arches with rigid shock-absorbing struts.",
+      "deeper_text": "Skull: One-and-a-half-meter fused cranium combining lightweight arches with rigid shock-absorbing struts. Giant skull windows called fenestrae trimmed away excess bone weight while anchoring colossal jaw-closing muscles. Meanwhile, a fused maxilla and flared jugal bone absorbed brutal shockwaves without cracking. When the muscular lower jaw slammed shut, thick banana-shaped serrated teeth splintered solid Triceratops bone with ease. That ferocious engineering cr",
+      "audio_url": "/v1/demo/dinosaurs/assets/ask-3-skull.mp3",
+      "part_key": "skull",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "The Last Days of the Dinosaurs",
+          "url": "https://www.geokniga.org/bookfiles/geokniga-thelastdaysofthedinosaursanasteroidextinctionandthebeginningofourworld-posl.pdf",
+          "snippet": "And consider the very idea of the Mesozoic era itself. Geologists and paleontologists have divided this time into three parts—the Triassic, Jurassic, and Cretaceous periods—all delimited by the occurrence of particular rock layers, species, and absolute dating techniques. Dinosaurs appeared toward the middle of the Triassic, about 235 million years ago…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "DINOSAURS IN CHINA: MINI T-REXES, EPIC BATTLES AND AMAZING DISCOVERIES | Facts and Details",
+          "url": "https://factsanddetails.com/china/cat10/sub68/item382.html",
+          "snippet": "Erenhot “The tyrants we know and love only appeared at the very end of the Cretaceous. By that time, they had developed many special traits including teeth like “knife-edged bananas”, huge hips, running feet, tiny forearms, and massive bone-crushing skulls. And they had lost their feathers, or so we thought. “The assumption has been that T. rex and its…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "dino-quiz-1": {
+      "accepted_answers": [
+        "upright pillar-like legs tucked directly beneath the hips",
+        "upright legs",
+        "legs beneath hips"
+      ],
+      "correct": {
+        "quiz_id": "dino-quiz-1",
+        "correct": true,
+        "feedback": "Spot on! Upright pillar-like legs tucked directly beneath the hips is right — +10 XP!",
+        "points_delta": 10,
+        "total_points": 10,
+        "streak": 1,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "dino-quiz-1",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 0,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 0,
+          "segment_idx": 0,
+          "t": 0.0
+        }
+      }
+    },
+    "dino-quiz-2": {
+      "accepted_answers": [
+        "hollow, air-sac-filled neck vertebrae made the skeleton lightweight",
+        "hollow neck vertebrae",
+        "hollow bones and air sacs"
+      ],
+      "correct": {
+        "quiz_id": "dino-quiz-2",
+        "correct": true,
+        "feedback": "Spot on! Hollow, air-sac-filled neck vertebrae made the skeleton lightweight is right — +20 XP!",
+        "points_delta": 20,
+        "total_points": 30,
+        "streak": 2,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "dino-quiz-2",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 10,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 4,
+          "segment_idx": 8,
+          "t": 104.9
+        }
+      }
+    },
+    "dino-quiz-3": {
+      "accepted_answers": [
+        "small feathered theropods—the ancestors of modern birds",
+        "birds",
+        "feathered theropods"
+      ],
+      "correct": {
+        "quiz_id": "dino-quiz-3",
+        "correct": true,
+        "feedback": "Spot on! Small feathered theropods—the ancestors of modern birds is right — +25 XP!",
+        "points_delta": 25,
+        "total_points": 55,
+        "streak": 3,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "dino-quiz-3",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 30,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 7,
+          "segment_idx": 14,
+          "t": 185.6
+        }
+      }
+    }
+  }
+}

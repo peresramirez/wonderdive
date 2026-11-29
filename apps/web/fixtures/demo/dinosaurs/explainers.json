@@ -1,0 +1,1557 @@
+[
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-dinosaurs",
+    "job_id": "job-demo-dino-tail",
+    "source": "part",
+    "part_key": "hind-leg",
+    "title": "How the Tail Powered T. rex's Stride",
+    "segments": [
+      {
+        "id": "bonus-job-demo-dino-tail-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 10800,
+        "status": "ready",
+        "narration": "A massive muscle called the caudofemoralis anchored inside the tail and attached directly to the thigh. It pulled each leg backward like an elastic cable.",
+        "svg": "/v1/demo/dinosaurs/assets/bonus-0-scene.svg",
+        "audio": "/v1/demo/dinosaurs/assets/bonus-0-seg-0.mp3",
+        "captions": [
+          {
+            "w": "A massive muscle called the caudofemoralis",
+            "t": 0,
+            "d": 2880
+          },
+          {
+            "w": "anchored",
+            "t": 2880,
+            "d": 480
+          },
+          {
+            "w": "inside",
+            "t": 3360,
+            "d": 400
+          },
+          {
+            "w": "the",
+            "t": 3760,
+            "d": 160
+          },
+          {
+            "w": "tail",
+            "t": 3920,
+            "d": 880
+          },
+          {
+            "w": "and",
+            "t": 4800,
+            "d": 80
+          },
+          {
+            "w": "attached",
+            "t": 4880,
+            "d": 480
+          },
+          {
+            "w": "directly",
+            "t": 5360,
+            "d": 480
+          },
+          {
+            "w": "to",
+            "t": 5840,
+            "d": 160
+          },
+          {
+            "w": "the",
+            "t": 6000,
+            "d": 160
+          },
+          {
+            "w": "thigh.",
+            "t": 6160,
+            "d": 1200
+          },
+          {
+            "w": "It",
+            "t": 7360,
+            "d": 160
+          },
+          {
+            "w": "pulled",
+            "t": 7520,
+            "d": 320
+          },
+          {
+            "w": "each",
+            "t": 7840,
+            "d": 240
+          },
+          {
+            "w": "leg",
+            "t": 8080,
+            "d": 320
+          },
+          {
+            "w": "backward",
+            "t": 8400,
+            "d": 560
+          },
+          {
+            "w": "like",
+            "t": 8960,
+            "d": 160
+          },
+          {
+            "w": "an",
+            "t": 9120,
+            "d": 160
+          },
+          {
+            "w": "elastic",
+            "t": 9280,
+            "d": 480
+          },
+          {
+            "w": "cable.",
+            "t": 9760,
+            "d": 640
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:tail-muscle",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 8641,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/dinosaurs/assets/bonus-0-anim-0.txt"
+        },
+        "animation_code": "const tailFound = api.byName(\"tail muscle\");\nconst thighFound = api.byName(\"thigh muscle\");\nconst tailMuscle = tailFound.length ? tailFound : (parts.length ? [parts[0]] : api.root);\nconst thighMuscle = thighFound.length ? thighFound : (parts.length ? [parts[0]] : api.root);\n\napi.loop((t) => {\n  const u = (api.wave(t, 2.8) + 1) * 0.5;\n  const eased = api.ease.inOut(u);\n\n  if (Array.isArray(tailMuscle)) {\n    for (const p of tailMuscle) {\n      api.set(p, {\n        scaleX: 1 - 0.12 * eased,\n        scaleY: 1 + 0.06 * eased,\n        about: [p.cx, p.cy]\n      });\n    }\n  } else {\n    api.set(tailMuscle, { scaleX: 1 - 0.12 * eased, scaleY: 1 + 0.06 * eased });\n  }\n\n  if (Array.isArray(thighMuscle)) {\n    for (const p of thighMuscle) {\n      const piv = api.pivot(p, api.body);\n      api.set(p, {\n        x: -14 * eased,\n        rotate: -4 * eased,\n        about: piv\n      });\n    }\n  } else {\n    api.set(thighMuscle, { x: -14 * eased, rotate: -4 * eased });\n  }\n});",
+        "highlights": [
+          {
+            "part": "tail-muscle",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-dino-tail-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 10800,
+        "duration_ms": 10800,
+        "status": "ready",
+        "narration": "Meanwhile, that stiff, muscular tail acted as a dynamic counterbalance out back. It kept the tyrant's giant bone-crushing head steady during every powerful stride.",
+        "svg": "/v1/demo/dinosaurs/assets/bonus-0-scene.svg",
+        "audio": "/v1/demo/dinosaurs/assets/bonus-0-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Meanwhile, that stiff, muscular tail acted",
+            "t": 0,
+            "d": 3040
+          },
+          {
+            "w": "as",
+            "t": 3040,
+            "d": 160
+          },
+          {
+            "w": "a",
+            "t": 3200,
+            "d": 80
+          },
+          {
+            "w": "dynamic",
+            "t": 3280,
+            "d": 640
+          },
+          {
+            "w": "counterbalance",
+            "t": 3920,
+            "d": 800
+          },
+          {
+            "w": "out",
+            "t": 4720,
+            "d": 240
+          },
+          {
+            "w": "back.",
+            "t": 4960,
+            "d": 880
+          },
+          {
+            "w": "It",
+            "t": 5840,
+            "d": 80
+          },
+          {
+            "w": "kept",
+            "t": 5920,
+            "d": 240
+          },
+          {
+            "w": "the",
+            "t": 6160,
+            "d": 160
+          },
+          {
+            "w": "tyrant's",
+            "t": 6320,
+            "d": 480
+          },
+          {
+            "w": "giant",
+            "t": 6800,
+            "d": 400
+          },
+          {
+            "w": "bone-crushing",
+            "t": 7200,
+            "d": 720
+          },
+          {
+            "w": "head",
+            "t": 7920,
+            "d": 240
+          },
+          {
+            "w": "steady",
+            "t": 8160,
+            "d": 400
+          },
+          {
+            "w": "during",
+            "t": 8560,
+            "d": 320
+          },
+          {
+            "w": "every",
+            "t": 8880,
+            "d": 320
+          },
+          {
+            "w": "powerful",
+            "t": 9200,
+            "d": 480
+          },
+          {
+            "w": "stride.",
+            "t": 9680,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:tail",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 8641,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/dinosaurs/assets/bonus-0-anim-1.txt"
+        },
+        "animation_code": "const foundHip = api.byName('hip');\nconst hipPivot = foundHip.length ? [foundHip[0].cx, foundHip[0].cy] : [api.body.cx, api.body.cy];\nconst foundTail = api.byName('tail');\nconst tailTarget = foundTail.length ? foundTail : (parts.length ? parts : api.root);\nconst foundHead = api.byName('head');\nconst headTarget = foundHead.length ? foundHead : (parts.length ? parts : api.root);\nconst foundNeck = api.byName('neck');\nconst foundTeeth = api.byName('teeth');\napi.loop((t) => {\n  const sway = api.wave(t, 4.2);\n  const tailAngle = sway * 3.5;\n  const headAngle = -sway * 3.5;\n  api.set(tailTarget, { rotate: tailAngle, about: hipPivot });\n  api.set(headTarget, { rotate: headAngle, about: hipPivot });\n  if (foundNeck.length) {\n    api.set(foundNeck, { rotate: headAngle * 0.75, about: hipPivot });\n  }\n  if (foundTeeth.length) {\n    api.set(foundTeeth, { rotate: headAngle, about: hipPivot });\n  }\n});",
+        "highlights": [
+          {
+            "part": "tail",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-5",
+      "at_end": false,
+      "reason": "Deepens the T. rex anatomy chapter by showing how the massive tail muscle mechanically drove the hind legs and balanced the heavy skull."
+    },
+    "sources": [
+      {
+        "title": "Caudofemoralis - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Caudofemoralis",
+        "snippet": "the patella. Among archosaurians, the caudofemoralis is divided in a pars pelvica/brevis (characterized by a pelvic origin) and a pars caudalis/longa (caudal origin), and the insertion on the femur is marked by the fourth trochanter (but this becomes reduced in maniraptorans and absent in birds). ## Action. In mammals the caudofemoralis acts to flex the…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-tail"
+      },
+      {
+        "title": "Butch tail made Carnotaurus a champion dinosaur sprinter",
+        "url": "https://web.archive.org/web/20181029045945/https://www.nationalgeographic.com/science/phenomena/2011/10/18/butch-tail-made-carnotaurus-a-champion-dinosaur-sprinter",
+        "snippet": "You also have to look at its tail. The flesh-eating theropods, like Carnotaurus and Tyrannosaurus, had a pair of large muscles that ran along the sides of their tails. Last year, Persons and Currie analysed the caudofemoralis of Tyrannosaurus caudofemoralis of Tyrannosaurus to show that it probably ran faster than people had previously thought. It could…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-tail"
+      },
+      {
+        "title": "Some muscular changes in the tail and thigh of reptiles and mammals",
+        "url": "https://www.researchgate.net/publication/230091050_Some_muscular_changes_in_the_tail_and_thigh_of_reptiles_and_mammals",
+        "snippet": "Although the reptilian caudifemorales have been homologized with the mammalian caudofemoralis on the basis of similar relationships to nerves (Appleton, 1928), they form a large complex of muscles that extends from the tail region to the femur as the major retractors of the thigh. © 2018 American Association for Anatomy 2H Jones (1979) stated that the…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-tail"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-dinosaurs",
+    "job_id": "job-demo-dino-teeth",
+    "source": "part",
+    "part_key": "upper-tooth",
+    "title": "Serrated Predator Teeth vs Herbivore Pegs",
+    "segments": [
+      {
+        "id": "bonus-job-demo-dino-teeth-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 10640,
+        "status": "ready",
+        "narration": "Predator jaws carried thick, serrated teeth built like steak knives that gripped and punctured bone. Whenever one snapped off, a fresh replacement tooth grew up.",
+        "svg": "/v1/demo/dinosaurs/assets/bonus-1-scene.svg",
+        "audio": "/v1/demo/dinosaurs/assets/bonus-1-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Predator jaws carried thick, serrated teeth",
+            "t": 0,
+            "d": 2880
+          },
+          {
+            "w": "built",
+            "t": 2880,
+            "d": 240
+          },
+          {
+            "w": "like",
+            "t": 3120,
+            "d": 240
+          },
+          {
+            "w": "steak",
+            "t": 3360,
+            "d": 320
+          },
+          {
+            "w": "knives",
+            "t": 3680,
+            "d": 480
+          },
+          {
+            "w": "that",
+            "t": 4160,
+            "d": 240
+          },
+          {
+            "w": "gripped",
+            "t": 4400,
+            "d": 480
+          },
+          {
+            "w": "and",
+            "t": 4880,
+            "d": 80
+          },
+          {
+            "w": "punctured",
+            "t": 4960,
+            "d": 480
+          },
+          {
+            "w": "bone.",
+            "t": 5440,
+            "d": 1040
+          },
+          {
+            "w": "Whenever",
+            "t": 6480,
+            "d": 320
+          },
+          {
+            "w": "one",
+            "t": 6800,
+            "d": 240
+          },
+          {
+            "w": "snapped",
+            "t": 7040,
+            "d": 400
+          },
+          {
+            "w": "off,",
+            "t": 7440,
+            "d": 720
+          },
+          {
+            "w": "a",
+            "t": 8160,
+            "d": 160
+          },
+          {
+            "w": "fresh",
+            "t": 8320,
+            "d": 320
+          },
+          {
+            "w": "replacement",
+            "t": 8640,
+            "d": 560
+          },
+          {
+            "w": "tooth",
+            "t": 9200,
+            "d": 320
+          },
+          {
+            "w": "grew",
+            "t": 9520,
+            "d": 240
+          },
+          {
+            "w": "up.",
+            "t": 9760,
+            "d": 480
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:upper-jaw",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 8641,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/dinosaurs/assets/bonus-1-anim-0.txt"
+        },
+        "animation_code": "const lowerJawsFound = api.byName(\"lower jaw\");\nconst lowerJaws = lowerJawsFound.length ? lowerJawsFound : (parts.length ? parts : [api.root]);\nconst hinges = api.byName(\"jaw hinge\");\n\napi.loop((t) => {\n  const waveVal = api.wave(t, 2.8);\n  const angle = (waveVal * 0.5 + 0.5) * 6;\n  for (const jaw of lowerJaws) {\n    let pivotPt = [api.body.cx, api.body.cy];\n    if (hinges.length) {\n      let bestHinge = hinges[0];\n      let bestDist = Infinity;\n      for (const h of hinges) {\n        const dx = h.cx - jaw.cx;\n        const dy = h.cy - jaw.cy;\n        const d = dx * dx + dy * dy;\n        if (d < bestDist) {\n          bestDist = d;\n          bestHinge = h;\n        }\n      }\n      pivotPt = [bestHinge.cx, bestHinge.cy];\n    } else if (jaw.box) {\n      pivotPt = api.pivot(jaw, api.body);\n    }\n    const dir = jaw.cx < api.body.cx ? -1 : 1;\n    api.set(jaw, {\n      rotate: angle * dir,\n      about: pivotPt\n    });\n  }\n});",
+        "highlights": [
+          {
+            "part": "upper-jaw",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-dino-teeth-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 10640,
+        "duration_ms": 12880,
+        "status": "ready",
+        "narration": "Plant-eating dinosaurs solved feeding differently with specialized jaws. Sauropods stripped branches using peg-like nippers, while duckbills packed hundreds of grinding teeth into dense dental batteries.",
+        "svg": "/v1/demo/dinosaurs/assets/bonus-1-scene.svg",
+        "audio": "/v1/demo/dinosaurs/assets/bonus-1-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Plant-eating dinosaurs solved feeding differently",
+            "t": 0,
+            "d": 2640
+          },
+          {
+            "w": "with",
+            "t": 2640,
+            "d": 240
+          },
+          {
+            "w": "specialized",
+            "t": 2880,
+            "d": 640
+          },
+          {
+            "w": "jaws.",
+            "t": 3520,
+            "d": 1200
+          },
+          {
+            "w": "Sauropods",
+            "t": 4720,
+            "d": 720
+          },
+          {
+            "w": "stripped",
+            "t": 5440,
+            "d": 320
+          },
+          {
+            "w": "branches",
+            "t": 5760,
+            "d": 480
+          },
+          {
+            "w": "using",
+            "t": 6240,
+            "d": 400
+          },
+          {
+            "w": "peg-like",
+            "t": 6640,
+            "d": 560
+          },
+          {
+            "w": "nippers,",
+            "t": 7200,
+            "d": 1040
+          },
+          {
+            "w": "while",
+            "t": 8240,
+            "d": 240
+          },
+          {
+            "w": "duckbills",
+            "t": 8480,
+            "d": 640
+          },
+          {
+            "w": "packed",
+            "t": 9120,
+            "d": 320
+          },
+          {
+            "w": "hundreds",
+            "t": 9440,
+            "d": 400
+          },
+          {
+            "w": "of",
+            "t": 9840,
+            "d": 160
+          },
+          {
+            "w": "grinding",
+            "t": 10000,
+            "d": 480
+          },
+          {
+            "w": "teeth",
+            "t": 10480,
+            "d": 320
+          },
+          {
+            "w": "into",
+            "t": 10800,
+            "d": 240
+          },
+          {
+            "w": "dense",
+            "t": 11040,
+            "d": 400
+          },
+          {
+            "w": "dental",
+            "t": 11440,
+            "d": 320
+          },
+          {
+            "w": "batteries.",
+            "t": 11760,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:lower-jaw-2",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 8641,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/dinosaurs/assets/bonus-1-anim-1.txt"
+        },
+        "animation_code": "const foundLower = api.byName('lower jaw').filter((p) => p.part_key === 'lower-jaw-2');\nconst lowerFallback = api.byName('lower jaw');\nconst lowerTarget = foundLower.length ? foundLower : (lowerFallback.length ? lowerFallback : (parts.length ? parts : api.root));\nconst foundUpper = api.byName('upper jaw').filter((p) => p.part_key === 'upper-jaw-2');\nconst upperRef = foundUpper.length ? foundUpper[0] : api.body;\n\napi.loop((t) => {\n  const chewY = api.wave(t, 1.8) * 8;\n  const chewX = api.wave(t + 0.45, 1.8) * 5;\n  const chewRot = api.wave(t, 1.8) * 2.5;\n  if (Array.isArray(lowerTarget)) {\n    for (const p of lowerTarget) {\n      const piv = api.pivot(p, upperRef);\n      api.set(p, { x: chewX, y: chewY, rotate: chewRot, about: piv });\n    }\n  } else {\n    api.set(lowerTarget, { x: chewX, y: chewY, rotate: chewRot });\n  }\n});",
+        "highlights": [
+          {
+            "part": "lower-jaw-2",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-7",
+      "at_end": false,
+      "reason": "Follows the skull and bite force chapter by contrasting predator steak-knife teeth and endless tooth replacement against specialized herbivore plant-processing jaws."
+    },
+    "sources": [
+      {
+        "title": "Carnivore vs Herbivore Teeth: How Diet Shapes Dinosaur Mouths | Jurassic Petting Zoo",
+        "url": "https://jurassicpettingzoo.com/blog/carnivore-vs-herbivore-teeth",
+        "snippet": "Beak at the front (no front teeth) Hundreds of grinding teeth at the back Continuously replaced as they wore down Designed for tough plant material ### Velociraptor (carnivore)# Small but sharp teeth Recurved like fish hooks Designed for gripping struggling small prey Replaceable ### Brachiosaurus (herbivore — browser)# Peg-like teeth at the front…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-teeth"
+      },
+      {
+        "title": "Tyrannosaur teeth were serrated like steak knives | CBC News",
+        "url": "https://www.cbc.ca/news/science/tyrannosaur-teeth-were-serrated-like-steak-knives-1.3172520",
+        "snippet": "Scientists on Tuesday unveiled a comprehensive analysis of the teeth of the group of carnivorous dinosaurs called theropods, detailing a unique serrated structure that let them chomp efficiently through the flesh and bones of large prey. Theropods included the largest land predators in Earth's history. They first appeared about 200 million years ago and…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-teeth"
+      },
+      {
+        "title": "The Inside Scoop On Herbivore Dinosaur Teeth (Types And Uses) | Adventure Dinosaurs",
+        "url": "https://adventuredinosaurs.com/herbivore-dinosaur-teeth",
+        "snippet": "## Why Plant-Eating Dinosaurs Had Uniquely-Shaped Teeth. Yet biting and shredding are still involved, which is why plant-eating dinosaurs had teeth. Paleontologists found patterns in what plant-eaters and meat-eaters would eat and how the different teeth evolved in dinosaurs depending on what they had to chew. ### The Shapes and Types of Herbivore…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-teeth"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-dinosaurs",
+    "job_id": "job-demo-dino-airsacs",
+    "source": "part",
+    "part_key": "cervical-vertebra",
+    "title": "Hollow Bones & Bird-Like Air Sacs",
+    "segments": [
+      {
+        "id": "bonus-job-demo-dino-airsacs-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 10560,
+        "status": "ready",
+        "narration": "How could a sauropod lift a forty-foot neck without collapsing under its own weight? Inside, its neck bones were sculpted into lightweight, honeycomb-hollow struts.",
+        "svg": "/v1/demo/dinosaurs/assets/bonus-2-scene.svg",
+        "audio": "/v1/demo/dinosaurs/assets/bonus-2-seg-0.mp3",
+        "captions": [
+          {
+            "w": "How could a sauropod lift a forty-foot",
+            "t": 0,
+            "d": 2320
+          },
+          {
+            "w": "neck",
+            "t": 2320,
+            "d": 400
+          },
+          {
+            "w": "without",
+            "t": 2720,
+            "d": 320
+          },
+          {
+            "w": "collapsing",
+            "t": 3040,
+            "d": 560
+          },
+          {
+            "w": "under",
+            "t": 3600,
+            "d": 240
+          },
+          {
+            "w": "its",
+            "t": 3840,
+            "d": 160
+          },
+          {
+            "w": "own",
+            "t": 4000,
+            "d": 240
+          },
+          {
+            "w": "weight?",
+            "t": 4240,
+            "d": 1040
+          },
+          {
+            "w": "Inside,",
+            "t": 5280,
+            "d": 880
+          },
+          {
+            "w": "its",
+            "t": 6160,
+            "d": 160
+          },
+          {
+            "w": "neck",
+            "t": 6320,
+            "d": 240
+          },
+          {
+            "w": "bones",
+            "t": 6560,
+            "d": 400
+          },
+          {
+            "w": "were",
+            "t": 6960,
+            "d": 160
+          },
+          {
+            "w": "sculpted",
+            "t": 7120,
+            "d": 480
+          },
+          {
+            "w": "into",
+            "t": 7600,
+            "d": 240
+          },
+          {
+            "w": "lightweight,",
+            "t": 7840,
+            "d": 720
+          },
+          {
+            "w": "honeycomb-hollow",
+            "t": 8560,
+            "d": 880
+          },
+          {
+            "w": "struts.",
+            "t": 9440,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:neck",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 8641,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/dinosaurs/assets/bonus-2-anim-0.txt"
+        },
+        "animation_code": "const foundNeck = api.byName(\"neck\");\nconst neck = foundNeck.length ? foundNeck : (parts.length ? parts : api.root);\nconst neckPivot = foundNeck.length ? api.pivot(foundNeck[0], api.body) : [api.body.cx, api.body.cy];\nconst foundMouth = api.byName(\"mouth\");\n\napi.loop((t) => {\n  const arch = 0.5 + 0.5 * api.wave(t, 4.2);\n  const angle = -4.5 * arch;\n  const pulse = 1 + 0.025 * api.wave(t, 2.1);\n\n  api.set(neck, {\n    rotate: angle,\n    about: neckPivot,\n    scaleY: pulse\n  });\n\n  if (foundMouth.length) {\n    api.set(foundMouth, {\n      rotate: angle,\n      about: neckPivot,\n      y: -1.5 * arch\n    });\n  }\n});",
+        "highlights": [
+          {
+            "part": "neck",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-dino-airsacs-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 10560,
+        "duration_ms": 10720,
+        "status": "ready",
+        "narration": "Connected air sacs invading the skeleton pumped fresh oxygen one way through the lungs continuously. Modern birds inherited this exact super-efficient breathing system from dinosaurs.",
+        "svg": "/v1/demo/dinosaurs/assets/bonus-2-scene.svg",
+        "audio": "/v1/demo/dinosaurs/assets/bonus-2-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Connected air sacs invading the skeleton",
+            "t": 0,
+            "d": 2320
+          },
+          {
+            "w": "pumped",
+            "t": 2320,
+            "d": 240
+          },
+          {
+            "w": "fresh",
+            "t": 2560,
+            "d": 320
+          },
+          {
+            "w": "oxygen",
+            "t": 2880,
+            "d": 560
+          },
+          {
+            "w": "one",
+            "t": 3440,
+            "d": 160
+          },
+          {
+            "w": "way",
+            "t": 3600,
+            "d": 160
+          },
+          {
+            "w": "through",
+            "t": 3760,
+            "d": 160
+          },
+          {
+            "w": "the",
+            "t": 3920,
+            "d": 160
+          },
+          {
+            "w": "lungs",
+            "t": 4080,
+            "d": 320
+          },
+          {
+            "w": "continuously.",
+            "t": 4400,
+            "d": 1200
+          },
+          {
+            "w": "Modern",
+            "t": 5600,
+            "d": 320
+          },
+          {
+            "w": "birds",
+            "t": 5920,
+            "d": 400
+          },
+          {
+            "w": "inherited",
+            "t": 6320,
+            "d": 480
+          },
+          {
+            "w": "this",
+            "t": 6800,
+            "d": 240
+          },
+          {
+            "w": "exact",
+            "t": 7040,
+            "d": 400
+          },
+          {
+            "w": "super-efficient",
+            "t": 7440,
+            "d": 800
+          },
+          {
+            "w": "breathing",
+            "t": 8240,
+            "d": 400
+          },
+          {
+            "w": "system",
+            "t": 8640,
+            "d": 560
+          },
+          {
+            "w": "from",
+            "t": 9200,
+            "d": 240
+          },
+          {
+            "w": "dinosaurs.",
+            "t": 9440,
+            "d": 880
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:body",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 8641,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/dinosaurs/assets/bonus-2-anim-1.txt"
+        },
+        "animation_code": "const bellyParts = api.byName('belly'); const bodyParts = api.byName('body'); const bellyTarget = bellyParts.length ? bellyParts : (parts.length ? parts : api.root); const bodyTarget = bodyParts.length ? bodyParts : (parts.length ? parts : api.root); api.loop((t) => { const breath = 0.5 + 0.5 * api.wave(t, 4.0); const smooth = api.ease.inOut(breath); for (const p of bodyTarget) { api.set(p, { scaleX: 1 + 0.01 * smooth, scaleY: 1 + 0.018 * smooth, about: [p.cx, p.cy] }); } for (const p of bellyTarget) { api.set(p, { scaleX: 1 + 0.025 * smooth, scaleY: 1 + 0.045 * smooth, about: [p.cx, p.cy] }); } });",
+        "highlights": [
+          {
+            "part": "body",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-9",
+      "at_end": false,
+      "reason": "Extends the sauropod anatomy chapter by revealing how bird-like air sacs and honeycomb neck bones made forty-foot necks light enough to lift."
+    },
+    "sources": [
+      {
+        "title": "Theropod Dinosaurs Could Have Had Hollow Bones Like Modern Day Birds | Discover Magazine",
+        "url": "https://www.discovermagazine.com/the-sciences/theropod-dinosaurs-could-have-had-hollow-bones-like-modern-day-birds",
+        "snippet": "today have hollow bones, which give space for soft tissue air sacs that are connected to the lungs. Pterosaurs and some dinosaurs also have hollow bones, though it’s not entirely clear that these features allowed space for air sacs. One study published in 2022 found that some of the oldest known avemetatarsalians — the ancestors of birds, pterosaurs, and…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-airsacs"
+      },
+      {
+        "title": "Theropod Dinosaurs Could Have Had Hollow Bones Like Modern Day Birds | Discover Magazine",
+        "url": "https://www.discovermagazine.com/theropod-dinosaurs-could-have-had-hollow-bones-like-modern-day-birds-47433",
+        "snippet": "Paleontologists in Argentina recently found the first unambiguous evidence that a group of theropod dinosaurs had hollow bones capable of holding air sacs – an ability that helps birds fly, according to a study published in PLOS One. The discovery adds to a growing body of research that has revealed that all theropods and sauropods may have had bones with…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-airsacs"
+      },
+      {
+        "title": "Why Do Birds Have Hollow Bones?Detailed Answer",
+        "url": "https://naturewithbirds.com/why-do-birds-have-hollow-bones",
+        "snippet": "The integration of air sacs into bird bones reflects a complex evolutionary history rooted in the Ornithodira clade, which includes pterosaurs and non-avian dinosaurs. This trait emerged as postcranial skeletal pneumaticity (PSP) when pneumatic lung diverticula invaded the skeleton, enhancing respiratory efficiency. You can trace this evolutionary…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-airsacs"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-dinosaurs",
+    "job_id": "job-demo-dino-iridium",
+    "source": "part",
+    "part_key": "upper-sedimentary-layer",
+    "title": "The Global Iridium Clay Boundary",
+    "segments": [
+      {
+        "id": "bonus-job-demo-dino-iridium-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 10480,
+        "status": "ready",
+        "narration": "All around the globe, rock layers from sixty-six million years ago preserve a thin, dark clay band. It holds spike levels of rare extraterrestrial iridium.",
+        "svg": "/v1/demo/dinosaurs/assets/bonus-3-scene.svg",
+        "audio": "/v1/demo/dinosaurs/assets/bonus-3-seg-0.mp3",
+        "captions": [
+          {
+            "w": "All around the globe, rock layers from sixty-six",
+            "t": 0,
+            "d": 2640
+          },
+          {
+            "w": "million",
+            "t": 2640,
+            "d": 480
+          },
+          {
+            "w": "years",
+            "t": 3120,
+            "d": 320
+          },
+          {
+            "w": "ago",
+            "t": 3440,
+            "d": 560
+          },
+          {
+            "w": "preserve",
+            "t": 4000,
+            "d": 480
+          },
+          {
+            "w": "a",
+            "t": 4480,
+            "d": 80
+          },
+          {
+            "w": "thin,",
+            "t": 4560,
+            "d": 720
+          },
+          {
+            "w": "dark",
+            "t": 5280,
+            "d": 320
+          },
+          {
+            "w": "clay",
+            "t": 5600,
+            "d": 240
+          },
+          {
+            "w": "band.",
+            "t": 5840,
+            "d": 880
+          },
+          {
+            "w": "It",
+            "t": 6720,
+            "d": 80
+          },
+          {
+            "w": "holds",
+            "t": 6800,
+            "d": 320
+          },
+          {
+            "w": "spike",
+            "t": 7120,
+            "d": 400
+          },
+          {
+            "w": "levels",
+            "t": 7520,
+            "d": 320
+          },
+          {
+            "w": "of",
+            "t": 7840,
+            "d": 160
+          },
+          {
+            "w": "rare",
+            "t": 8000,
+            "d": 320
+          },
+          {
+            "w": "extraterrestrial",
+            "t": 8320,
+            "d": 1040
+          },
+          {
+            "w": "iridium.",
+            "t": 9360,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:iridium-rich-clay-boundary-layer",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 8641,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/dinosaurs/assets/bonus-3-anim-0.txt"
+        },
+        "animation_code": "const found = api.byName(\"iridium\");\nconst layer = found.length ? found : (parts.length ? [parts[0]] : [api.root]);\n\napi.loop((t) => {\n  const glint = 0.86 + 0.14 * api.wave(t, 2.6);\n  for (const p of layer) {\n    api.set(p, { opacity: glint });\n  }\n});",
+        "highlights": [
+          {
+            "part": "iridium-rich-clay-boundary-layer",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-dino-iridium-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 10480,
+        "duration_ms": 11920,
+        "status": "ready",
+        "narration": "Below this boundary, giant non-avian dinosaur fossils appear abundantly in ancient sediments. Above that single dusty line of asteroid fallout, the giant dinosaurs vanish forever.",
+        "svg": "/v1/demo/dinosaurs/assets/bonus-3-scene.svg",
+        "audio": "/v1/demo/dinosaurs/assets/bonus-3-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Below this boundary, giant non-avian dinosaur",
+            "t": 0,
+            "d": 2960
+          },
+          {
+            "w": "fossils",
+            "t": 2960,
+            "d": 560
+          },
+          {
+            "w": "appear",
+            "t": 3520,
+            "d": 320
+          },
+          {
+            "w": "abundantly",
+            "t": 3840,
+            "d": 720
+          },
+          {
+            "w": "in",
+            "t": 4560,
+            "d": 160
+          },
+          {
+            "w": "ancient",
+            "t": 4720,
+            "d": 320
+          },
+          {
+            "w": "sediments.",
+            "t": 5040,
+            "d": 1200
+          },
+          {
+            "w": "Above",
+            "t": 6240,
+            "d": 240
+          },
+          {
+            "w": "that",
+            "t": 6480,
+            "d": 240
+          },
+          {
+            "w": "single",
+            "t": 6720,
+            "d": 320
+          },
+          {
+            "w": "dusty",
+            "t": 7040,
+            "d": 320
+          },
+          {
+            "w": "line",
+            "t": 7360,
+            "d": 240
+          },
+          {
+            "w": "of",
+            "t": 7600,
+            "d": 160
+          },
+          {
+            "w": "asteroid",
+            "t": 7760,
+            "d": 640
+          },
+          {
+            "w": "fallout,",
+            "t": 8400,
+            "d": 960
+          },
+          {
+            "w": "the",
+            "t": 9360,
+            "d": 80
+          },
+          {
+            "w": "giant",
+            "t": 9440,
+            "d": 400
+          },
+          {
+            "w": "dinosaurs",
+            "t": 9840,
+            "d": 560
+          },
+          {
+            "w": "vanish",
+            "t": 10400,
+            "d": 480
+          },
+          {
+            "w": "forever.",
+            "t": 10880,
+            "d": 640
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:lower-fossil-bearing-sediment",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 8641,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/dinosaurs/assets/bonus-3-anim-1.txt"
+        },
+        "animation_code": "const lowerFound = api.byName(\"lower fossil-bearing sediment\");\nconst midFound = api.byName(\"iridium-rich clay boundary layer\");\nconst upperFound = api.byName(\"upper fossil-bearing sediment\");\n\nconst lowerTarget = lowerFound.length ? lowerFound : (parts.length ? parts : api.root);\nconst midTarget = midFound.length ? midFound : (parts.length ? parts : api.root);\nconst upperTarget = upperFound.length ? upperFound : (parts.length ? parts : api.root);\n\napi.loop((t) => {\n  const period = 4.5;\n  const pLower = 0.5 + 0.5 * api.wave(t, period);\n  const pMid = 0.5 + 0.5 * api.wave(t - period * 0.28, period);\n  const pUpper = 0.5 + 0.5 * api.wave(t - period * 0.56, period);\n\n  api.set(lowerTarget, { opacity: 0.78 + 0.22 * api.ease.inOut(pLower) });\n  api.set(midTarget, { opacity: 0.78 + 0.22 * api.ease.inOut(pMid) });\n  api.set(upperTarget, { opacity: 0.78 + 0.22 * api.ease.inOut(pUpper) });\n});",
+        "highlights": [
+          {
+            "part": "lower-fossil-bearing-sediment",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-13",
+      "at_end": false,
+      "reason": "Builds directly on the fossil rock layers chapter by zooming into the thin extraterrestrial iridium clay band marking the exact extinction horizon."
+    },
+    "sources": [
+      {
+        "title": "In 1980, a physicist studying a thin clay layer found an iridium spike, and it wasn’t just trace metal: It became one of the biggest…",
+        "url": "https://economictimes.indiatimes.com/news/international/us/in-1980-a-physicist-studying-a-thin-clay-layer-found-an-iridium-spike-and-it-wasnt-just-trace-metal-it-became-one-of-the-biggest-clues-behind-the-dinosaurs-extinction/articleshow/131368018.cms",
+        "snippet": "right between two different types of rock, Cretaceous limestone and Paleogene sediments, providing an excellent geological boundary that could be used to determine the end of the dinosaurs' age, some 66 million years ago. The thin layer contained not the clay itself but a chemical anomaly: a high level of iridium, which is rather scarce on Earth but…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-iridium"
+      },
+      {
+        "title": "K-Pg boundary – Dinosaur Lady",
+        "url": "https://dinosaurlady.com/tag/k-pg-boundary",
+        "snippet": "Scientists have known for a long time that there is a layer of rock that marks the end of the dinosaurs. It’s called the K-Pg boundary and it dates to 66 million years ago, (K stands for the German word for Cretaceous and the Pg for Paleogene, the next time period.) Below that layer dinosaur fossils are found. No dinosaur fossils have ever been found…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-iridium"
+      },
+      {
+        "title": "Death of the Dinosaurs, Part 2 – Dinosaur Lady",
+        "url": "https://dinosaurlady.com/2024/10/17/death-of-the-dinosaurs-part-2",
+        "snippet": "old the rock is. Scientists have known for a long time that there is a layer of rock that marks the end of the dinosaurs. It’s called the K-Pg boundary and it dates to 66 million years ago, (K stands for the German word for Cretaceous and the Pg for Paleogene, the next time period.) Below that layer dinosaur fossils are found. But in the mid-1970s, while…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-iridium"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-dinosaurs",
+    "job_id": "job-demo-dino-feathers",
+    "source": "part",
+    "part_key": "ejecta-cloud",
+    "title": "Birds: The Dinosaurs That Survived",
+    "segments": [
+      {
+        "id": "bonus-job-demo-dino-feathers-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 12400,
+        "status": "ready",
+        "narration": "Long before flight, small theropod dinosaurs evolved wishbones, three-toed feet, and warm insulating feathers. Those traits later helped agile winged descendants take to the skies.",
+        "svg": "/v1/demo/dinosaurs/assets/bonus-4-scene.svg",
+        "audio": "/v1/demo/dinosaurs/assets/bonus-4-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Long before flight, small theropod dinosaurs",
+            "t": 0,
+            "d": 2960
+          },
+          {
+            "w": "evolved",
+            "t": 2960,
+            "d": 480
+          },
+          {
+            "w": "wishbones,",
+            "t": 3440,
+            "d": 1200
+          },
+          {
+            "w": "three-toed",
+            "t": 4640,
+            "d": 480
+          },
+          {
+            "w": "feet,",
+            "t": 5120,
+            "d": 800
+          },
+          {
+            "w": "and",
+            "t": 5920,
+            "d": 240
+          },
+          {
+            "w": "warm",
+            "t": 6160,
+            "d": 400
+          },
+          {
+            "w": "insulating",
+            "t": 6560,
+            "d": 560
+          },
+          {
+            "w": "feathers.",
+            "t": 7120,
+            "d": 1200
+          },
+          {
+            "w": "Those",
+            "t": 8320,
+            "d": 240
+          },
+          {
+            "w": "traits",
+            "t": 8560,
+            "d": 320
+          },
+          {
+            "w": "later",
+            "t": 8880,
+            "d": 320
+          },
+          {
+            "w": "helped",
+            "t": 9200,
+            "d": 240
+          },
+          {
+            "w": "agile",
+            "t": 9440,
+            "d": 400
+          },
+          {
+            "w": "winged",
+            "t": 9840,
+            "d": 320
+          },
+          {
+            "w": "descendants",
+            "t": 10160,
+            "d": 800
+          },
+          {
+            "w": "take",
+            "t": 10960,
+            "d": 160
+          },
+          {
+            "w": "to",
+            "t": 11120,
+            "d": 160
+          },
+          {
+            "w": "the",
+            "t": 11280,
+            "d": 80
+          },
+          {
+            "w": "skies.",
+            "t": 11360,
+            "d": 640
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:primary-flight-feather",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 8641,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/dinosaurs/assets/bonus-4-anim-0.txt"
+        },
+        "animation_code": "const candidates = api.byName(\"primary\");\nconst feathers = candidates.filter((p) => p.part_key === \"primary-flight-feather\" || p.part_key === \"primary-flight-feather-2\" || p.part_key === \"primary-flight-feather-3\");\nconst fallback = candidates.length ? candidates : (parts.length ? [parts[0]] : [api.root]);\nconst active = feathers.length ? feathers : fallback;\n\napi.loop((t) => {\n  active.forEach((p, idx) => {\n    const u = 0.5 + 0.5 * api.wave(t - idx * 0.25, 3.6);\n    const angle = (4 + idx * 2) * u;\n    const pivotPt = p && p.box ? api.pivot(p, api.body) : [api.body.cx, api.body.cy];\n    api.set(p, {\n      rotate: angle,\n      about: pivotPt\n    });\n  });\n});",
+        "highlights": [
+          {
+            "part": "primary-flight-feather",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-dino-feathers-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 12400,
+        "duration_ms": 10080,
+        "status": "ready",
+        "narration": "When impact winter killed the forests, small ground-dwelling birds survived by pecking buried seeds with toothless beaks. Every bird alive today is a living dinosaur.",
+        "svg": "/v1/demo/dinosaurs/assets/bonus-4-scene.svg",
+        "audio": "/v1/demo/dinosaurs/assets/bonus-4-seg-1.mp3",
+        "captions": [
+          {
+            "w": "When impact winter killed the forests, small",
+            "t": 0,
+            "d": 2320
+          },
+          {
+            "w": "ground-dwelling",
+            "t": 2320,
+            "d": 640
+          },
+          {
+            "w": "birds",
+            "t": 2960,
+            "d": 400
+          },
+          {
+            "w": "survived",
+            "t": 3360,
+            "d": 480
+          },
+          {
+            "w": "by",
+            "t": 3840,
+            "d": 160
+          },
+          {
+            "w": "pecking",
+            "t": 4000,
+            "d": 400
+          },
+          {
+            "w": "buried",
+            "t": 4400,
+            "d": 320
+          },
+          {
+            "w": "seeds",
+            "t": 4720,
+            "d": 560
+          },
+          {
+            "w": "with",
+            "t": 5280,
+            "d": 160
+          },
+          {
+            "w": "toothless",
+            "t": 5440,
+            "d": 400
+          },
+          {
+            "w": "beaks.",
+            "t": 5840,
+            "d": 1200
+          },
+          {
+            "w": "Every",
+            "t": 7040,
+            "d": 240
+          },
+          {
+            "w": "bird",
+            "t": 7280,
+            "d": 240
+          },
+          {
+            "w": "alive",
+            "t": 7520,
+            "d": 400
+          },
+          {
+            "w": "today",
+            "t": 7920,
+            "d": 400
+          },
+          {
+            "w": "is",
+            "t": 8320,
+            "d": 160
+          },
+          {
+            "w": "a",
+            "t": 8480,
+            "d": 80
+          },
+          {
+            "w": "living",
+            "t": 8560,
+            "d": 320
+          },
+          {
+            "w": "dinosaur.",
+            "t": 8880,
+            "d": 800
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:neck-vertebra",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 8641,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/dinosaurs/assets/bonus-4-anim-1.txt"
+        },
+        "animation_code": "const neckFound = api.byName(\"neck vertebra\");\nconst featherFound = api.byName(\"primary flight feather\");\nconst neckTarget = neckFound.length ? neckFound : (parts.length ? [parts[0]] : [api.root]);\nconst featherTarget = featherFound.length ? featherFound : (parts.length ? [parts[0]] : [api.root]);\n\napi.loop((t) => {\n  neckTarget.forEach((p, idx) => {\n    const w = api.wave(t + idx * 0.25, 4.0);\n    const aboutPt = p === api.root ? [api.body.cx, api.body.cy] : api.pivot(p, api.body);\n    api.set(p, {\n      rotate: w * 5.5,\n      about: aboutPt,\n      y: w * 2.5\n    });\n  });\n\n  featherTarget.forEach((p, idx) => {\n    const w = api.wave(t + idx * 0.3, 2.6);\n    const aboutPt = p === api.root ? [api.body.cx, api.body.cy] : api.pivot(p, api.body);\n    api.set(p, {\n      rotate: w * 3.5,\n      about: aboutPt,\n      scaleY: 1 + w * 0.03\n    });\n  });\n});",
+        "highlights": [
+          {
+            "part": "neck-vertebra",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-15",
+      "at_end": false,
+      "reason": "Caps the asteroid extinction finale by explaining the anatomical traits that allowed small feathered theropod birds to survive the impact winter."
+    },
+    "sources": [
+      {
+        "title": "Birds Evolved from Dinosaurs: The Theropod Connection - The Deep Talk | Radio Haanji Podcast",
+        "url": "https://haanjipodcast.podbean.com/e/birds-evolved-from-dinosaurs-the-theropod-connection-the-deep-talk",
+        "snippet": "Key fossils include Microraptor, a four-winged theropod that glided, and Anchiornis, with colorful feathers. These share skeletal features with birds: fused collarbones (wishbones), reduced tails, and air sacs in bones for efficient breathing. Statistics from paleontological databases show over 50 feathered dinosaur species discovered since 1996, with…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-feathers"
+      },
+      {
+        "title": "Theropod Dinosaurs: From T-Rex to Modern Birds - Biology Insights",
+        "url": "https://biologyinsights.com/theropod-dinosaurs-from-t-rex-to-modern-birds",
+        "snippet": "Many anatomical features that define theropods are observable in birds today. Key traits like hollow bones, the furcula (wishbone), and the three-toed foot structure are all inherited from their dinosaur ancestors. These features, once adapted for a terrestrial lifestyle, proved foundational for the evolution of flight. [...] These primitive feathers…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-feathers"
+      },
+      {
+        "title": "Birds are Avian Dinosaurs – Super Facts",
+        "url": "https://superfactful.com/2026/02/10/birds-are-avian-dinosaurs",
+        "snippet": "Birds evolved during the Jurassic period from two-legged, carnivorous, and often feathered dinosaurs, and are the only surviving dinosaurs. They have been classified as avian dinosaurs since the 1980’s. In other words, they are dinosaurs. Initially feathers evolved among dinosaurs for insulation, sexual display, and camouflage rather than flight. One of…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-dino-feathers"
+      }
+    ]
+  }
+]

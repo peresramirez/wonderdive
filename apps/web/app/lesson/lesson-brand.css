@@ -1,0 +1,277 @@
+/*
+ * Lesson-only Field Guide brand stylesheet (#94).
+ * Applies the Wonderdive Field Guide identity (paper, sheet, ink, forest green,
+ * ochre tape, russet, Georgia serif headings, Plus Jakarta Sans body, mono labels)
+ * to /lesson/[id] and #lesson-overlays (VoiceLayer, InfoCard, BonusNotifications,
+ * AreaSelectOverlay) without touching shared ThemeScope.tsx or globals.css.
+ */
+
+html:has(.lesson-field-guide) {
+  color-scheme: light;
+  background-color: #f7f1df;
+}
+
+body:has(.lesson-field-guide) {
+  background-color: #f7f1df;
+  color: #23362d;
+}
+
+/* Re-map theatre & HUD semantic tokens to Field Guide palette inside the lesson
+   and inside #lesson-overlays so non-owned overlays (ConfirmCard, Tour,
+   LeaderboardPanel, VoiceLayer/InfoCard/BonusNotifications) match automatically. */
+.lesson-field-guide,
+#lesson-overlays {
+  color-scheme: light;
+
+  --fg-paper: #f7f1df;
+  --fg-paper-rgb: 247 241 223;
+  --fg-sheet: #fffdf4;
+  --fg-sheet-rgb: 255 253 244;
+  --fg-ink: #23362d;
+  --fg-ink-rgb: 35 54 45;
+  --fg-muted: #576457;
+  --fg-muted-rgb: 87 100 87;
+  --fg-forest: #245642;
+  --fg-forest-rgb: 36 86 66;
+  --fg-ochre: #e8bb60;
+  --fg-ochre-rgb: 232 187 96;
+  --fg-russet: #a43e2f;
+  --fg-russet-rgb: 164 62 47;
+  --fg-line: #bdb9a5;
+  --fg-line-rgb: 189 185 165;
+  --fg-focus: #245642;
+  --fg-heading: Georgia, "Times New Roman", serif;
+  --fg-body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui,
+    sans-serif;
+  --fg-label: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Semantic theatre token bridge -> Field Guide */
+  --stage-void: #fffdf4;
+  --stage-void-rgb: 255 253 244;
+  --stage-bg: #f7f1df;
+  --stage-bg-rgb: 247 241 223;
+  --stage-glow: #efe7cf;
+  --stage-glow-rgb: 239 231 207;
+  --stage-panel: #fffdf4;
+  --stage-panel-rgb: 255 253 244;
+  --stage-panel-raised: #f7f1df;
+  --stage-panel-raised-rgb: 247 241 223;
+  --stage-line: #bdb9a5;
+  --stage-line-rgb: 189 185 165;
+  --stage-paper: #fffdf4;
+  --stage-paper-rgb: 255 253 244;
+
+  --ink: #23362d;
+  --ink-rgb: 35 54 45;
+  --ink-muted: #576457;
+  --ink-muted-rgb: 87 100 87;
+  --ink-dim: #576457;
+  --ink-dim-rgb: 87 100 87;
+  /* Crisp off-white sheet ink for text on forest primary fills */
+  --ink-paper: #fffdf4;
+  --ink-paper-rgb: 255 253 244;
+
+  --hud-gold: #245642;
+  --hud-gold-rgb: 36 86 66;
+  --hud-gold-deep: #183a2c;
+  --hud-gold-deep-rgb: 24 58 44;
+  --hud-ember: #a43e2f;
+  --hud-ember-rgb: 164 62 47;
+  --hud-mint: #245642;
+  --hud-mint-rgb: 36 86 66;
+  --hud-coral: #a43e2f;
+  --hud-coral-rgb: 164 62 47;
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  color: var(--fg-ink);
+  font-family: var(--fg-body);
+}
+
+.lesson-field-guide {
+  background-color: var(--fg-paper);
+  background-image: url("/landing/paper-grain.webp");
+  min-height: 100dvh;
+}
+
+.lesson-field-guide :focus-visible,
+#lesson-overlays :focus-visible {
+  outline: 3px solid var(--fg-focus);
+  outline-offset: 2px;
+}
+
+.lesson-field-guide kbd,
+#lesson-overlays kbd {
+  font-family: var(--fg-label);
+  border-radius: 0.3rem;
+  border: 1px solid var(--fg-muted);
+  background: var(--fg-sheet);
+  color: var(--fg-ink);
+  box-shadow: 0 1px 0 0 rgba(35, 54, 45, 0.16);
+}
+
+/* Override shared theatre utility classes inside lesson & #lesson-overlays */
+.lesson-field-guide .btn-arcade,
+#lesson-overlays .btn-arcade {
+  border-radius: 0.5rem;
+  border: 1px solid #245642;
+  background-color: #245642;
+  color: #fffdf4;
+  font-family: var(--fg-body);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 0 0 #183a2c;
+}
+
+.lesson-field-guide .btn-arcade:hover:not(:disabled),
+#lesson-overlays .btn-arcade:hover:not(:disabled) {
+  background-color: #1c4434;
+  filter: none;
+}
+
+.lesson-field-guide .btn-console,
+#lesson-overlays .btn-console {
+  border-radius: 0.5rem;
+  border: 1px solid #8c9a8b;
+  background-color: #fffdf4;
+  color: #245642;
+  font-family: var(--fg-body);
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(35, 54, 45, 0.08);
+}
+
+.lesson-field-guide .btn-console:hover:not(:disabled),
+#lesson-overlays .btn-console:hover:not(:disabled) {
+  border-color: #245642;
+  background-color: rgba(232, 187, 96, 0.22);
+  color: #245642;
+}
+
+.lesson-field-guide .hud-panel,
+#lesson-overlays .hud-panel {
+  border-radius: 0.75rem;
+  border-color: #bdb9a5;
+  background-color: rgba(255, 253, 244, 0.98);
+  box-shadow:
+    3px 5px 0 rgba(36, 86, 66, 0.08),
+    0 12px 28px -12px rgba(35, 54, 45, 0.16);
+}
+
+.lesson-field-guide .hud-chip,
+#lesson-overlays .hud-chip {
+  border-radius: 0.45rem;
+  border-color: #c6c9b8;
+  background-color: #fffdf4;
+  color: #23362d;
+}
+
+.lesson-field-guide .shadow-hud,
+#lesson-overlays .shadow-hud {
+  box-shadow:
+    3px 5px 0 rgba(36, 86, 66, 0.08),
+    0 12px 28px -14px rgba(35, 54, 45, 0.18);
+}
+
+.lesson-field-guide .shadow-arcade,
+#lesson-overlays .shadow-arcade {
+  box-shadow: 0 2px 0 0 #183a2c;
+}
+
+/* Soft ochre tape accent for Field Guide cards (stage plate, quiz, finish) */
+.fg-tape-card {
+  position: relative;
+}
+
+.fg-tape-card::before {
+  content: "";
+  position: absolute;
+  top: -0.45rem;
+  left: 50%;
+  width: 5.25rem;
+  height: 0.85rem;
+  transform: translateX(-50%) rotate(-1.6deg);
+  background: rgba(232, 187, 96, 0.82);
+  border: 1px solid rgba(36, 86, 66, 0.16);
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* Field Guide voice overlays polish inside #lesson-overlays */
+#lesson-overlays [data-testid="info-card"],
+#lesson-overlays [data-testid="stage-listening-pill"],
+#lesson-overlays [data-testid="bonus-ready-toast"],
+#lesson-overlays [data-testid="bonus-failed-toast"],
+#lesson-overlays [data-testid="render-offer-banner"],
+#lesson-overlays [data-testid="rendering-chip"] {
+  border-color: #bdb9a5;
+  background-color: rgba(255, 253, 244, 0.98);
+  color: #23362d;
+}
+
+#lesson-overlays [data-testid="info-card"] {
+  border-radius: 0.75rem;
+  border-color: rgba(36, 86, 66, 0.42);
+}
+
+#lesson-overlays [data-testid="info-card"] input,
+#lesson-overlays [data-testid="stage-listening-pill"] input {
+  background-color: #f7f1df;
+  border-color: #bdb9a5;
+  color: #23362d;
+}
+
+/* Polish non-owned Tour and ConfirmCard inside the Field Guide lesson */
+.lesson-field-guide [data-testid="lesson-tour"] {
+  border-radius: 0.75rem;
+  border-color: #bdb9a5;
+  background-color: rgba(255, 253, 244, 0.98);
+  color: #23362d;
+}
+
+.lesson-field-guide [data-testid="confirm-card"] {
+  border-radius: 0.65rem;
+  border-color: rgba(36, 86, 66, 0.35);
+  background-color: #faf6e8;
+  color: #23362d;
+}
+
+.lesson-field-guide [data-testid="confirm-card-accept"] {
+  border-radius: 0.45rem;
+  background-color: #245642;
+  color: #fffdf4;
+}
+
+.lesson-field-guide [data-testid="confirm-card-cancel"] {
+  border-radius: 0.45rem;
+  border-color: #8c9a8b;
+  background-color: #fffdf4;
+  color: #245642;
+}
+
+/* LeaderboardPanel inside EndScreen */
+.lesson-field-guide [data-stub="LeaderboardPanel"] {
+  border-radius: 0.65rem;
+  border-color: #c6c9b8;
+  background-color: #faf7eb;
+}
+
+.lesson-field-guide [data-stub="LeaderboardPanel"] li[data-is-me="true"] {
+  border-color: rgba(36, 86, 66, 0.35);
+  background-color: rgba(232, 187, 96, 0.34);
+}
+
+.lesson-field-guide [data-stub="LeaderboardPanel"] li[data-is-me="false"] {
+  border-color: #e3e2d3;
+  background-color: #fffdf4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-field-guide *,
+  #lesson-overlays * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

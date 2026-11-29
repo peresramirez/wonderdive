@@ -1,0 +1,3889 @@
+{
+  "id": "demo-heart",
+  "title": "Journey Into a Heartbeat",
+  "prompt": "Explain how the human heart and circulatory system work: whole-body circulation, the four heart chambers, one-way valves, the heartbeat's electrical path, blood vessels, red blood cells, cardiac muscle, and why exercise makes the heart stronger.",
+  "audience": "teen",
+  "style": "cutout",
+  "language": "en",
+  "voice_id": "Bla6SbVMczYnOhfK",
+  "speaking_rate": null,
+  "presentation_profile": {
+    "voice_id": "Bla6SbVMczYnOhfK",
+    "language": "en",
+    "audience": "teen",
+    "visual_style": "cutout",
+    "speaking_rate": null
+  },
+  "status": "ready",
+  "visibility": "unlisted",
+  "share_slug": "heart-demo",
+  "outro": "Beat after beat, valves, pacemaker sparks, elastic vessels, and trained cardiac muscle pump lifegiving oxygen through 100,000 kilometres of pathways every single day.",
+  "scenes": [
+    {
+      "idx": 0,
+      "title": "Whole-Body Double-Loop Circulation",
+      "f13_request": "the human circulatory system, labelled",
+      "svg_url": "/v1/demo/assets/scenes-0.svg",
+      "scale": "1.7 m",
+      "dive_into": "heart",
+      "transition": "zoom_dive",
+      "narration": "Every single heartbeat drives a non-stop double loop through your entire body. First, oxygen-poor blood travels out to each lung to trade carbon dioxide for a fresh load of oxygen. Reloaded bright red blood returns to the center and surges through branching arteries to feed every organ from head to toe. Let us dive straight into your beating heart to see how.",
+      "audio_url": "/v1/demo/assets/audio-seg-0.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst hearts = pick(\"heart\");\nconst lungs = pick(\"lung\");\nconst pulmArteries = pick(\"pulmonary-artery\");\nconst pulmVeins = pick(\"pulmonary-vein\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const beat = Math.sin(u * Math.PI * 4.0);\n  const breath = 0.5 - 0.5 * Math.cos(u * Math.PI * 2.0);\n\n  for (const h of hearts) {\n    const s = 1.0 + 0.04 * beat;\n    api.set(h, { scaleX: s, scaleY: s, about: [h.cx, h.cy] });\n  }\n\n  for (const l of lungs) {\n    const s = 1.0 + 0.035 * breath;\n    api.set(l, { scaleX: s, scaleY: s, about: [l.cx, l.cy] });\n  }\n\n  const artOp = 0.85 + 0.15 * (0.5 + 0.5 * Math.sin(u * Math.PI * 4.0 - 0.5));\n  for (const pa of pulmArteries) {\n    api.set(pa, { opacity: artOp });\n  }\n\n  const veinOp = 0.85 + 0.15 * (0.5 + 0.5 * Math.sin(u * Math.PI * 4.0 - 2.0));\n  for (const pv of pulmVeins) {\n    api.set(pv, { opacity: veinOp });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "lung",
+          "scene_idx": 0,
+          "name": "Lung",
+          "note": "Spongy air-filled organs where oxygen-poor blood drops off carbon dioxide and picks up fresh oxygen.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "aorta",
+          "scene_idx": 0,
+          "name": "Aorta",
+          "note": "The body's largest main artery, arching out from the heart to supply oxygen-rich blood everywhere.",
+          "note_audio_url": "/v1/demo/assets/ask-3-aorta.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "pulmonary-vein",
+          "scene_idx": 0,
+          "name": "Pulmonary vein",
+          "note": "Vessels carrying freshly oxygenated bright red blood straight from the lungs into the left atrium.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "pulmonary-artery",
+          "scene_idx": 0,
+          "name": "Pulmonary artery",
+          "note": "Trunk carrying oxygen-poor blood from the right side of the heart out to both lungs.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "superior-vena-cava",
+          "scene_idx": 0,
+          "name": "Superior vena cava",
+          "note": "Great vein returning used, oxygen-poor blood from your head, neck, and arms to the heart.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "inferior-vena-cava",
+          "scene_idx": 0,
+          "name": "Inferior vena cava",
+          "note": "Large vein bringing oxygen-depleted blood up from the lower body, legs, and abdominal organs.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "heart",
+          "scene_idx": 0,
+          "name": "Heart",
+          "note": "Muscular double pump beating around a hundred thousand times daily to drive both circulation loops.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "title": "Inside the Four-Chambered Heart",
+      "f13_request": "cross-section of the human heart, labelled",
+      "svg_url": "/v1/demo/assets/scenes-1.svg",
+      "scale": "12 cm",
+      "dive_into": "left-ventricle",
+      "transition": "zoom_dive",
+      "narration": "Inside, a muscular wall called the septum splits the heart into twin side-by-side pumps. The right atrium and right ventricle collect used blood and send it out the pulmonary artery. Meanwhile, freshly oxygenated blood from the lungs pours directly into the left atrium. Next, dive into the thick-walled left ventricle to watch how one-way valves guide every powerful squeeze.",
+      "audio_url": "/v1/demo/assets/audio-seg-2.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst septums = pick(\"septum\");\nconst rightAtria = pick(\"right-atrium\");\nconst tricuspidValves = pick(\"tricuspid-valve\");\nconst rightVentricles = pick(\"right-ventricle\");\nconst pulmonaryValves = pick(\"pulmonary-valve\");\nconst pulmonaryArteries = pick(\"pulmonary-artery\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const phase = u * Math.PI * 2;\n\n  const atriumBeat = Math.max(0, Math.sin(phase - 0.3));\n  const ventBeat = Math.max(0, Math.sin(phase - 2.2));\n  const arteryPulse = Math.max(0, Math.sin(phase - 2.5));\n\n  for (const p of septums) {\n    api.set(p, { opacity: 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(phase)) });\n  }\n\n  for (const p of rightAtria) {\n    const s = 1.0 - 0.06 * atriumBeat;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of tricuspidValves) {\n    api.set(p, { rotate: 11 * atriumBeat, about: api.pivot(p, api.body) });\n  }\n\n  for (const p of rightVentricles) {\n    const sx = 1.0 - 0.07 * ventBeat;\n    const sy = 1.0 - 0.05 * ventBeat;\n    api.set(p, { scaleX: sx, scaleY: sy, about: [p.cx, p.cy] });\n  }\n\n  for (const p of pulmonaryValves) {\n    api.set(p, { rotate: 11 * ventBeat, about: api.pivot(p, api.body) });\n  }\n\n  for (const p of pulmonaryArteries) {\n    const s = 1.0 + 0.025 * arteryPulse;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "aorta",
+          "scene_idx": 1,
+          "name": "Aorta",
+          "note": "High-pressure main artery receiving oxygen-rich blood pumped forcefully out of the left ventricle.",
+          "note_audio_url": "/v1/demo/assets/ask-3-aorta.mp3",
+          "has_explainer": true
+        },
+        {
+          "part_key": "superior-vena-cava",
+          "scene_idx": 1,
+          "name": "Superior vena cava",
+          "note": "Upper main vein emptying deoxygenated blood from the head and arms into the right atrium.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "inferior-vena-cava",
+          "scene_idx": 1,
+          "name": "Inferior vena cava",
+          "note": "Lower main vein delivering deoxygenated blood from the trunk and legs into the right atrium.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "pulmonary-vein",
+          "scene_idx": 1,
+          "name": "Pulmonary vein",
+          "note": "Vein delivering freshly oxygenated blood from the lungs directly into the waiting left atrium.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "pulmonary-artery",
+          "scene_idx": 1,
+          "name": "Pulmonary artery",
+          "note": "Artery carrying oxygen-poor blood out of the right ventricle toward the left and right lungs.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "septum",
+          "scene_idx": 1,
+          "name": "Septum",
+          "note": "Thick muscular dividing wall keeping oxygen-poor right-side blood separate from oxygen-rich left-side blood.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "right-atrium",
+          "scene_idx": 1,
+          "name": "Right atrium",
+          "note": "Upper right receiving chamber that collects oxygen-depleted blood returning from the entire body.",
+          "note_audio_url": "/v1/demo/assets/ask-2-right-atrium.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "left-atrium",
+          "scene_idx": 1,
+          "name": "Left atrium",
+          "note": "Upper left receiving chamber that welcomes freshly oxygenated blood returning from the lungs.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "right-ventricle",
+          "scene_idx": 1,
+          "name": "Right ventricle",
+          "note": "Lower right pumping chamber that gently pushes oxygen-poor blood over to the nearby lungs.",
+          "note_audio_url": "/v1/demo/assets/ask-0-right-ventricle.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "left-ventricle",
+          "scene_idx": 1,
+          "name": "Left ventricle",
+          "note": "Thick-walled powerhouse chamber that blasts oxygen-rich blood out the aorta to the whole body.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "tricuspid-valve",
+          "scene_idx": 1,
+          "name": "Tricuspid valve",
+          "note": "Three-flapped one-way gate between the right atrium and right ventricle preventing backward flow.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "bicuspid-valve",
+          "scene_idx": 1,
+          "name": "Bicuspid valve",
+          "note": "Two-flapped mitral gate letting oxygenated blood into the left ventricle and sealing shut tight.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "pulmonary-valve",
+          "scene_idx": 1,
+          "name": "Pulmonary valve",
+          "note": "Three-cusped exit gate guiding blood from the right ventricle into the pulmonary artery.",
+          "note_audio_url": "/v1/demo/assets/ask-1-pulmonary-valve.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "aortic-valve",
+          "scene_idx": 1,
+          "name": "Aortic valve",
+          "note": "High-pressure exit valve opening from the left ventricle into the aorta with every squeeze.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "title": "One-Way Valves & the Lub-Dub Sound",
+      "f13_request": "heart valves opening and closing mitral aortic tricuspid pulmonary, labelled",
+      "svg_url": "/v1/demo/assets/scenes-2.svg",
+      "scale": "3 cm",
+      "dive_into": "left-ventricle",
+      "transition": "zoom_dive",
+      "narration": "Four pressure-driven valves act like crisp one-way gates so blood never slips backward. As the chamber squeezes, inlet flaps snap shut with a lub while exit flaps fly wide open. The instant that surge rushes into the aorta, the exit valves slam shut with a sharp dub to block backflow. Now dive into the left ventricle wall to trace its spark.",
+      "audio_url": "/v1/demo/assets/audio-seg-4.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k && p.role !== 'backdrop' && p.role !== 'annotation');\nconst aorta = pick('aorta');\nconst avCloses = pick('av-closes');\nconst slOpens = pick('sl-opens');\nconst slCloses = pick('sl-closes');\nconst avOpens = pick('av-opens');\nconst atrialSystole = pick('atrial-systole');\nconst ventSystole = pick('ventricular-systole');\nconst diastole = pick('diastole');\n\nconst pulseAt = (u, center, width) => {\n  const d = Math.abs(((u - center + 1.5) % 1) - 0.5);\n  const w = Math.max(0, 1 - d / width);\n  return 0.78 + 0.22 * (w * w * (3 - 2 * w));\n};\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const setGlow = (list, op) => {\n    for (const p of list) api.set(p, { opacity: op });\n  };\n  setGlow(atrialSystole, pulseAt(u, 0.12, 0.15));\n  setGlow(avCloses, pulseAt(u, 0.24, 0.12));\n  setGlow(ventSystole, pulseAt(u, 0.42, 0.22));\n  setGlow(slOpens, pulseAt(u, 0.32, 0.12));\n  setGlow(aorta, pulseAt(u, 0.45, 0.25));\n  setGlow(slCloses, pulseAt(u, 0.62, 0.12));\n  setGlow(avOpens, pulseAt(u, 0.72, 0.12));\n  setGlow(diastole, pulseAt(u, 0.80, 0.22));\n});",
+      "parts": [
+        {
+          "part_key": "left-ventricle",
+          "scene_idx": 2,
+          "name": "Left ventricle",
+          "note": "Muscular lower chamber whose rising and falling pressure flips the inlet and outlet valves.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "av-closes",
+          "scene_idx": 2,
+          "name": "AV valve closes",
+          "note": "Inlet valve snapping shut as ventricular pressure spikes, creating the first heart sound, lub.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "sl-opens",
+          "scene_idx": 2,
+          "name": "Semilunar valve opens",
+          "note": "Semilunar exit valve swinging wide open when squeezing chamber pressure exceeds artery pressure.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "sl-closes",
+          "scene_idx": 2,
+          "name": "Semilunar valve closes",
+          "note": "Exit valve slamming shut as the chamber relaxes, creating the crisp second sound, dub.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "av-opens",
+          "scene_idx": 2,
+          "name": "AV valve opens",
+          "note": "Inlet valve dropping open during relaxation so blood flows smoothly down from the atrium.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "left-atrium",
+          "scene_idx": 2,
+          "name": "Left atrium",
+          "note": "Upper chamber holding incoming oxygenated blood and topping off the ventricle before each beat.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "aorta",
+          "scene_idx": 2,
+          "name": "Aorta",
+          "note": "Elastic main artery catching each high-pressure surge of blood ejected through the aortic valve.",
+          "note_audio_url": "/v1/demo/assets/ask-3-aorta.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "atrial-systole",
+          "scene_idx": 2,
+          "name": "Atrial systole",
+          "note": "Brief gentle top-off squeeze of the upper chambers right before the main pumping stroke.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "ventricular-systole",
+          "scene_idx": 2,
+          "name": "Ventricular systole",
+          "note": "Powerful contraction phase of the lower chambers that blasts blood out into the arteries.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "diastole",
+          "scene_idx": 2,
+          "name": "Diastole",
+          "note": "Relaxation and refilling phase when heart muscle rests and blood pours into the ventricles.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "title": "The Heartbeat's Electrical Path",
+      "f13_request": "electrical conduction system of the human heart SA node AV node Purkinje fibers, labelled",
+      "svg_url": "/v1/demo/assets/scenes-3.svg",
+      "scale": "10 cm",
+      "dive_into": "heart-muscle",
+      "transition": "zoom_dive",
+      "narration": "Your heart sparks its own beat starting at a natural pacemaker called the sinoatrial node in the right atrium. Its electrical wave sweeps across both upper chambers and pauses so ventricles fill. Then the signal races down the bundle branches and Purkinje fibres to trigger a coordinated bottom-up squeeze. Dive into the heart muscle next to see why exercise makes every beat stronger.",
+      "audio_url": "/v1/demo/assets/audio-seg-6.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst saNodes = pick('sa-node');\nconst rightAtria = pick('right-atrium');\nconst leftAtria = pick('left-atrium');\nconst avNodes = pick('av-node');\nconst valvesList = pick('valves');\nconst rightVentricles = pick('right-ventricle');\nconst leftVentricles = pick('left-ventricle');\n\nconst pulseWindow = (u, start, end) => {\n  if (u < start || u > end) return 0;\n  const w = (u - start) / (end - start);\n  return Math.sin(w * Math.PI);\n};\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n\n  const saSpark = pulseWindow(u, 0.0, 0.25);\n  const raBeat = pulseWindow(u, 0.1, 0.4);\n  const laBeat = pulseWindow(u, 0.15, 0.45);\n  const avHold = pulseWindow(u, 0.3, 0.6);\n  const valveLift = pulseWindow(u, 0.2, 0.65);\n  const ventFill = pulseWindow(u, 0.35, 0.65);\n  const ventBeat = pulseWindow(u, 0.65, 0.95);\n\n  for (const p of saNodes) {\n    api.set(p, {\n      scale: 1 + 0.14 * saSpark,\n      opacity: 0.85 + 0.15 * saSpark,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  for (const p of rightAtria) {\n    const s = 1 - 0.05 * raBeat;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of leftAtria) {\n    const s = 1 - 0.05 * laBeat;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of avNodes) {\n    api.set(p, { opacity: 0.82 + 0.18 * avHold });\n  }\n\n  for (const p of valvesList) {\n    api.set(p, {\n      rotate: Math.max(0, 10 * valveLift),\n      about: api.pivot(p, api.body)\n    });\n  }\n\n  const vScale = 1 + 0.025 * ventFill - 0.05 * ventBeat;\n  for (const p of rightVentricles) {\n    api.set(p, { scaleX: vScale, scaleY: vScale, about: [p.cx, p.cy] });\n  }\n  for (const p of leftVentricles) {\n    api.set(p, { scaleX: vScale, scaleY: vScale, about: [p.cx, p.cy] });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "right-atrium",
+          "scene_idx": 3,
+          "name": "Right atrium",
+          "note": "Upper right chamber housing the heart's natural pacemaker in its upper muscular wall.",
+          "note_audio_url": "/v1/demo/assets/ask-2-right-atrium.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "left-atrium",
+          "scene_idx": 3,
+          "name": "Left atrium",
+          "note": "Upper left chamber contracting in unison with the right atrium as the spark spreads.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "right-ventricle",
+          "scene_idx": 3,
+          "name": "Right ventricle",
+          "note": "Lower right chamber triggered from the bottom up by the right bundle and Purkinje network.",
+          "note_audio_url": "/v1/demo/assets/ask-0-right-ventricle.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "left-ventricle",
+          "scene_idx": 3,
+          "name": "Left ventricle",
+          "note": "Lower left chamber wringing blood upward as electrical signals race through its thick walls.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "purkinje-fibres",
+          "scene_idx": 3,
+          "name": "Purkinje fibres",
+          "note": "Fast-conducting branching fibers that fire ventricular muscle cells simultaneously from the apex upward.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "right-bundle-branch",
+          "scene_idx": 3,
+          "name": "Right bundle branch",
+          "note": "Electrical pathway carrying the pacemaker signal down the septum to the right ventricle.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "left-bundle-branch",
+          "scene_idx": 3,
+          "name": "Left bundle branch",
+          "note": "High-speed pathway delivering the electrical impulse down into the muscular left ventricle.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "bundle-of-his",
+          "scene_idx": 3,
+          "name": "Bundle of His",
+          "note": "Sole electrical bridge crossing from the AV node into the dividing ventricular septum.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "av-node",
+          "scene_idx": 3,
+          "name": "Atrioventricular (AV) node",
+          "note": "Relay station that pauses the signal briefly so both ventricles finish filling with blood.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "sa-node",
+          "scene_idx": 3,
+          "name": "Sinoatrial (SA) node",
+          "note": "Natural pacemaker in the right atrium that sparks the electrical wave starting every heartbeat.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "heart-muscle",
+          "scene_idx": 3,
+          "name": "heart muscle",
+          "note": "heart muscle works inside the heartbeat's electrical path at the 10 cm scale.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "title": "Blood Vessels: Arteries, Capillaries & Veins",
+      "f13_request": "comparison of artery capillary and vein cross-section, labelled",
+      "svg_url": "/v1/demo/assets/scenes-4.svg",
+      "scale": "1 mm",
+      "dive_into": "collagen-coat",
+      "transition": "zoom_dive",
+      "narration": "Thick arteries weave stretchy elastic fibres and smooth muscle to absorb each powerful surge from your heart. One-way valved veins then guide low-pressure blood steadily back home. Between them lie microscopic capillaries lined by endothelium just one cell thick for rapid nutrient trade. Let us dive past the tough collagen coat to meet the oxygen couriers inside.",
+      "audio_url": "/v1/demo/assets/audio-seg-8.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst elasticFibres = pick(\"elastic-fibres\");\nconst smoothMuscle = pick(\"smooth-muscle\");\nconst redBloodCells = pick(\"red-blood-cell\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = Math.sin(u * Math.PI * 2);\n\n  const elasticScale = 1 + 0.035 * wave;\n  for (const p of elasticFibres) {\n    api.set(p, { scale: elasticScale, about: [p.cx, p.cy] });\n  }\n\n  const muscleScale = 1 + 0.025 * wave;\n  for (const p of smoothMuscle) {\n    api.set(p, { scale: muscleScale, about: [p.cx, p.cy] });\n  }\n\n  const rbcScale = 1 + 0.02 * wave;\n  for (const p of redBloodCells) {\n    api.set(p, { scale: rbcScale, about: [p.cx, p.cy] });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "collagen-coat",
+          "scene_idx": 4,
+          "name": "Collagen coat",
+          "note": "Tough outer layer of fibrous protein that shields blood vessels from bursting under high pressure.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "smooth-muscle",
+          "scene_idx": 4,
+          "name": "Smooth muscle",
+          "note": "Ring of involuntary muscle that narrows or widens the vessel to regulate local blood flow.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "endothelium",
+          "scene_idx": 4,
+          "name": "Endothelium, one cell thick",
+          "note": "Ultra-thin inner lining just one cell thick where oxygen and nutrients slip into surrounding tissues.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "lumen",
+          "scene_idx": 4,
+          "name": "Lumen",
+          "note": "The open central tunnel inside a blood vessel through which blood plasma and cells travel.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "elastic-fibres",
+          "scene_idx": 4,
+          "name": "Elastic fibres",
+          "note": "Stretchy protein bands that expand with every heartbeat surge and recoil to keep blood moving.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "nucleus",
+          "scene_idx": 4,
+          "name": "Nucleus",
+          "note": "Control center inside each endothelial cell directing vessel repair, signaling, and smooth barrier upkeep.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "red-blood-cell",
+          "scene_idx": 4,
+          "name": "Red blood cells in single file",
+          "note": "Flexible oxygen-carrying discs squeezing single-file through tiny capillaries to feed hungry body cells.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "title": "Red Blood Cells Carrying Oxygen",
+      "f13_request": "red blood cell and hemoglobin oxygen transport in capillary, labelled",
+      "svg_url": "/v1/demo/assets/scenes-5.svg",
+      "scale": "8 µm",
+      "dive_into": "red-blood-cell",
+      "transition": "zoom_dive",
+      "narration": "Flexible disc-shaped red blood cells bend and fold to squeeze single-file through your narrowest capillaries. Ditching their nuclei makes room for two hundred seventy million iron-rich hemoglobin proteins. Each hemoglobin molecule snatches oxygen in the lungs and releases it wherever working cells run low. Now let us zoom through this red blood cell into the tireless muscle powering its journey.",
+      "audio_url": "/v1/demo/assets/audio-seg-10.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst hbKeys = [\n  \"hemoglobin-molecule\",\n  \"hemoglobin-molecule-2\",\n  \"hemoglobin-molecule-3\",\n  \"hemoglobin-molecule-4\",\n  \"hemoglobin-molecule-5\",\n  \"hemoglobin-molecule-6\",\n  \"hemoglobin-molecule-7\"\n];\nconst hbParts = [];\nhbKeys.forEach((k, idx) => {\n  const found = pick(k);\n  found.forEach((p) => {\n    hbParts.push({ part: p, phase: (idx * Math.PI * 2) / 7 });\n  });\n});\nconst oxygenParts = pick(\"oxygen-molecule\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const angle = u * Math.PI * 2;\n  hbParts.forEach((item) => {\n    const s = 1 + 0.045 * Math.sin(angle + item.phase);\n    api.set(item.part, {\n      scale: s,\n      about: [item.part.cx, item.part.cy]\n    });\n  });\n  oxygenParts.forEach((p) => {\n    const op = 0.85 + 0.15 * Math.sin(angle);\n    api.set(p, { opacity: op });\n  });\n});",
+      "parts": [
+        {
+          "part_key": "red-blood-cell",
+          "scene_idx": 5,
+          "name": "Red blood cell",
+          "note": "Biconcave, nucleus-free blood cell shaped like a soft doughnut to maximize surface area for gas exchange.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "oxygen-molecule",
+          "scene_idx": 5,
+          "name": "Oxygen molecule",
+          "note": "Vital gas picked up in the lungs and released to tissues to power cellular energy production.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "hemoglobin-molecule",
+          "scene_idx": 5,
+          "name": "Hemoglobin molecule",
+          "note": "Iron-rich protein packed by the hundreds of millions inside each red cell to bind oxygen.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "title": "Heart Wall & Synchronized Muscle",
+      "f13_request": "cardiac muscle cell anatomy with intercalated discs and mitochondria, labelled",
+      "svg_url": "/v1/demo/assets/scenes-6.svg",
+      "scale": "80 µm",
+      "dive_into": "intercalated-disc",
+      "transition": "zoom_dive",
+      "narration": "Inside the heart wall, branching cardiac muscle fibers pack dense mitochondria that churn out non-stop ATP energy. That fuel powers one hundred thousand tireless contractions every single day without cramping. Neighboring cells lock together at intercalated discs so electrical sparks flash instantly across the entire chamber. Dive into this intercalated disc next to see how exercise upgrades the whole heart.",
+      "audio_url": "/v1/demo/assets/audio-seg-12.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst mitoKeys = [\n  { key: \"mitochondrion\", phase: 0.0 },\n  { key: \"mitochondrion-2\", phase: 0.15 },\n  { key: \"mitochondrion-3\", phase: 0.3 },\n  { key: \"mitochondrion-4\", phase: 0.45 },\n  { key: \"mitochondrion-5\", phase: 0.6 },\n  { key: \"mitochondrion-6\", phase: 0.75 }\n];\n\nconst fiberKeys = [\"cardiac-muscle-fiber-3\", \"cardiac-muscle-fiber-2\"];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n\n  for (const item of mitoKeys) {\n    const list = pick(item.key);\n    const wave = 0.5 + 0.5 * Math.sin(2 * Math.PI * (u * 2 + item.phase));\n    const s = 1 + 0.045 * wave;\n    const op = 0.88 + 0.12 * wave;\n    for (const p of list) {\n      api.set(p, {\n        scale: s,\n        opacity: op,\n        about: [p.cx, p.cy]\n      });\n    }\n  }\n\n  const contract = Math.pow(0.5 - 0.5 * Math.cos(2 * Math.PI * u), 2);\n  const sx = 1 - 0.012 * contract;\n  const sy = 1 + 0.015 * contract;\n  for (const fk of fiberKeys) {\n    const list = pick(fk);\n    for (const p of list) {\n      api.set(p, {\n        scaleX: sx,\n        scaleY: sy,\n        about: [p.cx, p.cy]\n      });\n    }\n  }\n});",
+      "parts": [
+        {
+          "part_key": "cardiac-muscle-fiber",
+          "scene_idx": 6,
+          "name": "Cardiac muscle fiber",
+          "note": "Branching, striated heart cell engineered to contract rhythmically without ever tiring across a lifetime.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "intercalated-disc",
+          "scene_idx": 6,
+          "name": "Intercalated disc",
+          "note": "Specialized locking junction with tiny pores that pass electrical sparks instantly from cell to cell.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "cytoplasm",
+          "scene_idx": 6,
+          "name": "Cytoplasm",
+          "note": "Fluid interior of the muscle cell packed with contractile protein filaments and energy reserves.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "mitochondrion",
+          "scene_idx": 6,
+          "name": "Mitochondrion",
+          "note": "Cellular powerhouse churning out non-stop ATP fuel so heart muscle never cramps or fatigues.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "cell-membrane",
+          "scene_idx": 6,
+          "name": "Cell membrane",
+          "note": "Electrically active outer boundary that conducts action potentials across each branching cardiac muscle fiber.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "intercalated-disc-segment",
+          "scene_idx": 6,
+          "name": "Intercalated disc segment",
+          "note": "Reinforced step-like seam anchoring neighboring muscle fibers together against relentless mechanical pulling.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "title": "Why Exercise Makes Your Heart Stronger",
+      "f13_request": "effects of aerobic exercise on heart chamber stroke volume and muscle blood flow, labelled",
+      "svg_url": "/v1/demo/assets/scenes-7.svg",
+      "scale": "1.7 m",
+      "dive_into": null,
+      "transition": "pan",
+      "narration": "Regular aerobic exercise challenges your heart wall, thickening the left ventricle and weaving richer capillary networks. A roomier ventricular cavity then launches a bigger surge of blood through the aorta. Because higher stroke volume pumps far more blood per squeeze, an athlete's heart beats slower at rest. Every workout builds a calmer, stronger engine carrying life to trillions of cells.",
+      "audio_url": "/v1/demo/assets/audio-seg-14.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst atria = [...pick(\"right-atrium\"), ...pick(\"left-atrium\")];\nconst ventricles = [\n  ...pick(\"left-ventricle\"),\n  ...pick(\"heart-wall\"),\n  ...pick(\"ventricular-cavity\"),\n  ...pick(\"ventricular-cavity-2\"),\n  ...pick(\"ventricular-cavity-3\")\n];\nconst aorta = pick(\"aorta\");\n\nconst beatWave = (u, phase) => {\n  const x = (u - phase + 1) % 1;\n  return Math.sin(x * Math.PI * 2);\n};\n\napi.loop((t) => {\n  const u = (((t % 2.0) + 2.0) % 2.0) / 2.0;\n\n  const aWave = beatWave(u, 0.0);\n  const aScale = 1 + 0.03 * aWave;\n  for (const p of atria) {\n    api.set(p, {\n      scaleX: aScale,\n      scaleY: 1 - 0.025 * aWave,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  const vWave = beatWave(u, 0.22);\n  const vScaleX = 1 - 0.045 * vWave;\n  const vScaleY = 1 + 0.03 * vWave;\n  for (const p of ventricles) {\n    api.set(p, {\n      scaleX: vScaleX,\n      scaleY: vScaleY,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  const aoWave = Math.max(0, beatWave(u, 0.42));\n  const aoScale = 1 + 0.035 * aoWave;\n  for (const p of aorta) {\n    api.set(p, {\n      scaleX: aoScale,\n      scaleY: aoScale,\n      about: [p.cx, p.cy]\n    });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "ventricular-cavity",
+          "scene_idx": 7,
+          "name": "Ventricular cavity",
+          "note": "Main lower pumping space that expands with training to hold and eject a larger blood volume.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "heart-wall",
+          "scene_idx": 7,
+          "name": "Heart wall",
+          "note": "Muscular myocardium that grows thicker and more forceful in response to regular aerobic exercise.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "right-atrium",
+          "scene_idx": 7,
+          "name": "Right atrium",
+          "note": "Upper right chamber welcoming oxygen-poor blood returning from muscles and organs across the body.",
+          "note_audio_url": "/v1/demo/assets/ask-2-right-atrium.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "aorta",
+          "scene_idx": 7,
+          "name": "Aorta",
+          "note": "Great arching artery launching freshly oxygenated blood from the left ventricle to your entire body.",
+          "note_audio_url": "/v1/demo/assets/ask-3-aorta.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "left-atrium",
+          "scene_idx": 7,
+          "name": "Left atrium",
+          "note": "Upper left chamber receiving bright oxygen-rich blood fresh from the lungs before ventricular filling.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "left-ventricle",
+          "scene_idx": 7,
+          "name": "Left ventricle",
+          "note": "Thickest, strongest chamber whose powerful squeeze drives high-pressure blood out through the aorta.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "seg-0",
+      "idx": 0,
+      "scene": 0,
+      "start_ms": 0,
+      "duration_ms": 11280,
+      "status": "ready",
+      "narration": "Every single heartbeat drives a non-stop double loop through your entire body. First, oxygen-poor blood travels out to each lung to trade carbon dioxide for a fresh load of oxygen.",
+      "svg": "/v1/demo/assets/scenes-0.svg",
+      "audio": "/v1/demo/assets/audio-seg-0.mp3",
+      "captions": [
+        {
+          "w": "Every single heartbeat drives a non-stop",
+          "t": 0,
+          "d": 2006
+        },
+        {
+          "w": "double",
+          "t": 2006,
+          "d": 394
+        },
+        {
+          "w": "loop",
+          "t": 2400,
+          "d": 240
+        },
+        {
+          "w": "through",
+          "t": 2640,
+          "d": 240
+        },
+        {
+          "w": "your",
+          "t": 2880,
+          "d": 160
+        },
+        {
+          "w": "entire",
+          "t": 3040,
+          "d": 400
+        },
+        {
+          "w": "body.",
+          "t": 3440,
+          "d": 880
+        },
+        {
+          "w": "First,",
+          "t": 4320,
+          "d": 880
+        },
+        {
+          "w": "oxygen-poor",
+          "t": 5200,
+          "d": 800
+        },
+        {
+          "w": "blood",
+          "t": 6000,
+          "d": 400
+        },
+        {
+          "w": "travels",
+          "t": 6400,
+          "d": 400
+        },
+        {
+          "w": "out",
+          "t": 6800,
+          "d": 160
+        },
+        {
+          "w": "to",
+          "t": 6960,
+          "d": 160
+        },
+        {
+          "w": "each",
+          "t": 7120,
+          "d": 240
+        },
+        {
+          "w": "lung",
+          "t": 7360,
+          "d": 400
+        },
+        {
+          "w": "to",
+          "t": 7760,
+          "d": 160
+        },
+        {
+          "w": "trade",
+          "t": 7920,
+          "d": 320
+        },
+        {
+          "w": "carbon",
+          "t": 8240,
+          "d": 320
+        },
+        {
+          "w": "dioxide",
+          "t": 8560,
+          "d": 720
+        },
+        {
+          "w": "for",
+          "t": 9280,
+          "d": 160
+        },
+        {
+          "w": "a",
+          "t": 9440,
+          "d": 80
+        },
+        {
+          "w": "fresh",
+          "t": 9520,
+          "d": 320
+        },
+        {
+          "w": "load",
+          "t": 9840,
+          "d": 240
+        },
+        {
+          "w": "of",
+          "t": 10080,
+          "d": 80
+        },
+        {
+          "w": "oxygen.",
+          "t": 10160,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:lung",
+        "dive_at_end": false,
+        "zoom": 1.15,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 9320,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-0.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst hearts = pick(\"heart\");\nconst lungs = pick(\"lung\");\nconst pulmArteries = pick(\"pulmonary-artery\");\nconst pulmVeins = pick(\"pulmonary-vein\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const beat = Math.sin(u * Math.PI * 4.0);\n  const breath = 0.5 - 0.5 * Math.cos(u * Math.PI * 2.0);\n\n  for (const h of hearts) {\n    const s = 1.0 + 0.04 * beat;\n    api.set(h, { scaleX: s, scaleY: s, about: [h.cx, h.cy] });\n  }\n\n  for (const l of lungs) {\n    const s = 1.0 + 0.035 * breath;\n    api.set(l, { scaleX: s, scaleY: s, about: [l.cx, l.cy] });\n  }\n\n  const artOp = 0.85 + 0.15 * (0.5 + 0.5 * Math.sin(u * Math.PI * 4.0 - 0.5));\n  for (const pa of pulmArteries) {\n    api.set(pa, { opacity: artOp });\n  }\n\n  const veinOp = 0.85 + 0.15 * (0.5 + 0.5 * Math.sin(u * Math.PI * 4.0 - 2.0));\n  for (const pv of pulmVeins) {\n    api.set(pv, { opacity: veinOp });\n  }\n});",
+      "highlights": [
+        {
+          "part": "lung",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-1",
+      "idx": 1,
+      "scene": 0,
+      "start_ms": 11280,
+      "duration_ms": 9760,
+      "status": "ready",
+      "narration": "Reloaded bright red blood returns to the center and surges through branching arteries to feed every organ from head to toe. Let us dive straight into your beating heart to see how.",
+      "svg": "/v1/demo/assets/scenes-0.svg",
+      "audio": "/v1/demo/assets/audio-seg-1.mp3",
+      "captions": [
+        {
+          "w": "Reloaded bright red blood returns to the center",
+          "t": 0,
+          "d": 2320
+        },
+        {
+          "w": "and",
+          "t": 2320,
+          "d": 160
+        },
+        {
+          "w": "surges",
+          "t": 2480,
+          "d": 400
+        },
+        {
+          "w": "through",
+          "t": 2880,
+          "d": 240
+        },
+        {
+          "w": "branching",
+          "t": 3120,
+          "d": 480
+        },
+        {
+          "w": "arteries",
+          "t": 3600,
+          "d": 480
+        },
+        {
+          "w": "to",
+          "t": 4080,
+          "d": 160
+        },
+        {
+          "w": "feed",
+          "t": 4240,
+          "d": 320
+        },
+        {
+          "w": "every",
+          "t": 4560,
+          "d": 320
+        },
+        {
+          "w": "organ",
+          "t": 4880,
+          "d": 400
+        },
+        {
+          "w": "from",
+          "t": 5280,
+          "d": 160
+        },
+        {
+          "w": "head",
+          "t": 5440,
+          "d": 240
+        },
+        {
+          "w": "to",
+          "t": 5680,
+          "d": 160
+        },
+        {
+          "w": "toe.",
+          "t": 5840,
+          "d": 1040
+        },
+        {
+          "w": "Let",
+          "t": 6880,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 7040,
+          "d": 80
+        },
+        {
+          "w": "dive",
+          "t": 7120,
+          "d": 240
+        },
+        {
+          "w": "straight",
+          "t": 7360,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 7680,
+          "d": 160
+        },
+        {
+          "w": "your",
+          "t": 7840,
+          "d": 160
+        },
+        {
+          "w": "beating",
+          "t": 8000,
+          "d": 320
+        },
+        {
+          "w": "heart",
+          "t": 8320,
+          "d": 320
+        },
+        {
+          "w": "to",
+          "t": 8640,
+          "d": 80
+        },
+        {
+          "w": "see",
+          "t": 8720,
+          "d": 160
+        },
+        {
+          "w": "how.",
+          "t": 8880,
+          "d": 480
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:heart",
+        "dive_at_end": true,
+        "zoom": 1.35,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 9320,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-1.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst hearts = pick('heart');\nconst lungs = pick('lung');\nconst pulmVeins = pick('pulmonary-vein');\nconst aortas = pick('aorta');\nconst carotids = pick('carotid-artery');\nconst femorals = pick('femoral-artery');\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const beatPhase = (u * 2.0) % 1.0;\n  const beat = Math.pow(Math.max(0, Math.sin(beatPhase * Math.PI)), 2);\n  const heartScale = 0.96 + 0.08 * beat;\n\n  for (const h of hearts) {\n    api.set(h, { scaleX: heartScale, scaleY: heartScale, about: [h.cx, h.cy] });\n  }\n\n  const breath = 0.5 - 0.5 * Math.cos(u * Math.PI * 2.0);\n  const lungScale = 1.0 + 0.02 * breath;\n  for (const l of lungs) {\n    api.set(l, { scaleX: lungScale, scaleY: lungScale, about: [l.cx, l.cy] });\n  }\n\n  const pvGlow = 0.84 + 0.16 * (0.5 + 0.5 * Math.sin(beatPhase * Math.PI * 2.0));\n  for (const pv of pulmVeins) {\n    api.set(pv, { opacity: pvGlow });\n  }\n\n  const aortaGlow = 0.82 + 0.18 * beat;\n  for (const a of aortas) {\n    api.set(a, { opacity: aortaGlow });\n  }\n\n  const branchPhase = ((u * 2.0 - 0.15 + 1.0) % 1.0);\n  const branchBeat = Math.pow(Math.max(0, Math.sin(branchPhase * Math.PI)), 2);\n  const branchGlow = 0.82 + 0.18 * branchBeat;\n  for (const c of carotids) {\n    api.set(c, { opacity: branchGlow });\n  }\n  for (const f of femorals) {\n    api.set(f, { opacity: branchGlow });\n  }\n});",
+      "highlights": [
+        {
+          "part": "heart",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-2",
+      "idx": 2,
+      "scene": 1,
+      "start_ms": 21040,
+      "duration_ms": 12320,
+      "status": "ready",
+      "narration": "Inside, a muscular wall called the septum splits the heart into twin side-by-side pumps. The right atrium and right ventricle collect used blood and send it out the pulmonary artery.",
+      "svg": "/v1/demo/assets/scenes-1.svg",
+      "audio": "/v1/demo/assets/audio-seg-2.mp3",
+      "captions": [
+        {
+          "w": "Inside, a muscular wall called the septum splits",
+          "t": 0,
+          "d": 3440
+        },
+        {
+          "w": "the",
+          "t": 3440,
+          "d": 160
+        },
+        {
+          "w": "heart",
+          "t": 3600,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 3920,
+          "d": 240
+        },
+        {
+          "w": "twin",
+          "t": 4160,
+          "d": 320
+        },
+        {
+          "w": "side-by-side",
+          "t": 4480,
+          "d": 800
+        },
+        {
+          "w": "pumps.",
+          "t": 5280,
+          "d": 1040
+        },
+        {
+          "w": "The",
+          "t": 6320,
+          "d": 160
+        },
+        {
+          "w": "right",
+          "t": 6480,
+          "d": 240
+        },
+        {
+          "w": "atrium",
+          "t": 6720,
+          "d": 640
+        },
+        {
+          "w": "and",
+          "t": 7360,
+          "d": 160
+        },
+        {
+          "w": "right",
+          "t": 7520,
+          "d": 240
+        },
+        {
+          "w": "ventricle",
+          "t": 7760,
+          "d": 640
+        },
+        {
+          "w": "collect",
+          "t": 8400,
+          "d": 480
+        },
+        {
+          "w": "used",
+          "t": 8880,
+          "d": 320
+        },
+        {
+          "w": "blood",
+          "t": 9200,
+          "d": 720
+        },
+        {
+          "w": "and",
+          "t": 9920,
+          "d": 160
+        },
+        {
+          "w": "send",
+          "t": 10080,
+          "d": 240
+        },
+        {
+          "w": "it",
+          "t": 10320,
+          "d": 160
+        },
+        {
+          "w": "out",
+          "t": 10480,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 10640,
+          "d": 80
+        },
+        {
+          "w": "pulmonary",
+          "t": 10720,
+          "d": 560
+        },
+        {
+          "w": "artery.",
+          "t": 11280,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:right-ventricle",
+        "dive_at_end": false,
+        "zoom": 1.2,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 9320,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-2.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst septums = pick(\"septum\");\nconst rightAtria = pick(\"right-atrium\");\nconst tricuspidValves = pick(\"tricuspid-valve\");\nconst rightVentricles = pick(\"right-ventricle\");\nconst pulmonaryValves = pick(\"pulmonary-valve\");\nconst pulmonaryArteries = pick(\"pulmonary-artery\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const phase = u * Math.PI * 2;\n\n  const atriumBeat = Math.max(0, Math.sin(phase - 0.3));\n  const ventBeat = Math.max(0, Math.sin(phase - 2.2));\n  const arteryPulse = Math.max(0, Math.sin(phase - 2.5));\n\n  for (const p of septums) {\n    api.set(p, { opacity: 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(phase)) });\n  }\n\n  for (const p of rightAtria) {\n    const s = 1.0 - 0.06 * atriumBeat;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of tricuspidValves) {\n    api.set(p, { rotate: 11 * atriumBeat, about: api.pivot(p, api.body) });\n  }\n\n  for (const p of rightVentricles) {\n    const sx = 1.0 - 0.07 * ventBeat;\n    const sy = 1.0 - 0.05 * ventBeat;\n    api.set(p, { scaleX: sx, scaleY: sy, about: [p.cx, p.cy] });\n  }\n\n  for (const p of pulmonaryValves) {\n    api.set(p, { rotate: 11 * ventBeat, about: api.pivot(p, api.body) });\n  }\n\n  for (const p of pulmonaryArteries) {\n    const s = 1.0 + 0.025 * arteryPulse;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n});",
+      "highlights": [
+        {
+          "part": "right-ventricle",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-3",
+      "idx": 3,
+      "scene": 1,
+      "start_ms": 33360,
+      "duration_ms": 11680,
+      "status": "ready",
+      "narration": "Meanwhile, freshly oxygenated blood from the lungs pours directly into the left atrium. Next, dive into the thick-walled left ventricle to watch how one-way valves guide every powerful squeeze.",
+      "svg": "/v1/demo/assets/scenes-1.svg",
+      "audio": "/v1/demo/assets/audio-seg-3.mp3",
+      "captions": [
+        {
+          "w": "Meanwhile, freshly oxygenated blood from the",
+          "t": 0,
+          "d": 2640
+        },
+        {
+          "w": "lungs",
+          "t": 2640,
+          "d": 320
+        },
+        {
+          "w": "pours",
+          "t": 2960,
+          "d": 320
+        },
+        {
+          "w": "directly",
+          "t": 3280,
+          "d": 560
+        },
+        {
+          "w": "into",
+          "t": 3840,
+          "d": 240
+        },
+        {
+          "w": "the",
+          "t": 4080,
+          "d": 80
+        },
+        {
+          "w": "left",
+          "t": 4160,
+          "d": 240
+        },
+        {
+          "w": "atrium.",
+          "t": 4400,
+          "d": 1040
+        },
+        {
+          "w": "Next,",
+          "t": 5440,
+          "d": 800
+        },
+        {
+          "w": "dive",
+          "t": 6240,
+          "d": 240
+        },
+        {
+          "w": "into",
+          "t": 6480,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 6640,
+          "d": 160
+        },
+        {
+          "w": "thick-walled",
+          "t": 6800,
+          "d": 560
+        },
+        {
+          "w": "left",
+          "t": 7360,
+          "d": 240
+        },
+        {
+          "w": "ventricle",
+          "t": 7600,
+          "d": 480
+        },
+        {
+          "w": "to",
+          "t": 8080,
+          "d": 160
+        },
+        {
+          "w": "watch",
+          "t": 8240,
+          "d": 320
+        },
+        {
+          "w": "how",
+          "t": 8560,
+          "d": 160
+        },
+        {
+          "w": "one-way",
+          "t": 8720,
+          "d": 480
+        },
+        {
+          "w": "valves",
+          "t": 9200,
+          "d": 400
+        },
+        {
+          "w": "guide",
+          "t": 9600,
+          "d": 320
+        },
+        {
+          "w": "every",
+          "t": 9920,
+          "d": 240
+        },
+        {
+          "w": "powerful",
+          "t": 10160,
+          "d": 480
+        },
+        {
+          "w": "squeeze.",
+          "t": 10640,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:left-ventricle",
+        "dive_at_end": true,
+        "zoom": 1.45,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 12770,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-3.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst leftAtrium = pick(\"left-atrium\");\nconst leftVentricle = pick(\"left-ventricle\");\nconst bicuspidValve = pick(\"bicuspid-valve\");\nconst aorticValve = pick(\"aortic-valve\");\nconst pulmonaryVein = pick(\"pulmonary-vein\");\nconst aorta = pick(\"aorta\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const theta = 2 * Math.PI * u;\n  const atrialSqueeze = Math.max(0, Math.sin(theta));\n  const ventSqueeze = Math.max(0, -Math.sin(theta));\n\n  for (const p of leftAtrium) {\n    const s = 1 - 0.05 * atrialSqueeze;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of leftVentricle) {\n    const s = 1 - 0.06 * ventSqueeze;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of bicuspidValve) {\n    const angle = 12 * atrialSqueeze;\n    api.set(p, { rotate: angle, about: api.pivot(p, api.body) });\n  }\n\n  for (const p of aorticValve) {\n    const angle = 12 * ventSqueeze;\n    api.set(p, { rotate: angle, about: api.pivot(p, api.body) });\n  }\n\n  for (const p of pulmonaryVein) {\n    api.set(p, { opacity: 0.84 + 0.16 * atrialSqueeze });\n  }\n\n  for (const p of aorta) {\n    api.set(p, { opacity: 0.84 + 0.16 * ventSqueeze });\n  }\n});",
+      "highlights": [
+        {
+          "part": "left-ventricle",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-4",
+      "idx": 4,
+      "scene": 2,
+      "start_ms": 45040,
+      "duration_ms": 11120,
+      "status": "ready",
+      "narration": "Four pressure-driven valves act like crisp one-way gates so blood never slips backward. As the chamber squeezes, inlet flaps snap shut with a lub while exit flaps fly wide open.",
+      "svg": "/v1/demo/assets/scenes-2.svg",
+      "audio": "/v1/demo/assets/audio-seg-4.mp3",
+      "captions": [
+        {
+          "w": "Four pressure-driven valves act like crisp one-way",
+          "t": 0,
+          "d": 2560
+        },
+        {
+          "w": "gates",
+          "t": 2560,
+          "d": 400
+        },
+        {
+          "w": "so",
+          "t": 2960,
+          "d": 160
+        },
+        {
+          "w": "blood",
+          "t": 3120,
+          "d": 400
+        },
+        {
+          "w": "never",
+          "t": 3520,
+          "d": 240
+        },
+        {
+          "w": "slips",
+          "t": 3760,
+          "d": 320
+        },
+        {
+          "w": "backward.",
+          "t": 4080,
+          "d": 1040
+        },
+        {
+          "w": "As",
+          "t": 5120,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 5280,
+          "d": 160
+        },
+        {
+          "w": "chamber",
+          "t": 5440,
+          "d": 320
+        },
+        {
+          "w": "squeezes,",
+          "t": 5760,
+          "d": 880
+        },
+        {
+          "w": "inlet",
+          "t": 6640,
+          "d": 400
+        },
+        {
+          "w": "flaps",
+          "t": 7040,
+          "d": 480
+        },
+        {
+          "w": "snap",
+          "t": 7520,
+          "d": 320
+        },
+        {
+          "w": "shut",
+          "t": 7840,
+          "d": 320
+        },
+        {
+          "w": "with",
+          "t": 8160,
+          "d": 160
+        },
+        {
+          "w": "a",
+          "t": 8320,
+          "d": 80
+        },
+        {
+          "w": "lub",
+          "t": 8400,
+          "d": 240
+        },
+        {
+          "w": "while",
+          "t": 8640,
+          "d": 240
+        },
+        {
+          "w": "exit",
+          "t": 8880,
+          "d": 320
+        },
+        {
+          "w": "flaps",
+          "t": 9200,
+          "d": 400
+        },
+        {
+          "w": "fly",
+          "t": 9600,
+          "d": 320
+        },
+        {
+          "w": "wide",
+          "t": 9920,
+          "d": 320
+        },
+        {
+          "w": "open.",
+          "t": 10240,
+          "d": 480
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:aorta",
+        "dive_at_end": false,
+        "zoom": 1.25,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 9320,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-4.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k && p.role !== 'backdrop' && p.role !== 'annotation');\nconst aorta = pick('aorta');\nconst avCloses = pick('av-closes');\nconst slOpens = pick('sl-opens');\nconst slCloses = pick('sl-closes');\nconst avOpens = pick('av-opens');\nconst atrialSystole = pick('atrial-systole');\nconst ventSystole = pick('ventricular-systole');\nconst diastole = pick('diastole');\n\nconst pulseAt = (u, center, width) => {\n  const d = Math.abs(((u - center + 1.5) % 1) - 0.5);\n  const w = Math.max(0, 1 - d / width);\n  return 0.78 + 0.22 * (w * w * (3 - 2 * w));\n};\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const setGlow = (list, op) => {\n    for (const p of list) api.set(p, { opacity: op });\n  };\n  setGlow(atrialSystole, pulseAt(u, 0.12, 0.15));\n  setGlow(avCloses, pulseAt(u, 0.24, 0.12));\n  setGlow(ventSystole, pulseAt(u, 0.42, 0.22));\n  setGlow(slOpens, pulseAt(u, 0.32, 0.12));\n  setGlow(aorta, pulseAt(u, 0.45, 0.25));\n  setGlow(slCloses, pulseAt(u, 0.62, 0.12));\n  setGlow(avOpens, pulseAt(u, 0.72, 0.12));\n  setGlow(diastole, pulseAt(u, 0.80, 0.22));\n});",
+      "highlights": [
+        {
+          "part": "aorta",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-5",
+      "idx": 5,
+      "scene": 2,
+      "start_ms": 56160,
+      "duration_ms": 10960,
+      "status": "ready",
+      "narration": "The instant that surge rushes into the aorta, the exit valves slam shut with a sharp dub to block backflow. Now dive into the left ventricle wall to trace its spark.",
+      "svg": "/v1/demo/assets/scenes-2.svg",
+      "audio": "/v1/demo/assets/audio-seg-5.mp3",
+      "captions": [
+        {
+          "w": "The instant that surge rushes into the aorta,",
+          "t": 0,
+          "d": 2960
+        },
+        {
+          "w": "the",
+          "t": 2960,
+          "d": 160
+        },
+        {
+          "w": "exit",
+          "t": 3120,
+          "d": 400
+        },
+        {
+          "w": "valves",
+          "t": 3520,
+          "d": 480
+        },
+        {
+          "w": "slam",
+          "t": 4000,
+          "d": 400
+        },
+        {
+          "w": "shut",
+          "t": 4400,
+          "d": 240
+        },
+        {
+          "w": "with",
+          "t": 4640,
+          "d": 160
+        },
+        {
+          "w": "a",
+          "t": 4800,
+          "d": 80
+        },
+        {
+          "w": "sharp",
+          "t": 4880,
+          "d": 400
+        },
+        {
+          "w": "dub",
+          "t": 5280,
+          "d": 320
+        },
+        {
+          "w": "to",
+          "t": 5600,
+          "d": 160
+        },
+        {
+          "w": "block",
+          "t": 5760,
+          "d": 240
+        },
+        {
+          "w": "backflow.",
+          "t": 6000,
+          "d": 1040
+        },
+        {
+          "w": "Now",
+          "t": 7040,
+          "d": 240
+        },
+        {
+          "w": "dive",
+          "t": 7280,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 7600,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 7760,
+          "d": 160
+        },
+        {
+          "w": "left",
+          "t": 7920,
+          "d": 320
+        },
+        {
+          "w": "ventricle",
+          "t": 8240,
+          "d": 560
+        },
+        {
+          "w": "wall",
+          "t": 8800,
+          "d": 400
+        },
+        {
+          "w": "to",
+          "t": 9200,
+          "d": 160
+        },
+        {
+          "w": "trace",
+          "t": 9360,
+          "d": 320
+        },
+        {
+          "w": "its",
+          "t": 9680,
+          "d": 240
+        },
+        {
+          "w": "spark.",
+          "t": 9920,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:left-ventricle",
+        "dive_at_end": true,
+        "zoom": 1.45,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 12770,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-5.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k && p.role !== \"backdrop\" && p.role !== \"annotation\" && p.role !== \"label\" && p.role !== \"arrow\");\n\nconst aortaParts = pick(\"aorta\");\nconst slClosesParts = pick(\"sl-closes\");\nconst lvParts = pick(\"left-ventricle\");\nconst systoleParts = pick(\"ventricular-systole\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave1 = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n  const wave2 = 0.5 - 0.5 * Math.cos(u * Math.PI * 4);\n\n  for (const p of aortaParts) {\n    api.set(p, { opacity: 0.82 + 0.18 * wave1 });\n  }\n\n  for (const p of slClosesParts) {\n    if (p.box && p.box.width <= 10 && p.box.height <= 10) {\n      const s = 1.0 + 0.16 * wave2;\n      api.set(p, { scale: s, about: [p.cx, p.cy], opacity: 0.85 + 0.15 * wave2 });\n    } else {\n      api.set(p, { opacity: 0.82 + 0.18 * wave2 });\n    }\n  }\n\n  for (const p of lvParts) {\n    api.set(p, { opacity: 0.84 + 0.16 * wave1 });\n  }\n\n  for (const p of systoleParts) {\n    api.set(p, { opacity: 0.82 + 0.18 * wave1 });\n  }\n});",
+      "highlights": [
+        {
+          "part": "left-ventricle",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-6",
+      "idx": 6,
+      "scene": 3,
+      "start_ms": 67120,
+      "duration_ms": 12640,
+      "status": "ready",
+      "narration": "Your heart sparks its own beat starting at a natural pacemaker called the sinoatrial node in the right atrium. Its electrical wave sweeps across both upper chambers and pauses so ventricles fill.",
+      "svg": "/v1/demo/assets/scenes-3.svg",
+      "audio": "/v1/demo/assets/audio-seg-6.mp3",
+      "captions": [
+        {
+          "w": "Your heart sparks its own beat starting at",
+          "t": 0,
+          "d": 2189
+        },
+        {
+          "w": "a",
+          "t": 2189,
+          "d": 131
+        },
+        {
+          "w": "natural",
+          "t": 2320,
+          "d": 480
+        },
+        {
+          "w": "pacemaker",
+          "t": 2800,
+          "d": 720
+        },
+        {
+          "w": "called",
+          "t": 3520,
+          "d": 320
+        },
+        {
+          "w": "the",
+          "t": 3840,
+          "d": 160
+        },
+        {
+          "w": "sinoatrial",
+          "t": 4000,
+          "d": 720
+        },
+        {
+          "w": "node",
+          "t": 4720,
+          "d": 480
+        },
+        {
+          "w": "in",
+          "t": 5200,
+          "d": 80
+        },
+        {
+          "w": "the",
+          "t": 5280,
+          "d": 160
+        },
+        {
+          "w": "right",
+          "t": 5440,
+          "d": 240
+        },
+        {
+          "w": "atrium.",
+          "t": 5680,
+          "d": 1040
+        },
+        {
+          "w": "Its",
+          "t": 6720,
+          "d": 240
+        },
+        {
+          "w": "electrical",
+          "t": 6960,
+          "d": 560
+        },
+        {
+          "w": "wave",
+          "t": 7520,
+          "d": 400
+        },
+        {
+          "w": "sweeps",
+          "t": 7920,
+          "d": 400
+        },
+        {
+          "w": "across",
+          "t": 8320,
+          "d": 400
+        },
+        {
+          "w": "both",
+          "t": 8720,
+          "d": 320
+        },
+        {
+          "w": "upper",
+          "t": 9040,
+          "d": 240
+        },
+        {
+          "w": "chambers",
+          "t": 9280,
+          "d": 880
+        },
+        {
+          "w": "and",
+          "t": 10160,
+          "d": 240
+        },
+        {
+          "w": "pauses",
+          "t": 10400,
+          "d": 480
+        },
+        {
+          "w": "so",
+          "t": 10880,
+          "d": 160
+        },
+        {
+          "w": "ventricles",
+          "t": 11040,
+          "d": 640
+        },
+        {
+          "w": "fill.",
+          "t": 11680,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:right-atrium",
+        "dive_at_end": false,
+        "zoom": 1.25,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 5844,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-6.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst saNodes = pick('sa-node');\nconst rightAtria = pick('right-atrium');\nconst leftAtria = pick('left-atrium');\nconst avNodes = pick('av-node');\nconst valvesList = pick('valves');\nconst rightVentricles = pick('right-ventricle');\nconst leftVentricles = pick('left-ventricle');\n\nconst pulseWindow = (u, start, end) => {\n  if (u < start || u > end) return 0;\n  const w = (u - start) / (end - start);\n  return Math.sin(w * Math.PI);\n};\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n\n  const saSpark = pulseWindow(u, 0.0, 0.25);\n  const raBeat = pulseWindow(u, 0.1, 0.4);\n  const laBeat = pulseWindow(u, 0.15, 0.45);\n  const avHold = pulseWindow(u, 0.3, 0.6);\n  const valveLift = pulseWindow(u, 0.2, 0.65);\n  const ventFill = pulseWindow(u, 0.35, 0.65);\n  const ventBeat = pulseWindow(u, 0.65, 0.95);\n\n  for (const p of saNodes) {\n    api.set(p, {\n      scale: 1 + 0.14 * saSpark,\n      opacity: 0.85 + 0.15 * saSpark,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  for (const p of rightAtria) {\n    const s = 1 - 0.05 * raBeat;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of leftAtria) {\n    const s = 1 - 0.05 * laBeat;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of avNodes) {\n    api.set(p, { opacity: 0.82 + 0.18 * avHold });\n  }\n\n  for (const p of valvesList) {\n    api.set(p, {\n      rotate: Math.max(0, 10 * valveLift),\n      about: api.pivot(p, api.body)\n    });\n  }\n\n  const vScale = 1 + 0.025 * ventFill - 0.05 * ventBeat;\n  for (const p of rightVentricles) {\n    api.set(p, { scaleX: vScale, scaleY: vScale, about: [p.cx, p.cy] });\n  }\n  for (const p of leftVentricles) {\n    api.set(p, { scaleX: vScale, scaleY: vScale, about: [p.cx, p.cy] });\n  }\n});",
+      "highlights": [
+        {
+          "part": "right-atrium",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-7",
+      "idx": 7,
+      "scene": 3,
+      "start_ms": 79760,
+      "duration_ms": 11600,
+      "status": "ready",
+      "narration": "Then the signal races down the bundle branches and Purkinje fibres to trigger a coordinated bottom-up squeeze. Dive into the heart muscle next to see why exercise makes every beat stronger.",
+      "svg": "/v1/demo/assets/scenes-3.svg",
+      "audio": "/v1/demo/assets/audio-seg-7.mp3",
+      "captions": [
+        {
+          "w": "Then the signal races down the bundle branches",
+          "t": 0,
+          "d": 2189
+        },
+        {
+          "w": "and",
+          "t": 2189,
+          "d": 211
+        },
+        {
+          "w": "Purkinje",
+          "t": 2400,
+          "d": 800
+        },
+        {
+          "w": "fibres",
+          "t": 3200,
+          "d": 400
+        },
+        {
+          "w": "to",
+          "t": 3600,
+          "d": 160
+        },
+        {
+          "w": "trigger",
+          "t": 3760,
+          "d": 320
+        },
+        {
+          "w": "a",
+          "t": 4080,
+          "d": 160
+        },
+        {
+          "w": "coordinated",
+          "t": 4240,
+          "d": 640
+        },
+        {
+          "w": "bottom-up",
+          "t": 4880,
+          "d": 560
+        },
+        {
+          "w": "squeeze.",
+          "t": 5440,
+          "d": 1520
+        },
+        {
+          "w": "Dive",
+          "t": 6960,
+          "d": 240
+        },
+        {
+          "w": "into",
+          "t": 7200,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 7360,
+          "d": 160
+        },
+        {
+          "w": "heart",
+          "t": 7520,
+          "d": 240
+        },
+        {
+          "w": "muscle",
+          "t": 7760,
+          "d": 320
+        },
+        {
+          "w": "next",
+          "t": 8080,
+          "d": 240
+        },
+        {
+          "w": "to",
+          "t": 8320,
+          "d": 80
+        },
+        {
+          "w": "see",
+          "t": 8400,
+          "d": 160
+        },
+        {
+          "w": "why",
+          "t": 8560,
+          "d": 240
+        },
+        {
+          "w": "exercise",
+          "t": 8800,
+          "d": 800
+        },
+        {
+          "w": "makes",
+          "t": 9600,
+          "d": 240
+        },
+        {
+          "w": "every",
+          "t": 9840,
+          "d": 400
+        },
+        {
+          "w": "beat",
+          "t": 10240,
+          "d": 240
+        },
+        {
+          "w": "stronger.",
+          "t": 10480,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:heart-muscle",
+        "dive_at_end": true,
+        "zoom": 1.45,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 5844,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-7.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst bundleOfHis = pick('bundle-of-his');\nconst rightBranch = pick('right-bundle-branch');\nconst leftBranch = pick('left-bundle-branch');\nconst purkinje = pick('purkinje-fibres');\nconst rightVentricle = pick('right-ventricle');\nconst leftVentricle = pick('left-ventricle');\n\nconst pulse = (u, center, width) => {\n  let d = Math.abs(u - center);\n  if (d > 0.5) d = 1.0 - d;\n  if (d >= width) return 0;\n  return 0.5 * (1 + Math.cos((d / width) * Math.PI));\n};\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n\n  const gHis = pulse(u, 0.15, 0.12);\n  const gBranch = pulse(u, 0.30, 0.14);\n  const gPurkinje = pulse(u, 0.45, 0.16);\n  const squeeze = pulse(u, 0.62, 0.22);\n\n  for (const p of bundleOfHis) {\n    api.set(p, { opacity: 0.72 + 0.28 * gHis });\n  }\n  for (const p of rightBranch) {\n    api.set(p, { opacity: 0.72 + 0.28 * gBranch });\n  }\n  for (const p of leftBranch) {\n    api.set(p, { opacity: 0.72 + 0.28 * gBranch });\n  }\n  for (const p of purkinje) {\n    api.set(p, { opacity: 0.72 + 0.28 * gPurkinje });\n  }\n\n  const sx = 1.0 - 0.055 * squeeze;\n  const sy = 1.0 - 0.045 * squeeze;\n\n  for (const p of rightVentricle) {\n    api.set(p, { scaleX: sx, scaleY: sy, about: [p.cx, p.cy] });\n  }\n  for (const p of leftVentricle) {\n    api.set(p, { scaleX: sx, scaleY: sy, about: [p.cx, p.cy] });\n  }\n});",
+      "highlights": [
+        {
+          "part": "heart-muscle",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-8",
+      "idx": 8,
+      "scene": 4,
+      "start_ms": 91360,
+      "duration_ms": 11680,
+      "status": "ready",
+      "narration": "Thick arteries weave stretchy elastic fibres and smooth muscle to absorb each powerful surge from your heart. One-way valved veins then guide low-pressure blood steadily back home.",
+      "svg": "/v1/demo/assets/scenes-4.svg",
+      "audio": "/v1/demo/assets/audio-seg-8.mp3",
+      "captions": [
+        {
+          "w": "Thick arteries weave stretchy elastic",
+          "t": 0,
+          "d": 1824
+        },
+        {
+          "w": "fibres",
+          "t": 1824,
+          "d": 1216
+        },
+        {
+          "w": "and",
+          "t": 3040,
+          "d": 160
+        },
+        {
+          "w": "smooth",
+          "t": 3200,
+          "d": 400
+        },
+        {
+          "w": "muscle",
+          "t": 3600,
+          "d": 400
+        },
+        {
+          "w": "to",
+          "t": 4000,
+          "d": 160
+        },
+        {
+          "w": "absorb",
+          "t": 4160,
+          "d": 400
+        },
+        {
+          "w": "each",
+          "t": 4560,
+          "d": 240
+        },
+        {
+          "w": "powerful",
+          "t": 4800,
+          "d": 560
+        },
+        {
+          "w": "surge",
+          "t": 5360,
+          "d": 400
+        },
+        {
+          "w": "from",
+          "t": 5760,
+          "d": 160
+        },
+        {
+          "w": "your",
+          "t": 5920,
+          "d": 160
+        },
+        {
+          "w": "heart.",
+          "t": 6080,
+          "d": 880
+        },
+        {
+          "w": "One-way",
+          "t": 6960,
+          "d": 400
+        },
+        {
+          "w": "valved",
+          "t": 7360,
+          "d": 400
+        },
+        {
+          "w": "veins",
+          "t": 7760,
+          "d": 480
+        },
+        {
+          "w": "then",
+          "t": 8240,
+          "d": 240
+        },
+        {
+          "w": "guide",
+          "t": 8480,
+          "d": 320
+        },
+        {
+          "w": "low-pressure",
+          "t": 8800,
+          "d": 720
+        },
+        {
+          "w": "blood",
+          "t": 9520,
+          "d": 400
+        },
+        {
+          "w": "steadily",
+          "t": 9920,
+          "d": 480
+        },
+        {
+          "w": "back",
+          "t": 10400,
+          "d": 320
+        },
+        {
+          "w": "home.",
+          "t": 10720,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:elastic-fibres",
+        "dive_at_end": false,
+        "zoom": 1.15,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 5844,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-8.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst elasticFibres = pick(\"elastic-fibres\");\nconst smoothMuscle = pick(\"smooth-muscle\");\nconst redBloodCells = pick(\"red-blood-cell\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = Math.sin(u * Math.PI * 2);\n\n  const elasticScale = 1 + 0.035 * wave;\n  for (const p of elasticFibres) {\n    api.set(p, { scale: elasticScale, about: [p.cx, p.cy] });\n  }\n\n  const muscleScale = 1 + 0.025 * wave;\n  for (const p of smoothMuscle) {\n    api.set(p, { scale: muscleScale, about: [p.cx, p.cy] });\n  }\n\n  const rbcScale = 1 + 0.02 * wave;\n  for (const p of redBloodCells) {\n    api.set(p, { scale: rbcScale, about: [p.cx, p.cy] });\n  }\n});",
+      "highlights": [
+        {
+          "part": "elastic-fibres",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-9",
+      "idx": 9,
+      "scene": 4,
+      "start_ms": 103040,
+      "duration_ms": 11600,
+      "status": "ready",
+      "narration": "Between them lie microscopic capillaries lined by endothelium just one cell thick for rapid nutrient trade. Let us dive past the tough collagen coat to meet the oxygen couriers inside.",
+      "svg": "/v1/demo/assets/scenes-4.svg",
+      "audio": "/v1/demo/assets/audio-seg-9.mp3",
+      "captions": [
+        {
+          "w": "Between them lie microscopic capillaries lined",
+          "t": 0,
+          "d": 2800
+        },
+        {
+          "w": "by",
+          "t": 2800,
+          "d": 240
+        },
+        {
+          "w": "endothelium",
+          "t": 3040,
+          "d": 880
+        },
+        {
+          "w": "just",
+          "t": 3920,
+          "d": 320
+        },
+        {
+          "w": "one",
+          "t": 4240,
+          "d": 240
+        },
+        {
+          "w": "cell",
+          "t": 4480,
+          "d": 320
+        },
+        {
+          "w": "thick",
+          "t": 4800,
+          "d": 320
+        },
+        {
+          "w": "for",
+          "t": 5120,
+          "d": 160
+        },
+        {
+          "w": "rapid",
+          "t": 5280,
+          "d": 400
+        },
+        {
+          "w": "nutrient",
+          "t": 5680,
+          "d": 400
+        },
+        {
+          "w": "trade.",
+          "t": 6080,
+          "d": 880
+        },
+        {
+          "w": "Let",
+          "t": 6960,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 7120,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 7280,
+          "d": 240
+        },
+        {
+          "w": "past",
+          "t": 7520,
+          "d": 320
+        },
+        {
+          "w": "the",
+          "t": 7840,
+          "d": 80
+        },
+        {
+          "w": "tough",
+          "t": 7920,
+          "d": 240
+        },
+        {
+          "w": "collagen",
+          "t": 8160,
+          "d": 480
+        },
+        {
+          "w": "coat",
+          "t": 8640,
+          "d": 400
+        },
+        {
+          "w": "to",
+          "t": 9040,
+          "d": 80
+        },
+        {
+          "w": "meet",
+          "t": 9120,
+          "d": 240
+        },
+        {
+          "w": "the",
+          "t": 9360,
+          "d": 160
+        },
+        {
+          "w": "oxygen",
+          "t": 9520,
+          "d": 480
+        },
+        {
+          "w": "couriers",
+          "t": 10000,
+          "d": 480
+        },
+        {
+          "w": "inside.",
+          "t": 10480,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:collagen-coat",
+        "dive_at_end": true,
+        "zoom": 1.45,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 5844,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-9.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst coats = pick('collagen-coat');\nconst endos = pick('endothelium');\nconst rbcs = pick('red-blood-cell');\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n  const s = 1 + 0.025 * wave;\n\n  for (const p of coats) {\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n\n  const op = 0.85 + 0.15 * wave;\n  for (const p of endos) {\n    api.set(p, { opacity: op });\n  }\n\n  const dx = Math.sin(u * Math.PI * 2) * 6;\n  for (const p of rbcs) {\n    api.set(p, { x: dx });\n  }\n});",
+      "highlights": [
+        {
+          "part": "collagen-coat",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-10",
+      "idx": 10,
+      "scene": 5,
+      "start_ms": 114640,
+      "duration_ms": 11920,
+      "status": "ready",
+      "narration": "Flexible disc-shaped red blood cells bend and fold to squeeze single-file through your narrowest capillaries. Ditching their nuclei makes room for two hundred seventy million iron-rich hemoglobin proteins.",
+      "svg": "/v1/demo/assets/scenes-5.svg",
+      "audio": "/v1/demo/assets/audio-seg-10.mp3",
+      "captions": [
+        {
+          "w": "Flexible disc-shaped red blood cells bend",
+          "t": 0,
+          "d": 2720
+        },
+        {
+          "w": "and",
+          "t": 2720,
+          "d": 160
+        },
+        {
+          "w": "fold",
+          "t": 2880,
+          "d": 240
+        },
+        {
+          "w": "to",
+          "t": 3120,
+          "d": 160
+        },
+        {
+          "w": "squeeze",
+          "t": 3280,
+          "d": 400
+        },
+        {
+          "w": "single-file",
+          "t": 3680,
+          "d": 720
+        },
+        {
+          "w": "through",
+          "t": 4400,
+          "d": 160
+        },
+        {
+          "w": "your",
+          "t": 4560,
+          "d": 160
+        },
+        {
+          "w": "narrowest",
+          "t": 4720,
+          "d": 480
+        },
+        {
+          "w": "capillaries.",
+          "t": 5200,
+          "d": 1200
+        },
+        {
+          "w": "Ditching",
+          "t": 6400,
+          "d": 320
+        },
+        {
+          "w": "their",
+          "t": 6720,
+          "d": 160
+        },
+        {
+          "w": "nuclei",
+          "t": 6880,
+          "d": 480
+        },
+        {
+          "w": "makes",
+          "t": 7360,
+          "d": 240
+        },
+        {
+          "w": "room",
+          "t": 7600,
+          "d": 320
+        },
+        {
+          "w": "for",
+          "t": 7920,
+          "d": 160
+        },
+        {
+          "w": "two",
+          "t": 8080,
+          "d": 80
+        },
+        {
+          "w": "hundred",
+          "t": 8160,
+          "d": 160
+        },
+        {
+          "w": "seventy",
+          "t": 8320,
+          "d": 880
+        },
+        {
+          "w": "million",
+          "t": 9200,
+          "d": 400
+        },
+        {
+          "w": "iron-rich",
+          "t": 9600,
+          "d": 560
+        },
+        {
+          "w": "hemoglobin",
+          "t": 10160,
+          "d": 560
+        },
+        {
+          "w": "proteins.",
+          "t": 10720,
+          "d": 800
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:hemoglobin-molecule",
+        "dive_at_end": false,
+        "zoom": 1.25,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 5844,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-10.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst hbKeys = [\n  \"hemoglobin-molecule\",\n  \"hemoglobin-molecule-2\",\n  \"hemoglobin-molecule-3\",\n  \"hemoglobin-molecule-4\",\n  \"hemoglobin-molecule-5\",\n  \"hemoglobin-molecule-6\",\n  \"hemoglobin-molecule-7\"\n];\nconst hbParts = [];\nhbKeys.forEach((k, idx) => {\n  const found = pick(k);\n  found.forEach((p) => {\n    hbParts.push({ part: p, phase: (idx * Math.PI * 2) / 7 });\n  });\n});\nconst oxygenParts = pick(\"oxygen-molecule\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const angle = u * Math.PI * 2;\n  hbParts.forEach((item) => {\n    const s = 1 + 0.045 * Math.sin(angle + item.phase);\n    api.set(item.part, {\n      scale: s,\n      about: [item.part.cx, item.part.cy]\n    });\n  });\n  oxygenParts.forEach((p) => {\n    const op = 0.85 + 0.15 * Math.sin(angle);\n    api.set(p, { opacity: op });\n  });\n});",
+      "highlights": [
+        {
+          "part": "hemoglobin-molecule",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-11",
+      "idx": 11,
+      "scene": 5,
+      "start_ms": 126560,
+      "duration_ms": 11280,
+      "status": "ready",
+      "narration": "Each hemoglobin molecule snatches oxygen in the lungs and releases it wherever working cells run low. Now let us zoom through this red blood cell into the tireless muscle powering its journey.",
+      "svg": "/v1/demo/assets/scenes-5.svg",
+      "audio": "/v1/demo/assets/audio-seg-11.mp3",
+      "captions": [
+        {
+          "w": "Each hemoglobin molecule snatches",
+          "t": 0,
+          "d": 2400
+        },
+        {
+          "w": "oxygen",
+          "t": 2400,
+          "d": 560
+        },
+        {
+          "w": "in",
+          "t": 2960,
+          "d": 80
+        },
+        {
+          "w": "the",
+          "t": 3040,
+          "d": 80
+        },
+        {
+          "w": "lungs",
+          "t": 3120,
+          "d": 400
+        },
+        {
+          "w": "and",
+          "t": 3520,
+          "d": 160
+        },
+        {
+          "w": "releases",
+          "t": 3680,
+          "d": 400
+        },
+        {
+          "w": "it",
+          "t": 4080,
+          "d": 160
+        },
+        {
+          "w": "wherever",
+          "t": 4240,
+          "d": 320
+        },
+        {
+          "w": "working",
+          "t": 4560,
+          "d": 400
+        },
+        {
+          "w": "cells",
+          "t": 4960,
+          "d": 400
+        },
+        {
+          "w": "run",
+          "t": 5360,
+          "d": 240
+        },
+        {
+          "w": "low.",
+          "t": 5600,
+          "d": 880
+        },
+        {
+          "w": "Now",
+          "t": 6480,
+          "d": 240
+        },
+        {
+          "w": "let",
+          "t": 6720,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 6880,
+          "d": 80
+        },
+        {
+          "w": "zoom",
+          "t": 6960,
+          "d": 240
+        },
+        {
+          "w": "through",
+          "t": 7200,
+          "d": 240
+        },
+        {
+          "w": "this",
+          "t": 7440,
+          "d": 160
+        },
+        {
+          "w": "red",
+          "t": 7600,
+          "d": 240
+        },
+        {
+          "w": "blood",
+          "t": 7840,
+          "d": 320
+        },
+        {
+          "w": "cell",
+          "t": 8160,
+          "d": 240
+        },
+        {
+          "w": "into",
+          "t": 8400,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 8560,
+          "d": 160
+        },
+        {
+          "w": "tireless",
+          "t": 8720,
+          "d": 560
+        },
+        {
+          "w": "muscle",
+          "t": 9280,
+          "d": 400
+        },
+        {
+          "w": "powering",
+          "t": 9680,
+          "d": 400
+        },
+        {
+          "w": "its",
+          "t": 10080,
+          "d": 160
+        },
+        {
+          "w": "journey.",
+          "t": 10240,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:red-blood-cell",
+        "dive_at_end": true,
+        "zoom": 1.45,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 5844,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-11.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst oxy = pick('oxygen-molecule');\nconst hemoKeys = [\n  'hemoglobin-molecule',\n  'hemoglobin-molecule-2',\n  'hemoglobin-molecule-3',\n  'hemoglobin-molecule-4',\n  'hemoglobin-molecule-5',\n  'hemoglobin-molecule-6',\n  'hemoglobin-molecule-7'\n];\nconst hemos = [];\nhemoKeys.forEach((k, idx) => {\n  pick(k).forEach((p) => {\n    hemos.push({ part: p, phase: (idx * Math.PI * 2) / 7 });\n  });\n});\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const ang = u * Math.PI * 2;\n  const sOxy = 1 + 0.04 * Math.sin(ang);\n  oxy.forEach((p) => {\n    api.set(p, { scale: sOxy, about: [p.cx, p.cy] });\n  });\n  hemos.forEach((item) => {\n    const s = 1 + 0.045 * Math.sin(ang + item.phase);\n    api.set(item.part, { scale: s, about: [item.part.cx, item.part.cy] });\n  });\n});",
+      "highlights": [
+        {
+          "part": "red-blood-cell",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-12",
+      "idx": 12,
+      "scene": 6,
+      "start_ms": 137840,
+      "duration_ms": 14960,
+      "status": "ready",
+      "narration": "Inside the heart wall, branching cardiac muscle fibers pack dense mitochondria that churn out non-stop ATP energy. That fuel powers one hundred thousand tireless contractions every single day without cramping.",
+      "svg": "/v1/demo/assets/scenes-6.svg",
+      "audio": "/v1/demo/assets/audio-seg-12.mp3",
+      "captions": [
+        {
+          "w": "Inside the heart wall, branching cardiac muscle",
+          "t": 0,
+          "d": 3280
+        },
+        {
+          "w": "fibers",
+          "t": 3280,
+          "d": 560
+        },
+        {
+          "w": "pack",
+          "t": 3840,
+          "d": 400
+        },
+        {
+          "w": "dense",
+          "t": 4240,
+          "d": 320
+        },
+        {
+          "w": "mitochondria",
+          "t": 4560,
+          "d": 1360
+        },
+        {
+          "w": "that",
+          "t": 5920,
+          "d": 160
+        },
+        {
+          "w": "churn",
+          "t": 6080,
+          "d": 320
+        },
+        {
+          "w": "out",
+          "t": 6400,
+          "d": 160
+        },
+        {
+          "w": "non-stop",
+          "t": 6560,
+          "d": 640
+        },
+        {
+          "w": "ATP",
+          "t": 7200,
+          "d": 480
+        },
+        {
+          "w": "energy.",
+          "t": 7680,
+          "d": 1040
+        },
+        {
+          "w": "That",
+          "t": 8720,
+          "d": 240
+        },
+        {
+          "w": "fuel",
+          "t": 8960,
+          "d": 320
+        },
+        {
+          "w": "powers",
+          "t": 9280,
+          "d": 480
+        },
+        {
+          "w": "one",
+          "t": 9760,
+          "d": 80
+        },
+        {
+          "w": "hundred",
+          "t": 9840,
+          "d": 160
+        },
+        {
+          "w": "thousand",
+          "t": 10000,
+          "d": 720
+        },
+        {
+          "w": "tireless",
+          "t": 10720,
+          "d": 560
+        },
+        {
+          "w": "contractions",
+          "t": 11280,
+          "d": 1040
+        },
+        {
+          "w": "every",
+          "t": 12320,
+          "d": 320
+        },
+        {
+          "w": "single",
+          "t": 12640,
+          "d": 320
+        },
+        {
+          "w": "day",
+          "t": 12960,
+          "d": 640
+        },
+        {
+          "w": "without",
+          "t": 13600,
+          "d": 320
+        },
+        {
+          "w": "cramping.",
+          "t": 13920,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:mitochondrion",
+        "dive_at_end": false,
+        "zoom": 1.25,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4258,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-12.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst mitoKeys = [\n  { key: \"mitochondrion\", phase: 0.0 },\n  { key: \"mitochondrion-2\", phase: 0.15 },\n  { key: \"mitochondrion-3\", phase: 0.3 },\n  { key: \"mitochondrion-4\", phase: 0.45 },\n  { key: \"mitochondrion-5\", phase: 0.6 },\n  { key: \"mitochondrion-6\", phase: 0.75 }\n];\n\nconst fiberKeys = [\"cardiac-muscle-fiber-3\", \"cardiac-muscle-fiber-2\"];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n\n  for (const item of mitoKeys) {\n    const list = pick(item.key);\n    const wave = 0.5 + 0.5 * Math.sin(2 * Math.PI * (u * 2 + item.phase));\n    const s = 1 + 0.045 * wave;\n    const op = 0.88 + 0.12 * wave;\n    for (const p of list) {\n      api.set(p, {\n        scale: s,\n        opacity: op,\n        about: [p.cx, p.cy]\n      });\n    }\n  }\n\n  const contract = Math.pow(0.5 - 0.5 * Math.cos(2 * Math.PI * u), 2);\n  const sx = 1 - 0.012 * contract;\n  const sy = 1 + 0.015 * contract;\n  for (const fk of fiberKeys) {\n    const list = pick(fk);\n    for (const p of list) {\n      api.set(p, {\n        scaleX: sx,\n        scaleY: sy,\n        about: [p.cx, p.cy]\n      });\n    }\n  }\n});",
+      "highlights": [
+        {
+          "part": "mitochondrion",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-13",
+      "idx": 13,
+      "scene": 6,
+      "start_ms": 152800,
+      "duration_ms": 12080,
+      "status": "ready",
+      "narration": "Neighboring cells lock together at intercalated discs so electrical sparks flash instantly across the entire chamber. Dive into this intercalated disc next to see how exercise upgrades the whole heart.",
+      "svg": "/v1/demo/assets/scenes-6.svg",
+      "audio": "/v1/demo/assets/audio-seg-13.mp3",
+      "captions": [
+        {
+          "w": "Neighboring cells lock together at intercalated",
+          "t": 0,
+          "d": 2400
+        },
+        {
+          "w": "discs",
+          "t": 2400,
+          "d": 480
+        },
+        {
+          "w": "so",
+          "t": 2880,
+          "d": 240
+        },
+        {
+          "w": "electrical",
+          "t": 3120,
+          "d": 480
+        },
+        {
+          "w": "sparks",
+          "t": 3600,
+          "d": 560
+        },
+        {
+          "w": "flash",
+          "t": 4160,
+          "d": 400
+        },
+        {
+          "w": "instantly",
+          "t": 4560,
+          "d": 640
+        },
+        {
+          "w": "across",
+          "t": 5200,
+          "d": 400
+        },
+        {
+          "w": "the",
+          "t": 5600,
+          "d": 160
+        },
+        {
+          "w": "entire",
+          "t": 5760,
+          "d": 400
+        },
+        {
+          "w": "chamber.",
+          "t": 6160,
+          "d": 1040
+        },
+        {
+          "w": "Dive",
+          "t": 7200,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 7520,
+          "d": 160
+        },
+        {
+          "w": "this",
+          "t": 7680,
+          "d": 240
+        },
+        {
+          "w": "intercalated",
+          "t": 7920,
+          "d": 560
+        },
+        {
+          "w": "disc",
+          "t": 8480,
+          "d": 400
+        },
+        {
+          "w": "next",
+          "t": 8880,
+          "d": 320
+        },
+        {
+          "w": "to",
+          "t": 9200,
+          "d": 160
+        },
+        {
+          "w": "see",
+          "t": 9360,
+          "d": 160
+        },
+        {
+          "w": "how",
+          "t": 9520,
+          "d": 240
+        },
+        {
+          "w": "exercise",
+          "t": 9760,
+          "d": 560
+        },
+        {
+          "w": "upgrades",
+          "t": 10320,
+          "d": 480
+        },
+        {
+          "w": "the",
+          "t": 10800,
+          "d": 80
+        },
+        {
+          "w": "whole",
+          "t": 10880,
+          "d": 240
+        },
+        {
+          "w": "heart.",
+          "t": 11120,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:intercalated-disc",
+        "dive_at_end": true,
+        "zoom": 1.5,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4258,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-13.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst disc2 = pick(\"intercalated-disc-2\");\nconst disc3 = pick(\"intercalated-disc-3\");\nconst discSeg = pick(\"intercalated-disc-segment\");\nconst membrane = pick(\"cell-membrane\");\nconst mitoKeys = [\"mitochondrion\", \"mitochondrion-2\", \"mitochondrion-3\", \"mitochondrion-4\"];\nconst mitos = [];\nfor (const k of mitoKeys) {\n  for (const p of pick(k)) {\n    mitos.push(p);\n  }\n}\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const spark = 0.5 - 0.5 * Math.cos(u * Math.PI * 4);\n  const discOpacity = 0.72 + 0.28 * spark;\n\n  for (const p of disc2) {\n    api.set(p, { opacity: discOpacity });\n  }\n  for (const p of disc3) {\n    api.set(p, { opacity: discOpacity });\n  }\n  for (const p of discSeg) {\n    api.set(p, { opacity: discOpacity });\n  }\n  for (const p of membrane) {\n    api.set(p, { opacity: 0.78 + 0.22 * spark });\n  }\n\n  const pulse = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n  const sc = 1 + 0.035 * pulse;\n  for (const p of mitos) {\n    api.set(p, { scale: sc, about: [p.cx, p.cy] });\n  }\n});",
+      "highlights": [
+        {
+          "part": "intercalated-disc",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-14",
+      "idx": 14,
+      "scene": 7,
+      "start_ms": 164880,
+      "duration_ms": 12480,
+      "status": "ready",
+      "narration": "Regular aerobic exercise challenges your heart wall, thickening the left ventricle and weaving richer capillary networks. A roomier ventricular cavity then launches a bigger surge of blood through the aorta.",
+      "svg": "/v1/demo/assets/scenes-7.svg",
+      "audio": "/v1/demo/assets/audio-seg-14.mp3",
+      "captions": [
+        {
+          "w": "Regular aerobic exercise challenges your heart wall,",
+          "t": 0,
+          "d": 3440
+        },
+        {
+          "w": "thickening",
+          "t": 3440,
+          "d": 400
+        },
+        {
+          "w": "the",
+          "t": 3840,
+          "d": 160
+        },
+        {
+          "w": "left",
+          "t": 4000,
+          "d": 240
+        },
+        {
+          "w": "ventricle",
+          "t": 4240,
+          "d": 800
+        },
+        {
+          "w": "and",
+          "t": 5040,
+          "d": 80
+        },
+        {
+          "w": "weaving",
+          "t": 5120,
+          "d": 320
+        },
+        {
+          "w": "richer",
+          "t": 5440,
+          "d": 320
+        },
+        {
+          "w": "capillary",
+          "t": 5760,
+          "d": 560
+        },
+        {
+          "w": "networks.",
+          "t": 6320,
+          "d": 1200
+        },
+        {
+          "w": "A",
+          "t": 7520,
+          "d": 160
+        },
+        {
+          "w": "roomier",
+          "t": 7680,
+          "d": 400
+        },
+        {
+          "w": "ventricular",
+          "t": 8080,
+          "d": 560
+        },
+        {
+          "w": "cavity",
+          "t": 8640,
+          "d": 560
+        },
+        {
+          "w": "then",
+          "t": 9200,
+          "d": 240
+        },
+        {
+          "w": "launches",
+          "t": 9440,
+          "d": 400
+        },
+        {
+          "w": "a",
+          "t": 9840,
+          "d": 80
+        },
+        {
+          "w": "bigger",
+          "t": 9920,
+          "d": 320
+        },
+        {
+          "w": "surge",
+          "t": 10240,
+          "d": 320
+        },
+        {
+          "w": "of",
+          "t": 10560,
+          "d": 160
+        },
+        {
+          "w": "blood",
+          "t": 10720,
+          "d": 400
+        },
+        {
+          "w": "through",
+          "t": 11120,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 11280,
+          "d": 160
+        },
+        {
+          "w": "aorta.",
+          "t": 11440,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:left-ventricle",
+        "dive_at_end": false,
+        "zoom": 1.25,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4258,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-14.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst atria = [...pick(\"right-atrium\"), ...pick(\"left-atrium\")];\nconst ventricles = [\n  ...pick(\"left-ventricle\"),\n  ...pick(\"heart-wall\"),\n  ...pick(\"ventricular-cavity\"),\n  ...pick(\"ventricular-cavity-2\"),\n  ...pick(\"ventricular-cavity-3\")\n];\nconst aorta = pick(\"aorta\");\n\nconst beatWave = (u, phase) => {\n  const x = (u - phase + 1) % 1;\n  return Math.sin(x * Math.PI * 2);\n};\n\napi.loop((t) => {\n  const u = (((t % 2.0) + 2.0) % 2.0) / 2.0;\n\n  const aWave = beatWave(u, 0.0);\n  const aScale = 1 + 0.03 * aWave;\n  for (const p of atria) {\n    api.set(p, {\n      scaleX: aScale,\n      scaleY: 1 - 0.025 * aWave,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  const vWave = beatWave(u, 0.22);\n  const vScaleX = 1 - 0.045 * vWave;\n  const vScaleY = 1 + 0.03 * vWave;\n  for (const p of ventricles) {\n    api.set(p, {\n      scaleX: vScaleX,\n      scaleY: vScaleY,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  const aoWave = Math.max(0, beatWave(u, 0.42));\n  const aoScale = 1 + 0.035 * aoWave;\n  for (const p of aorta) {\n    api.set(p, {\n      scaleX: aoScale,\n      scaleY: aoScale,\n      about: [p.cx, p.cy]\n    });\n  }\n});",
+      "highlights": [
+        {
+          "part": "left-ventricle",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-15",
+      "idx": 15,
+      "scene": 7,
+      "start_ms": 177360,
+      "duration_ms": 11440,
+      "status": "ready",
+      "narration": "Because higher stroke volume pumps far more blood per squeeze, an athlete's heart beats slower at rest. Every workout builds a calmer, stronger engine carrying life to trillions of cells.",
+      "svg": "/v1/demo/assets/scenes-7.svg",
+      "audio": "/v1/demo/assets/audio-seg-15.mp3",
+      "captions": [
+        {
+          "w": "Because higher stroke volume pumps far more",
+          "t": 0,
+          "d": 2006
+        },
+        {
+          "w": "blood",
+          "t": 2006,
+          "d": 554
+        },
+        {
+          "w": "per",
+          "t": 2560,
+          "d": 240
+        },
+        {
+          "w": "squeeze,",
+          "t": 2800,
+          "d": 1040
+        },
+        {
+          "w": "an",
+          "t": 3840,
+          "d": 160
+        },
+        {
+          "w": "athlete's",
+          "t": 4000,
+          "d": 480
+        },
+        {
+          "w": "heart",
+          "t": 4480,
+          "d": 240
+        },
+        {
+          "w": "beats",
+          "t": 4720,
+          "d": 320
+        },
+        {
+          "w": "slower",
+          "t": 5040,
+          "d": 320
+        },
+        {
+          "w": "at",
+          "t": 5360,
+          "d": 160
+        },
+        {
+          "w": "rest.",
+          "t": 5520,
+          "d": 880
+        },
+        {
+          "w": "Every",
+          "t": 6400,
+          "d": 240
+        },
+        {
+          "w": "workout",
+          "t": 6640,
+          "d": 400
+        },
+        {
+          "w": "builds",
+          "t": 7040,
+          "d": 240
+        },
+        {
+          "w": "a",
+          "t": 7280,
+          "d": 80
+        },
+        {
+          "w": "calmer,",
+          "t": 7360,
+          "d": 720
+        },
+        {
+          "w": "stronger",
+          "t": 8080,
+          "d": 480
+        },
+        {
+          "w": "engine",
+          "t": 8560,
+          "d": 400
+        },
+        {
+          "w": "carrying",
+          "t": 8960,
+          "d": 400
+        },
+        {
+          "w": "life",
+          "t": 9360,
+          "d": 240
+        },
+        {
+          "w": "to",
+          "t": 9600,
+          "d": 160
+        },
+        {
+          "w": "trillions",
+          "t": 9760,
+          "d": 480
+        },
+        {
+          "w": "of",
+          "t": 10240,
+          "d": 160
+        },
+        {
+          "w": "cells.",
+          "t": 10400,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:ventricular-cavity",
+        "dive_at_end": false,
+        "zoom": 1.05,
+        "transition": "pan"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4258,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/heart/assets/anim-seg-15.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst rightAtrium = pick(\"right-atrium\");\nconst leftAtrium = pick(\"left-atrium\");\nconst ventMain = pick(\"ventricular-cavity\");\nconst vent2 = pick(\"ventricular-cavity-2\");\nconst vent3 = pick(\"ventricular-cavity-3\");\nconst leftVent = pick(\"left-ventricle\");\nconst heartWall = pick(\"heart-wall\");\nconst aorta = pick(\"aorta\");\n\nconst pulseWave = (u, center, width) => {\n  let d = u - center;\n  if (d > 0.5) d -= 1.0;\n  if (d < -0.5) d += 1.0;\n  const x = Math.min(1, Math.abs(d) / width);\n  return 0.5 * (1 + Math.cos(Math.PI * x));\n};\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n\n  const atrialSqueeze = pulseWave(u, 0.15, 0.15);\n  const ventSqueeze = pulseWave(u, 0.38, 0.2);\n  const aortaPulse = pulseWave(u, 0.48, 0.2);\n\n  const atrialScale = 1.0 - 0.05 * atrialSqueeze;\n  for (const p of rightAtrium) {\n    api.set(p, { scaleX: atrialScale, scaleY: atrialScale, about: [p.cx, p.cy] });\n  }\n  for (const p of leftAtrium) {\n    api.set(p, { scaleX: atrialScale, scaleY: atrialScale, about: [p.cx, p.cy] });\n  }\n\n  const ventScaleX = 1.02 - 0.09 * ventSqueeze;\n  const ventScaleY = 1.02 - 0.07 * ventSqueeze;\n  for (const p of ventMain) {\n    api.set(p, { scaleX: ventScaleX, scaleY: ventScaleY, about: [p.cx, p.cy] });\n  }\n  for (const p of vent2) {\n    api.set(p, { scaleX: ventScaleX, scaleY: ventScaleY, about: [p.cx, p.cy] });\n  }\n  for (const p of vent3) {\n    api.set(p, { scaleX: ventScaleX, scaleY: ventScaleY, about: [p.cx, p.cy] });\n  }\n  for (const p of leftVent) {\n    api.set(p, { scaleX: ventScaleX, scaleY: ventScaleY, about: [p.cx, p.cy] });\n  }\n  for (const p of heartWall) {\n    api.set(p, { scaleX: 1.01 - 0.06 * ventSqueeze, scaleY: 1.01 - 0.05 * ventSqueeze, about: [p.cx, p.cy] });\n  }\n\n  const aortaScale = 1.0 + 0.035 * aortaPulse;\n  for (const p of aorta) {\n    api.set(p, { scaleX: aortaScale, scaleY: aortaScale, about: [p.cx, p.cy] });\n  }\n});",
+      "highlights": [
+        {
+          "part": "ventricular-cavity",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "part_key": "lung",
+      "scene_idx": 0,
+      "name": "Lung",
+      "note": "Spongy air-filled organs where oxygen-poor blood drops off carbon dioxide and picks up fresh oxygen.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "aorta",
+      "scene_idx": 0,
+      "name": "Aorta",
+      "note": "The body's largest main artery, arching out from the heart to supply oxygen-rich blood everywhere.",
+      "note_audio_url": "/v1/demo/assets/ask-3-aorta.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "pulmonary-vein",
+      "scene_idx": 0,
+      "name": "Pulmonary vein",
+      "note": "Vessels carrying freshly oxygenated bright red blood straight from the lungs into the left atrium.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "pulmonary-artery",
+      "scene_idx": 0,
+      "name": "Pulmonary artery",
+      "note": "Trunk carrying oxygen-poor blood from the right side of the heart out to both lungs.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "superior-vena-cava",
+      "scene_idx": 0,
+      "name": "Superior vena cava",
+      "note": "Great vein returning used, oxygen-poor blood from your head, neck, and arms to the heart.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "inferior-vena-cava",
+      "scene_idx": 0,
+      "name": "Inferior vena cava",
+      "note": "Large vein bringing oxygen-depleted blood up from the lower body, legs, and abdominal organs.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "heart",
+      "scene_idx": 0,
+      "name": "Heart",
+      "note": "Muscular double pump beating around a hundred thousand times daily to drive both circulation loops.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "aorta",
+      "scene_idx": 1,
+      "name": "Aorta",
+      "note": "High-pressure main artery receiving oxygen-rich blood pumped forcefully out of the left ventricle.",
+      "note_audio_url": "/v1/demo/assets/ask-3-aorta.mp3",
+      "has_explainer": true
+    },
+    {
+      "part_key": "superior-vena-cava",
+      "scene_idx": 1,
+      "name": "Superior vena cava",
+      "note": "Upper main vein emptying deoxygenated blood from the head and arms into the right atrium.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "inferior-vena-cava",
+      "scene_idx": 1,
+      "name": "Inferior vena cava",
+      "note": "Lower main vein delivering deoxygenated blood from the trunk and legs into the right atrium.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "pulmonary-vein",
+      "scene_idx": 1,
+      "name": "Pulmonary vein",
+      "note": "Vein delivering freshly oxygenated blood from the lungs directly into the waiting left atrium.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "pulmonary-artery",
+      "scene_idx": 1,
+      "name": "Pulmonary artery",
+      "note": "Artery carrying oxygen-poor blood out of the right ventricle toward the left and right lungs.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "septum",
+      "scene_idx": 1,
+      "name": "Septum",
+      "note": "Thick muscular dividing wall keeping oxygen-poor right-side blood separate from oxygen-rich left-side blood.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "right-atrium",
+      "scene_idx": 1,
+      "name": "Right atrium",
+      "note": "Upper right receiving chamber that collects oxygen-depleted blood returning from the entire body.",
+      "note_audio_url": "/v1/demo/assets/ask-2-right-atrium.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "left-atrium",
+      "scene_idx": 1,
+      "name": "Left atrium",
+      "note": "Upper left receiving chamber that welcomes freshly oxygenated blood returning from the lungs.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "right-ventricle",
+      "scene_idx": 1,
+      "name": "Right ventricle",
+      "note": "Lower right pumping chamber that gently pushes oxygen-poor blood over to the nearby lungs.",
+      "note_audio_url": "/v1/demo/assets/ask-0-right-ventricle.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "left-ventricle",
+      "scene_idx": 1,
+      "name": "Left ventricle",
+      "note": "Thick-walled powerhouse chamber that blasts oxygen-rich blood out the aorta to the whole body.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "tricuspid-valve",
+      "scene_idx": 1,
+      "name": "Tricuspid valve",
+      "note": "Three-flapped one-way gate between the right atrium and right ventricle preventing backward flow.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "bicuspid-valve",
+      "scene_idx": 1,
+      "name": "Bicuspid valve",
+      "note": "Two-flapped mitral gate letting oxygenated blood into the left ventricle and sealing shut tight.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "pulmonary-valve",
+      "scene_idx": 1,
+      "name": "Pulmonary valve",
+      "note": "Three-cusped exit gate guiding blood from the right ventricle into the pulmonary artery.",
+      "note_audio_url": "/v1/demo/assets/ask-1-pulmonary-valve.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "aortic-valve",
+      "scene_idx": 1,
+      "name": "Aortic valve",
+      "note": "High-pressure exit valve opening from the left ventricle into the aorta with every squeeze.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "left-ventricle",
+      "scene_idx": 2,
+      "name": "Left ventricle",
+      "note": "Muscular lower chamber whose rising and falling pressure flips the inlet and outlet valves.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "av-closes",
+      "scene_idx": 2,
+      "name": "AV valve closes",
+      "note": "Inlet valve snapping shut as ventricular pressure spikes, creating the first heart sound, lub.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "sl-opens",
+      "scene_idx": 2,
+      "name": "Semilunar valve opens",
+      "note": "Semilunar exit valve swinging wide open when squeezing chamber pressure exceeds artery pressure.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "sl-closes",
+      "scene_idx": 2,
+      "name": "Semilunar valve closes",
+      "note": "Exit valve slamming shut as the chamber relaxes, creating the crisp second sound, dub.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "av-opens",
+      "scene_idx": 2,
+      "name": "AV valve opens",
+      "note": "Inlet valve dropping open during relaxation so blood flows smoothly down from the atrium.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "left-atrium",
+      "scene_idx": 2,
+      "name": "Left atrium",
+      "note": "Upper chamber holding incoming oxygenated blood and topping off the ventricle before each beat.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "aorta",
+      "scene_idx": 2,
+      "name": "Aorta",
+      "note": "Elastic main artery catching each high-pressure surge of blood ejected through the aortic valve.",
+      "note_audio_url": "/v1/demo/assets/ask-3-aorta.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "atrial-systole",
+      "scene_idx": 2,
+      "name": "Atrial systole",
+      "note": "Brief gentle top-off squeeze of the upper chambers right before the main pumping stroke.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "ventricular-systole",
+      "scene_idx": 2,
+      "name": "Ventricular systole",
+      "note": "Powerful contraction phase of the lower chambers that blasts blood out into the arteries.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "diastole",
+      "scene_idx": 2,
+      "name": "Diastole",
+      "note": "Relaxation and refilling phase when heart muscle rests and blood pours into the ventricles.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "right-atrium",
+      "scene_idx": 3,
+      "name": "Right atrium",
+      "note": "Upper right chamber housing the heart's natural pacemaker in its upper muscular wall.",
+      "note_audio_url": "/v1/demo/assets/ask-2-right-atrium.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "left-atrium",
+      "scene_idx": 3,
+      "name": "Left atrium",
+      "note": "Upper left chamber contracting in unison with the right atrium as the spark spreads.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "right-ventricle",
+      "scene_idx": 3,
+      "name": "Right ventricle",
+      "note": "Lower right chamber triggered from the bottom up by the right bundle and Purkinje network.",
+      "note_audio_url": "/v1/demo/assets/ask-0-right-ventricle.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "left-ventricle",
+      "scene_idx": 3,
+      "name": "Left ventricle",
+      "note": "Lower left chamber wringing blood upward as electrical signals race through its thick walls.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "purkinje-fibres",
+      "scene_idx": 3,
+      "name": "Purkinje fibres",
+      "note": "Fast-conducting branching fibers that fire ventricular muscle cells simultaneously from the apex upward.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "right-bundle-branch",
+      "scene_idx": 3,
+      "name": "Right bundle branch",
+      "note": "Electrical pathway carrying the pacemaker signal down the septum to the right ventricle.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "left-bundle-branch",
+      "scene_idx": 3,
+      "name": "Left bundle branch",
+      "note": "High-speed pathway delivering the electrical impulse down into the muscular left ventricle.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "bundle-of-his",
+      "scene_idx": 3,
+      "name": "Bundle of His",
+      "note": "Sole electrical bridge crossing from the AV node into the dividing ventricular septum.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "av-node",
+      "scene_idx": 3,
+      "name": "Atrioventricular (AV) node",
+      "note": "Relay station that pauses the signal briefly so both ventricles finish filling with blood.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "sa-node",
+      "scene_idx": 3,
+      "name": "Sinoatrial (SA) node",
+      "note": "Natural pacemaker in the right atrium that sparks the electrical wave starting every heartbeat.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "heart-muscle",
+      "scene_idx": 3,
+      "name": "heart muscle",
+      "note": "heart muscle works inside the heartbeat's electrical path at the 10 cm scale.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "collagen-coat",
+      "scene_idx": 4,
+      "name": "Collagen coat",
+      "note": "Tough outer layer of fibrous protein that shields blood vessels from bursting under high pressure.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "smooth-muscle",
+      "scene_idx": 4,
+      "name": "Smooth muscle",
+      "note": "Ring of involuntary muscle that narrows or widens the vessel to regulate local blood flow.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "endothelium",
+      "scene_idx": 4,
+      "name": "Endothelium, one cell thick",
+      "note": "Ultra-thin inner lining just one cell thick where oxygen and nutrients slip into surrounding tissues.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "lumen",
+      "scene_idx": 4,
+      "name": "Lumen",
+      "note": "The open central tunnel inside a blood vessel through which blood plasma and cells travel.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "elastic-fibres",
+      "scene_idx": 4,
+      "name": "Elastic fibres",
+      "note": "Stretchy protein bands that expand with every heartbeat surge and recoil to keep blood moving.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "nucleus",
+      "scene_idx": 4,
+      "name": "Nucleus",
+      "note": "Control center inside each endothelial cell directing vessel repair, signaling, and smooth barrier upkeep.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "red-blood-cell",
+      "scene_idx": 4,
+      "name": "Red blood cells in single file",
+      "note": "Flexible oxygen-carrying discs squeezing single-file through tiny capillaries to feed hungry body cells.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "red-blood-cell",
+      "scene_idx": 5,
+      "name": "Red blood cell",
+      "note": "Biconcave, nucleus-free blood cell shaped like a soft doughnut to maximize surface area for gas exchange.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "oxygen-molecule",
+      "scene_idx": 5,
+      "name": "Oxygen molecule",
+      "note": "Vital gas picked up in the lungs and released to tissues to power cellular energy production.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "hemoglobin-molecule",
+      "scene_idx": 5,
+      "name": "Hemoglobin molecule",
+      "note": "Iron-rich protein packed by the hundreds of millions inside each red cell to bind oxygen.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "cardiac-muscle-fiber",
+      "scene_idx": 6,
+      "name": "Cardiac muscle fiber",
+      "note": "Branching, striated heart cell engineered to contract rhythmically without ever tiring across a lifetime.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "intercalated-disc",
+      "scene_idx": 6,
+      "name": "Intercalated disc",
+      "note": "Specialized locking junction with tiny pores that pass electrical sparks instantly from cell to cell.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "cytoplasm",
+      "scene_idx": 6,
+      "name": "Cytoplasm",
+      "note": "Fluid interior of the muscle cell packed with contractile protein filaments and energy reserves.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "mitochondrion",
+      "scene_idx": 6,
+      "name": "Mitochondrion",
+      "note": "Cellular powerhouse churning out non-stop ATP fuel so heart muscle never cramps or fatigues.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "cell-membrane",
+      "scene_idx": 6,
+      "name": "Cell membrane",
+      "note": "Electrically active outer boundary that conducts action potentials across each branching cardiac muscle fiber.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "intercalated-disc-segment",
+      "scene_idx": 6,
+      "name": "Intercalated disc segment",
+      "note": "Reinforced step-like seam anchoring neighboring muscle fibers together against relentless mechanical pulling.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "ventricular-cavity",
+      "scene_idx": 7,
+      "name": "Ventricular cavity",
+      "note": "Main lower pumping space that expands with training to hold and eject a larger blood volume.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "heart-wall",
+      "scene_idx": 7,
+      "name": "Heart wall",
+      "note": "Muscular myocardium that grows thicker and more forceful in response to regular aerobic exercise.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "right-atrium",
+      "scene_idx": 7,
+      "name": "Right atrium",
+      "note": "Upper right chamber welcoming oxygen-poor blood returning from muscles and organs across the body.",
+      "note_audio_url": "/v1/demo/assets/ask-2-right-atrium.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "aorta",
+      "scene_idx": 7,
+      "name": "Aorta",
+      "note": "Great arching artery launching freshly oxygenated blood from the left ventricle to your entire body.",
+      "note_audio_url": "/v1/demo/assets/ask-3-aorta.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "left-atrium",
+      "scene_idx": 7,
+      "name": "Left atrium",
+      "note": "Upper left chamber receiving bright oxygen-rich blood fresh from the lungs before ventricular filling.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "left-ventricle",
+      "scene_idx": 7,
+      "name": "Left ventricle",
+      "note": "Thickest, strongest chamber whose powerful squeeze drives high-pressure blood out through the aorta.",
+      "note_audio_url": null,
+      "has_explainer": false
+    }
+  ],
+  "checkpoints": [
+    {
+      "quiz_id": "quiz-1",
+      "after_scene": 1,
+      "after_segment": 3,
+      "about_scene": 1,
+      "kind": "multiple_choice",
+      "question": "Which chamber receives freshly oxygenated blood returning from the lungs?",
+      "options": [
+        "Left atrium",
+        "Right atrium",
+        "Right ventricle",
+        "Superior vena cava"
+      ],
+      "points": 10,
+      "replay": {
+        "scene_idx": 1,
+        "segment_idx": 2,
+        "t": 21.0
+      },
+      "audio_url": null
+    },
+    {
+      "quiz_id": "quiz-2",
+      "after_scene": 3,
+      "after_segment": 7,
+      "about_scene": 3,
+      "kind": "multiple_choice",
+      "question": "Which natural pacemaker sparks the electrical impulse that starts every heartbeat?",
+      "options": [
+        "Sinoatrial (SA) node",
+        "Aortic valve",
+        "Inferior vena cava",
+        "Capillary wall"
+      ],
+      "points": 15,
+      "replay": {
+        "scene_idx": 3,
+        "segment_idx": 6,
+        "t": 67.1
+      },
+      "audio_url": null
+    },
+    {
+      "quiz_id": "quiz-3",
+      "after_scene": 7,
+      "after_segment": 15,
+      "about_scene": 7,
+      "kind": "multiple_choice",
+      "question": "Why does a well-trained athlete's heart beat more slowly at rest?",
+      "options": [
+        "A stronger heart pumps more blood per beat (higher stroke volume)",
+        "Exercise closes two of the four heart valves at rest",
+        "Trained muscles stop needing oxygen during sleep",
+        "Arteries turn into rigid bone during training"
+      ],
+      "points": 15,
+      "replay": {
+        "scene_idx": 7,
+        "segment_idx": 14,
+        "t": 164.9
+      },
+      "audio_url": null
+    }
+  ],
+  "sources": [
+    {
+      "id": null,
+      "title": "How the Heart Works | UCSF Department of Surgery",
+      "url": "https://surgery.ucsf.edu/condition/how-heart-works",
+      "snippet": "### Pumping Action Your heart uses its four valves to ensure your blood flows only in one direction. Healthy valves open and close in coordination with the pumping action of your heart's atria and ventricles. Each valve has a set of flaps called leaflets or cusps. These seal or open the valves. This allows pumped blood to pass through the chambers and…",
+      "domain": "None",
+      "used_for": "lesson"
+    },
+    {
+      "id": null,
+      "title": "Heart & Circulatory System",
+      "url": "https://kidshealth.org/en/parents/circulatory-system.html",
+      "snippet": "The heart gets messages from the body that tell it when to pump more or less blood depending on a person's needs. For example, when you're sleeping, it pumps just enough to provide for the lower amounts of oxygen your body needs when resting. But when you're exercising, the heart pumps faster so that your muscles get more oxygen and can work harder. The…",
+      "domain": "None",
+      "used_for": "lesson"
+    },
+    {
+      "id": null,
+      "title": "The human heart • Heart Research Institute",
+      "url": "https://www.hri.org.au/health/learn/your-body/the-human-heart",
+      "snippet": "The valves open and close to allow blood to flow through the heart, and they keep the blood moving in the correct direction by opening only one way and only when they need to. The valves have flaps that open and close once during each heartbeat. The heart valves open and close to control the flow of blood through the heart chambers. ### Blood vessels The…",
+      "domain": "None",
+      "used_for": "lesson"
+    },
+    {
+      "id": null,
+      "title": "The Heart and Circulatory System - How They Work",
+      "url": "https://www.youtube.com/watch?v=CWFyxn0qDEU",
+      "snippet": "[0:55] turn red oxygen rich blood red blood then enters the left side of the heart composed of the left atrium and [1:03] ventricle and is pumped through the aorta to the body to supply tissues with oxygen four valves within your heart [1:11] keep your blood moving the right way the tricuspid mital pulmonary and aortic [1:18] valves work like Gates on a…",
+      "domain": "None",
+      "used_for": "lesson"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "lesson_id": "heart",
+  "select_part_prompt": {
+    "kind": "select_part",
+    "text": "Select the part you don't understand so I can give you more context.",
+    "offer_explainer": false,
+    "sources": []
+  },
+  "render_offer": {
+    "kind": "render_offer",
+    "text": "That is an interesting question! Let me draw that for you. Let us keep watching meanwhile.",
+    "audio_url": "/fixtures/heart/render-offer.mp3",
+    "offer_explainer": false,
+    "job_id": "job-exp-rbc",
+    "eta_s": 20,
+    "sources": []
+  },
+  "ask": {
+    "left-ventricle": {
+      "kind": "answer",
+      "part_key": "left-ventricle",
+      "text": "The left ventricle is the heart's thickest muscular chamber, generating high pressure to pump oxygen-rich blood through the aorta to your entire body.",
+      "deeper_text": "Because systemic circulation must push blood from head to toe against high arterial resistance, the left ventricular myocardium is roughly three times thicker than the right ventricle's wall, even though both ventricles pump the same volume per beat.",
+      "audio_url": "/fixtures/heart/parts/2-left-ventricle.mp3",
+      "offer_explainer": false,
+      "sources": [
+        {
+          "id": "src-nhlbi-heart",
+          "title": "How the Heart Works — NHLBI, NIH",
+          "url": "https://www.nhlbi.nih.gov/health/heart",
+          "domain": "nhlbi.nih.gov",
+          "snippet": "The human heart has four chambers and four one-way valves that keep oxygen-poor blood moving to the lungs and oxygen-rich blood flowing out to the body.",
+          "used_for": "scenes:0,1"
+        },
+        {
+          "id": "src-cleveland-wall",
+          "title": "Heart Wall: Layers, Function & Anatomy — Cleveland Clinic",
+          "url": "https://my.clevelandclinic.org/health/body/23078-heart-wall",
+          "domain": "my.clevelandclinic.org",
+          "snippet": "Wrapped inside the protective pericardium, the heart wall combines an outer epicardium, a thick contracting myocardium of branching cardiomyocytes, and a smooth inner endocardium.",
+          "used_for": "scenes:2,3"
+        }
+      ]
+    },
+    "tricuspid-valve": {
+      "kind": "answer",
+      "part_key": "tricuspid-valve",
+      "text": "The tricuspid valve sits between the right atrium and right ventricle, opening to let returning blood in and snapping shut so none leaks backward.",
+      "deeper_text": "Named for its three flexible tissue leaflets anchored by tendon-like chordae tendineae and papillary muscles, the tricuspid valve prevents backflow into the right atrium whenever the right ventricle squeezes blood toward the lungs.",
+      "audio_url": "/fixtures/heart/parts/2-tricuspid-valve.mp3",
+      "offer_explainer": true,
+      "sources": [
+        {
+          "id": "src-nhlbi-heart",
+          "title": "How the Heart Works — NHLBI, NIH",
+          "url": "https://www.nhlbi.nih.gov/health/heart",
+          "domain": "nhlbi.nih.gov",
+          "snippet": "The human heart has four chambers and four one-way valves that keep oxygen-poor blood moving to the lungs and oxygen-rich blood flowing out to the body.",
+          "used_for": "scenes:0,1"
+        },
+        {
+          "id": "src-cleveland-tricuspid",
+          "title": "Tricuspid Valve: Anatomy & Function — Cleveland Clinic",
+          "url": "https://my.clevelandclinic.org/health/body/21863-tricuspid-valve",
+          "domain": "my.clevelandclinic.org",
+          "snippet": "Three leaflets tethered by chordae tendineae keep blood moving forward from the right atrium into the right ventricle.",
+          "used_for": "part:tricuspid-valve"
+        }
+      ]
+    },
+    "myocardium": {
+      "kind": "answer",
+      "part_key": "myocardium",
+      "text": "The myocardium is the thick middle layer of branching cardiac muscle cells whose coordinated contraction squeezes blood out of every chamber.",
+      "deeper_text": "Sitting between the slick outer epicardium and smooth inner endocardium, myocardial fibres link together at intercalated discs so electrical impulses flash across the whole wall and trigger a unified heartbeat.",
+      "audio_url": "/fixtures/heart/parts/3-myocardium.mp3",
+      "offer_explainer": true,
+      "sources": [
+        {
+          "id": "src-cleveland-wall",
+          "title": "Heart Wall: Layers, Function & Anatomy — Cleveland Clinic",
+          "url": "https://my.clevelandclinic.org/health/body/23078-heart-wall",
+          "domain": "my.clevelandclinic.org",
+          "snippet": "Wrapped inside the protective pericardium, the heart wall combines an outer epicardium, a thick contracting myocardium of branching cardiomyocytes, and a smooth inner endocardium.",
+          "used_for": "scenes:2,3"
+        },
+        {
+          "id": "src-ncbi-mito-atp",
+          "title": "Mitochondria and Oxidative Phosphorylation — Molecular Biology of the Cell (NCBI)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK26894/",
+          "domain": "ncbi.nlm.nih.gov",
+          "snippet": "Deeply folded cristae of the mitochondrial inner membrane house ATP synthase complexes that forge adenosine triphosphate (ATP), whose terminal phosphate bond fuels muscle contraction.",
+          "used_for": "scenes:4,5"
+        }
+      ]
+    },
+    "red-blood-cell": {
+      "kind": "render_offer",
+      "text": "That is an interesting question! Let me draw that for you. Let us keep watching meanwhile.",
+      "audio_url": "/fixtures/heart/render-offer.mp3",
+      "offer_explainer": false,
+      "job_id": "job-exp-rbc",
+      "eta_s": 20,
+      "sources": []
+    }
+  },
+  "quiz": {
+    "quiz-heart-1": {
+      "accepted_answers": [
+        "left atrium",
+        "the left atrium"
+      ],
+      "correct": {
+        "quiz_id": "quiz-heart-1",
+        "correct": true,
+        "feedback": "Spot on! Oxygen-rich blood from the lungs enters the left atrium first before passing through the bicuspid valve into the left ventricle.",
+        "points_delta": 10,
+        "total_points": 10,
+        "streak": 1,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "quiz-heart-1",
+        "correct": false,
+        "feedback": "Not quite — veins from the body enter the right atrium, while freshly oxygenated blood from the lungs lands in the left atrium. Let's take another quick look!",
+        "points_delta": 0,
+        "total_points": 0,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 1,
+          "segment_idx": 1,
+          "t": 7.5
+        }
+      }
+    },
+    "quiz-heart-2": {
+      "accepted_answers": [
+        "inner membrane",
+        "the inner membrane",
+        "mitochondrial inner membrane"
+      ],
+      "correct": {
+        "quiz_id": "quiz-heart-2",
+        "correct": true,
+        "feedback": "Exactly right! Proton gradients across the folded inner membrane spin ATP synthase to forge ATP (+5 streak bonus!).",
+        "points_delta": 20,
+        "total_points": 30,
+        "streak": 2,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "quiz-heart-2",
+        "correct": false,
+        "feedback": "Close! Look for the deeply folded barrier inside the mitochondrion where chemical energy is forged. Rewinding to the mitochondrion!",
+        "points_delta": 0,
+        "total_points": 10,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 4,
+          "segment_idx": 4,
+          "t": 34.09
+        }
+      }
+    }
+  }
+}

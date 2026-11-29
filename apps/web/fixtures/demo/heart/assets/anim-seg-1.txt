@@ -1,0 +1,45 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const hearts = pick('heart');
+const lungs = pick('lung');
+const pulmVeins = pick('pulmonary-vein');
+const aortas = pick('aorta');
+const carotids = pick('carotid-artery');
+const femorals = pick('femoral-artery');
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const beatPhase = (u * 2.0) % 1.0;
+  const beat = Math.pow(Math.max(0, Math.sin(beatPhase * Math.PI)), 2);
+  const heartScale = 0.96 + 0.08 * beat;
+
+  for (const h of hearts) {
+    api.set(h, { scaleX: heartScale, scaleY: heartScale, about: [h.cx, h.cy] });
+  }
+
+  const breath = 0.5 - 0.5 * Math.cos(u * Math.PI * 2.0);
+  const lungScale = 1.0 + 0.02 * breath;
+  for (const l of lungs) {
+    api.set(l, { scaleX: lungScale, scaleY: lungScale, about: [l.cx, l.cy] });
+  }
+
+  const pvGlow = 0.84 + 0.16 * (0.5 + 0.5 * Math.sin(beatPhase * Math.PI * 2.0));
+  for (const pv of pulmVeins) {
+    api.set(pv, { opacity: pvGlow });
+  }
+
+  const aortaGlow = 0.82 + 0.18 * beat;
+  for (const a of aortas) {
+    api.set(a, { opacity: aortaGlow });
+  }
+
+  const branchPhase = ((u * 2.0 - 0.15 + 1.0) % 1.0);
+  const branchBeat = Math.pow(Math.max(0, Math.sin(branchPhase * Math.PI)), 2);
+  const branchGlow = 0.82 + 0.18 * branchBeat;
+  for (const c of carotids) {
+    api.set(c, { opacity: branchGlow });
+  }
+  for (const f of femorals) {
+    api.set(f, { opacity: branchGlow });
+  }
+});

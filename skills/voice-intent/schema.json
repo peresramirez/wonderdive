@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "intent": {
+      "type": "string",
+      "enum": ["question", "select_part", "navigate", "chit_chat", "render", "clarify"],
+      "description": "Classified intent of the learner's utterance."
+    },
+    "part_key": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Exact part_key slug from the lesson when targeting a known part, or empty string ''."
+    },
+    "action": {
+      "type": "string",
+      "enum": ["continue", "back", "dive", "replay", "next", "open", "pause", "none"],
+      "description": "Playback or voice-control navigation command when intent is 'navigate'; 'none' otherwise."
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 16,
+      "description": "Normalized D-badge label (e.g. 'D1', 'D2', 'D4') when the learner referenced a badge or ordinal part; empty string '' otherwise."
+    },
+    "navigate": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Structured navigation payload when intent is 'navigate'; null otherwise.",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["dive", "back", "continue", "replay", "next", "open", "pause"],
+          "description": "Navigation command to execute."
+        },
+        "target": {
+          "type": ["string", "null"],
+          "maxLength": 120,
+          "description": "Resolved part_key from the lesson when targeting a part, or null."
+        },
+        "label": {
+          "type": ["string", "null"],
+          "maxLength": 16,
+          "description": "Normalized badge label like 'D2' when referenced or matched, or null."
+        }
+      },
+      "required": ["action", "target", "label"]
+    },
+    "covered_by_lesson": {
+      "type": "boolean",
+      "description": "True when a scene or part in the lesson covers/depicts the subject; false when intent is 'render'."
+    },
+    "needs_research": {
+      "type": "boolean",
+      "description": "True when intent is 'question' about a lesson topic/part but answering requires facts beyond the lesson notes."
+    },
+    "search_query": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Concise English factual search query when needs_research is true; empty string '' otherwise."
+    },
+    "reply": {
+      "type": "string",
+      "maxLength": 280,
+      "description": "Short spoken reply (<= 30 words) for 'select_part', 'navigate', 'chit_chat', or 'clarify'; empty string '' for 'question' or 'render'."
+    },
+    "options": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "description": "Optional list of up to 3 short spoken option labels when intent is 'clarify'."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "description": "Brief rationale (<= 18 words) for the classification."
+    }
+  },
+  "required": [
+    "intent",
+    "part_key",
+    "action",
+    "covered_by_lesson",
+    "needs_research",
+    "search_query",
+    "reply",
+    "reason"
+  ]
+}

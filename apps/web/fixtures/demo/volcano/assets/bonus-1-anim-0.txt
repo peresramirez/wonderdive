@@ -1,0 +1,35 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const dots = [pick('flow-dot-1'), pick('flow-dot-2')];
+
+const samplePath = (u) => {
+  const s = u * 4.0;
+  if (s < 1.0) {
+    return [-120.0 + (-72.0 - -120.0) * s, 48.0 + (52.0 - 48.0) * s];
+  } else if (s < 2.0) {
+    const f = s - 1.0;
+    return [-72.0 + (-20.0 - -72.0) * f, 52.0 + (82.0 - 52.0) * f];
+  } else if (s < 3.0) {
+    const f = s - 2.0;
+    return [-20.0 + (35.0 - -20.0) * f, 82.0 + (118.0 - 82.0) * f];
+  } else {
+    const f = s - 3.0;
+    return [35.0 + (85.0 - 35.0) * f, 118.0 + (152.0 - 118.0) * f];
+  }
+};
+
+api.loop((t) => {
+  const baseU = (t % LOOP) / LOOP;
+  dots.forEach((group, idx) => {
+    const u = (baseU + idx * 0.5) % 1.0;
+    const pt = samplePath(u);
+    const alpha = Math.sin(u * Math.PI) * 0.92;
+    for (const dot of group) {
+      api.set(dot, {
+        x: pt[0] - dot.cx,
+        y: pt[1] - dot.cy,
+        opacity: alpha
+      });
+    }
+  });
+});

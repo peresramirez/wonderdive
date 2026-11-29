@@ -1,0 +1,33 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const hearts = pick("heart");
+const lungs = pick("lung");
+const pulmArteries = pick("pulmonary-artery");
+const pulmVeins = pick("pulmonary-vein");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const beat = Math.sin(u * Math.PI * 4.0);
+  const breath = 0.5 - 0.5 * Math.cos(u * Math.PI * 2.0);
+
+  for (const h of hearts) {
+    const s = 1.0 + 0.04 * beat;
+    api.set(h, { scaleX: s, scaleY: s, about: [h.cx, h.cy] });
+  }
+
+  for (const l of lungs) {
+    const s = 1.0 + 0.035 * breath;
+    api.set(l, { scaleX: s, scaleY: s, about: [l.cx, l.cy] });
+  }
+
+  const artOp = 0.85 + 0.15 * (0.5 + 0.5 * Math.sin(u * Math.PI * 4.0 - 0.5));
+  for (const pa of pulmArteries) {
+    api.set(pa, { opacity: artOp });
+  }
+
+  const veinOp = 0.85 + 0.15 * (0.5 + 0.5 * Math.sin(u * Math.PI * 4.0 - 2.0));
+  for (const pv of pulmVeins) {
+    api.set(pv, { opacity: veinOp });
+  }
+});

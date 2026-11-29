@@ -1,0 +1,1165 @@
+[
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-volcano",
+    "job_id": "job-demo-volcano-core",
+    "source": "part",
+    "part_key": "outer-core",
+    "title": "Why Earth's Core Stays Superheated",
+    "segments": [
+      {
+        "id": "bonus-job-demo-volcano-core-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 10320,
+        "status": "ready",
+        "narration": "Why hasn't Earth cooled solid after four and a half billion years? Leftover formation heat and radioactive decay keep the outer core above four thousand degrees.",
+        "svg": "/v1/demo/volcano/assets/bonus-0-scene.svg",
+        "audio": "/v1/demo/volcano/assets/bonus-0-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Why hasn't Earth cooled solid after four and a half",
+            "t": 0,
+            "d": 2800
+          },
+          {
+            "w": "billion",
+            "t": 2800,
+            "d": 480
+          },
+          {
+            "w": "years?",
+            "t": 3280,
+            "d": 880
+          },
+          {
+            "w": "Leftover",
+            "t": 4160,
+            "d": 560
+          },
+          {
+            "w": "formation",
+            "t": 4720,
+            "d": 560
+          },
+          {
+            "w": "heat",
+            "t": 5280,
+            "d": 400
+          },
+          {
+            "w": "and",
+            "t": 5680,
+            "d": 160
+          },
+          {
+            "w": "radioactive",
+            "t": 5840,
+            "d": 640
+          },
+          {
+            "w": "decay",
+            "t": 6480,
+            "d": 560
+          },
+          {
+            "w": "keep",
+            "t": 7040,
+            "d": 240
+          },
+          {
+            "w": "the",
+            "t": 7280,
+            "d": 160
+          },
+          {
+            "w": "outer",
+            "t": 7440,
+            "d": 240
+          },
+          {
+            "w": "core",
+            "t": 7680,
+            "d": 320
+          },
+          {
+            "w": "above",
+            "t": 8000,
+            "d": 400
+          },
+          {
+            "w": "four",
+            "t": 8400,
+            "d": 80
+          },
+          {
+            "w": "thousand",
+            "t": 8480,
+            "d": 640
+          },
+          {
+            "w": "degrees.",
+            "t": 9120,
+            "d": 800
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:outer-core",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "step_reveal"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 8855,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/volcano/assets/bonus-0-anim-0.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst outerCore = pick('outer-core');\nconst dot1 = pick('flow-dot-1');\nconst dot2 = pick('flow-dot-2');\nconst dot3 = pick('flow-dot-3');\nconst dot4 = pick('flow-dot-4');\nconst dot5 = pick('flow-dot-5');\nconst dot6 = pick('flow-dot-6');\n\nconst interp3 = (p0x, p0y, p1x, p1y, p2x, p2y, u) => {\n  if (u < 0.5) {\n    const k = u * 2.0;\n    return [p0x + (p1x - p0x) * k, p0y + (p1y - p0y) * k];\n  }\n  const k = (u - 0.5) * 2.0;\n  return [p1x + (p2x - p1x) * k, p1y + (p2y - p1y) * k];\n};\n\nconst moveDot = (list, p0x, p0y, p1x, p1y, p2x, p2y, u) => {\n  for (const d of list) {\n    const pos = interp3(p0x, p0y, p1x, p1y, p2x, p2y, u);\n    api.set(d, {\n      x: pos[0] - d.cx,\n      y: pos[1] - d.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  }\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const glowVal = 0.86 + 0.14 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2.0));\n  for (const c of outerCore) {\n    api.set(c, { opacity: glowVal });\n  }\n\n  moveDot(dot1, -30.0, -20.0, -55.0, -85.0, -35.0, -150.0, phase);\n  moveDot(dot2, 30.0, -20.0, 55.0, -85.0, 35.0, -150.0, (phase + 0.17) % 1.0);\n  moveDot(dot3, -30.0, -20.0, -55.0, -85.0, -35.0, -150.0, (phase + 0.5) % 1.0);\n  moveDot(dot4, 30.0, -20.0, 55.0, -85.0, 35.0, -150.0, (phase + 0.67) % 1.0);\n  moveDot(dot5, 0.0, -20.0, -12.0, -85.0, 0.0, -155.0, (phase + 0.33) % 1.0);\n  moveDot(dot6, 0.0, -20.0, 12.0, -85.0, 0.0, -155.0, (phase + 0.83) % 1.0);\n});",
+        "highlights": [
+          {
+            "part": "outer-core",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-volcano-core-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 10320,
+        "duration_ms": 8720,
+        "status": "ready",
+        "narration": "As liquid iron swirls around the solid inner core, it generates Earth's protective magnetic shield while pouring relentless heat into the mantle above.",
+        "svg": "/v1/demo/volcano/assets/bonus-0-scene.svg",
+        "audio": "/v1/demo/volcano/assets/bonus-0-seg-1.mp3",
+        "captions": [
+          {
+            "w": "As liquid iron swirls around the solid",
+            "t": 0,
+            "d": 1642
+          },
+          {
+            "w": "inner",
+            "t": 1642,
+            "d": 547
+          },
+          {
+            "w": "core,",
+            "t": 2189,
+            "d": 931
+          },
+          {
+            "w": "it",
+            "t": 3120,
+            "d": 80
+          },
+          {
+            "w": "generates",
+            "t": 3200,
+            "d": 480
+          },
+          {
+            "w": "Earth's",
+            "t": 3680,
+            "d": 320
+          },
+          {
+            "w": "protective",
+            "t": 4000,
+            "d": 560
+          },
+          {
+            "w": "magnetic",
+            "t": 4560,
+            "d": 560
+          },
+          {
+            "w": "shield",
+            "t": 5120,
+            "d": 560
+          },
+          {
+            "w": "while",
+            "t": 5680,
+            "d": 160
+          },
+          {
+            "w": "pouring",
+            "t": 5840,
+            "d": 400
+          },
+          {
+            "w": "relentless",
+            "t": 6240,
+            "d": 480
+          },
+          {
+            "w": "heat",
+            "t": 6720,
+            "d": 320
+          },
+          {
+            "w": "into",
+            "t": 7040,
+            "d": 160
+          },
+          {
+            "w": "the",
+            "t": 7200,
+            "d": 160
+          },
+          {
+            "w": "mantle",
+            "t": 7360,
+            "d": 400
+          },
+          {
+            "w": "above.",
+            "t": 7760,
+            "d": 560
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:inner-core",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 13069,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/volcano/assets/bonus-0-anim-1.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst dot1 = pick('flow-dot-1');\nconst dot2 = pick('flow-dot-2');\nconst outerCore = pick('outer-core');\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const a1 = u * Math.PI * 2;\n  const a2 = ((u + 0.5) % 1) * Math.PI * 2;\n\n  for (const d of dot1) {\n    const px = 55 * Math.cos(a1);\n    const py = -80 + 32 * Math.sin(a1);\n    api.set(d, {\n      x: px - d.cx,\n      y: py - d.cy,\n      opacity: 0.85\n    });\n  }\n\n  for (const d of dot2) {\n    const px = 55 * Math.cos(a2);\n    const py = -80 + 32 * Math.sin(a2);\n    api.set(d, {\n      x: px - d.cx,\n      y: py - d.cy,\n      opacity: 0.85\n    });\n  }\n\n  const glowVal = 0.86 + 0.14 * (0.5 - 0.5 * Math.cos(u * Math.PI * 2));\n  for (const oc of outerCore) {\n    api.set(oc, { opacity: glowVal });\n  }\n});",
+        "highlights": [
+          {
+            "part": "inner-core",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-2",
+      "at_end": false,
+      "reason": "Explains the deep planetary heat source introduced in Chapter 0 before following mantle convection upward."
+    },
+    "sources": [
+      {
+        "title": "Earth’s Internal Heat: Mantle Convection, Plumes & “Core Stopping” Myths - Strange Sounds",
+        "url": "https://strangesounds.org/earth-internal-heat-mantle-convection",
+        "snippet": "- Earth’s interior remains hot because of primordial heat left over from planetary formation andradiogenic heat produced by radioactive decay. - Earth is gradually cooling, but the process operates over billions of years—not over a news cycle. - The mantle is mostly solid rock, although it can deform and flow over geological time. - The outer core is…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-core"
+      },
+      {
+        "title": "How does Earth's core transmit heat? - Answers",
+        "url": "https://www.answers.com/earth-science/How_does_Earth's_core_transmit_heat",
+        "snippet": "the mantle, which indirectly drive tectonic plate movements on the surface. ### What is earths heat source? The Earth's heat source primarily comes from its core, which is made up of a solid inner core and a liquid outer core composed mainly of iron and nickel. The heat in the core is generated through the process of radioactive decay and leftover heat…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-core"
+      },
+      {
+        "title": "Earth's outer core",
+        "url": "https://canonica.ai/page/Earth's_outer_core",
+        "snippet": "in turn generate magnetic fields. ### Heat Transfer and Convection. Heat transfer within the outer core occurs primarily through convection. The heat originates from several sources, including the residual heat from the planet's formation, radioactive decay, and the crystallization of the inner core. As the inner core grows, it releases latent heat, which…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-core"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-volcano",
+    "job_id": "job-demo-volcano-flux",
+    "source": "part",
+    "part_key": "oceanic-plate",
+    "title": "How Ocean Water Melts Solid Rock",
+    "segments": [
+      {
+        "id": "bonus-job-demo-volcano-flux-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 10000,
+        "status": "ready",
+        "narration": "Normally, hot mantle rock stays solid under immense underground pressure. Yet the sinking oceanic plate carries seawater locked inside hydrous seafloor minerals.",
+        "svg": "/v1/demo/volcano/assets/bonus-1-scene.svg",
+        "audio": "/v1/demo/volcano/assets/bonus-1-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Normally, hot mantle rock stays solid under immense",
+            "t": 0,
+            "d": 3120
+          },
+          {
+            "w": "underground",
+            "t": 3120,
+            "d": 480
+          },
+          {
+            "w": "pressure.",
+            "t": 3600,
+            "d": 1040
+          },
+          {
+            "w": "Yet",
+            "t": 4640,
+            "d": 160
+          },
+          {
+            "w": "the",
+            "t": 4800,
+            "d": 160
+          },
+          {
+            "w": "sinking",
+            "t": 4960,
+            "d": 400
+          },
+          {
+            "w": "oceanic",
+            "t": 5360,
+            "d": 560
+          },
+          {
+            "w": "plate",
+            "t": 5920,
+            "d": 320
+          },
+          {
+            "w": "carries",
+            "t": 6240,
+            "d": 480
+          },
+          {
+            "w": "seawater",
+            "t": 6720,
+            "d": 480
+          },
+          {
+            "w": "locked",
+            "t": 7200,
+            "d": 320
+          },
+          {
+            "w": "inside",
+            "t": 7520,
+            "d": 480
+          },
+          {
+            "w": "hydrous",
+            "t": 8000,
+            "d": 400
+          },
+          {
+            "w": "seafloor",
+            "t": 8400,
+            "d": 480
+          },
+          {
+            "w": "minerals.",
+            "t": 8880,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:oceanic-plate",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "step_reveal"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 13069,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/volcano/assets/bonus-1-anim-0.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst dots = [pick('flow-dot-1'), pick('flow-dot-2')];\n\nconst samplePath = (u) => {\n  const s = u * 4.0;\n  if (s < 1.0) {\n    return [-120.0 + (-72.0 - -120.0) * s, 48.0 + (52.0 - 48.0) * s];\n  } else if (s < 2.0) {\n    const f = s - 1.0;\n    return [-72.0 + (-20.0 - -72.0) * f, 52.0 + (82.0 - 52.0) * f];\n  } else if (s < 3.0) {\n    const f = s - 2.0;\n    return [-20.0 + (35.0 - -20.0) * f, 82.0 + (118.0 - 82.0) * f];\n  } else {\n    const f = s - 3.0;\n    return [35.0 + (85.0 - 35.0) * f, 118.0 + (152.0 - 118.0) * f];\n  }\n};\n\napi.loop((t) => {\n  const baseU = (t % LOOP) / LOOP;\n  dots.forEach((group, idx) => {\n    const u = (baseU + idx * 0.5) % 1.0;\n    const pt = samplePath(u);\n    const alpha = Math.sin(u * Math.PI) * 0.92;\n    for (const dot of group) {\n      api.set(dot, {\n        x: pt[0] - dot.cx,\n        y: pt[1] - dot.cy,\n        opacity: alpha\n      });\n    }\n  });\n});",
+        "highlights": [
+          {
+            "part": "oceanic-plate",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-volcano-flux-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 10000,
+        "duration_ms": 10080,
+        "status": "ready",
+        "narration": "Squeezed out deep underground, water molecules break strong chemical bonds in mantle minerals, melting solid rock into rising magma without adding extra heat.",
+        "svg": "/v1/demo/volcano/assets/bonus-1-scene.svg",
+        "audio": "/v1/demo/volcano/assets/bonus-1-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Squeezed out deep underground, water molecules break",
+            "t": 0,
+            "d": 3120
+          },
+          {
+            "w": "strong",
+            "t": 3120,
+            "d": 400
+          },
+          {
+            "w": "chemical",
+            "t": 3520,
+            "d": 400
+          },
+          {
+            "w": "bonds",
+            "t": 3920,
+            "d": 400
+          },
+          {
+            "w": "in",
+            "t": 4320,
+            "d": 160
+          },
+          {
+            "w": "mantle",
+            "t": 4480,
+            "d": 320
+          },
+          {
+            "w": "minerals,",
+            "t": 4800,
+            "d": 1040
+          },
+          {
+            "w": "melting",
+            "t": 5840,
+            "d": 400
+          },
+          {
+            "w": "solid",
+            "t": 6240,
+            "d": 400
+          },
+          {
+            "w": "rock",
+            "t": 6640,
+            "d": 320
+          },
+          {
+            "w": "into",
+            "t": 6960,
+            "d": 160
+          },
+          {
+            "w": "rising",
+            "t": 7120,
+            "d": 400
+          },
+          {
+            "w": "magma",
+            "t": 7520,
+            "d": 800
+          },
+          {
+            "w": "without",
+            "t": 8320,
+            "d": 240
+          },
+          {
+            "w": "adding",
+            "t": 8560,
+            "d": 320
+          },
+          {
+            "w": "extra",
+            "t": 8880,
+            "d": 320
+          },
+          {
+            "w": "heat.",
+            "t": 9200,
+            "d": 480
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:magma",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 8855,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/volcano/assets/bonus-1-anim-1.txt"
+        },
+        "animation_code": "const LOOP = 4.0; const pick = (k) => parts.filter((p) => p.part_key === k); const magmaParts = pick('magma'); const fociParts = pick('foci'); const dotKeys = ['flow-dot-1', 'flow-dot-2', 'flow-dot-3', 'flow-dot-4', 'flow-dot-5', 'flow-dot-6']; const dotParts = []; for (const dk of dotKeys) { for (const dp of pick(dk)) { dotParts.push(dp); } } api.loop((t) => { const phase = (t % LOOP) / LOOP; const wave = Math.sin(phase * Math.PI * 2); for (const m of magmaParts) { const s = 1 + 0.025 * wave; api.set(m, { scaleX: s, scaleY: s, about: [m.cx, m.cy], opacity: 0.9 + 0.1 * wave }); } for (const f of fociParts) { api.set(f, { opacity: 0.8 + 0.2 * Math.sin(phase * Math.PI * 4) }); } dotParts.forEach((dot, idx) => { const u = (phase + idx / 6) % 1; let px = 35.0; let py = 140.0; if (u < 0.333) { const k = u / 0.333; px = 35.0 + (55.0 - 35.0) * k; py = 140.0 + (95.0 - 140.0) * k; } else if (u < 0.666) { const k = (u - 0.333) / 0.333; px = 55.0 + (60.0 - 55.0) * k; py = 95.0 + (45.0 - 95.0) * k; } else { const k = (u - 0.666) / 0.334; px = 60.0; py = 45.0 + (-10.0 - 45.0) * k; } api.set(dot, { x: px - dot.cx, y: py - dot.cy, opacity: Math.sin(u * Math.PI) * 0.92 }); }); });",
+        "highlights": [
+          {
+            "part": "magma",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-5",
+      "at_end": false,
+      "reason": "Deepens Chapter 1's subduction story by showing the exact chemical trick that lets ocean water melt solid mantle rock."
+    },
+    "sources": [
+      {
+        "title": "What Forms a Volcano? Plates, Hotspots & Rifts - ScienceInsights",
+        "url": "https://scienceinsights.org/what-forms-a-volcano-plates-hotspots-rifts",
+        "snippet": "Once rock partially melts, the liquid portion is less dense than the solid rock around it, so it rises. Most of the world’s volcanoes form where one tectonic plate dives beneath another, a process called subduction. As it descends to depths of 80 to 160 kilometers, the rock gets so hot that it releases water and other fluids trapped inside it. When water…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-flux"
+      },
+      {
+        "title": "Oceanic crust – that sinking feeling - MetageologistMetageologist",
+        "url": "https://all-geo.org/metageologist/2012/09/oceanic-crust-that-sinking-feeling",
+        "snippet": "At depths of 100-250 km the oceanic crust begins to melt. The resulting magma, along with the water mentioned earlier, rises up into the wedge of mantle above. This rising material then lowers the melting point of the hot mantle wedge, so in turn parts of that melt. This new mantle-wedge melt is what rises to the surface and forms the volcanic arc. On the…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-flux"
+      },
+      {
+        "title": "The Ocean Inside the Earth: Water in the Mantle",
+        "url": "https://geoscopy.com/the-ocean-inside-the-earth-water-in-the-mantle",
+        "snippet": "where mantle rock flows downward across the 660 km boundary. Jacobsen’s laboratory supplied the mechanism: when hydrous ringwoodite is pushed past that depth and transforms into bridgmanite plus ferropericlase, the new minerals cannot accept the water, so it is expelled. If the ringwoodite was wet, the expelled water should trigger small amounts of…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-flux"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-volcano",
+    "job_id": "job-demo-volcano-ash",
+    "source": "part",
+    "part_key": "ash-cloud",
+    "title": "Pyroclastic Flows & Volcanic Lightning",
+    "segments": [
+      {
+        "id": "bonus-job-demo-volcano-ash-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 11360,
+        "status": "ready",
+        "narration": "When an eruption column grows too dense with pulverized rock to keep rising, gravity wins. A scorching pyroclastic flow avalanches downhill faster than a hurricane.",
+        "svg": "/v1/demo/volcano/assets/bonus-2-scene.svg",
+        "audio": "/v1/demo/volcano/assets/bonus-2-seg-0.mp3",
+        "captions": [
+          {
+            "w": "When an eruption column grows too dense",
+            "t": 0,
+            "d": 1824
+          },
+          {
+            "w": "with",
+            "t": 1824,
+            "d": 365
+          },
+          {
+            "w": "pulverized",
+            "t": 2189,
+            "d": 691
+          },
+          {
+            "w": "rock",
+            "t": 2880,
+            "d": 720
+          },
+          {
+            "w": "to",
+            "t": 3600,
+            "d": 80
+          },
+          {
+            "w": "keep",
+            "t": 3680,
+            "d": 160
+          },
+          {
+            "w": "rising,",
+            "t": 3840,
+            "d": 1040
+          },
+          {
+            "w": "gravity",
+            "t": 4880,
+            "d": 480
+          },
+          {
+            "w": "wins.",
+            "t": 5360,
+            "d": 1040
+          },
+          {
+            "w": "A",
+            "t": 6400,
+            "d": 80
+          },
+          {
+            "w": "scorching",
+            "t": 6480,
+            "d": 480
+          },
+          {
+            "w": "pyroclastic",
+            "t": 6960,
+            "d": 720
+          },
+          {
+            "w": "flow",
+            "t": 7680,
+            "d": 400
+          },
+          {
+            "w": "avalanches",
+            "t": 8080,
+            "d": 720
+          },
+          {
+            "w": "downhill",
+            "t": 8800,
+            "d": 640
+          },
+          {
+            "w": "faster",
+            "t": 9440,
+            "d": 560
+          },
+          {
+            "w": "than",
+            "t": 10000,
+            "d": 80
+          },
+          {
+            "w": "a",
+            "t": 10080,
+            "d": 80
+          },
+          {
+            "w": "hurricane.",
+            "t": 10160,
+            "d": 800
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:pyroclastic-flow",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "step_reveal"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 3744,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/volcano/assets/bonus-2-anim-0.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst pyroFlows = pick('pyroclastic-flow');\nconst ashClouds = pick('ash-cloud');\nconst gases = pick('gases');\nconst dotKeys = ['flow-dot-1', 'flow-dot-2', 'flow-dot-3', 'flow-dot-4', 'flow-dot-5', 'flow-dot-6'];\nconst dots = [];\ndotKeys.forEach((k) => {\n  pick(k).forEach((d) => dots.push(d));\n});\n\nconst samplePath = (u) => {\n  if (u < 0.25) {\n    const s = u / 0.25;\n    return [12.0 + (38.0 - 12.0) * s, -92.0 + (-76.0 - (-92.0)) * s];\n  }\n  if (u < 0.5) {\n    const s = (u - 0.25) / 0.25;\n    return [38.0 + (64.0 - 38.0) * s, -76.0 + (-56.0 - (-76.0)) * s];\n  }\n  if (u < 0.75) {\n    const s = (u - 0.5) / 0.25;\n    return [64.0 + (92.0 - 64.0) * s, -56.0 + (-32.0 - (-56.0)) * s];\n  }\n  const s = (u - 0.75) / 0.25;\n  return [92.0 + (118.0 - 92.0) * s, -32.0 + (-10.0 - (-32.0)) * s];\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const wave = Math.sin(phase * Math.PI * 2);\n  const wave2 = Math.sin(phase * Math.PI * 4);\n\n  pyroFlows.forEach((p) => {\n    const sc = 1.0 + 0.04 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));\n    api.set(p, {\n      scaleX: sc,\n      scaleY: sc,\n      x: 3.0 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2)),\n      y: 3.0 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2)),\n      about: [51.0, -65.72]\n    });\n  });\n\n  ashClouds.forEach((p) => {\n    api.set(p, {\n      opacity: 0.91 + 0.09 * wave\n    });\n  });\n\n  gases.forEach((p) => {\n    api.set(p, {\n      y: -5.0 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2)),\n      opacity: 0.85 + 0.15 * wave2\n    });\n  });\n\n  dots.forEach((dot, idx) => {\n    const u = (phase + idx / 6.0) % 1.0;\n    const pt = samplePath(u);\n    api.set(dot, {\n      x: pt[0] - dot.cx,\n      y: pt[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n});",
+        "highlights": [
+          {
+            "part": "pyroclastic-flow",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-volcano-ash-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 11360,
+        "duration_ms": 9920,
+        "status": "ready",
+        "narration": "Inside the turbulent ash plume, colliding glass shards and ice crystals build massive static charges that discharge as dazzling bolts of volcanic lightning.",
+        "svg": "/v1/demo/volcano/assets/bonus-2-scene.svg",
+        "audio": "/v1/demo/volcano/assets/bonus-2-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Inside the turbulent ash plume, colliding",
+            "t": 0,
+            "d": 2640
+          },
+          {
+            "w": "glass",
+            "t": 2640,
+            "d": 400
+          },
+          {
+            "w": "shards",
+            "t": 3040,
+            "d": 560
+          },
+          {
+            "w": "and",
+            "t": 3600,
+            "d": 160
+          },
+          {
+            "w": "ice",
+            "t": 3760,
+            "d": 240
+          },
+          {
+            "w": "crystals",
+            "t": 4000,
+            "d": 560
+          },
+          {
+            "w": "build",
+            "t": 4560,
+            "d": 320
+          },
+          {
+            "w": "massive",
+            "t": 4880,
+            "d": 400
+          },
+          {
+            "w": "static",
+            "t": 5280,
+            "d": 400
+          },
+          {
+            "w": "charges",
+            "t": 5680,
+            "d": 960
+          },
+          {
+            "w": "that",
+            "t": 6640,
+            "d": 160
+          },
+          {
+            "w": "discharge",
+            "t": 6800,
+            "d": 560
+          },
+          {
+            "w": "as",
+            "t": 7360,
+            "d": 160
+          },
+          {
+            "w": "dazzling",
+            "t": 7520,
+            "d": 480
+          },
+          {
+            "w": "bolts",
+            "t": 8000,
+            "d": 320
+          },
+          {
+            "w": "of",
+            "t": 8320,
+            "d": 80
+          },
+          {
+            "w": "volcanic",
+            "t": 8400,
+            "d": 560
+          },
+          {
+            "w": "lightning.",
+            "t": 8960,
+            "d": 560
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:ash",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 3744,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/volcano/assets/bonus-2-anim-1.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst TAU = Math.PI * 2;\n\nconst ashClouds = pick('ash-cloud');\nconst gasesList = pick('gases');\nconst pyroFlows = pick('pyroclastic-flow');\nconst ashFalls = pick('ash-fall');\n\nconst dots = [\n  ...pick('flow-dot-1'),\n  ...pick('flow-dot-2'),\n  ...pick('flow-dot-3'),\n  ...pick('flow-dot-4')\n];\n\nconst samplePath = (u) => {\n  if (u < 0.333) {\n    const s = u / 0.333;\n    return [0.0 + (37.0 - 0.0) * s, -92.0 + (-132.0 - -92.0) * s];\n  }\n  if (u < 0.666) {\n    const s = (u - 0.333) / 0.333;\n    return [37.0 + (70.0 - 37.0) * s, -132.0 + (-165.0 - -132.0) * s];\n  }\n  const s = (u - 0.666) / 0.334;\n  return [70.0 + (105.0 - 70.0) * s, -165.0 + (-185.0 - -165.0) * s];\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const wave = Math.sin(phase * TAU);\n  const wave2 = Math.sin(phase * TAU * 2.0);\n\n  for (const p of ashClouds) {\n    const sc = 1.0 + 0.025 * wave;\n    api.set(p, {\n      scaleX: sc,\n      scaleY: sc,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  for (const p of gasesList) {\n    api.set(p, {\n      y: -4.0 * (0.5 - 0.5 * Math.cos(phase * TAU)),\n      opacity: 0.85 + 0.15 * wave\n    });\n  }\n\n  for (const p of pyroFlows) {\n    const sc = 1.0 + 0.03 * wave2;\n    api.set(p, {\n      scaleX: sc,\n      scaleY: sc,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  for (const p of ashFalls) {\n    api.set(p, {\n      y: 4.0 * (0.5 - 0.5 * Math.cos(phase * TAU)),\n      opacity: 0.85 + 0.15 * wave\n    });\n  }\n\n  dots.forEach((dot, idx) => {\n    const u = (phase + idx * 0.25) % 1.0;\n    const pt = samplePath(u);\n    const op = Math.sin(u * Math.PI) * 0.92;\n    api.set(dot, {\n      x: pt[0] - dot.cx,\n      y: pt[1] - dot.cy,\n      opacity: op\n    });\n  });\n});",
+        "highlights": [
+          {
+            "part": "ash",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-8",
+      "at_end": false,
+      "reason": "Expands on Chapter 2's eruption column by exploring deadly pyroclastic density currents and volcanic lightning."
+    },
+    "sources": [
+      {
+        "title": "Pyroclastic Flows | Geology | Research Starters | EBSCOhost",
+        "url": "https://www.ebsco.com/research-starters/geology/pyroclastic-flows",
+        "snippet": "Pyroclastic flows are fast-moving avalanches of hot gas, ash, and fragmented lava expelled during volcanic eruptions. These flows can travel at speeds exceeding 160 kilometers (100 miles) per hour and can reach temperatures above 540 degrees Celsius (1,000 degrees Fahrenheit), making them extremely destructive. They typically occur when a volcanic…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-ash"
+      },
+      {
+        "title": "Pyroclastic Flows | Geology | Research Starters | EBSCO Research",
+        "url": "https://ebsco.com/research-starters/geology/pyroclastic-flows",
+        "snippet": "# Pyroclastic Flows. Pyroclastic flows are fast-moving avalanches of hot gas, ash, and fragmented lava expelled during volcanic eruptions. These flows can travel at speeds exceeding 160 kilometers (100 miles) per hour and can reach temperatures above 540 degrees Celsius (1,000 degrees Fahrenheit), making them extremely destructive. They typically occur…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-ash"
+      },
+      {
+        "title": "Pyroclastic Flow: Definition, Examples, Types – Geology In",
+        "url": "https://www.geologyin.com/2025/01/pyroclastic-flow.html",
+        "snippet": "One of the most common mechanisms behind pyroclastic flows is the collapse of an eruption column. During an explosive eruption, a towering column of ash, gas, and fragmented magma (tephra) is ejected into the atmosphere. When the column becomes too dense or loses upward momentum, it collapses under its own weight. The resulting avalanche of superheated…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-ash"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-volcano",
+    "job_id": "job-demo-volcano-pumice",
+    "source": "part",
+    "part_key": "pyroxene-crystal",
+    "title": "Obsidian Glass vs Porous Pumice",
+    "segments": [
+      {
+        "id": "bonus-job-demo-volcano-pumice-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 9440,
+        "status": "ready",
+        "narration": "Not all magma reaches the sky; much of it stalls inside country rock as horizontal sills, vertical dikes, or a massive cooling batholith.",
+        "svg": "/v1/demo/volcano/assets/bonus-3-scene.svg",
+        "audio": "/v1/demo/volcano/assets/bonus-3-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Not all magma reaches the sky; much of it",
+            "t": 0,
+            "d": 2640
+          },
+          {
+            "w": "stalls",
+            "t": 2640,
+            "d": 480
+          },
+          {
+            "w": "inside",
+            "t": 3120,
+            "d": 400
+          },
+          {
+            "w": "country",
+            "t": 3520,
+            "d": 400
+          },
+          {
+            "w": "rock",
+            "t": 3920,
+            "d": 320
+          },
+          {
+            "w": "as",
+            "t": 4240,
+            "d": 160
+          },
+          {
+            "w": "horizontal",
+            "t": 4400,
+            "d": 560
+          },
+          {
+            "w": "sills,",
+            "t": 4960,
+            "d": 880
+          },
+          {
+            "w": "vertical",
+            "t": 5840,
+            "d": 480
+          },
+          {
+            "w": "dikes,",
+            "t": 6320,
+            "d": 880
+          },
+          {
+            "w": "or",
+            "t": 7200,
+            "d": 160
+          },
+          {
+            "w": "a",
+            "t": 7360,
+            "d": 80
+          },
+          {
+            "w": "massive",
+            "t": 7440,
+            "d": 480
+          },
+          {
+            "w": "cooling",
+            "t": 7920,
+            "d": 320
+          },
+          {
+            "w": "batholith.",
+            "t": 8240,
+            "d": 800
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:batholith",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "step_reveal"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 3744,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/volcano/assets/bonus-3-anim-0.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst batholiths = [\n  ...pick('batholith'),\n  ...pick('batholith-2'),\n  ...pick('batholith-3')\n];\n\nconst sillDots = [\n  ...pick('flow-dot-1'),\n  ...pick('flow-dot-2')\n];\n\nconst dikeDots = [\n  ...pick('flow-dot-3'),\n  ...pick('flow-dot-4')\n];\n\nconst sillPath = [\n  [438.6, 454.05],\n  [515.85, 342.7],\n  [470.1, 241.8],\n  [347.5, 274.8]\n];\n\nconst dikePath = [\n  [825.39, 396.76],\n  [803.9, 256.8],\n  [801.95, 228.7]\n];\n\nfunction samplePath4(pts, u) {\n  const s = u * 3;\n  if (s < 1) {\n    const f = s;\n    return [pts[0][0] + (pts[1][0] - pts[0][0]) * f, pts[0][1] + (pts[1][1] - pts[0][1]) * f];\n  }\n  if (s < 2) {\n    const f = s - 1;\n    return [pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f];\n  }\n  const f = s - 2;\n  return [pts[2][0] + (pts[3][0] - pts[2][0]) * f, pts[2][1] + (pts[3][1] - pts[2][1]) * f];\n}\n\nfunction samplePath3(pts, u) {\n  const s = u * 2;\n  if (s < 1) {\n    const f = s;\n    return [pts[0][0] + (pts[1][0] - pts[0][0]) * f, pts[0][1] + (pts[1][1] - pts[0][1]) * f];\n  }\n  const f = s - 1;\n  return [pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f];\n}\n\napi.loop((t) => {\n  const phase = ((t % LOOP) + LOOP) % LOOP / LOOP;\n  const glowVal = 0.86 + 0.14 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));\n\n  for (const b of batholiths) {\n    api.set(b, { opacity: glowVal });\n  }\n\n  sillDots.forEach((dot, idx) => {\n    const u = (phase + idx * 0.5) % 1.0;\n    const pt = samplePath4(sillPath, u);\n    api.set(dot, {\n      x: pt[0] - dot.cx,\n      y: pt[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.9\n    });\n  });\n\n  dikeDots.forEach((dot, idx) => {\n    const u = (phase + idx * 0.5) % 1.0;\n    const pt = samplePath3(dikePath, u);\n    api.set(dot, {\n      x: pt[0] - dot.cx,\n      y: pt[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.9\n    });\n  });\n});",
+        "highlights": [
+          {
+            "part": "batholith",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-volcano-pumice-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 9440,
+        "duration_ms": 10480,
+        "status": "ready",
+        "narration": "Magma that erupts gas-free and chills instantly forms razor-sharp obsidian glass, while frothy melt packed with gas bubbles freezes into floating pumice.",
+        "svg": "/v1/demo/volcano/assets/bonus-3-scene.svg",
+        "audio": "/v1/demo/volcano/assets/bonus-3-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Magma that erupts gas-free and chills",
+            "t": 0,
+            "d": 2720
+          },
+          {
+            "w": "instantly",
+            "t": 2720,
+            "d": 640
+          },
+          {
+            "w": "forms",
+            "t": 3360,
+            "d": 480
+          },
+          {
+            "w": "razor-sharp",
+            "t": 3840,
+            "d": 800
+          },
+          {
+            "w": "obsidian",
+            "t": 4640,
+            "d": 480
+          },
+          {
+            "w": "glass,",
+            "t": 5120,
+            "d": 880
+          },
+          {
+            "w": "while",
+            "t": 6000,
+            "d": 240
+          },
+          {
+            "w": "frothy",
+            "t": 6240,
+            "d": 400
+          },
+          {
+            "w": "melt",
+            "t": 6640,
+            "d": 320
+          },
+          {
+            "w": "packed",
+            "t": 6960,
+            "d": 320
+          },
+          {
+            "w": "with",
+            "t": 7280,
+            "d": 160
+          },
+          {
+            "w": "gas",
+            "t": 7440,
+            "d": 400
+          },
+          {
+            "w": "bubbles",
+            "t": 7840,
+            "d": 400
+          },
+          {
+            "w": "freezes",
+            "t": 8240,
+            "d": 560
+          },
+          {
+            "w": "into",
+            "t": 8800,
+            "d": 240
+          },
+          {
+            "w": "floating",
+            "t": 9040,
+            "d": 400
+          },
+          {
+            "w": "pumice.",
+            "t": 9440,
+            "d": 640
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:dike",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-hydrogen",
+          "sandbox_ms": 3744,
+          "checks_passed": [
+            "code_screen",
+            "acorn_ast",
+            "sandbox_vm_frames",
+            "dom_verdict",
+            "loop_0_1s",
+            "visual_contact_sheet"
+          ],
+          "url": "/v1/demo/volcano/assets/bonus-3-anim-1.txt"
+        },
+        "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst dikeKeys = [\"dike\", \"dike-3\", \"dike-2\", \"dike-5\"];\nconst dotKeys = [\"flow-dot-1\", \"flow-dot-2\", \"flow-dot-3\", \"flow-dot-4\"];\nconst p0x = 438.6, p0y = 454.05;\nconst p1x = 515.85, p1y = 342.7;\nconst p2x = 659.05, p2y = 352.2;\nconst p3x = 803.9, p3y = 256.8;\nconst p4x = 801.95, p4y = 228.7;\n\nconst samplePath = (u) => {\n  const seg = u * 4.0;\n  if (seg < 1.0) {\n    const f = seg;\n    return [p0x + (p1x - p0x) * f, p0y + (p1y - p0y) * f];\n  } else if (seg < 2.0) {\n    const f = seg - 1.0;\n    return [p1x + (p2x - p1x) * f, p1y + (p2y - p1y) * f];\n  } else if (seg < 3.0) {\n    const f = seg - 2.0;\n    return [p2x + (p3x - p2x) * f, p2y + (p3y - p2y) * f];\n  } else {\n    const f = seg - 3.0;\n    return [p3x + (p4x - p3x) * f, p3y + (p4y - p3y) * f];\n  }\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  dikeKeys.forEach((k, idx) => {\n    const list = pick(k);\n    const wave = 0.5 + 0.5 * Math.sin((phase + idx * 0.15) * Math.PI * 2.0);\n    const op = 0.85 + 0.15 * wave;\n    for (const part of list) {\n      api.set(part, { opacity: op });\n    }\n  });\n  dotKeys.forEach((k, idx) => {\n    const list = pick(k);\n    const u = (phase + idx * 0.25) % 1.0;\n    const pt = samplePath(u);\n    const op = Math.sin(u * Math.PI) * 0.92;\n    for (const dot of list) {\n      api.set(dot, { x: pt[0] - dot.cx, y: pt[1] - dot.cy, opacity: op });\n    }\n  });\n});",
+        "highlights": [
+          {
+            "part": "dike",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-13",
+      "at_end": false,
+      "reason": "Connects Chapter 3's underground magma plumbing to how cooling speed and trapped gas shape volcanic rocks."
+    },
+    "sources": [
+      {
+        "title": "Pumice Properties, Texture, Composition, Formation and Uses | Earth Know",
+        "url": "https://earthknow.com/pumice",
+        "snippet": "Pumice is an extremely low density, frothy, form-like or highly vesicular volcanic rock with a glass texture. This rock is highly porous, floats in water and has a rough surface. This microvesicular, mostly pyroclastic rock forms when explosively ejected volatile rich magma rapidly cools, trapping some of the escaping gas bubbles. The rapid cooling…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-pumice"
+      },
+      {
+        "title": "Learning Geology: Pumice",
+        "url": "http://geologylearn.blogspot.com/2015/03/pumice.html",
+        "snippet": "in pumice are a clue to how it forms. The vesicles are actually gas bubbles that were trapped in the rock during the rapid cooling of a gas-rich frothy magma. The material cools so quickly that atoms in the melt are not able to arrange themselves into a crystalline structure. Thus, pumice is an amorphous volcanic glass known as a \"mineraloid.\" [...] , but…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-pumice"
+      },
+      {
+        "title": "Pumice vs Scoria: Density, Colour and Vesicles | GeoMiner",
+        "url": "https://geominer.ca/compare/pumice-vs-scoria",
+        "snippet": "Pumice and scoria are both highly vesicular volcanic rocks formed when gas bubbles are trapped as erupting material cools. Pumice is typically pale, very low density, glassy, and associated with silica-rich explosive eruptions. Scoria is typically dark red, brown, or black, denser, and associated with mafic to intermediate magma. Their boundary is partly…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-volcano-pumice"
+      }
+    ]
+  }
+]

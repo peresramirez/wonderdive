@@ -1,0 +1,47 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const dikeKeys = ["dike", "dike-3", "dike-2", "dike-5"];
+const dotKeys = ["flow-dot-1", "flow-dot-2", "flow-dot-3", "flow-dot-4"];
+const p0x = 438.6, p0y = 454.05;
+const p1x = 515.85, p1y = 342.7;
+const p2x = 659.05, p2y = 352.2;
+const p3x = 803.9, p3y = 256.8;
+const p4x = 801.95, p4y = 228.7;
+
+const samplePath = (u) => {
+  const seg = u * 4.0;
+  if (seg < 1.0) {
+    const f = seg;
+    return [p0x + (p1x - p0x) * f, p0y + (p1y - p0y) * f];
+  } else if (seg < 2.0) {
+    const f = seg - 1.0;
+    return [p1x + (p2x - p1x) * f, p1y + (p2y - p1y) * f];
+  } else if (seg < 3.0) {
+    const f = seg - 2.0;
+    return [p2x + (p3x - p2x) * f, p2y + (p3y - p2y) * f];
+  } else {
+    const f = seg - 3.0;
+    return [p3x + (p4x - p3x) * f, p3y + (p4y - p3y) * f];
+  }
+};
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  dikeKeys.forEach((k, idx) => {
+    const list = pick(k);
+    const wave = 0.5 + 0.5 * Math.sin((phase + idx * 0.15) * Math.PI * 2.0);
+    const op = 0.85 + 0.15 * wave;
+    for (const part of list) {
+      api.set(part, { opacity: op });
+    }
+  });
+  dotKeys.forEach((k, idx) => {
+    const list = pick(k);
+    const u = (phase + idx * 0.25) % 1.0;
+    const pt = samplePath(u);
+    const op = Math.sin(u * Math.PI) * 0.92;
+    for (const dot of list) {
+      api.set(dot, { x: pt[0] - dot.cx, y: pt[1] - dot.cy, opacity: op });
+    }
+  });
+});

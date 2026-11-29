@@ -1,0 +1,1490 @@
+[
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-solar-system",
+    "job_id": "job-demo-solar-saturn-rings",
+    "source": "part",
+    "part_key": "saturn",
+    "title": "Inside Saturn's Icy Rings",
+    "segments": [
+      {
+        "id": "bonus-job-demo-solar-saturn-rings-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 8880,
+        "status": "ready",
+        "narration": "Saturn's brilliant rings span nearly two hundred eighty thousand kilometers across space, yet in many spots they are thinner than an ordinary two story house.",
+        "svg": "/v1/demo/solar-system/assets/bonus-0-scene.svg",
+        "audio": "/v1/demo/solar-system/assets/bonus-0-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Saturn's brilliant rings span nearly",
+            "t": 0,
+            "d": 1277
+          },
+          {
+            "w": "two",
+            "t": 1277,
+            "d": 182
+          },
+          {
+            "w": "hundred",
+            "t": 1459,
+            "d": 365
+          },
+          {
+            "w": "eighty",
+            "t": 1824,
+            "d": 896
+          },
+          {
+            "w": "thousand",
+            "t": 2720,
+            "d": 400
+          },
+          {
+            "w": "kilometers",
+            "t": 3120,
+            "d": 560
+          },
+          {
+            "w": "across",
+            "t": 3680,
+            "d": 400
+          },
+          {
+            "w": "space,",
+            "t": 4080,
+            "d": 880
+          },
+          {
+            "w": "yet",
+            "t": 4960,
+            "d": 160
+          },
+          {
+            "w": "in",
+            "t": 5120,
+            "d": 80
+          },
+          {
+            "w": "many",
+            "t": 5200,
+            "d": 240
+          },
+          {
+            "w": "spots",
+            "t": 5440,
+            "d": 400
+          },
+          {
+            "w": "they",
+            "t": 5840,
+            "d": 160
+          },
+          {
+            "w": "are",
+            "t": 6000,
+            "d": 160
+          },
+          {
+            "w": "thinner",
+            "t": 6160,
+            "d": 400
+          },
+          {
+            "w": "than",
+            "t": 6560,
+            "d": 160
+          },
+          {
+            "w": "an",
+            "t": 6720,
+            "d": 160
+          },
+          {
+            "w": "ordinary",
+            "t": 6880,
+            "d": 480
+          },
+          {
+            "w": "two",
+            "t": 7360,
+            "d": 240
+          },
+          {
+            "w": "story",
+            "t": 7600,
+            "d": 320
+          },
+          {
+            "w": "house.",
+            "t": 7920,
+            "d": 560
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:inner-b-ring",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 7521,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/solar-system/assets/bonus-0-anim-0.txt"
+        },
+        "animation_code": "const innerFound = api.byName('inner b ring'); const outerFound = api.byName('outer a ring'); const innerRings = innerFound.length ? innerFound : (parts.length ? [parts[0]] : [api.root]); const outerRings = outerFound.length ? outerFound : (parts.length ? [parts[0]] : [api.root]); const center = [api.body.cx, api.body.cy]; api.loop((t) => { innerRings.forEach((p, idx) => { const phase = t + idx * 0.9; const w1 = api.wave(phase, 4.5); const w2 = api.wave(phase, 6.0); api.set(p, { rotate: w2 * 1.2, about: center, scale: 1 + w1 * 0.012, opacity: 0.85 + w1 * 0.15 }); }); outerRings.forEach((p, idx) => { const phase = t + idx * 1.1 + 0.5; const w1 = api.wave(phase, 5.2); const w2 = api.wave(phase, 7.0); api.set(p, { rotate: -w2 * 1.0, about: center, scale: 1 + w1 * 0.01, opacity: 0.82 + w1 * 0.18 }); }); });",
+        "highlights": [
+          {
+            "part": "inner-b-ring",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-solar-saturn-rings-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 8880,
+        "duration_ms": 9200,
+        "status": "ready",
+        "narration": "Billions of tumbling water ice chunks race around the planet, while tiny shepherd moons tug open crisp dark lanes like the wide Cassini Division.",
+        "svg": "/v1/demo/solar-system/assets/bonus-0-scene.svg",
+        "audio": "/v1/demo/solar-system/assets/bonus-0-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Billions of tumbling water ice chunks race",
+            "t": 0,
+            "d": 2480
+          },
+          {
+            "w": "around",
+            "t": 2480,
+            "d": 240
+          },
+          {
+            "w": "the",
+            "t": 2720,
+            "d": 80
+          },
+          {
+            "w": "planet,",
+            "t": 2800,
+            "d": 960
+          },
+          {
+            "w": "while",
+            "t": 3760,
+            "d": 240
+          },
+          {
+            "w": "tiny",
+            "t": 4000,
+            "d": 400
+          },
+          {
+            "w": "shepherd",
+            "t": 4400,
+            "d": 400
+          },
+          {
+            "w": "moons",
+            "t": 4800,
+            "d": 400
+          },
+          {
+            "w": "tug",
+            "t": 5200,
+            "d": 320
+          },
+          {
+            "w": "open",
+            "t": 5520,
+            "d": 320
+          },
+          {
+            "w": "crisp",
+            "t": 5840,
+            "d": 480
+          },
+          {
+            "w": "dark",
+            "t": 6320,
+            "d": 320
+          },
+          {
+            "w": "lanes",
+            "t": 6640,
+            "d": 400
+          },
+          {
+            "w": "like",
+            "t": 7040,
+            "d": 160
+          },
+          {
+            "w": "the",
+            "t": 7200,
+            "d": 160
+          },
+          {
+            "w": "wide",
+            "t": 7360,
+            "d": 320
+          },
+          {
+            "w": "Cassini",
+            "t": 7680,
+            "d": 480
+          },
+          {
+            "w": "Division.",
+            "t": 8160,
+            "d": 640
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:cassini-division",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 7521,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/solar-system/assets/bonus-0-anim-1.txt"
+        },
+        "animation_code": "const outerA = api.byName('outer a ring');\nconst innerB = api.byName('inner b ring');\nconst cassini = api.byName('cassini');\nconst fallback = parts.length ? parts : api.root;\nconst outerTarget = outerA.length ? outerA : fallback;\nconst innerTarget = innerB.length ? innerB : fallback;\nconst cassiniTarget = cassini.length ? cassini : fallback;\nconst center = [api.body.cx, api.body.cy];\n\napi.loop((t) => {\n  const outerWave = api.wave(t, 5.2);\n  const innerWave = api.wave(t + 0.8, 4.1);\n  const cassiniWave = api.wave(t + 1.6, 4.6);\n\n  outerTarget.forEach((p, idx) => {\n    const shimmer = 0.84 + 0.16 * api.wave(t + idx * 0.7, 2.3);\n    api.set(p, {\n      rotate: outerWave * 1.4,\n      about: center,\n      scale: 1 + 0.008 * outerWave,\n      opacity: shimmer\n    });\n  });\n\n  innerTarget.forEach((p, idx) => {\n    const shimmer = 0.86 + 0.14 * api.wave(t + idx * 0.9, 1.9);\n    api.set(p, {\n      rotate: innerWave * 1.9,\n      about: center,\n      scale: 1 + 0.01 * innerWave,\n      opacity: shimmer\n    });\n  });\n\n  cassiniTarget.forEach((p, idx) => {\n    const shimmer = 0.88 + 0.12 * api.wave(t + idx * 0.6, 2.7);\n    api.set(p, {\n      rotate: cassiniWave * 1.6,\n      about: center,\n      opacity: shimmer\n    });\n  });\n});",
+        "highlights": [
+          {
+            "part": "cassini-division",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-1",
+      "at_end": false,
+      "reason": "Zooming straight from the grand planetary lineup into Saturn's rings hooks curiosity early by showing that giant rings are razor-thin swarms of ice."
+    },
+    "sources": [
+      {
+        "title": "Here’s What REALLY Lies Inside Saturn’s Rings! SPACE DOCUMENTARY",
+        "url": "https://www.youtube.com/watch?v=3k3Hw40UOkE",
+        "snippet": "The rings stretch more than 280,000 kilometers across but are astonishingly thin, often only a few dozen meters in thickness. They are composed mostly of water ice, ranging from fine grains smaller than sand to blocks of frozen material the size of mountains. These particles reflect sunlight with incredible brightness, giving the rings their iconic…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-saturn-rings"
+      },
+      {
+        "title": "Pan, Daphnis and Saturn's Shepherd Moons — The Tiny Moonlets That Sculpt the Rings",
+        "url": "https://www.planetsforkids.org/planet/saturn/shepherd-moons.html",
+        "snippet": "shape with an equatorial ridge. Pan — one of Saturn's tiny shepherd moons, shaped like a flying ravioli with a ridge of ring material around its middle. Their names are Pan, Daphnis, Atlas, Prometheus, and Pandora — Saturn's 'shepherd moons.' They are all small (the biggest is only about 30 km across), all icy, and all locked into orbits inside or right…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-saturn-rings"
+      },
+      {
+        "title": "Saturn’s Rings Are Sculpted by a Crew of Mini-Moons - The New York Times",
+        "url": "http://web.archive.org/web/20190403005341/https://www.nytimes.com/2019/03/28/science/saturn-moons-rings.html",
+        "snippet": "Science|Saturn’s Rings Are Sculpted by a Crew of Mini-Moons. # Saturn’s Rings Are Sculpted by a Crew of Mini-Moons. Snuggled close to Saturn, these innermost moons are small — Epimetheus, one of the largest, stretches just 72 miles across. Orbiting at the edges of some of the planet’s main rings, or within gaps between them, these shepherd moons wield…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-saturn-rings"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-solar-system",
+    "job_id": "job-demo-solar-flares",
+    "source": "part",
+    "part_key": "corona",
+    "title": "Solar Wind & Earth's Magnetosphere",
+    "segments": [
+      {
+        "id": "bonus-job-demo-solar-flares-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 10160,
+        "status": "ready",
+        "narration": "Twisted magnetic loops on the Sun hurl streams of charged particles outward at supersonic speed, bathing the entire solar system in relentless solar wind.",
+        "svg": "/v1/demo/solar-system/assets/bonus-1-scene.svg",
+        "audio": "/v1/demo/solar-system/assets/bonus-1-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Twisted magnetic loops on the Sun hurl",
+            "t": 0,
+            "d": 2320
+          },
+          {
+            "w": "streams",
+            "t": 2320,
+            "d": 480
+          },
+          {
+            "w": "of",
+            "t": 2800,
+            "d": 160
+          },
+          {
+            "w": "charged",
+            "t": 2960,
+            "d": 480
+          },
+          {
+            "w": "particles",
+            "t": 3440,
+            "d": 640
+          },
+          {
+            "w": "outward",
+            "t": 4080,
+            "d": 560
+          },
+          {
+            "w": "at",
+            "t": 4640,
+            "d": 160
+          },
+          {
+            "w": "supersonic",
+            "t": 4800,
+            "d": 640
+          },
+          {
+            "w": "speed,",
+            "t": 5440,
+            "d": 880
+          },
+          {
+            "w": "bathing",
+            "t": 6320,
+            "d": 400
+          },
+          {
+            "w": "the",
+            "t": 6720,
+            "d": 160
+          },
+          {
+            "w": "entire",
+            "t": 6880,
+            "d": 480
+          },
+          {
+            "w": "solar",
+            "t": 7360,
+            "d": 400
+          },
+          {
+            "w": "system",
+            "t": 7760,
+            "d": 480
+          },
+          {
+            "w": "in",
+            "t": 8240,
+            "d": 160
+          },
+          {
+            "w": "relentless",
+            "t": 8400,
+            "d": 480
+          },
+          {
+            "w": "solar",
+            "t": 8880,
+            "d": 320
+          },
+          {
+            "w": "wind.",
+            "t": 9200,
+            "d": 560
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:solar-wind-stream",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 7521,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/solar-system/assets/bonus-1-anim-0.txt"
+        },
+        "animation_code": "const sunFound = api.byName('sun');\nconst sunTarget = sunFound.length ? sunFound : (parts.length ? parts : api.root);\nconst windFound = api.byName('solar wind');\nconst windTarget = windFound.length ? windFound : (parts.length ? parts : api.root);\n\napi.loop((t) => {\n  const sunPulse = api.wave(t, 3.0);\n  if (Array.isArray(sunTarget)) {\n    sunTarget.forEach((p) => {\n      api.set(p, {\n        scale: 1 + 0.04 * sunPulse,\n        about: [p.cx, p.cy],\n        opacity: 0.92 + 0.08 * sunPulse\n      });\n    });\n  } else {\n    api.set(sunTarget, {\n      scale: 1 + 0.04 * sunPulse,\n      about: [api.body.cx, api.body.cy],\n      opacity: 0.92 + 0.08 * sunPulse\n    });\n  }\n\n  if (Array.isArray(windTarget)) {\n    windTarget.forEach((p, idx) => {\n      const phase = (p.cx / api.width) * 1.8 + idx * 0.08;\n      const ripple = api.wave(t - phase, 2.2);\n      const flow = api.wrap(t * 0.45 - phase * 0.25, 0, 1);\n      const shiftX = api.ease.inOut(flow) * 14;\n      api.set(p, {\n        x: shiftX,\n        scale: 1 + 0.03 * ripple,\n        about: [p.cx, p.cy],\n        opacity: 0.65 + 0.35 * (0.5 + 0.5 * ripple)\n      });\n    });\n  } else {\n    const ripple = api.wave(t, 2.2);\n    api.set(windTarget, {\n      x: 8 * (0.5 + 0.5 * ripple),\n      opacity: 0.75 + 0.25 * ripple\n    });\n  }\n});",
+        "highlights": [
+          {
+            "part": "solar-wind-stream",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-solar-flares-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 10160,
+        "duration_ms": 10880,
+        "status": "ready",
+        "narration": "Earth's invisible magnetic shield deflects most of that storm harmlessly around us, funneling stray particles toward the poles to ignite shimmering curtains of aurora.",
+        "svg": "/v1/demo/solar-system/assets/bonus-1-scene.svg",
+        "audio": "/v1/demo/solar-system/assets/bonus-1-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Earth's invisible magnetic shield deflects",
+            "t": 0,
+            "d": 2880
+          },
+          {
+            "w": "most",
+            "t": 2880,
+            "d": 240
+          },
+          {
+            "w": "of",
+            "t": 3120,
+            "d": 80
+          },
+          {
+            "w": "that",
+            "t": 3200,
+            "d": 160
+          },
+          {
+            "w": "storm",
+            "t": 3360,
+            "d": 480
+          },
+          {
+            "w": "harmlessly",
+            "t": 3840,
+            "d": 640
+          },
+          {
+            "w": "around",
+            "t": 4480,
+            "d": 400
+          },
+          {
+            "w": "us,",
+            "t": 4880,
+            "d": 720
+          },
+          {
+            "w": "funneling",
+            "t": 5600,
+            "d": 480
+          },
+          {
+            "w": "stray",
+            "t": 6080,
+            "d": 320
+          },
+          {
+            "w": "particles",
+            "t": 6400,
+            "d": 720
+          },
+          {
+            "w": "toward",
+            "t": 7120,
+            "d": 240
+          },
+          {
+            "w": "the",
+            "t": 7360,
+            "d": 80
+          },
+          {
+            "w": "poles",
+            "t": 7440,
+            "d": 480
+          },
+          {
+            "w": "to",
+            "t": 7920,
+            "d": 160
+          },
+          {
+            "w": "ignite",
+            "t": 8080,
+            "d": 560
+          },
+          {
+            "w": "shimmering",
+            "t": 8640,
+            "d": 480
+          },
+          {
+            "w": "curtains",
+            "t": 9120,
+            "d": 480
+          },
+          {
+            "w": "of",
+            "t": 9600,
+            "d": 160
+          },
+          {
+            "w": "aurora.",
+            "t": 9760,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:earth",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 7521,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/solar-system/assets/bonus-1-anim-1.txt"
+        },
+        "animation_code": "const s3Found = api.byName(\"solar-wind-stream-3\");\nconst s3 = s3Found.length ? s3Found : (parts.length ? parts[0] : api.root);\nconst s4Found = api.byName(\"solar-wind-stream-4\");\nconst s4 = s4Found.length ? s4Found : (parts.length ? parts[0] : api.root);\nconst arcticFound = api.byName(\"arctic-landmass\");\nconst arctic = arcticFound.length ? arcticFound : (parts.length ? parts[0] : api.root);\n\napi.loop((t) => {\n  const w1 = api.wave(t, 4.0);\n  const w2 = api.wave(t + 1.0, 4.0);\n  api.set(s3, {\n    x: w1 * 6,\n    y: w2 * 4,\n    rotate: w1 * 2.5,\n    scale: 1 + 0.02 * w2\n  });\n\n  const w3 = api.wave(t + 0.8, 4.5);\n  const w4 = api.wave(t + 1.8, 4.5);\n  api.set(s4, {\n    x: w3 * 6,\n    y: -w4 * 4,\n    rotate: -w3 * 2.5,\n    scale: 1 + 0.02 * w4\n  });\n\n  const glow = 0.5 + 0.5 * api.wave(t, 3.0);\n  api.set(arctic, {\n    opacity: 0.72 + 0.28 * glow,\n    scale: 1 + 0.03 * glow\n  });\n});",
+        "highlights": [
+          {
+            "part": "earth",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-5",
+      "at_end": false,
+      "reason": "Right after exploring the Sun's scorching corona, tracing solar wind to Earth's magnetic shield reveals how solar storms touch our own sky."
+    },
+    "sources": [
+      {
+        "title": "Magnetosphere | Solar Wind, Earth’s Shield & Magnetic Field | Britannica",
+        "url": "https://www.britannica.com/science/magnetosphere/0",
+        "snippet": "near the poles and create auroras. Diagram showing the solar wind, a stream of charged particles from the sun, interacting with Earth's magnetic field and magnetosphere, causing some particles to spiral near the poles and create auroras. [...] the “comet” and the magnetospheric “tail” trailing out well beyond the Earth, away from the Sun. Between 10 and…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-flares"
+      },
+      {
+        "title": "What Are the Effects of Solar Wind on Earth’s Atmosphere?",
+        "url": "https://www.sciencenewstoday.org/what-are-the-effects-of-solar-wind-on-earths-atmosphere",
+        "snippet": "an essential role in how the solar wind affects Earth, and it brings us to the front lines of a space weather battle that unfolds above our heads every day. Generated by the churning molten iron of Earth’s outer core, the magnetosphere acts like a cosmic shield, deflecting most of the solar wind before it can reach our fragile atmosphere. When the…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-flares"
+      },
+      {
+        "title": "Discovering the Causes of Auroras Near Poles",
+        "url": "https://www.unicusolympiads.com/concepts/what-causes-auroras-and-why-do-they-appear-near-the-poles",
+        "snippet": "field lines are more horizontal, causing the solar wind to be deflected away from the atmosphere and preventing auroras from forming at lower latitudes. At higher latitudes, the Earth’s magnetic field lines direct the charged particles toward the atmosphere in a more direct manner, making auroras visible. In contrast, closer to the equator, these…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-flares"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-solar-system",
+    "job_id": "job-demo-solar-earth-tilt",
+    "source": "part",
+    "part_key": "earth",
+    "title": "Earth's 23.5° Tilt & the Seasons",
+    "segments": [
+      {
+        "id": "bonus-job-demo-solar-earth-tilt-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 8800,
+        "status": "ready",
+        "narration": "Earth's seasons do not come from moving closer to the Sun, because our spin axis stays tilted twenty three and a half degrees all year.",
+        "svg": "/v1/demo/solar-system/assets/bonus-2-scene.svg",
+        "audio": "/v1/demo/solar-system/assets/bonus-2-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Earth's seasons do not come from moving closer",
+            "t": 0,
+            "d": 2480
+          },
+          {
+            "w": "to",
+            "t": 2480,
+            "d": 80
+          },
+          {
+            "w": "the",
+            "t": 2560,
+            "d": 160
+          },
+          {
+            "w": "Sun,",
+            "t": 2720,
+            "d": 880
+          },
+          {
+            "w": "because",
+            "t": 3600,
+            "d": 240
+          },
+          {
+            "w": "our",
+            "t": 3840,
+            "d": 160
+          },
+          {
+            "w": "spin",
+            "t": 4000,
+            "d": 320
+          },
+          {
+            "w": "axis",
+            "t": 4320,
+            "d": 480
+          },
+          {
+            "w": "stays",
+            "t": 4800,
+            "d": 320
+          },
+          {
+            "w": "tilted",
+            "t": 5120,
+            "d": 480
+          },
+          {
+            "w": "twenty",
+            "t": 5600,
+            "d": 320
+          },
+          {
+            "w": "three",
+            "t": 5920,
+            "d": 400
+          },
+          {
+            "w": "and",
+            "t": 6320,
+            "d": 160
+          },
+          {
+            "w": "a",
+            "t": 6480,
+            "d": 80
+          },
+          {
+            "w": "half",
+            "t": 6560,
+            "d": 640
+          },
+          {
+            "w": "degrees",
+            "t": 7200,
+            "d": 480
+          },
+          {
+            "w": "all",
+            "t": 7680,
+            "d": 240
+          },
+          {
+            "w": "year.",
+            "t": 7920,
+            "d": 480
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:tilt",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 7521,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/solar-system/assets/bonus-2-anim-0.txt"
+        },
+        "animation_code": "const sunParts = api.byName(\"sun\");\nconst orbitParts = api.byName(\"orbit\");\nconst axisParts = api.byName(\"axis\");\nconst tiltParts = api.byName(\"tilt\");\n\nconst sunTarget = sunParts.length ? sunParts : (parts.length ? parts[0] : api.root);\nconst orbitTarget = orbitParts.length ? orbitParts : null;\nconst axisTarget = axisParts.length ? axisParts : null;\nconst tiltTarget = tiltParts.length ? tiltParts : null;\n\napi.loop((t) => {\n  const sunWave = api.wave(t, 4.0);\n  const sunScale = 1 + 0.04 * sunWave;\n  const sunOpacity = 0.92 + 0.08 * sunWave;\n  if (Array.isArray(sunTarget)) {\n    sunTarget.forEach((p) => {\n      api.set(p, { scale: sunScale, about: [p.cx, p.cy], opacity: sunOpacity });\n    });\n  } else {\n    api.set(sunTarget, { scale: sunScale, about: [api.body.cx, api.body.cy], opacity: sunOpacity });\n  }\n\n  if (orbitTarget) {\n    const orbitWave = api.wave(t + 0.7, 5.0);\n    orbitTarget.forEach((p) => {\n      api.set(p, { opacity: 0.78 + 0.22 * (0.5 + 0.5 * orbitWave) });\n    });\n  }\n\n  if (axisTarget) {\n    axisTarget.forEach((p, idx) => {\n      const axisWave = api.wave(t + idx * 0.4, 3.6);\n      api.set(p, { opacity: 0.72 + 0.28 * (0.5 + 0.5 * axisWave) });\n    });\n  }\n\n  if (tiltTarget) {\n    const tiltWave = api.wave(t + 1.2, 3.6);\n    tiltTarget.forEach((p) => {\n      api.set(p, { opacity: 0.75 + 0.25 * (0.5 + 0.5 * tiltWave) });\n    });\n  }\n});",
+        "highlights": [
+          {
+            "part": "tilt",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-solar-earth-tilt-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 8800,
+        "duration_ms": 8960,
+        "status": "ready",
+        "narration": "In June the northern hemisphere leans into direct summer sunlight, while six months later in December it tips away into low slanted winter rays.",
+        "svg": "/v1/demo/solar-system/assets/bonus-2-scene.svg",
+        "audio": "/v1/demo/solar-system/assets/bonus-2-seg-1.mp3",
+        "captions": [
+          {
+            "w": "In June the northern hemisphere leans into direct",
+            "t": 0,
+            "d": 2560
+          },
+          {
+            "w": "summer",
+            "t": 2560,
+            "d": 320
+          },
+          {
+            "w": "sunlight,",
+            "t": 2880,
+            "d": 1040
+          },
+          {
+            "w": "while",
+            "t": 3920,
+            "d": 240
+          },
+          {
+            "w": "six",
+            "t": 4160,
+            "d": 240
+          },
+          {
+            "w": "months",
+            "t": 4400,
+            "d": 240
+          },
+          {
+            "w": "later",
+            "t": 4640,
+            "d": 320
+          },
+          {
+            "w": "in",
+            "t": 4960,
+            "d": 160
+          },
+          {
+            "w": "December",
+            "t": 5120,
+            "d": 720
+          },
+          {
+            "w": "it",
+            "t": 5840,
+            "d": 160
+          },
+          {
+            "w": "tips",
+            "t": 6000,
+            "d": 320
+          },
+          {
+            "w": "away",
+            "t": 6320,
+            "d": 400
+          },
+          {
+            "w": "into",
+            "t": 6720,
+            "d": 240
+          },
+          {
+            "w": "low",
+            "t": 6960,
+            "d": 240
+          },
+          {
+            "w": "slanted",
+            "t": 7200,
+            "d": 400
+          },
+          {
+            "w": "winter",
+            "t": 7600,
+            "d": 320
+          },
+          {
+            "w": "rays.",
+            "t": 7920,
+            "d": 640
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:june-solstice",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 7521,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/solar-system/assets/bonus-2-anim-1.txt"
+        },
+        "animation_code": "const juneFound = api.byName('june');\nconst decFound = api.byName('december');\nconst sunFound = api.byName('sun');\nconst juneTarget = juneFound.length ? juneFound : (parts.length ? [parts[0]] : api.root);\nconst decTarget = decFound.length ? decFound : (parts.length ? [parts[0]] : api.root);\nconst sunTarget = sunFound.length ? sunFound : (parts.length ? [parts[0]] : api.root);\n\napi.loop((t) => {\n  const gleam = api.wave(t, 2.8);\n  const spin = 8 * api.wave(t, 4.5);\n\n  if (Array.isArray(sunTarget)) {\n    for (const p of sunTarget) {\n      api.set(p, {\n        scale: 1 + 0.06 * gleam,\n        opacity: 0.88 + 0.12 * gleam,\n        about: [p.cx, p.cy]\n      });\n    }\n  } else {\n    api.set(sunTarget, { scale: 1 + 0.06 * gleam, opacity: 0.88 + 0.12 * gleam });\n  }\n\n  if (Array.isArray(juneTarget)) {\n    for (const p of juneTarget) {\n      api.set(p, { rotate: spin, about: [p.cx, p.cy] });\n    }\n  } else {\n    api.set(juneTarget, { rotate: spin });\n  }\n\n  if (Array.isArray(decTarget)) {\n    for (const p of decTarget) {\n      api.set(p, { rotate: spin, about: [p.cx, p.cy] });\n    }\n  } else {\n    api.set(decTarget, { rotate: spin });\n  }\n});",
+        "highlights": [
+          {
+            "part": "june-solstice",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-7",
+      "at_end": false,
+      "reason": "Following the inner rocky worlds, inspecting Earth's 23.5-degree axial tilt clears up the classic misconception that distance from the Sun causes seasons."
+    },
+    "sources": [
+      {
+        "title": "How Do Seasons Change? Axial Tilt, Solstices & Equinoxes | Geography Worlds",
+        "url": "https://geographyworlds.com/blog/how-do-seasons-change",
+        "snippet": "- Cause: Earth's 23.5° axial tilt - NOT the Cause: Earth's distance from the Sun - Key Factor: Angle and duration of sunlight reaching each hemisphere Earth's axis points in a constant direction in space (approximately toward Polaris, the North Star) as it orbits the Sun. This means that for half the year, the Northern Hemisphere tilts toward the Sun and…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-earth-tilt"
+      },
+      {
+        "title": "Seasons and Earth's Tilt: Why Summer and Winter Swap Across Hemispheres",
+        "url": "https://www.sciencetimes.com/articles/62116/20260715/seasons-earths-tilt-why-summer-winter-swap-across-hemispheres.htm",
+        "snippet": "Seasons are caused by variations in sunlight intensity and daylight hours. Earth's axis is tilted at about 23.5∘23.5^circ23.5∘, which means different parts of the planet receive more or less direct sunlight as it orbits the Sun. When sunlight hits a region directly, it delivers more energy and produces warmer temperatures. When it arrives at a lower…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-earth-tilt"
+      },
+      {
+        "title": "Master seasons: Earth's rotation, revolution, and tilt explained! | Seasons Practice by Caitlin Morris | Wizer.me",
+        "url": "https://app.wizer.me/category/geography/SXM21F-seasons-practice",
+        "snippet": "not straight up and down, but slanted at an angle of 23.5degrees. Because of this tilt the amount of direct sunlight received at different points on the Earth changes throughout the year. As the Earth revolves around the sun the angle of solar radiation changes for different parts of the world. When the northern hemisphere experiences summer the southern…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-earth-tilt"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-solar-system",
+    "job_id": "job-demo-solar-tides",
+    "source": "part",
+    "part_key": "new-moon",
+    "title": "Spring Tides vs Neap Tides",
+    "segments": [
+      {
+        "id": "bonus-job-demo-solar-tides-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 9360,
+        "status": "ready",
+        "narration": "As the Moon orbits Earth, its gravity tugs our oceans into twin bulges of water, driving the rhythmic rise and fall of daily coastal tides.",
+        "svg": "/v1/demo/solar-system/assets/bonus-3-scene.svg",
+        "audio": "/v1/demo/solar-system/assets/bonus-3-seg-0.mp3",
+        "captions": [
+          {
+            "w": "As the Moon orbits Earth, its gravity",
+            "t": 0,
+            "d": 2320
+          },
+          {
+            "w": "tugs",
+            "t": 2320,
+            "d": 400
+          },
+          {
+            "w": "our",
+            "t": 2720,
+            "d": 160
+          },
+          {
+            "w": "oceans",
+            "t": 2880,
+            "d": 480
+          },
+          {
+            "w": "into",
+            "t": 3360,
+            "d": 240
+          },
+          {
+            "w": "twin",
+            "t": 3600,
+            "d": 400
+          },
+          {
+            "w": "bulges",
+            "t": 4000,
+            "d": 480
+          },
+          {
+            "w": "of",
+            "t": 4480,
+            "d": 80
+          },
+          {
+            "w": "water,",
+            "t": 4560,
+            "d": 880
+          },
+          {
+            "w": "driving",
+            "t": 5440,
+            "d": 400
+          },
+          {
+            "w": "the",
+            "t": 5840,
+            "d": 160
+          },
+          {
+            "w": "rhythmic",
+            "t": 6000,
+            "d": 400
+          },
+          {
+            "w": "rise",
+            "t": 6400,
+            "d": 400
+          },
+          {
+            "w": "and",
+            "t": 6800,
+            "d": 160
+          },
+          {
+            "w": "fall",
+            "t": 6960,
+            "d": 320
+          },
+          {
+            "w": "of",
+            "t": 7280,
+            "d": 160
+          },
+          {
+            "w": "daily",
+            "t": 7440,
+            "d": 320
+          },
+          {
+            "w": "coastal",
+            "t": 7760,
+            "d": 480
+          },
+          {
+            "w": "tides.",
+            "t": 8240,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:moon-gravitational-pull-arrow",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 7521,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/solar-system/assets/bonus-3-anim-0.txt"
+        },
+        "animation_code": "const arrows = api.byName(\"Moon gravitational pull arrow\");\nconst arrowTargets = arrows.length ? arrows : (parts.length ? parts : api.root);\nconst moons = api.byName(\"Moon\");\nconst moonTarget = moons.length ? moons[0] : { cx: api.body.cx + 200, cy: api.body.cy };\nconst oceans = api.byName(\"ocean\");\nconst earths = api.byName(\"Earth\");\nconst earthTarget = earths.length ? earths : (oceans.length ? oceans : api.root);\n\napi.loop((t) => {\n  const pulse = api.wave(t, 2.4);\n  const swell = 1 + 0.014 * api.wave(t, 3.2);\n\n  if (Array.isArray(arrowTargets)) {\n    arrowTargets.forEach((p, idx) => {\n      const phase = api.wave(t + idx * 0.25, 2.4);\n      const dx = moonTarget.cx - p.cx;\n      const dy = moonTarget.cy - p.cy;\n      const dist = Math.hypot(dx, dy) || 1;\n      const shift = 4.5 * (0.5 + 0.5 * phase);\n      api.set(p, {\n        x: (dx / dist) * shift,\n        y: (dy / dist) * shift,\n        scale: 1 + 0.05 * phase,\n        about: [p.cx, p.cy],\n        opacity: 0.85 + 0.15 * phase\n      });\n    });\n  } else {\n    api.set(arrowTargets, { scale: 1 + 0.04 * pulse, about: [api.body.cx, api.body.cy] });\n  }\n\n  if (Array.isArray(earthTarget)) {\n    for (const p of earthTarget) {\n      api.set(p, { scale: swell, about: [p.cx, p.cy] });\n    }\n  } else {\n    api.set(earthTarget, { scale: swell, about: [api.body.cx, api.body.cy] });\n  }\n\n  for (const o of oceans) {\n    api.set(o, { scale: 1 + 0.03 * api.wave(t + 0.4, 3.2), about: [o.cx, o.cy] });\n  }\n});",
+        "highlights": [
+          {
+            "part": "moon-gravitational-pull-arrow",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-solar-tides-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 9360,
+        "duration_ms": 8400,
+        "status": "ready",
+        "narration": "When the Sun and Moon line up at new or full moon, their combined pull stacks into extra high spring tides along coastlines everywhere.",
+        "svg": "/v1/demo/solar-system/assets/bonus-3-scene.svg",
+        "audio": "/v1/demo/solar-system/assets/bonus-3-seg-1.mp3",
+        "captions": [
+          {
+            "w": "When the Sun and Moon line up at new or full moon,",
+            "t": 0,
+            "d": 3280
+          },
+          {
+            "w": "their",
+            "t": 3280,
+            "d": 160
+          },
+          {
+            "w": "combined",
+            "t": 3440,
+            "d": 480
+          },
+          {
+            "w": "pull",
+            "t": 3920,
+            "d": 320
+          },
+          {
+            "w": "stacks",
+            "t": 4240,
+            "d": 400
+          },
+          {
+            "w": "into",
+            "t": 4640,
+            "d": 240
+          },
+          {
+            "w": "extra",
+            "t": 4880,
+            "d": 320
+          },
+          {
+            "w": "high",
+            "t": 5200,
+            "d": 240
+          },
+          {
+            "w": "spring",
+            "t": 5440,
+            "d": 320
+          },
+          {
+            "w": "tides",
+            "t": 5760,
+            "d": 560
+          },
+          {
+            "w": "along",
+            "t": 6320,
+            "d": 240
+          },
+          {
+            "w": "coastlines",
+            "t": 6560,
+            "d": 720
+          },
+          {
+            "w": "everywhere.",
+            "t": 7280,
+            "d": 720
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:earth",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 7521,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/solar-system/assets/bonus-3-anim-1.txt"
+        },
+        "animation_code": "const earthList = api.byName(\"earth\");\nconst earthTarget = earthList.length ? earthList : (parts.length ? parts : api.root);\nconst earthCenter = earthList.length ? [earthList[0].cx, earthList[0].cy] : [api.body.cx, api.body.cy];\n\nconst continentGroups = [\n  api.byName(\"north-america\"),\n  api.byName(\"south-america\"),\n  api.byName(\"africa\"),\n  api.byName(\"greenland\"),\n  api.byName(\"europe\"),\n  api.byName(\"madagascar\")\n];\n\nconst pullArrows = api.byName(\"moon gravitational pull arrow\");\nconst sunArrows = api.byName(\"sunlight arrow\");\n\napi.loop((t) => {\n  const angle = api.wave(t, 14) * 12;\n  api.set(earthTarget, { rotate: angle, about: earthCenter });\n\n  for (const grp of continentGroups) {\n    if (grp.length) {\n      api.set(grp, { rotate: angle, about: earthCenter });\n    }\n  }\n\n  pullArrows.forEach((p, idx) => {\n    const pulse = 1 + 0.08 * api.wave(t + idx * 0.4, 3.2);\n    api.set(p, { scale: pulse, about: [p.cx, p.cy] });\n  });\n\n  sunArrows.forEach((p, idx) => {\n    const shiftX = api.wave(t + idx * 0.3, 3.0) * 6;\n    api.set(p, { x: shiftX });\n  });\n});",
+        "highlights": [
+          {
+            "part": "earth",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-9",
+      "at_end": false,
+      "reason": "Right after learning how lunar phases work, connecting Sun-Earth-Moon alignments to ocean bulges shows the Moon's gravity shaping coastlines every day."
+    },
+    "sources": [
+      {
+        "title": "The Moon and Tides - Spring vs. Neap Tides | PPTX",
+        "url": "https://pt.slideshare.net/slideshow/the-moon-and-tides-spring-vs-neap-tides/70041993",
+        "snippet": "Spring tides occur during new and full moons when the sun and moon are aligned, causing their tidal bulges to constructively interfere and produce the largest difference between high and low tides. Neap tides happen at quarter moons when the sun and moon are at right angles, causing their tidal bulges to destructively interfere and result in a smaller…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-tides"
+      },
+      {
+        "title": "The Moon and Tides - Spring vs. Neap Tides | PPTX",
+        "url": "https://pt.slideshare.net/slideshow/the-moon-and-tides-spring-vs-neap-tides/70041993?nway-refresh=B",
+        "snippet": "Spring tides occur during new and full moons when the sun and moon are aligned, causing their tidal bulges to constructively interfere and produce the largest difference between high and low tides. Neap tides happen at quarter moons when the sun and moon are at right angles, causing their tidal bulges to destructively interfere and result in a smaller…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-tides"
+      }
+    ]
+  },
+  {
+    "type": "explainer.ready",
+    "lesson_id": "demo-solar-system",
+    "job_id": "job-demo-solar-red-spot",
+    "source": "part",
+    "part_key": "central-orange-cloud-band",
+    "title": "Jupiter's Great Red Spot",
+    "segments": [
+      {
+        "id": "bonus-job-demo-solar-red-spot-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 9120,
+        "status": "ready",
+        "narration": "Wedged between Jupiter's fast moving cloud belts spins the Great Red Spot, a towering high pressure storm wide enough to swallow our entire planet Earth.",
+        "svg": "/v1/demo/solar-system/assets/bonus-4-scene.svg",
+        "audio": "/v1/demo/solar-system/assets/bonus-4-seg-0.mp3",
+        "captions": [
+          {
+            "w": "Wedged between Jupiter's fast moving",
+            "t": 0,
+            "d": 1277
+          },
+          {
+            "w": "cloud",
+            "t": 1277,
+            "d": 729
+          },
+          {
+            "w": "belts",
+            "t": 2006,
+            "d": 554
+          },
+          {
+            "w": "spins",
+            "t": 2560,
+            "d": 480
+          },
+          {
+            "w": "the",
+            "t": 3040,
+            "d": 160
+          },
+          {
+            "w": "Great",
+            "t": 3200,
+            "d": 240
+          },
+          {
+            "w": "Red",
+            "t": 3440,
+            "d": 240
+          },
+          {
+            "w": "Spot,",
+            "t": 3680,
+            "d": 880
+          },
+          {
+            "w": "a",
+            "t": 4560,
+            "d": 80
+          },
+          {
+            "w": "towering",
+            "t": 4640,
+            "d": 480
+          },
+          {
+            "w": "high",
+            "t": 5120,
+            "d": 240
+          },
+          {
+            "w": "pressure",
+            "t": 5360,
+            "d": 320
+          },
+          {
+            "w": "storm",
+            "t": 5680,
+            "d": 400
+          },
+          {
+            "w": "wide",
+            "t": 6080,
+            "d": 320
+          },
+          {
+            "w": "enough",
+            "t": 6400,
+            "d": 240
+          },
+          {
+            "w": "to",
+            "t": 6640,
+            "d": 160
+          },
+          {
+            "w": "swallow",
+            "t": 6800,
+            "d": 400
+          },
+          {
+            "w": "our",
+            "t": 7200,
+            "d": 160
+          },
+          {
+            "w": "entire",
+            "t": 7360,
+            "d": 480
+          },
+          {
+            "w": "planet",
+            "t": 7840,
+            "d": 400
+          },
+          {
+            "w": "Earth.",
+            "t": 8240,
+            "d": 480
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:great-red-spot",
+          "dive_at_end": false,
+          "zoom": 1.08,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 7521,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/solar-system/assets/bonus-4-anim-0.txt"
+        },
+        "animation_code": "const redSpotFound = api.byName(\"great red spot\");\nconst redSpot = redSpotFound.length ? redSpotFound : (parts.length ? parts : api.root);\nconst upperFound = api.byName(\"upper brown cloud belt\");\nconst upperBelt = upperFound.length ? upperFound : (parts.length ? parts : api.root);\nconst lowerFound = api.byName(\"lower brown cloud belt\");\nconst lowerBelt = lowerFound.length ? lowerFound : (parts.length ? parts : api.root);\n\nconst maxDrift = Math.min(20, api.width * 0.025);\n\napi.loop((t) => {\n  const swirl = -12 * (0.5 + 0.5 * api.wave(t, 5));\n  const pulse = 1 + 0.04 * api.wave(t, 3.5);\n  const drift = maxDrift * api.wave(t, 6);\n\n  if (Array.isArray(redSpot)) {\n    for (const spot of redSpot) {\n      api.set(spot, { rotate: swirl, scale: pulse, about: [spot.cx, spot.cy] });\n    }\n  } else {\n    api.set(redSpot, { rotate: swirl, scale: pulse, about: [api.body.cx, api.body.cy] });\n  }\n\n  api.set(upperBelt, { x: drift });\n  api.set(lowerBelt, { x: -drift });\n});",
+        "highlights": [
+          {
+            "part": "great-red-spot",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      },
+      {
+        "id": "bonus-job-demo-solar-red-spot-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 9120,
+        "duration_ms": 9040,
+        "status": "ready",
+        "narration": "Because gas giants have no rocky continents or rough ground underneath to sap its energy, those howling crimson winds have raged for hundreds of years.",
+        "svg": "/v1/demo/solar-system/assets/bonus-4-scene.svg",
+        "audio": "/v1/demo/solar-system/assets/bonus-4-seg-1.mp3",
+        "captions": [
+          {
+            "w": "Because gas giants have no rocky continents or",
+            "t": 0,
+            "d": 2720
+          },
+          {
+            "w": "rough",
+            "t": 2720,
+            "d": 240
+          },
+          {
+            "w": "ground",
+            "t": 2960,
+            "d": 400
+          },
+          {
+            "w": "underneath",
+            "t": 3360,
+            "d": 480
+          },
+          {
+            "w": "to",
+            "t": 3840,
+            "d": 160
+          },
+          {
+            "w": "sap",
+            "t": 4000,
+            "d": 240
+          },
+          {
+            "w": "its",
+            "t": 4240,
+            "d": 160
+          },
+          {
+            "w": "energy,",
+            "t": 4400,
+            "d": 960
+          },
+          {
+            "w": "those",
+            "t": 5360,
+            "d": 240
+          },
+          {
+            "w": "howling",
+            "t": 5600,
+            "d": 400
+          },
+          {
+            "w": "crimson",
+            "t": 6000,
+            "d": 480
+          },
+          {
+            "w": "winds",
+            "t": 6480,
+            "d": 400
+          },
+          {
+            "w": "have",
+            "t": 6880,
+            "d": 160
+          },
+          {
+            "w": "raged",
+            "t": 7040,
+            "d": 400
+          },
+          {
+            "w": "for",
+            "t": 7440,
+            "d": 160
+          },
+          {
+            "w": "hundreds",
+            "t": 7600,
+            "d": 320
+          },
+          {
+            "w": "of",
+            "t": 7920,
+            "d": 80
+          },
+          {
+            "w": "years.",
+            "t": 8000,
+            "d": 640
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:great-red-spot",
+          "dive_at_end": false,
+          "zoom": 1.35,
+          "transition": "fade"
+        },
+        "animation": {
+          "status": "verified",
+          "model": "gemini-4-carbon",
+          "sandbox_ms": 7521,
+          "checks_passed": [
+            "ast_screen",
+            "sandbox_run",
+            "visual_diff"
+          ],
+          "url": "/v1/demo/solar-system/assets/bonus-4-anim-1.txt"
+        },
+        "animation_code": "const redSpot = api.byName('Great Red Spot');\nconst orangeBelts = api.byName('orange cloud belt');\nconst paleBands = api.byName('pale cloud band');\n\nconst spotTarget = redSpot.length ? redSpot : (parts.length ? parts : api.root);\nconst orangeTarget = orangeBelts.length ? orangeBelts : (parts.length ? parts : api.root);\nconst paleTarget = paleBands.length ? paleBands : (parts.length ? parts : api.root);\n\nconst maxShiftOrange = api.width * 0.022;\nconst maxShiftPale = api.width * 0.018;\n\napi.loop((t) => {\n  if (Array.isArray(spotTarget)) {\n    spotTarget.forEach((p, idx) => {\n      const swirl = api.wave(t + idx * 0.4, 6.0) * 8;\n      const pulse = 1 + api.wave(t + idx * 0.7, 4.5) * 0.025;\n      api.set(p, {\n        rotate: swirl,\n        about: [p.cx, p.cy],\n        scale: pulse\n      });\n    });\n  } else {\n    api.set(spotTarget, {\n      rotate: api.wave(t, 6.0) * 8,\n      about: [api.body.cx, api.body.cy],\n      scale: 1 + api.wave(t, 4.5) * 0.025\n    });\n  }\n\n  if (Array.isArray(orangeTarget)) {\n    orangeTarget.forEach((p, idx) => {\n      const drift = api.wave(t + idx * 1.1, 8.0) * maxShiftOrange;\n      api.set(p, { x: drift });\n    });\n  }\n\n  if (Array.isArray(paleTarget)) {\n    paleTarget.forEach((p, idx) => {\n      const drift = -api.wave(t + idx * 0.9, 9.0) * maxShiftPale;\n      api.set(p, { x: drift });\n    });\n  }\n});",
+        "highlights": [
+          {
+            "part": "great-red-spot",
+            "at": 1000,
+            "duration_ms": 1600
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-13",
+      "at_end": false,
+      "reason": "Diving straight from Jupiter's striped cloud bands into the Great Red Spot shows what happens to storms on a giant world without solid land."
+    },
+    "sources": [
+      {
+        "title": "Jupiter’s Great Red Spot: Storm of the Centuries",
+        "url": "https://www.sciencenewstoday.org/jupiters-great-red-spot-storm-of-the-centuries",
+        "snippet": "twice the width of Earth itself. It is a place of crushing winds and swirling clouds, a hurricane on steroids that defies our terrestrial understanding of weather. Scientists have peered at it through telescopes for generations, spacecraft have flown by and sent back tantalizing glimpses, yet this ancient tempest remains a mystery wrapped in red and…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-red-spot"
+      },
+      {
+        "title": "Jupiter’s Great Red Spot is wider than Earth, carries winds above 400 mph and has raged for nearly two centuries — a storm no Category 5…",
+        "url": "https://www.19fortyfive.com/2026/07/jupiter-great-red-spot-400-mph-winds",
+        "snippet": "topped out around 200 mph. NASA itself has framed the gap in plain terms: the winds in Jupiter’s giant anticyclonic storms blow at almost twice the speed of the strongest hurricane on Earth. Put another way, the Great Red Spot’s winds are more than two and a half times the threshold of a Category 5, and roughly double the worst storm our planet has ever…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-red-spot"
+      },
+      {
+        "title": "Jupiter's Great Red Spot: The Solar System's Largest Storm",
+        "url": "https://sciencereader.com/glossary/jupiters-great-red-spot",
+        "snippet": "which are low-pressure systems fed by warm ocean water, the Great Red Spot is a high-pressure system embedded in a gaseous atmosphere with no solid surface beneath it. The storm's roots reach 50 to 100 times deeper than Earth's oceans, and the base is warmer than the top, suggesting the vortex taps into thermal energy from Jupiter's interior. In June…",
+        "domain": "None",
+        "used_for": "explainer:job-demo-solar-red-spot"
+      }
+    ]
+  }
+]

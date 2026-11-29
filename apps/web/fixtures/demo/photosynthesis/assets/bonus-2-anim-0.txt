@@ -1,0 +1,45 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const vacuole = pick('vacuole');
+const tonoplast = pick('tonoplast');
+const dot1 = pick('flow-dot-1');
+const dot2 = pick('flow-dot-2');
+const dot3 = pick('flow-dot-3');
+const dot4 = pick('flow-dot-4');
+const dot5 = pick('flow-dot-5');
+const dot6 = pick('flow-dot-6');
+
+const moveDot = (list, u, x0, y0, x1, y1, x2, y2) => {
+  const op = Math.sin(u * Math.PI) * 0.92;
+  let px = x0;
+  let py = y0;
+  if (u < 0.5) {
+    const k = u * 2.0;
+    px = x0 + (x1 - x0) * k;
+    py = y0 + (y1 - y0) * k;
+  } else {
+    const k = (u - 0.5) * 2.0;
+    px = x1 + (x2 - x1) * k;
+    py = y1 + (y2 - y1) * k;
+  }
+  for (const d of list) {
+    api.set(d, { x: px - d.cx, y: py - d.cy, opacity: op });
+  }
+};
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const swell = 1.0 + 0.035 * Math.sin(phase * Math.PI * 2.0);
+  for (const v of vacuole) {
+    api.set(v, { scale: swell, about: [v.cx, v.cy] });
+  }
+  for (const m of tonoplast) {
+    api.set(m, { scale: swell, about: [m.cx, m.cy] });
+  }
+  moveDot(dot1, phase, -110, -18, -42, -9, 26, -1);
+  moveDot(dot2, (phase + 0.333) % 1.0, -110, -18, -42, -9, 26, -1);
+  moveDot(dot3, (phase + 0.667) % 1.0, -110, -18, -42, -9, 26, -1);
+  moveDot(dot4, phase, 122, 42, 75, 20, 27, -1);
+  moveDot(dot5, (phase + 0.333) % 1.0, 122, 42, 75, 20, 27, -1);
+  moveDot(dot6, (phase + 0.667) % 1.0, 122, 42, 75, 20, 27, -1);
+});

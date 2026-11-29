@@ -1,0 +1,234 @@
+{
+  "lesson_id": "demo-solar-system",
+  "select_part_prompt": {
+    "kind": "select_part",
+    "text": "Select the part you don't understand so I can give you more context.",
+    "deeper_text": null,
+    "audio_url": null,
+    "part_key": null,
+    "action": null,
+    "offer_explainer": false,
+    "job_id": null,
+    "eta_s": null,
+    "sources": []
+  },
+  "render_offer": {
+    "kind": "render_offer",
+    "text": "That is an interesting question! Let me draw that for you. Let us keep watching meanwhile.",
+    "deeper_text": null,
+    "audio_url": "/v1/demo/solar-system/assets/render-offer.mp3",
+    "part_key": null,
+    "action": null,
+    "offer_explainer": false,
+    "job_id": "job-demo-solar-saturn-rings",
+    "eta_s": 20,
+    "sources": []
+  },
+  "ask": {
+    "sun": {
+      "kind": "answer",
+      "text": "Sun: Our central star containing over ninety-nine point eight percent of all Solar System mass.",
+      "deeper_text": "Sun: Our central star containing over ninety-nine point eight percent of all Solar System mass. Welcome to our cosmic neighborhood, anchored by a blazing star holding nearly ninety-nine point nine percent of everything here. Eight diverse worlds circle outward in strict cosmic order. Mercury, Venus, Earth, and Mars hug the inner warmth, while Jupiter, Saturn, Uranus, and Neptune patrol the deep cold. Now let us dive straight toward the Sun's gravity.",
+      "audio_url": "/v1/demo/solar-system/assets/ask-0-sun.mp3",
+      "part_key": "sun",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Studying our solar system",
+          "url": "https://science.nasa.gov/planetary-science/focus-areas",
+          "snippet": "- The inner solar system planets – Mercury, Venus, Earth, and Mars – are rocky and are thought to have formed from the accumulation of dust into small planetesimals, then into larger protoplanets, and then into the planets, though their evolutions likely differed. [...] Outer solar system planets –Jupiter, Saturn, Uranus, and Neptune – are known as gas…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "List of largest exoplanets - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/List_of_largest_exoplanets",
+          "snippet": "| Illustration | Name (Alternates) | Radius (RJ) | Key | Mass (MJ) | Notes | --- --- --- | | Sun (Sol) | 9.731 (1 R☉) (695 700 km) | # | 1047.569 (1 M☉) (1.988 416 × 1030 kg) | The only star in the Solar System. Responsible for life on Earth and keeping the planets on orbit. The Sun is the brightest object in the Earth's sky, with an apparent magnitude of…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "earth": {
+      "kind": "answer",
+      "text": "Earth: Central massive body pulling nearby satellites inward through invisible gravitational attraction.",
+      "deeper_text": "Earth: Central massive body pulling nearby satellites inward through invisible gravitational attraction. Why don't planets simply fall straight into the Sun or fly off into deep space? Every orbit is a tug-of-war between inward gravity and fast sideways inertia. Without gravity, sideways velocity would fling a world away, so balanced planets perpetually fall around their star instead. Let us dive inside Earth and our Sun's nuclear engine next.",
+      "audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+      "part_key": "earth",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Studying our solar system",
+          "url": "https://science.nasa.gov/planetary-science/focus-areas",
+          "snippet": "- The inner solar system planets – Mercury, Venus, Earth, and Mars – are rocky and are thought to have formed from the accumulation of dust into small planetesimals, then into larger protoplanets, and then into the planets, though their evolutions likely differed. [...] Outer solar system planets –Jupiter, Saturn, Uranus, and Neptune – are known as gas…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "List of largest exoplanets - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/List_of_largest_exoplanets",
+          "snippet": "| Illustration | Name (Alternates) | Radius (RJ) | Key | Mass (MJ) | Notes | --- --- --- | | Sun (Sol) | 9.731 (1 R☉) (695 700 km) | # | 1047.569 (1 M☉) (1.988 416 × 1030 kg) | The only star in the Solar System. Responsible for life on Earth and keeping the planets on orbit. The Sun is the brightest object in the Earth's sky, with an apparent magnitude of…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "corona": {
+      "kind": "answer",
+      "text": "Corona: Ghostly outer atmosphere superheated to millions of degrees and streaming outward into space.",
+      "deeper_text": "Corona: Ghostly outer atmosphere superheated to millions of degrees and streaming outward into space. Deep inside the Sun's fifteen-million-degree core, crushing pressure fuses hydrogen atoms into helium every single second. That nuclear furnace unleashes all the heat and light warming our worlds. Energy zigzags through the dense radiative zone, churns up the convective zone, and shines from the glowing photosphere. Next, let us dive outward from the core to",
+      "audio_url": "/v1/demo/solar-system/assets/ask-2-corona.mp3",
+      "part_key": "corona",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Studying our solar system",
+          "url": "https://science.nasa.gov/planetary-science/focus-areas",
+          "snippet": "- The inner solar system planets – Mercury, Venus, Earth, and Mars – are rocky and are thought to have formed from the accumulation of dust into small planetesimals, then into larger protoplanets, and then into the planets, though their evolutions likely differed. [...] Outer solar system planets –Jupiter, Saturn, Uranus, and Neptune – are known as gas…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "List of largest exoplanets - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/List_of_largest_exoplanets",
+          "snippet": "| Illustration | Name (Alternates) | Radius (RJ) | Key | Mass (MJ) | Notes | --- --- --- | | Sun (Sol) | 9.731 (1 R☉) (695 700 km) | # | 1047.569 (1 M☉) (1.988 416 × 1030 kg) | The only star in the Solar System. Responsible for life on Earth and keeping the planets on orbit. The Sun is the brightest object in the Earth's sky, with an apparent magnitude of…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "asteroid-belt": {
+      "kind": "answer",
+      "text": "Asteroid belt: Rocky boundary zone marking the transition from compact inner worlds to giant outer planets.",
+      "deeper_text": "Asteroid belt: Rocky boundary zone marking the transition from compact inner worlds to giant outer planets. Close to the young Sun's fierce heat, light gases boiled away, leaving dense rock and metal behind. Those hardy materials forged four compact worlds: Mercury, Venus, Earth, and Mars. Cratered Mercury bakes, cloud-choked Venus broils, blue Earth thrives with oceans, and rusty Mars freezes on the frontier. Let us dive toward red Mars and the outer realms beyon",
+      "audio_url": "/v1/demo/solar-system/assets/ask-3-asteroid-belt.mp3",
+      "part_key": "asteroid-belt",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Studying our solar system",
+          "url": "https://science.nasa.gov/planetary-science/focus-areas",
+          "snippet": "- The inner solar system planets – Mercury, Venus, Earth, and Mars – are rocky and are thought to have formed from the accumulation of dust into small planetesimals, then into larger protoplanets, and then into the planets, though their evolutions likely differed. [...] Outer solar system planets –Jupiter, Saturn, Uranus, and Neptune – are known as gas…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "List of largest exoplanets - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/List_of_largest_exoplanets",
+          "snippet": "| Illustration | Name (Alternates) | Radius (RJ) | Key | Mass (MJ) | Notes | --- --- --- | | Sun (Sol) | 9.731 (1 R☉) (695 700 km) | # | 1047.569 (1 M☉) (1.988 416 × 1030 kg) | The only star in the Solar System. Responsible for life on Earth and keeping the planets on orbit. The Sun is the brightest object in the Earth's sky, with an apparent magnitude of…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "solar-quiz-1": {
+      "accepted_answers": [
+        "gravity pulling inward and sideways inertia",
+        "gravity and inertia",
+        "gravity and sideways velocity"
+      ],
+      "correct": {
+        "quiz_id": "solar-quiz-1",
+        "correct": true,
+        "feedback": "Spot on! Gravity pulling inward and sideways inertia is right — +10 XP!",
+        "points_delta": 10,
+        "total_points": 10,
+        "streak": 1,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "solar-quiz-1",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 0,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 1,
+          "segment_idx": 2,
+          "t": 25.1
+        }
+      }
+    },
+    "solar-quiz-2": {
+      "accepted_answers": [
+        "the moon's gravity pulling earth's water into tidal bulges",
+        "moon's gravity",
+        "lunar gravity"
+      ],
+      "correct": {
+        "quiz_id": "solar-quiz-2",
+        "correct": true,
+        "feedback": "Spot on! The Moon's gravity pulling Earth's water into tidal bulges is right — +20 XP!",
+        "points_delta": 20,
+        "total_points": 30,
+        "streak": 2,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "solar-quiz-2",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 10,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 4,
+          "segment_idx": 8,
+          "t": 95.8
+        }
+      }
+    },
+    "solar-quiz-3": {
+      "accepted_answers": [
+        "jupiter's immense gravity kept stirring the fragments apart",
+        "jupiter's gravity",
+        "jupiters gravity"
+      ],
+      "correct": {
+        "quiz_id": "solar-quiz-3",
+        "correct": true,
+        "feedback": "Spot on! Jupiter's immense gravity kept stirring the fragments apart is right — +25 XP!",
+        "points_delta": 25,
+        "total_points": 55,
+        "streak": 3,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "solar-quiz-3",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 30,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 5,
+          "segment_idx": 10,
+          "t": 119.4
+        }
+      }
+    }
+  }
+}

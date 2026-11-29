@@ -1,0 +1,9 @@
+#!/bin/sh
+# Blocks any commit that contains a secret. Installed by `npm install` (git config core.hooksPath .githooks).
+set -e
+node scripts/scan-secrets.mjs --staged
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner -c .gitleaks.toml .
+else
+  echo "⚠ gitleaks not installed (brew install gitleaks): only the built-in secret guard ran."
+fi

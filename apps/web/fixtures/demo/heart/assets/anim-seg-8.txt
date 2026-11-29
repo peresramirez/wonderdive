@@ -1,0 +1,25 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const elasticFibres = pick("elastic-fibres");
+const smoothMuscle = pick("smooth-muscle");
+const redBloodCells = pick("red-blood-cell");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = Math.sin(u * Math.PI * 2);
+
+  const elasticScale = 1 + 0.035 * wave;
+  for (const p of elasticFibres) {
+    api.set(p, { scale: elasticScale, about: [p.cx, p.cy] });
+  }
+
+  const muscleScale = 1 + 0.025 * wave;
+  for (const p of smoothMuscle) {
+    api.set(p, { scale: muscleScale, about: [p.cx, p.cy] });
+  }
+
+  const rbcScale = 1 + 0.02 * wave;
+  for (const p of redBloodCells) {
+    api.set(p, { scale: rbcScale, about: [p.cx, p.cy] });
+  }
+});

@@ -1,0 +1,42 @@
+const antorbital = api.byName("antorbital fenestra");
+const jugal = api.byName("jugal bone");
+const fallback = parts.length ? parts : api.root;
+const antorbitalTarget = antorbital.length ? antorbital : fallback;
+const jugalTarget = jugal.length ? jugal : fallback;
+
+api.loop((t) => {
+  const w1 = api.wave(t, 2.8);
+  const w2 = api.wave(t + 0.7, 2.8);
+
+  if (Array.isArray(antorbitalTarget)) {
+    antorbitalTarget.forEach((p, idx) => {
+      const phase = api.wave(t + idx * 0.25, 2.8);
+      api.set(p, {
+        opacity: 0.88 + 0.12 * phase,
+        scale: 1 + 0.015 * phase,
+        about: [p.cx, p.cy]
+      });
+    });
+  } else {
+    api.set(antorbitalTarget, {
+      opacity: 0.88 + 0.12 * w1,
+      scale: 1 + 0.015 * w1
+    });
+  }
+
+  if (Array.isArray(jugalTarget)) {
+    jugalTarget.forEach((p, idx) => {
+      const phase = api.wave(t + 0.7 + idx * 0.25, 2.8);
+      api.set(p, {
+        opacity: 0.88 + 0.12 * phase,
+        scale: 1 + 0.015 * phase,
+        about: [p.cx, p.cy]
+      });
+    });
+  } else {
+    api.set(jugalTarget, {
+      opacity: 0.88 + 0.12 * w2,
+      scale: 1 + 0.015 * w2
+    });
+  }
+});

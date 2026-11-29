@@ -1,0 +1,8 @@
+{
+  "package": "acorn",
+  "version": "8.19.0",
+  "lockfile_path": "apps/web/package-lock.json",
+  "lockfile_integrity": "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==",
+  "acorn_mjs_sha256": "76254fc76529713b4dfd2532972d17a991ffd9aafeebb1f977445b5506b9fb0b",
+  "acorn_cjs_sha256": "60c2588e017c8091bcbbe794553831ddbdbcad2efe4ad9932c080ba30cf0c044"
+}
