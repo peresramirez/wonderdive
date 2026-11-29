@@ -1,0 +1,44 @@
+const redSpot = api.byName('Great Red Spot');
+const orangeBelts = api.byName('orange cloud belt');
+const paleBands = api.byName('pale cloud band');
+
+const spotTarget = redSpot.length ? redSpot : (parts.length ? parts : api.root);
+const orangeTarget = orangeBelts.length ? orangeBelts : (parts.length ? parts : api.root);
+const paleTarget = paleBands.length ? paleBands : (parts.length ? parts : api.root);
+
+const maxShiftOrange = api.width * 0.022;
+const maxShiftPale = api.width * 0.018;
+
+api.loop((t) => {
+  if (Array.isArray(spotTarget)) {
+    spotTarget.forEach((p, idx) => {
+      const swirl = api.wave(t + idx * 0.4, 6.0) * 8;
+      const pulse = 1 + api.wave(t + idx * 0.7, 4.5) * 0.025;
+      api.set(p, {
+        rotate: swirl,
+        about: [p.cx, p.cy],
+        scale: pulse
+      });
+    });
+  } else {
+    api.set(spotTarget, {
+      rotate: api.wave(t, 6.0) * 8,
+      about: [api.body.cx, api.body.cy],
+      scale: 1 + api.wave(t, 4.5) * 0.025
+    });
+  }
+
+  if (Array.isArray(orangeTarget)) {
+    orangeTarget.forEach((p, idx) => {
+      const drift = api.wave(t + idx * 1.1, 8.0) * maxShiftOrange;
+      api.set(p, { x: drift });
+    });
+  }
+
+  if (Array.isArray(paleTarget)) {
+    paleTarget.forEach((p, idx) => {
+      const drift = -api.wave(t + idx * 0.9, 9.0) * maxShiftPale;
+      api.set(p, { x: drift });
+    });
+  }
+});

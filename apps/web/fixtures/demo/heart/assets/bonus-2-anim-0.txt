@@ -1,0 +1,14 @@
+const foundEcg = api.byName("ecg").filter((p) => p.part_key === "ecg");
+const ecgList = foundEcg.length ? foundEcg : (parts.length ? [parts[0]] : [api.root]);
+const firstHalf = ecgList[0];
+const center = firstHalf.cx !== undefined ? [firstHalf.cx, firstHalf.cy] : [api.body.cx, api.body.cy];
+
+api.loop((t) => {
+  const wave = 0.5 + 0.5 * api.wave(t, 2.4);
+  const glow = api.ease.inOut(wave);
+  api.set(firstHalf, {
+    opacity: 0.72 + 0.28 * glow,
+    scale: 1 + 0.012 * glow,
+    about: center
+  });
+});

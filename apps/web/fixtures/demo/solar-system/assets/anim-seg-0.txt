@@ -1,0 +1,38 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const sunList = pick('sun');
+const mercuryList = pick('mercury');
+const venusList = pick('venus');
+const earthList = pick('earth');
+const marsList = pick('mars');
+const jupiterList = pick('jupiter');
+const saturnList = pick('saturn');
+const ringsList = pick('saturns-rings');
+const uranusList = pick('uranus');
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const tau = Math.PI * 2;
+  const sunWave = 0.5 - 0.5 * Math.cos(u * tau);
+  for (const s of sunList) {
+    api.set(s, {
+      scale: 1 + 0.035 * sunWave,
+      opacity: 0.92 + 0.08 * sunWave,
+      about: [s.cx, s.cy]
+    });
+  }
+  const bob = (list, phase, amp) => {
+    const dy = Math.sin(u * tau + phase) * amp;
+    for (const p of list) {
+      api.set(p, { y: dy });
+    }
+  };
+  bob(mercuryList, 0.0, 2.2);
+  bob(venusList, 0.6, 2.2);
+  bob(earthList, 1.2, 2.2);
+  bob(marsList, 1.8, 2.2);
+  bob(jupiterList, 2.4, 2.0);
+  bob(saturnList, 3.0, 2.0);
+  bob(ringsList, 3.0, 2.0);
+  bob(uranusList, 3.6, 2.0);
+});

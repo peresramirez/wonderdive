@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160
+    },
+    "audience": {
+      "type": "string",
+      "enum": ["kid", "teen", "adult"]
+    },
+    "outline": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scene_idx": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 220
+          },
+          "f13_request": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120,
+            "description": "Primary English F13 request (<= 15 words)."
+          },
+          "f13_kind": {
+            "type": "string",
+            "enum": ["diagram", "drawing", "chart", "map"]
+          },
+          "backdrop": {
+            "type": "string",
+            "enum": [
+              "sky",
+              "soil",
+              "water",
+              "cell-interior",
+              "space",
+              "lava",
+              "city",
+              "lab",
+              "paper"
+            ],
+            "description": "Soft full-frame palette backdrop token fitting the scene setting."
+          },
+          "drawings": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "description": "Optional 2-3 composed F13 drawings in one view when interacting subjects, moving subject in a setting, cause/effect, or before/after adds meaning; omit when one drawing suffices.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": ["main", "support", "background"]
+                },
+                "request": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 120,
+                  "description": "Concise English F13 request (<= 15 words) naming one concrete subject."
+                },
+                "place": {
+                  "type": "string",
+                  "enum": ["center", "left", "right", "background", "inset"]
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0.15,
+                  "maximum": 2.0
+                }
+              },
+              "required": ["role", "request", "place", "scale"]
+            }
+          },
+          "scale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "dive_into": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Kebab-case part slug linking to next scene; empty string on final scene."
+          },
+          "transition": {
+            "type": "string",
+            "enum": ["zoom_dive", "step_reveal", "morph", "pan", "fade"],
+            "description": "Scene-to-scene transition kind chosen by content: zoom_dive only for spatial objects with area; step_reveal/morph/pan/fade for math, charts, maps, equations, or final scene."
+          }
+        },
+        "required": [
+          "scene_idx",
+          "title",
+          "goal",
+          "f13_request",
+          "f13_kind",
+          "backdrop",
+          "scale",
+          "dive_into",
+          "transition"
+        ]
+      }
+    },
+    "first_segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "idx": {
+          "type": "integer",
+          "const": 0
+        },
+        "scene": {
+          "type": "integer",
+          "const": 0
+        },
+        "duration_s": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 10
+        },
+        "f13_request": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "f13_kind": {
+          "type": "string",
+          "enum": ["diagram", "drawing", "chart", "map"]
+        },
+        "backdrop": {
+          "type": "string",
+          "enum": [
+            "sky",
+            "soil",
+            "water",
+            "cell-interior",
+            "space",
+            "lava",
+            "city",
+            "lab",
+            "paper"
+          ]
+        },
+        "drawings": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": ["main", "support", "background"]
+              },
+              "request": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 120
+              },
+              "place": {
+                "type": "string",
+                "enum": ["center", "left", "right", "background", "inset"]
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.15,
+                "maximum": 2.0
+              }
+            },
+            "required": ["role", "request", "place", "scale"]
+          }
+        },
+        "narration": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 320
+        },
+        "animation_wish": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 200
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hold": {
+              "type": "string",
+              "enum": ["full", "part", "tight"]
+            },
+            "push_to": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "dive_at_end": {
+              "type": "boolean"
+            },
+            "zoom": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 20
+            },
+            "transition": {
+              "type": "string",
+              "enum": ["zoom_dive", "step_reveal", "morph", "pan", "fade"]
+            }
+          },
+          "required": ["hold", "push_to", "dive_at_end", "zoom", "transition"]
+        },
+        "highlights": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "part": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "at_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "duration_ms": {
+                "type": "integer",
+                "minimum": 200,
+                "maximum": 6000
+              }
+            },
+            "required": ["part", "at_ms", "duration_ms"]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "idx",
+        "scene",
+        "duration_s",
+        "f13_request",
+        "f13_kind",
+        "narration",
+        "animation_wish",
+        "camera",
+        "highlights"
+      ]
+    }
+  },
+  "required": ["title", "audience", "outline", "first_segment"]
+}

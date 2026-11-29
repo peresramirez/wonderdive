@@ -1,0 +1,38 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const vacuole = pick('vacuole');
+const tonoplast = pick('tonoplast');
+const chloroplast = pick('chloroplast');
+const dots = [
+  { list: pick('flow-dot-1'), x0: 26.83, y0: -1.17, x1: 135.0, y1: -1.17, phase: 0.0 },
+  { list: pick('flow-dot-2'), x0: 26.83, y0: -1.17, x1: 26.83, y1: -110.0, phase: 0.16 },
+  { list: pick('flow-dot-3'), x0: 26.83, y0: -1.17, x1: 26.83, y1: 108.0, phase: 0.33 },
+  { list: pick('flow-dot-4'), x0: 26.83, y0: -1.17, x1: -60.0, y1: -70.0, phase: 0.5 },
+  { list: pick('flow-dot-5'), x0: 26.83, y0: -1.17, x1: -60.0, y1: 70.0, phase: 0.66 },
+  { list: pick('flow-dot-6'), x0: 26.83, y0: -1.17, x1: 115.0, y1: 65.0, phase: 0.83 }
+];
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const pulse = 1.0 + 0.03 * Math.sin(u * Math.PI * 2);
+  const glowVal = 0.86 + 0.14 * (0.5 - 0.5 * Math.cos(u * Math.PI * 2));
+
+  for (const p of vacuole) {
+    api.set(p, { scale: pulse, about: [26.83, -1.17] });
+  }
+  for (const p of tonoplast) {
+    api.set(p, { scale: pulse, about: [26.83, -1.17] });
+  }
+  for (const p of chloroplast) {
+    api.set(p, { opacity: glowVal });
+  }
+  for (const d of dots) {
+    const du = (u + d.phase) % 1.0;
+    const px = d.x0 + (d.x1 - d.x0) * du;
+    const py = d.y0 + (d.y1 - d.y0) * du;
+    const op = Math.sin(du * Math.PI) * 0.92;
+    for (const dot of d.list) {
+      api.set(dot, { x: px - dot.cx, y: py - dot.cy, opacity: op });
+    }
+  }
+});

@@ -1,0 +1,177 @@
+[
+  {
+    "name": "heart-teen",
+    "description": "Teen biology prompt decomposed from circulatory loop down to ATP.",
+    "input": {
+      "prompt": "How does the human heart pump blood without getting tired?",
+      "audience": "teen",
+      "language": "en"
+    },
+    "output": {
+      "topic": "How the Human Heart Pumps Blood",
+      "summary": "A zoom from the body's double circulatory loop into the four-chambered heart, cardiac muscle cells, and the mitochondria making ATP for every beat.",
+      "level": "teen",
+      "complexity": "medium",
+      "key_terms": [
+        "circulatory system",
+        "left ventricle",
+        "pulmonary artery",
+        "aorta",
+        "myocardium",
+        "intercalated discs",
+        "mitochondria",
+        "ATP"
+      ],
+      "visual_descriptions": [
+        "Diagram of the human circulatory system showing heart, lungs, aorta, and vena cava",
+        "Cross-section of the human heart with four chambers and four one-way valves",
+        "Branching cardiac muscle cell packed with mitochondria"
+      ],
+      "concepts": [
+        {
+          "slug": "circulatory-loop",
+          "title": "Double Circulatory Loop",
+          "core_idea": "Blood travels in two connected loops: to the lungs for oxygen and out to the body's cells.",
+          "visual_subject": "the human circulatory system, labelled",
+          "scale": "1.7 m"
+        },
+        {
+          "slug": "chambers-and-valves",
+          "title": "Chambers and One-Way Valves",
+          "core_idea": "Two atria receive blood while two thicker ventricles pump it forward through four one-way valves.",
+          "visual_subject": "the human heart, labelled",
+          "scale": "12 cm"
+        },
+        {
+          "slug": "cardiac-muscle",
+          "title": "Myocardium and Intercalated Discs",
+          "core_idea": "Branching cardiac muscle cells lock together via intercalated discs so electrical beats spread instantly.",
+          "visual_subject": "a cardiac muscle cell, labelled",
+          "scale": "100 µm"
+        },
+        {
+          "slug": "mitochondria-fuel",
+          "title": "Mitochondria and ATP",
+          "core_idea": "Thousands of mitochondria inside each heart cell generate non-stop ATP so the heart never fatigues.",
+          "visual_subject": "a mitochondrion, labelled",
+          "scale": "1 µm"
+        }
+      ],
+      "facts": [
+        {
+          "concept_slug": "circulatory-loop",
+          "fact": "Pulmonary arteries carry oxygen-poor blood to the lungs, while pulmonary veins return oxygen-rich blood to the left atrium."
+        },
+        {
+          "concept_slug": "chambers-and-valves",
+          "fact": "The left ventricle has the thickest muscular wall because it pumps oxygenated blood through the aorta to the entire body."
+        },
+        {
+          "concept_slug": "cardiac-muscle",
+          "fact": "Intercalated discs mechanically anchor cardiomyocytes and pass electrical signals rapidly across the myocardium."
+        },
+        {
+          "concept_slug": "mitochondria-fuel",
+          "fact": "Folded cristae on the inner mitochondrial membrane house enzymes that synthesise ATP aerobically."
+        }
+      ],
+      "misconceptions": [
+        {
+          "concept_slug": "circulatory-loop",
+          "misconception": "All arteries carry oxygen-rich blood.",
+          "correction": "Arteries carry blood away from the heart; the pulmonary artery carries oxygen-poor blood to the lungs."
+        },
+        {
+          "concept_slug": "chambers-and-valves",
+          "misconception": "Oxygenated blood from the lungs enters the right atrium first.",
+          "correction": "Freshly oxygenated blood from the pulmonary veins enters the left atrium first."
+        }
+      ]
+    }
+  },
+  {
+    "name": "photosynthesis-kid-upload",
+    "description": "Kid-level analysis incorporating an uploaded leaf diagram note.",
+    "input": {
+      "prompt": "Explain how leaves make food from sunlight!",
+      "audience": "kid",
+      "language": "en",
+      "uploads": [
+        {
+          "kind": "image",
+          "filename": "leaf-sketch.png",
+          "caption": "Handout showing sun rays hitting a green leaf, water coming up roots, and oxygen bubbles leaving tiny pores."
+        }
+      ]
+    },
+    "output": {
+      "topic": "How Green Leaves Turn Sunlight Into Food",
+      "summary": "Plants act like solar kitchens, pulling water up their roots, breathing air through tiny leaf doors, and cooking sweet sugar inside green chloroplasts.",
+      "level": "kid",
+      "complexity": "low",
+      "key_terms": [
+        "photosynthesis",
+        "chloroplast",
+        "chlorophyll",
+        "stomata",
+        "carbon dioxide",
+        "sunlight",
+        "sugar"
+      ],
+      "visual_descriptions": [
+        "Whole green plant with roots in soil, stem, and a sunlit leaf",
+        "Cross-section of a green leaf showing veins and tiny underside stomata pores",
+        "Inside a chloroplast capturing sunlight to make sugar and oxygen"
+      ],
+      "concepts": [
+        {
+          "slug": "plant-ingredients",
+          "title": "Three Simple Ingredients",
+          "core_idea": "A plant gathers sunlight on its leaves, water through its roots, and carbon dioxide gas from the air.",
+          "visual_subject": "diagram of photosynthesis in a green plant, labelled",
+          "scale": "30 cm"
+        },
+        {
+          "slug": "leaf-doors",
+          "title": "Tiny Breathing Doors",
+          "core_idea": "Microscopic openings under the leaf let carbon dioxide in and let fresh oxygen puff out.",
+          "visual_subject": "cross-section of a plant leaf, labelled",
+          "scale": "1 mm"
+        },
+        {
+          "slug": "chloroplast-kitchen",
+          "title": "Green Solar Kitchens",
+          "core_idea": "Tiny green packages called chloroplasts catch sunbeams to build sugar food for the plant.",
+          "visual_subject": "a chloroplast, labelled",
+          "scale": "5 µm"
+        }
+      ],
+      "facts": [
+        {
+          "concept_slug": "plant-ingredients",
+          "fact": "Roots absorb liquid water from soil and send it upward through tube-like veins to the leaves."
+        },
+        {
+          "concept_slug": "leaf-doors",
+          "fact": "Tiny pores called stomata on the underside of leaves open to take in carbon dioxide and release oxygen."
+        },
+        {
+          "concept_slug": "chloroplast-kitchen",
+          "fact": "Chlorophyll inside chloroplasts gives leaves their green colour and absorbs light energy."
+        }
+      ],
+      "misconceptions": [
+        {
+          "concept_slug": "plant-ingredients",
+          "misconception": "Plants eat soil to build most of their body.",
+          "correction": "Plants build sugars mainly from carbon dioxide in the air and water, powered by sunlight."
+        },
+        {
+          "concept_slug": "leaf-doors",
+          "misconception": "Leaves breathe in oxygen to make sugar.",
+          "correction": "Leaves take in carbon dioxide to make sugar and release oxygen as a helpful leftover."
+        }
+      ]
+    }
+  }
+]

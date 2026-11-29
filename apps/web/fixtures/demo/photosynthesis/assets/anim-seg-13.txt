@@ -1,0 +1,25 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const grana = pick("grana");
+const thylakoids = pick("thylakoid");
+const lamellae = pick("intergranal-lamellae");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);
+  const glowOp = 0.84 + 0.16 * wave;
+
+  for (const g of grana) {
+    api.set(g, { opacity: glowOp });
+  }
+
+  for (const th of thylakoids) {
+    api.set(th, { opacity: glowOp });
+  }
+
+  const lamWave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2 - 0.6);
+  const lamScale = 1.0 + 0.025 * lamWave;
+  for (const l of lamellae) {
+    api.set(l, { scaleX: lamScale, scaleY: lamScale, about: [l.cx, l.cy], opacity: 0.86 + 0.14 * lamWave });
+  }
+});

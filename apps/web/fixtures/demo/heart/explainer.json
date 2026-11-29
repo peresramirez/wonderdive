@@ -1,0 +1,311 @@
+{
+  "type": "explainer.ready",
+  "lesson_id": "demo-heart",
+  "job_id": "job-demo-explainer-rbc",
+  "source": "part",
+  "part_key": "lung",
+  "title": "How Lungs Load Oxygen Into Blood",
+  "segments": [
+    {
+      "id": "bonus-job-demo-explainer-rbc-0",
+      "idx": 0,
+      "scene": 0,
+      "start_ms": 0,
+      "duration_ms": 9120,
+      "status": "ready",
+      "narration": "Deep inside your lungs sit millions of tiny air sacs called alveoli. Waste carbon dioxide slips into this open space so you can breathe it out.",
+      "svg": "/v1/demo/assets/bonus-0-scene.svg",
+      "audio": "/v1/demo/assets/bonus-0-seg-0.mp3",
+      "captions": [
+        {
+          "w": "Deep inside your lungs sit millions of tiny air sacs",
+          "t": 0,
+          "d": 3040
+        },
+        {
+          "w": "called",
+          "t": 3040,
+          "d": 320
+        },
+        {
+          "w": "alveoli.",
+          "t": 3360,
+          "d": 1200
+        },
+        {
+          "w": "Waste",
+          "t": 4560,
+          "d": 320
+        },
+        {
+          "w": "carbon",
+          "t": 4880,
+          "d": 400
+        },
+        {
+          "w": "dioxide",
+          "t": 5280,
+          "d": 560
+        },
+        {
+          "w": "slips",
+          "t": 5840,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 6160,
+          "d": 160
+        },
+        {
+          "w": "this",
+          "t": 6320,
+          "d": 240
+        },
+        {
+          "w": "open",
+          "t": 6560,
+          "d": 320
+        },
+        {
+          "w": "space",
+          "t": 6880,
+          "d": 560
+        },
+        {
+          "w": "so",
+          "t": 7440,
+          "d": 160
+        },
+        {
+          "w": "you",
+          "t": 7600,
+          "d": 80
+        },
+        {
+          "w": "can",
+          "t": 7680,
+          "d": 160
+        },
+        {
+          "w": "breathe",
+          "t": 7840,
+          "d": 320
+        },
+        {
+          "w": "it",
+          "t": 8160,
+          "d": 80
+        },
+        {
+          "w": "out.",
+          "t": 8240,
+          "d": 480
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:alveolus",
+        "dive_at_end": false,
+        "zoom": 1.08,
+        "transition": "fade"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-carbon",
+        "sandbox_ms": 11661,
+        "checks_passed": [
+          "ast_screen",
+          "sandbox_run",
+          "visual_diff"
+        ],
+        "url": "/v1/demo/assets/bonus-0-anim-0.txt"
+      },
+      "animation_code": "const matched = api.byName(\"Interalveolar septum\");\nconst primary = matched.length ? matched : parts.slice(0, 1);\napi.loop((t) => {\n  const beat = api.wave(t, 2.4);\n  if (primary.length) {\n    api.set(primary, {\n      scale: 1 + 0.04 * beat,\n      opacity: 0.9 + 0.1 * beat\n    });\n  }\n});",
+      "highlights": [
+        {
+          "part": "alveolus",
+          "at": 1000,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "bonus-job-demo-explainer-rbc-1",
+      "idx": 1,
+      "scene": 0,
+      "start_ms": 9120,
+      "duration_ms": 10320,
+      "status": "ready",
+      "narration": "Meanwhile, fresh oxygen crosses paper-thin capillary walls right beside the air sac. Waiting red blood cells lock onto that oxygen and brighten instantly to scarlet red.",
+      "svg": "/v1/demo/assets/bonus-0-scene.svg",
+      "audio": "/v1/demo/assets/bonus-0-seg-1.mp3",
+      "captions": [
+        {
+          "w": "Meanwhile, fresh oxygen crosses paper-thin",
+          "t": 0,
+          "d": 2640
+        },
+        {
+          "w": "capillary",
+          "t": 2640,
+          "d": 560
+        },
+        {
+          "w": "walls",
+          "t": 3200,
+          "d": 480
+        },
+        {
+          "w": "right",
+          "t": 3680,
+          "d": 240
+        },
+        {
+          "w": "beside",
+          "t": 3920,
+          "d": 320
+        },
+        {
+          "w": "the",
+          "t": 4240,
+          "d": 160
+        },
+        {
+          "w": "air",
+          "t": 4400,
+          "d": 160
+        },
+        {
+          "w": "sac.",
+          "t": 4560,
+          "d": 880
+        },
+        {
+          "w": "Waiting",
+          "t": 5440,
+          "d": 320
+        },
+        {
+          "w": "red",
+          "t": 5760,
+          "d": 240
+        },
+        {
+          "w": "blood",
+          "t": 6000,
+          "d": 240
+        },
+        {
+          "w": "cells",
+          "t": 6240,
+          "d": 320
+        },
+        {
+          "w": "lock",
+          "t": 6560,
+          "d": 240
+        },
+        {
+          "w": "onto",
+          "t": 6800,
+          "d": 240
+        },
+        {
+          "w": "that",
+          "t": 7040,
+          "d": 160
+        },
+        {
+          "w": "oxygen",
+          "t": 7200,
+          "d": 560
+        },
+        {
+          "w": "and",
+          "t": 7760,
+          "d": 160
+        },
+        {
+          "w": "brighten",
+          "t": 7920,
+          "d": 400
+        },
+        {
+          "w": "instantly",
+          "t": 8320,
+          "d": 560
+        },
+        {
+          "w": "to",
+          "t": 8880,
+          "d": 160
+        },
+        {
+          "w": "scarlet",
+          "t": 9040,
+          "d": 400
+        },
+        {
+          "w": "red.",
+          "t": 9440,
+          "d": 480
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:red-blood-cell",
+        "dive_at_end": false,
+        "zoom": 1.35,
+        "transition": "fade"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-carbon",
+        "sandbox_ms": 11661,
+        "checks_passed": [
+          "ast_screen",
+          "sandbox_run",
+          "visual_diff"
+        ],
+        "url": "/v1/demo/assets/bonus-0-anim-1.txt"
+      },
+      "animation_code": "const matched = api.byName(\"Interalveolar septum\");\nconst primary = matched.length ? matched : parts.slice(0, 1);\napi.loop((t) => {\n  const beat = api.wave(t, 2.4);\n  if (primary.length) {\n    api.set(primary, {\n      scale: 1 + 0.04 * beat,\n      opacity: 0.9 + 0.1 * beat\n    });\n  }\n});",
+      "highlights": [
+        {
+          "part": "red-blood-cell",
+          "at": 1000,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  ],
+  "placement": {
+    "after_segment_id": "seg-1",
+    "at_end": false,
+    "reason": "Zooms directly into the lung from Chapter 0 to reveal how pulmonary circulation picks up fresh oxygen."
+  },
+  "sources": [
+    {
+      "title": "How Red Blood Cells Carry Oxygen and Carbon Dioxide | Britannica",
+      "url": "https://www.britannica.com/video/Lungs-help-blood-cells-body-oxygen/-68485",
+      "snippet": ". . . back to a lung, back into the capillaries surrounding an alveolus, where it releases its load of carbon dioxide and picks up a new load of oxygen. We'll start here, on the right side of the heart. Our journey begins with a heartbeat. \\[Music in] The first destination is a lung. Here the pathway branches again and again, leading the blood through the…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-explainer-rbc"
+    },
+    {
+      "title": "How red blood cells carry oxygen and carbon dioxide | Britannica",
+      "url": "https://web.archive.org/web/20221013231740/https://www.britannica.com/video/72993/Lungs-help-blood-cells-body-oxygen",
+      "snippet": "cell and that we're going to follow along as it travels through a typical circuit. Our journey begins with a heartbeat. Inside an alveolus our oxygen molecule dissolves into the film of moisture and diffuses across the thin respiratory membrane, entering a capillary . . just as the red blood cell sweeps past the same alveolus. Our oxygen molecule, as well…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-explainer-rbc"
+    },
+    {
+      "title": "Gas Exchange in Alveoli: Oxygen and Carbon Dioxide Diffusion : Medical Illustration",
+      "url": "https://www.doereport.com/gas-exchange-in-alveoli-oxygen-and-carbon-dioxide-diffusion/view-item?ItemID=6311",
+      "snippet": "Powered by Medical Legal Art. # Gas Exchange in Alveoli: Oxygen and Carbon Dioxide Diffusion. This medical illustration shows a microscopic view of gas exchange in the alveoli of the lungs. The interiors of several alveoli are depicted, with red blood cells traveling through capillaries along the alveolar walls. Oxygen molecules (red particles) are shown…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-explainer-rbc"
+    }
+  ]
+}

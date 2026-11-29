@@ -1,0 +1,33 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const neptuneLow = pick("neptune-atmosphere");
+const neptuneHigh = pick("neptune-atmosphere-2");
+const uranusBand = pick("uranus-cloud-band");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const phase = u * Math.PI * 2;
+  const s = Math.sin(phase);
+  const c = 0.5 - 0.5 * Math.cos(phase);
+
+  for (const p of neptuneLow) {
+    api.set(p, {
+      scaleX: 1 + 0.015 * s,
+      scaleY: 1 - 0.008 * s,
+      opacity: 0.9 + 0.1 * c,
+      about: [p.cx, p.cy]
+    });
+  }
+
+  for (const p of neptuneHigh) {
+    api.set(p, {
+      opacity: 0.84 + 0.16 * c
+    });
+  }
+
+  for (const p of uranusBand) {
+    api.set(p, {
+      opacity: 0.85 + 0.15 * (1 - c)
+    });
+  }
+});

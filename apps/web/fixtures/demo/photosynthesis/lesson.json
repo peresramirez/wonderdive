@@ -1,0 +1,3329 @@
+{
+  "id": "demo-photosynthesis",
+  "title": "Sunlight Into Sugar: Photosynthesis",
+  "prompt": "Explain how photosynthesis turns sunlight, water, and carbon dioxide into chemical energy, zooming from a whole tree down to leaf cells, chloroplasts, thylakoids, and the light reactions.",
+  "audience": "teen",
+  "style": "cutout",
+  "language": "en",
+  "voice_id": "Bla6SbVMczYnOhfK",
+  "speaking_rate": null,
+  "presentation_profile": {
+    "voice_id": "Bla6SbVMczYnOhfK",
+    "language": "en",
+    "audience": "teen",
+    "visual_style": "cutout",
+    "speaking_rate": null
+  },
+  "status": "ready",
+  "visibility": "unlisted",
+  "share_slug": "photosynthesis-demo",
+  "outro": "Every breath of oxygen in Earth's sky and nearly every calorie of food begins with photons splitting water on microscopic thylakoid membranes.",
+  "scenes": [
+    {
+      "idx": 0,
+      "title": "A Tree Capturing Light & Water",
+      "f13_request": "photosynthesis in a green tree, labelled",
+      "svg_url": "/v1/demo/photosynthesis/assets/scenes-0.svg",
+      "scale": "15 m",
+      "dive_into": "leaf",
+      "transition": "zoom_dive",
+      "narration": "Every towering tree is a quiet solar factory standing fifteen meters tall. It turns thin air, soil water, and bright sunbeams into solid living wood. Deep underground roots pull cool water upward toward thousands of broad green leaves. Meanwhile, invisible carbon dioxide drifts inside as fresh oxygen breathes back out. All this solar chemistry stores energy inside sweet molecules of glucose sugar. Let us dive right into a single green leaf to see how.",
+      "audio_url": "/v1/demo/photosynthesis/assets/audio-seg-0.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst lightParts = pick(\"light\");\nconst leafParts = pick(\"leaf\");\nconst dot1 = pick(\"flow-dot-1\");\nconst dot2 = pick(\"flow-dot-2\");\nconst dot3 = pick(\"flow-dot-3\");\nconst dot4 = pick(\"flow-dot-4\");\nconst dot5 = pick(\"flow-dot-5\");\nconst dot6 = pick(\"flow-dot-6\");\n\nconst lightPath = [[-51.3, -110.0], [-45.0, -70.0], [-30.0, -35.0]];\nconst waterPath = [[-145.0, 42.0], [-121.94, 24.64], [-95.0, 5.0]];\nconst co2Path = [[-11.15, 78.0], [-11.15, 52.57], [-11.15, 25.0]];\nconst o2Path = [[75.0, -52.0], [98.31, -71.19], [120.0, -88.0]];\n\nconst stepPath = (pts, u) => {\n  const s = Math.max(0, Math.min(1, u)) * 2.0;\n  if (s <= 1.0) {\n    const a = pts[0];\n    const b = pts[1];\n    return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];\n  }\n  const f = s - 1.0;\n  const a = pts[1];\n  const b = pts[2];\n  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];\n};\n\nconst moveDot = (list, pts, phase) => {\n  const pos = stepPath(pts, phase);\n  const alpha = Math.sin(phase * Math.PI) * 0.92;\n  for (const d of list) {\n    api.set(d, { x: pos[0] - d.cx, y: pos[1] - d.cy, opacity: alpha });\n  }\n};\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const pulse = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n\n  for (const p of lightParts) {\n    api.set(p, { opacity: 0.82 + 0.18 * pulse });\n  }\n  for (const p of leafParts) {\n    api.set(p, { opacity: 0.88 + 0.12 * pulse });\n  }\n\n  moveDot(dot1, lightPath, u);\n  moveDot(dot2, lightPath, (u + 0.5) % 1.0);\n  moveDot(dot3, waterPath, (u + 0.15) % 1.0);\n  moveDot(dot4, waterPath, (u + 0.65) % 1.0);\n  moveDot(dot5, co2Path, (u + 0.3) % 1.0);\n  moveDot(dot6, o2Path, (u + 0.45) % 1.0);\n});",
+      "parts": [
+        {
+          "part_key": "light",
+          "scene_idx": 0,
+          "name": "Light",
+          "note": "Solar photons supply the raw electromagnetic energy that powers every stage of photosynthesis.",
+          "note_audio_url": "/v1/demo/photosynthesis/assets/ask-0-light.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "carbon-dioxide",
+          "scene_idx": 0,
+          "name": "Carbon dioxide",
+          "note": "Atmospheric gas absorbed through tiny leaf pores to provide carbon atoms for building sugar.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "water",
+          "scene_idx": 0,
+          "name": "Water",
+          "note": "Absorbed from soil by deep roots and pulled skyward to supply electrons and hydrogen.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "oxygen",
+          "scene_idx": 0,
+          "name": "Oxygen",
+          "note": "Life-sustaining gas released into Earth's atmosphere when water molecules split inside leaves.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "glucose",
+          "scene_idx": 0,
+          "name": "Glucose",
+          "note": "Energy-rich simple sugar forged from sunlight, water, and air to fuel all plant growth.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "leaf",
+          "scene_idx": 0,
+          "name": "leaf",
+          "note": "leaf works inside a tree capturing light & water at the 15 m scale.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "title": "Inside a Plant Leaf",
+      "f13_request": "cross-section of a plant leaf, labelled",
+      "svg_url": "/v1/demo/photosynthesis/assets/scenes-1.svg",
+      "scale": "0.5 mm",
+      "dive_into": "palisade",
+      "transition": "zoom_dive",
+      "narration": "Sliced half a millimeter thin, a leaf reveals intricate living architecture beneath a waxy cuticle. Clear upper skin lets photons flood straight into the interior. Below, guard cells open tiny pores so carbon dioxide swirls through spongy air spaces. Nearby xylem veins deliver water while phloem tubes export finished sugar. Most sunlight gets captured right near the top inside tightly packed palisade mesophyll columns. Let us zoom into one palisade cell to explore inside.",
+      "audio_url": "/v1/demo/photosynthesis/assets/audio-seg-3.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst chloroplasts = pick('chloroplast');\nconst guardCells = pick('guard-cell');\nconst photonDots = [\n  { list: pick('flow-dot-1'), x: 90.0, phase: 0.0 },\n  { list: pick('flow-dot-2'), x: 150.0, phase: 0.33 },\n  { list: pick('flow-dot-3'), x: 210.0, phase: 0.66 }\n];\nconst xylemDots = [\n  { list: pick('flow-dot-4'), phase: 0.0 },\n  { list: pick('flow-dot-5'), phase: 0.33 },\n  { list: pick('flow-dot-6'), phase: 0.66 }\n];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n\n  for (const ch of chloroplasts) {\n    api.set(ch, { opacity: 0.84 + 0.16 * wave });\n  }\n\n  for (const gc of guardCells) {\n    api.set(gc, {\n      scaleX: 1.0 + 0.04 * wave,\n      about: [250.0, 195.0]\n    });\n  }\n\n  for (const item of photonDots) {\n    const pu = (u + item.phase) % 1.0;\n    const py = 10.0 + pu * 85.0;\n    const alpha = Math.sin(pu * Math.PI) * 0.92;\n    for (const dot of item.list) {\n      api.set(dot, {\n        x: item.x - dot.cx,\n        y: py - dot.cy,\n        opacity: alpha\n      });\n    }\n  }\n\n  for (const item of xylemDots) {\n    const xu = (u + item.phase) % 1.0;\n    const py = 130.0 - xu * 20.0;\n    const alpha = Math.sin(xu * Math.PI) * 0.92;\n    for (const dot of item.list) {\n      api.set(dot, {\n        x: 172.5 - dot.cx,\n        y: py - dot.cy,\n        opacity: alpha\n      });\n    }\n  }\n});",
+      "parts": [
+        {
+          "part_key": "air-space",
+          "scene_idx": 1,
+          "name": "Air space",
+          "note": "Open internal channels allowing carbon dioxide and oxygen gases to diffuse freely among cells.",
+          "note_audio_url": "/v1/demo/photosynthesis/assets/ask-1-air-space.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "palisade",
+          "scene_idx": 1,
+          "name": "Palisade mesophyll",
+          "note": "Tightly packed column-shaped cells near the top surface that capture most incoming sunlight.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "spongy",
+          "scene_idx": 1,
+          "name": "Spongy mesophyll",
+          "note": "Loosely arranged lower cells surrounded by air pockets for rapid internal gas exchange.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "chloroplast",
+          "scene_idx": 1,
+          "name": "Chloroplast",
+          "note": "Tiny green solar organelles packed inside leaf cells where photosynthesis actually takes place.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "vascular-bundle",
+          "scene_idx": 1,
+          "name": "Vascular bundle",
+          "note": "Leaf vein housing transport tubes that bring water in and carry sugars away.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "xylem",
+          "scene_idx": 1,
+          "name": "Xylem",
+          "note": "Hollow woody vessels conducting water and dissolved minerals upward from the plant roots.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "phloem",
+          "scene_idx": 1,
+          "name": "Phloem",
+          "note": "Living pipeline tissue distributing freshly made sugars from leaves to hungry growing tissues.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "upper-epidermis",
+          "scene_idx": 1,
+          "name": "Upper epidermis",
+          "note": "Transparent protective skin layer letting sunlight pass straight down to photosynthetic cells below.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "lower-epidermis",
+          "scene_idx": 1,
+          "name": "Lower epidermis",
+          "note": "Underside protective layer dotted with microscopic pores that regulate gas and water exchange.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "stoma",
+          "scene_idx": 1,
+          "name": "Stoma",
+          "note": "Microscopic breathing pore on the leaf underside where carbon dioxide enters and oxygen exits.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "guard-cell",
+          "scene_idx": 1,
+          "name": "Guard cell",
+          "note": "Pair of kidney-shaped cells that swell or shrink to open and close each stoma.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "cuticle",
+          "scene_idx": 1,
+          "name": "Waxy cuticle",
+          "note": "Thin waterproof wax coating sealing the leaf surface against excessive sun-driven evaporation.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "title": "Plant Mesophyll Cell",
+      "f13_request": "diagram of a plant cell, labelled",
+      "svg_url": "/v1/demo/photosynthesis/assets/scenes-2.svg",
+      "scale": "50 µm",
+      "dive_into": "chloroplast",
+      "transition": "zoom_dive",
+      "narration": "At fifty micrometers across, a sturdy cellulose cell wall frames this bustling green room. A giant central vacuole presses outward to keep everything turgid. Pushed into the narrow cytoplasm rim, dozens of emerald chloroplasts glide in slow circles. They actively tilt and gather wherever incoming sunlight shines brightest. Each lens-shaped chloroplast runs its own miniature solar power plant beside the cell nucleus. Let us dive straight inside a single chloroplast next.",
+      "audio_url": "/v1/demo/photosynthesis/assets/audio-seg-6.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst vacuole = pick(\"vacuole\");\nconst tonoplast = pick(\"tonoplast\");\nconst chloroplast = pick(\"chloroplast\");\nconst nucleus = pick(\"nucleus\");\nconst nuclearEnvelope = pick(\"nuclear-envelope\");\nconst nucleolus = pick(\"nucleolus\");\nconst roughEr = pick(\"rough-er\");\nconst golgi = pick(\"golgi\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const phase = u * Math.PI * 2;\n  const turgor = 1 + 0.025 * Math.sin(phase);\n  const organellePulse = 1 + 0.015 * Math.sin(phase + 1.0);\n  const chloroOpacity = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(phase));\n\n  for (const p of vacuole) {\n    api.set(p, { scale: turgor, about: [26.83, -1.17] });\n  }\n  for (const p of tonoplast) {\n    api.set(p, { scale: turgor, about: [26.83, -1.17] });\n  }\n  for (const p of chloroplast) {\n    api.set(p, { opacity: chloroOpacity });\n  }\n  for (const p of nucleus) {\n    api.set(p, { scale: organellePulse, about: [-92.0, -48.0] });\n  }\n  for (const p of nuclearEnvelope) {\n    api.set(p, { scale: organellePulse, about: [-92.19, -48.0] });\n  }\n  for (const p of nucleolus) {\n    api.set(p, { scale: organellePulse, about: [-87.0, -28.0] });\n  }\n  for (const p of roughEr) {\n    api.set(p, { scale: organellePulse, about: [-76.06, -0.92] });\n  }\n  for (const p of golgi) {\n    api.set(p, { scale: organellePulse, about: [-101.22, 54.49] });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "cell-wall",
+          "scene_idx": 2,
+          "name": "Cell wall",
+          "note": "Tough outer box woven from cellulose fibers that gives the plant cell sturdy shape.",
+          "note_audio_url": "/v1/demo/photosynthesis/assets/ask-2-cell-wall.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "cytoplasm",
+          "scene_idx": 2,
+          "name": "Cytoplasm",
+          "note": "Jelly-like fluid filling the cell where organelles float and metabolic reactions occur.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "cell-membrane",
+          "scene_idx": 2,
+          "name": "Cell membrane",
+          "note": "Selective lipid boundary just inside the wall controlling what enters and leaves the cell.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "vacuole",
+          "scene_idx": 2,
+          "name": "Permanent vacuole",
+          "note": "Large central water sac maintaining internal pressure so the leaf stays firm and flat.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "tonoplast",
+          "scene_idx": 2,
+          "name": "Tonoplast",
+          "note": "Specialized stretchy membrane surrounding the central vacuole and regulating its water balance.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "nucleus",
+          "scene_idx": 2,
+          "name": "Nucleus",
+          "note": "Command center housing genetic blueprints that direct cellular repair and protein building.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "nuclear-envelope",
+          "scene_idx": 2,
+          "name": "Nuclear envelope",
+          "note": "Double membrane perforated with pores protecting DNA inside the cell nucleus.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "nucleolus",
+          "scene_idx": 2,
+          "name": "Nucleolus",
+          "note": "Dense core inside the nucleus dedicated to assembling new ribosome subunits.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "rough-er",
+          "scene_idx": 2,
+          "name": "Rough endoplasmic reticulum",
+          "note": "Folded membrane network studded with ribosomes that folds and packages cellular proteins.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "golgi",
+          "scene_idx": 2,
+          "name": "Golgi apparatus",
+          "note": "Sorting station of flattened sacs shipping finished molecules to their proper destinations.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "chloroplast",
+          "scene_idx": 2,
+          "name": "Chloroplast",
+          "note": "Lens-shaped green organelle packed with chlorophyll pigments that convert light into chemical fuel.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "mitochondrion",
+          "scene_idx": 2,
+          "name": "Mitochondrion",
+          "note": "Cellular powerhouse burning sugars to supply usable energy even during dark nights.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "ribosome",
+          "scene_idx": 2,
+          "name": "Ribosome",
+          "note": "Tiny molecular machine translating genetic instructions into working enzyme proteins.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "plasmodesmata",
+          "scene_idx": 2,
+          "name": "Plasmodesmata",
+          "note": "Microscopic cytoplasmic tunnels through cell walls letting neighboring plant cells share nutrients.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "title": "Inside the Chloroplast",
+      "f13_request": "internal structure of a chloroplast, labelled",
+      "svg_url": "/v1/demo/photosynthesis/assets/scenes-3.svg",
+      "scale": "5 µm",
+      "dive_into": "inner-membrane",
+      "transition": "zoom_dive",
+      "narration": "Now just five micrometers wide, smooth outer and inner membranes seal off this ancient organelle. Inside, thick stroma fluid swirls with sugar-building enzymes and starch. Suspended everywhere in the stroma stand towering green coin stacks called grana. Thin membrane bridges link these folded thylakoid discs into one connected labyrinth. Those stacked thylakoid discs hold all the green chlorophyll that traps raw solar energy. Dive into the grana stacks to inspect those membranes close up.",
+      "audio_url": "/v1/demo/photosynthesis/assets/audio-seg-9.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst starch = pick(\"starch-grain\");\nconst grana = pick(\"grana\");\nconst lamellae = pick(\"intergranal-lamellae\");\nconst thylakoid = pick(\"thylakoid\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const phase = u * Math.PI * 2;\n  const s = Math.sin(phase);\n  const c = Math.cos(phase);\n\n  for (const p of starch) {\n    api.set(p, {\n      y: s * 2.5,\n      x: c * 1.5,\n      rotate: s * 1.5,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  const glowVal = 0.88 + 0.12 * (0.5 + 0.5 * s);\n  for (const p of grana) {\n    api.set(p, { opacity: glowVal });\n  }\n  for (const p of thylakoid) {\n    api.set(p, { opacity: glowVal });\n  }\n\n  const lamGlow = 0.86 + 0.14 * (0.5 + 0.5 * c);\n  for (const p of lamellae) {\n    api.set(p, { opacity: lamGlow });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "stroma",
+          "scene_idx": 3,
+          "name": "Stroma",
+          "note": "Enzyme-rich fluid filling the chloroplast where carbon dioxide gets stitched into sugar.",
+          "note_audio_url": "/v1/demo/photosynthesis/assets/ask-3-stroma.mp3",
+          "has_explainer": true
+        },
+        {
+          "part_key": "outer-membrane",
+          "scene_idx": 3,
+          "name": "Outer membrane",
+          "note": "Smooth protective outer boundary allowing small molecules to enter the chloroplast easily.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "inner-membrane",
+          "scene_idx": 3,
+          "name": "Inner membrane",
+          "note": "Selective inner barrier regulating which metabolites pass into the working stroma fluid.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "intergranal-lamellae",
+          "scene_idx": 3,
+          "name": "Intergranal lamella",
+          "note": "Flat membrane bridges connecting separate grana stacks into one continuous internal chamber.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "grana",
+          "scene_idx": 3,
+          "name": "Granum",
+          "note": "Towering coin-like stacks of thylakoid discs maximizing surface area for capturing photons.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "thylakoid",
+          "scene_idx": 3,
+          "name": "Thylakoid",
+          "note": "Individual flattened membrane sac embedded with green chlorophyll and light-reaction machinery.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "starch-grain",
+          "scene_idx": 3,
+          "name": "Starch grain",
+          "note": "Compact insoluble carbohydrate pellet storing surplus daytime sugar inside the chloroplast.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "lipid-droplets",
+          "scene_idx": 3,
+          "name": "Lipid droplet",
+          "note": "Tiny oil globules storing membrane lipids and protective antioxidants inside the stroma.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "dna",
+          "scene_idx": 3,
+          "name": "Circular DNA",
+          "note": "Circular genome inherited from ancient cyanobacterial ancestors encoding key photosynthetic proteins.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "ribosomes",
+          "scene_idx": 3,
+          "name": "70S ribosome",
+          "note": "Bacteria-like protein builders floating in the stroma that assemble chloroplast enzymes locally.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "title": "Thylakoid Stack & Chlorophyll",
+      "f13_request": "thylakoid membrane granum stack, labelled",
+      "svg_url": "/v1/demo/photosynthesis/assets/scenes-4.svg",
+      "scale": "200 nm",
+      "dive_into": "ribosomes",
+      "transition": "zoom_dive",
+      "narration": "At two hundred nanometers, stacked grana discs pack millions of green chlorophyll pigments together. They eagerly drink in red and blue wavelengths while reflecting green. Each hollow disc traps energy right across its ultra-thin lipid membrane beside tiny stroma ribosomes. Zoom past these ribosomes down to the nanoscale membrane machinery.",
+      "audio_url": "/v1/demo/photosynthesis/assets/audio-seg-12.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst grana = pick(\"grana\");\nconst thylakoid = pick(\"thylakoid\");\nconst lamellae = pick(\"intergranal-lamellae\");\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const baseWave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);\n\n  grana.forEach((p) => {\n    const offset = (p.cx + 120) / 240;\n    const w = 0.5 - 0.5 * Math.cos((phase - offset * 0.25) * Math.PI * 2);\n    api.set(p, { opacity: 0.84 + 0.16 * w });\n  });\n\n  thylakoid.forEach((p) => {\n    api.set(p, { opacity: 0.84 + 0.16 * baseWave });\n  });\n\n  lamellae.forEach((p) => {\n    const offset = (p.cx + 100) / 200;\n    const w = 0.5 - 0.5 * Math.cos((phase - offset * 0.2) * Math.PI * 2);\n    api.set(p, { opacity: 0.86 + 0.14 * w });\n  });\n});",
+      "parts": [
+        {
+          "part_key": "stroma",
+          "scene_idx": 4,
+          "name": "Stroma",
+          "note": "Surrounding fluid space receiving chemical energy carriers produced on thylakoid surfaces.",
+          "note_audio_url": "/v1/demo/photosynthesis/assets/ask-3-stroma.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "outer-membrane",
+          "scene_idx": 4,
+          "name": "Outer membrane",
+          "note": "Outer envelope layer separating the chloroplast from the surrounding plant cytoplasm.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "inner-membrane",
+          "scene_idx": 4,
+          "name": "Inner membrane",
+          "note": "Inner envelope layer enclosing the dense stroma and internal thylakoid network.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "intergranal-lamellae",
+          "scene_idx": 4,
+          "name": "Intergranal lamella",
+          "note": "Sheet-like thylakoid extensions linking adjacent grana so protons share one lumen.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "grana",
+          "scene_idx": 4,
+          "name": "Granum",
+          "note": "Dense stacks of thylakoid discs packed with light-harvesting chlorophyll antenna complexes.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "thylakoid",
+          "scene_idx": 4,
+          "name": "Thylakoid",
+          "note": "Hollow disc-shaped membrane sac trapping protons inside its narrow internal lumen.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "starch-grain",
+          "scene_idx": 4,
+          "name": "Starch grain",
+          "note": "Temporary energy reserve built from newly fixed carbon during sunny afternoons.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "lipid-droplets",
+          "scene_idx": 4,
+          "name": "Lipid droplet",
+          "note": "Plastoglobule droplets supplying building blocks to repair sun-stressed thylakoid membranes.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "dna",
+          "scene_idx": 4,
+          "name": "Circular DNA",
+          "note": "Chloroplast genetic loop carrying vital instructions for photosystem core proteins.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "ribosomes",
+          "scene_idx": 4,
+          "name": "70S ribosome",
+          "note": "Tiny nanoscale protein factories hovering right beside the thylakoid stacks.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "title": "Light Reactions Splitting Water",
+      "f13_request": "light dependent reactions in thylakoid membrane, labelled",
+      "svg_url": "/v1/demo/photosynthesis/assets/scenes-5.svg",
+      "scale": "10 nm",
+      "dive_into": null,
+      "transition": "pan",
+      "narration": "At ten nanometers, photons strike the membrane and trigger photolysis to split water apart. Oxygen gas escapes into air while energized electrons race down protein carriers. Trapped protons surge through spinning ATP synthase turbines as NADP reductase loads fresh NADPH fuel. Armed with both energy carriers, the plant now builds life-giving sugar.",
+      "audio_url": "/v1/demo/photosynthesis/assets/audio-seg-14.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst psii = pick('psii');\nconst pq = pick('pq');\nconst b6f = pick('b6f');\nconst psi = pick('psi');\nconst atpSynthase = pick('atp-synthase');\nconst eDots = [pick('flow-dot-1'), pick('flow-dot-2'), pick('flow-dot-3')];\nconst hDots = [pick('flow-dot-4'), pick('flow-dot-5'), pick('flow-dot-6')];\n\nconst ePath = [[20.0, 0.0], [87.04, 0.0], [163.08, 0.0], [206.08, 30.0], [240.08, 0.0], [274.08, -30.0], [325.33, -40.0]];\nconst hPath = [[458.82, 42.0], [458.82, 0.0], [458.82, -45.0]];\n\nconst samplePath = (pts, u) => {\n  const n = pts.length - 1;\n  const scaled = u * n;\n  const idx = Math.min(n - 1, Math.floor(scaled));\n  const frac = scaled - idx;\n  let p0 = pts[0];\n  let p1 = pts[0];\n  pts.forEach((pt, i) => {\n    if (i === idx) p0 = pt;\n    if (i === idx + 1) p1 = pt;\n  });\n  return [p0[0] + (p1[0] - p0[0]) * frac, p0[1] + (p1[1] - p0[1]) * frac];\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const twoPi = Math.PI * 2;\n\n  psii.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin(phase * twoPi) }));\n  pq.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin((phase - 0.15) * twoPi) }));\n  b6f.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin((phase - 0.3) * twoPi) }));\n  psi.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin((phase - 0.55) * twoPi) }));\n\n  const s = 1 + 0.03 * Math.sin(phase * twoPi * 2);\n  atpSynthase.forEach((p) => api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] }));\n\n  eDots.forEach((group, idx) => {\n    const u = (phase + idx / 3) % 1;\n    const pos = samplePath(ePath, u);\n    const op = Math.sin(u * Math.PI) * 0.92;\n    group.forEach((dot) => api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: op }));\n  });\n\n  hDots.forEach((group, idx) => {\n    const u = (phase + idx / 3) % 1;\n    const pos = samplePath(hPath, u);\n    const op = Math.sin(u * Math.PI) * 0.92;\n    group.forEach((dot) => api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: op }));\n  });\n});",
+      "parts": [
+        {
+          "part_key": "membrane",
+          "scene_idx": 5,
+          "name": "Thylakoid membrane",
+          "note": "Insulating lipid bilayer holding photosystems in sequence while trapping protons underneath.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "pc",
+          "scene_idx": 5,
+          "name": "PC",
+          "note": "Plastocyanin copper protein shuttling electrons smoothly along the inner thylakoid surface.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "fd",
+          "scene_idx": 5,
+          "name": "Fd",
+          "note": "Ferredoxin iron-sulfur carrier passing high-energy electrons from Photosystem I to reductase.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "psii",
+          "scene_idx": 5,
+          "name": "PSII",
+          "note": "Photosystem II complex using photon energy to rip electrons from water molecules.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "pq",
+          "scene_idx": 5,
+          "name": "PQ",
+          "note": "Plastoquinone mobile carrier ferrying excited electrons inside the hydrophobic membrane core.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "b6f",
+          "scene_idx": 5,
+          "name": "Cyt b6f",
+          "note": "Cytochrome b6f pump using passing electrons to push extra protons into the lumen.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "psi",
+          "scene_idx": 5,
+          "name": "PSI",
+          "note": "Photosystem I complex re-energizing electrons with a second burst of captured sunlight.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "nadp-reductase",
+          "scene_idx": 5,
+          "name": "NADP reductase",
+          "note": "Final enzyme loading energized electrons and hydrogen onto NADP to make NADPH.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "atp-synthase",
+          "scene_idx": 5,
+          "name": "ATP synthase",
+          "note": "Rotary molecular turbine spun by rushing protons to stamp out energetic ATP molecules.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "seg-0",
+      "idx": 0,
+      "scene": 0,
+      "start_ms": 0,
+      "duration_ms": 10320,
+      "status": "ready",
+      "narration": "Every towering tree is a quiet solar factory standing fifteen meters tall. It turns thin air, soil water, and bright sunbeams into solid living wood.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-0.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-0.mp3",
+      "captions": [
+        {
+          "w": "Every towering tree is a quiet solar factory",
+          "t": 0,
+          "d": 2720
+        },
+        {
+          "w": "standing",
+          "t": 2720,
+          "d": 480
+        },
+        {
+          "w": "fifteen",
+          "t": 3200,
+          "d": 480
+        },
+        {
+          "w": "meters",
+          "t": 3680,
+          "d": 400
+        },
+        {
+          "w": "tall.",
+          "t": 4080,
+          "d": 1040
+        },
+        {
+          "w": "It",
+          "t": 5120,
+          "d": 80
+        },
+        {
+          "w": "turns",
+          "t": 5200,
+          "d": 240
+        },
+        {
+          "w": "thin",
+          "t": 5440,
+          "d": 320
+        },
+        {
+          "w": "air,",
+          "t": 5760,
+          "d": 560
+        },
+        {
+          "w": "soil",
+          "t": 6320,
+          "d": 320
+        },
+        {
+          "w": "water,",
+          "t": 6640,
+          "d": 640
+        },
+        {
+          "w": "and",
+          "t": 7280,
+          "d": 80
+        },
+        {
+          "w": "bright",
+          "t": 7360,
+          "d": 320
+        },
+        {
+          "w": "sunbeams",
+          "t": 7680,
+          "d": 720
+        },
+        {
+          "w": "into",
+          "t": 8400,
+          "d": 240
+        },
+        {
+          "w": "solid",
+          "t": 8640,
+          "d": 400
+        },
+        {
+          "w": "living",
+          "t": 9040,
+          "d": 320
+        },
+        {
+          "w": "wood.",
+          "t": 9360,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:light",
+        "dive_at_end": false,
+        "zoom": 1.0,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 10200,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-0.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst lightParts = pick(\"light\");\nconst leafParts = pick(\"leaf\");\nconst dot1 = pick(\"flow-dot-1\");\nconst dot2 = pick(\"flow-dot-2\");\nconst dot3 = pick(\"flow-dot-3\");\nconst dot4 = pick(\"flow-dot-4\");\nconst dot5 = pick(\"flow-dot-5\");\nconst dot6 = pick(\"flow-dot-6\");\n\nconst lightPath = [[-51.3, -110.0], [-45.0, -70.0], [-30.0, -35.0]];\nconst waterPath = [[-145.0, 42.0], [-121.94, 24.64], [-95.0, 5.0]];\nconst co2Path = [[-11.15, 78.0], [-11.15, 52.57], [-11.15, 25.0]];\nconst o2Path = [[75.0, -52.0], [98.31, -71.19], [120.0, -88.0]];\n\nconst stepPath = (pts, u) => {\n  const s = Math.max(0, Math.min(1, u)) * 2.0;\n  if (s <= 1.0) {\n    const a = pts[0];\n    const b = pts[1];\n    return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];\n  }\n  const f = s - 1.0;\n  const a = pts[1];\n  const b = pts[2];\n  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];\n};\n\nconst moveDot = (list, pts, phase) => {\n  const pos = stepPath(pts, phase);\n  const alpha = Math.sin(phase * Math.PI) * 0.92;\n  for (const d of list) {\n    api.set(d, { x: pos[0] - d.cx, y: pos[1] - d.cy, opacity: alpha });\n  }\n};\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const pulse = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n\n  for (const p of lightParts) {\n    api.set(p, { opacity: 0.82 + 0.18 * pulse });\n  }\n  for (const p of leafParts) {\n    api.set(p, { opacity: 0.88 + 0.12 * pulse });\n  }\n\n  moveDot(dot1, lightPath, u);\n  moveDot(dot2, lightPath, (u + 0.5) % 1.0);\n  moveDot(dot3, waterPath, (u + 0.15) % 1.0);\n  moveDot(dot4, waterPath, (u + 0.65) % 1.0);\n  moveDot(dot5, co2Path, (u + 0.3) % 1.0);\n  moveDot(dot6, o2Path, (u + 0.45) % 1.0);\n});",
+      "highlights": [
+        {
+          "part": "light",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-1",
+      "idx": 1,
+      "scene": 0,
+      "start_ms": 10320,
+      "duration_ms": 10800,
+      "status": "ready",
+      "narration": "Deep underground roots pull cool water upward toward thousands of broad green leaves. Meanwhile, invisible carbon dioxide drifts inside as fresh oxygen breathes back out.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-0.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-1.mp3",
+      "captions": [
+        {
+          "w": "Deep underground roots pull cool water upward toward thousands",
+          "t": 0,
+          "d": 3360
+        },
+        {
+          "w": "of",
+          "t": 3360,
+          "d": 160
+        },
+        {
+          "w": "broad",
+          "t": 3520,
+          "d": 320
+        },
+        {
+          "w": "green",
+          "t": 3840,
+          "d": 320
+        },
+        {
+          "w": "leaves.",
+          "t": 4160,
+          "d": 1040
+        },
+        {
+          "w": "Meanwhile,",
+          "t": 5200,
+          "d": 800
+        },
+        {
+          "w": "invisible",
+          "t": 6000,
+          "d": 480
+        },
+        {
+          "w": "carbon",
+          "t": 6480,
+          "d": 400
+        },
+        {
+          "w": "dioxide",
+          "t": 6880,
+          "d": 560
+        },
+        {
+          "w": "drifts",
+          "t": 7440,
+          "d": 480
+        },
+        {
+          "w": "inside",
+          "t": 7920,
+          "d": 400
+        },
+        {
+          "w": "as",
+          "t": 8320,
+          "d": 160
+        },
+        {
+          "w": "fresh",
+          "t": 8480,
+          "d": 320
+        },
+        {
+          "w": "oxygen",
+          "t": 8800,
+          "d": 480
+        },
+        {
+          "w": "breathes",
+          "t": 9280,
+          "d": 400
+        },
+        {
+          "w": "back",
+          "t": 9680,
+          "d": 240
+        },
+        {
+          "w": "out.",
+          "t": 9920,
+          "d": 480
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:water",
+        "dive_at_end": false,
+        "zoom": 1.3,
+        "transition": "pan"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 10200,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-1.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst waterPath = [[-121.94, 24.64], [-65.0, 5.0], [-9.74, -17.13]];\nconst co2Path = [[-11.15, 52.57], [-11.15, 18.0], [-9.74, -17.13]];\nconst o2Path = [[-9.74, -17.13], [44.0, -44.0], [98.31, -71.19]];\n\nconst samplePath = (pts, u) => {\n  const seg = u * 2.0;\n  if (seg < 1.0) {\n    const p0 = pts[0];\n    const p1 = pts[1];\n    return [p0[0] + (p1[0] - p0[0]) * seg, p0[1] + (p1[1] - p0[1]) * seg];\n  }\n  const f = seg - 1.0;\n  const p1 = pts[1];\n  const p2 = pts[2];\n  return [p1[0] + (p2[0] - p1[0]) * f, p1[1] + (p2[1] - p1[1]) * f];\n};\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2.0);\n\n  const animateDot = (key, pts, phase) => {\n    const du = (u + phase) % 1.0;\n    const pos = samplePath(pts, du);\n    const op = Math.sin(du * Math.PI) * 0.92;\n    for (const dot of pick(key)) {\n      api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: op });\n    }\n  };\n\n  animateDot('flow-dot-1', waterPath, 0.0);\n  animateDot('flow-dot-2', waterPath, 0.5);\n  animateDot('flow-dot-3', co2Path, 0.25);\n  animateDot('flow-dot-4', o2Path, 0.75);\n\n  for (const p of pick('light')) {\n    api.set(p, { opacity: 0.84 + 0.16 * wave });\n  }\n  for (const p of pick('water')) {\n    const s = 1.0 + 0.04 * wave;\n    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });\n  }\n});",
+      "highlights": [
+        {
+          "part": "water",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-2",
+      "idx": 2,
+      "scene": 0,
+      "start_ms": 21120,
+      "duration_ms": 8320,
+      "status": "ready",
+      "narration": "All this solar chemistry stores energy inside sweet molecules of glucose sugar. Let us dive right into a single green leaf to see how.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-0.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-2.mp3",
+      "captions": [
+        {
+          "w": "All this solar chemistry stores energy inside",
+          "t": 0,
+          "d": 2560
+        },
+        {
+          "w": "sweet",
+          "t": 2560,
+          "d": 320
+        },
+        {
+          "w": "molecules",
+          "t": 2880,
+          "d": 720
+        },
+        {
+          "w": "of",
+          "t": 3600,
+          "d": 160
+        },
+        {
+          "w": "glucose",
+          "t": 3760,
+          "d": 400
+        },
+        {
+          "w": "sugar.",
+          "t": 4160,
+          "d": 880
+        },
+        {
+          "w": "Let",
+          "t": 5040,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 5200,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 5360,
+          "d": 240
+        },
+        {
+          "w": "right",
+          "t": 5600,
+          "d": 240
+        },
+        {
+          "w": "into",
+          "t": 5840,
+          "d": 160
+        },
+        {
+          "w": "a",
+          "t": 6000,
+          "d": 80
+        },
+        {
+          "w": "single",
+          "t": 6080,
+          "d": 400
+        },
+        {
+          "w": "green",
+          "t": 6480,
+          "d": 320
+        },
+        {
+          "w": "leaf",
+          "t": 6800,
+          "d": 320
+        },
+        {
+          "w": "to",
+          "t": 7120,
+          "d": 160
+        },
+        {
+          "w": "see",
+          "t": 7280,
+          "d": 160
+        },
+        {
+          "w": "how.",
+          "t": 7440,
+          "d": 480
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:leaf",
+        "dive_at_end": true,
+        "zoom": 1.8,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 10200,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-2.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst leaf = pick(\"leaf\");\nconst light = pick(\"light\");\nconst glucose = pick(\"glucose\");\n\nconst waterPath = [[-121.94, 24.64], [-60.0, 5.0], [-10.0, -10.0]];\nconst co2Path = [[-11.15, 75.0], [-11.15, 35.0], [-11.15, -5.0]];\nconst o2Path = [[30.0, -25.0], [65.0, -50.0], [98.31, -71.19]];\n\nconst stepPath3 = (pts, u) => {\n  const p0 = pts[0];\n  const p1 = pts[1];\n  const p2 = pts[2];\n  if (u < 0.5) {\n    const f = u * 2.0;\n    return [p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f];\n  }\n  const f = (u - 0.5) * 2.0;\n  return [p1[0] + (p2[0] - p1[0]) * f, p1[1] + (p2[1] - p1[1]) * f];\n};\n\nconst dots = [\n  { list: pick(\"flow-dot-1\"), pts: waterPath, phase: 0.0 },\n  { list: pick(\"flow-dot-2\"), pts: waterPath, phase: 0.5 },\n  { list: pick(\"flow-dot-3\"), pts: co2Path, phase: 0.15 },\n  { list: pick(\"flow-dot-4\"), pts: co2Path, phase: 0.65 },\n  { list: pick(\"flow-dot-5\"), pts: o2Path, phase: 0.3 },\n  { list: pick(\"flow-dot-6\"), pts: o2Path, phase: 0.8 }\n];\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const wave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);\n\n  for (const p of leaf) {\n    api.set(p, { opacity: 0.90 + 0.10 * wave });\n  }\n\n  for (const p of light) {\n    api.set(p, { opacity: 0.82 + 0.18 * wave });\n  }\n\n  for (const p of glucose) {\n    const s = 1.0 + 0.06 * wave;\n    api.set(p, { scale: s, about: [p.cx, p.cy], opacity: 0.88 + 0.12 * wave });\n  }\n\n  for (const item of dots) {\n    const u = (phase + item.phase) % 1.0;\n    const pos = stepPath3(item.pts, u);\n    const alpha = Math.sin(u * Math.PI) * 0.92;\n    for (const d of item.list) {\n      api.set(d, { x: pos[0] - d.cx, y: pos[1] - d.cy, opacity: alpha });\n    }\n  }\n});",
+      "highlights": [
+        {
+          "part": "leaf",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-3",
+      "idx": 3,
+      "scene": 1,
+      "start_ms": 29440,
+      "duration_ms": 9840,
+      "status": "ready",
+      "narration": "Sliced half a millimeter thin, a leaf reveals intricate living architecture beneath a waxy cuticle. Clear upper skin lets photons flood straight into the interior.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-1.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-3.mp3",
+      "captions": [
+        {
+          "w": "Sliced half a millimeter thin, a leaf",
+          "t": 0,
+          "d": 2320
+        },
+        {
+          "w": "reveals",
+          "t": 2320,
+          "d": 400
+        },
+        {
+          "w": "intricate",
+          "t": 2720,
+          "d": 400
+        },
+        {
+          "w": "living",
+          "t": 3120,
+          "d": 240
+        },
+        {
+          "w": "architecture",
+          "t": 3360,
+          "d": 720
+        },
+        {
+          "w": "beneath",
+          "t": 4080,
+          "d": 320
+        },
+        {
+          "w": "a",
+          "t": 4400,
+          "d": 80
+        },
+        {
+          "w": "waxy",
+          "t": 4480,
+          "d": 400
+        },
+        {
+          "w": "cuticle.",
+          "t": 4880,
+          "d": 1200
+        },
+        {
+          "w": "Clear",
+          "t": 6080,
+          "d": 320
+        },
+        {
+          "w": "upper",
+          "t": 6400,
+          "d": 240
+        },
+        {
+          "w": "skin",
+          "t": 6640,
+          "d": 400
+        },
+        {
+          "w": "lets",
+          "t": 7040,
+          "d": 240
+        },
+        {
+          "w": "photons",
+          "t": 7280,
+          "d": 560
+        },
+        {
+          "w": "flood",
+          "t": 7840,
+          "d": 320
+        },
+        {
+          "w": "straight",
+          "t": 8160,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 8480,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 8640,
+          "d": 160
+        },
+        {
+          "w": "interior.",
+          "t": 8800,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:cuticle",
+        "dive_at_end": false,
+        "zoom": 1.1,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 10200,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-3.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst chloroplasts = pick('chloroplast');\nconst guardCells = pick('guard-cell');\nconst photonDots = [\n  { list: pick('flow-dot-1'), x: 90.0, phase: 0.0 },\n  { list: pick('flow-dot-2'), x: 150.0, phase: 0.33 },\n  { list: pick('flow-dot-3'), x: 210.0, phase: 0.66 }\n];\nconst xylemDots = [\n  { list: pick('flow-dot-4'), phase: 0.0 },\n  { list: pick('flow-dot-5'), phase: 0.33 },\n  { list: pick('flow-dot-6'), phase: 0.66 }\n];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n\n  for (const ch of chloroplasts) {\n    api.set(ch, { opacity: 0.84 + 0.16 * wave });\n  }\n\n  for (const gc of guardCells) {\n    api.set(gc, {\n      scaleX: 1.0 + 0.04 * wave,\n      about: [250.0, 195.0]\n    });\n  }\n\n  for (const item of photonDots) {\n    const pu = (u + item.phase) % 1.0;\n    const py = 10.0 + pu * 85.0;\n    const alpha = Math.sin(pu * Math.PI) * 0.92;\n    for (const dot of item.list) {\n      api.set(dot, {\n        x: item.x - dot.cx,\n        y: py - dot.cy,\n        opacity: alpha\n      });\n    }\n  }\n\n  for (const item of xylemDots) {\n    const xu = (u + item.phase) % 1.0;\n    const py = 130.0 - xu * 20.0;\n    const alpha = Math.sin(xu * Math.PI) * 0.92;\n    for (const dot of item.list) {\n      api.set(dot, {\n        x: 172.5 - dot.cx,\n        y: py - dot.cy,\n        opacity: alpha\n      });\n    }\n  }\n});",
+      "highlights": [
+        {
+          "part": "cuticle",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-4",
+      "idx": 4,
+      "scene": 1,
+      "start_ms": 39280,
+      "duration_ms": 11040,
+      "status": "ready",
+      "narration": "Below, guard cells open tiny pores so carbon dioxide swirls through spongy air spaces. Nearby xylem veins deliver water while phloem tubes export finished sugar.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-1.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-4.mp3",
+      "captions": [
+        {
+          "w": "Below, guard cells open tiny pores so carbon",
+          "t": 0,
+          "d": 3120
+        },
+        {
+          "w": "dioxide",
+          "t": 3120,
+          "d": 560
+        },
+        {
+          "w": "swirls",
+          "t": 3680,
+          "d": 640
+        },
+        {
+          "w": "through",
+          "t": 4320,
+          "d": 240
+        },
+        {
+          "w": "spongy",
+          "t": 4560,
+          "d": 400
+        },
+        {
+          "w": "air",
+          "t": 4960,
+          "d": 240
+        },
+        {
+          "w": "spaces.",
+          "t": 5200,
+          "d": 1040
+        },
+        {
+          "w": "Nearby",
+          "t": 6240,
+          "d": 400
+        },
+        {
+          "w": "xylem",
+          "t": 6640,
+          "d": 480
+        },
+        {
+          "w": "veins",
+          "t": 7120,
+          "d": 320
+        },
+        {
+          "w": "deliver",
+          "t": 7440,
+          "d": 400
+        },
+        {
+          "w": "water",
+          "t": 7840,
+          "d": 400
+        },
+        {
+          "w": "while",
+          "t": 8240,
+          "d": 240
+        },
+        {
+          "w": "phloem",
+          "t": 8480,
+          "d": 400
+        },
+        {
+          "w": "tubes",
+          "t": 8880,
+          "d": 320
+        },
+        {
+          "w": "export",
+          "t": 9200,
+          "d": 560
+        },
+        {
+          "w": "finished",
+          "t": 9760,
+          "d": 320
+        },
+        {
+          "w": "sugar.",
+          "t": 10080,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:air-space",
+        "dive_at_end": false,
+        "zoom": 1.4,
+        "transition": "pan"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 10200,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-4.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst lerpPath = (pts, u) => {\n  const count = pts.length - 1;\n  const scaled = u * count;\n  const seg = Math.min(count - 1, Math.floor(scaled));\n  const f = scaled - seg;\n  let ax = 0;\n  let ay = 0;\n  let bx = 0;\n  let by = 0;\n  pts.forEach((pt, idx) => {\n    if (idx === seg) {\n      ax = pt[0];\n      ay = pt[1];\n    }\n    if (idx === seg + 1) {\n      bx = pt[0];\n      by = pt[1];\n    }\n  });\n  return [ax + (bx - ax) * f, ay + (by - ay) * f];\n};\n\nconst guardCells = pick('guard-cell');\nconst chloroplasts = pick('chloroplast');\nconst co2Dots = [pick('flow-dot-1'), pick('flow-dot-2'), pick('flow-dot-3')];\nconst xylemDots = [pick('flow-dot-4'), pick('flow-dot-5')];\nconst phloemDots = [pick('flow-dot-6')];\n\nconst co2Path = [[250.0, 212.0], [250.0, 195.0], [230.0, 165.0], [195.0, 145.0], [150.0, 130.0]];\nconst xylemPath = [[156.0, 128.0], [172.0, 120.0], [188.0, 112.0]];\nconst phloemPath = [[186.0, 135.0], [171.0, 142.0], [156.0, 149.0]];\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const poreOpen = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);\n\n  for (const gc of guardCells) {\n    api.set(gc, {\n      scaleX: 1 + 0.06 * poreOpen,\n      about: [250.0, 197.0]\n    });\n  }\n\n  const glowVal = 0.88 + 0.12 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));\n  for (const ch of chloroplasts) {\n    api.set(ch, { opacity: glowVal });\n  }\n\n  co2Dots.forEach((group, idx) => {\n    const u = (phase + idx / 3) % 1;\n    const pos = lerpPath(co2Path, u);\n    const alpha = Math.sin(u * Math.PI) * 0.92;\n    for (const dot of group) {\n      api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: alpha });\n    }\n  });\n\n  xylemDots.forEach((group, idx) => {\n    const u = (phase + idx * 0.5) % 1;\n    const pos = lerpPath(xylemPath, u);\n    const alpha = Math.sin(u * Math.PI) * 0.92;\n    for (const dot of group) {\n      api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: alpha });\n    }\n  });\n\n  phloemDots.forEach((group, idx) => {\n    const u = (phase + idx * 0.5) % 1;\n    const pos = lerpPath(phloemPath, u);\n    const alpha = Math.sin(u * Math.PI) * 0.92;\n    for (const dot of group) {\n      api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: alpha });\n    }\n  });\n});",
+      "highlights": [
+        {
+          "part": "air-space",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-5",
+      "idx": 5,
+      "scene": 1,
+      "start_ms": 50320,
+      "duration_ms": 9600,
+      "status": "ready",
+      "narration": "Most sunlight gets captured right near the top inside tightly packed palisade mesophyll columns. Let us zoom into one palisade cell to explore inside.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-1.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-5.mp3",
+      "captions": [
+        {
+          "w": "Most sunlight gets captured right near the top inside",
+          "t": 0,
+          "d": 2800
+        },
+        {
+          "w": "tightly",
+          "t": 2800,
+          "d": 400
+        },
+        {
+          "w": "packed",
+          "t": 3200,
+          "d": 400
+        },
+        {
+          "w": "palisade",
+          "t": 3600,
+          "d": 560
+        },
+        {
+          "w": "mesophyll",
+          "t": 4160,
+          "d": 640
+        },
+        {
+          "w": "columns.",
+          "t": 4800,
+          "d": 1200
+        },
+        {
+          "w": "Let",
+          "t": 6000,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 6160,
+          "d": 160
+        },
+        {
+          "w": "zoom",
+          "t": 6320,
+          "d": 240
+        },
+        {
+          "w": "into",
+          "t": 6560,
+          "d": 160
+        },
+        {
+          "w": "one",
+          "t": 6720,
+          "d": 240
+        },
+        {
+          "w": "palisade",
+          "t": 6960,
+          "d": 560
+        },
+        {
+          "w": "cell",
+          "t": 7520,
+          "d": 320
+        },
+        {
+          "w": "to",
+          "t": 7840,
+          "d": 160
+        },
+        {
+          "w": "explore",
+          "t": 8000,
+          "d": 480
+        },
+        {
+          "w": "inside.",
+          "t": 8480,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:palisade",
+        "dive_at_end": true,
+        "zoom": 1.85,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4186,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-5.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst palisade = pick(\"palisade\");\nconst chloroplast = pick(\"chloroplast\");\nconst dots = [\n  ...pick(\"flow-dot-1\"),\n  ...pick(\"flow-dot-2\"),\n  ...pick(\"flow-dot-3\"),\n  ...pick(\"flow-dot-4\"),\n  ...pick(\"flow-dot-5\"),\n  ...pick(\"flow-dot-6\")\n];\nconst count = dots.length;\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const pulse = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n\n  for (const p of palisade) {\n    api.set(p, { opacity: 0.86 + 0.14 * pulse });\n  }\n\n  for (const c of chloroplast) {\n    api.set(c, { opacity: 0.82 + 0.18 * pulse });\n  }\n\n  dots.forEach((dot, idx) => {\n    const phase = (u + idx / (count || 1)) % 1;\n    const px = 172.5;\n    const py = 130.0 - 70.0 * phase;\n    api.set(dot, {\n      x: px - dot.cx,\n      y: py - dot.cy,\n      opacity: Math.sin(phase * Math.PI) * 0.92\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "palisade",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-6",
+      "idx": 6,
+      "scene": 2,
+      "start_ms": 59920,
+      "duration_ms": 10320,
+      "status": "ready",
+      "narration": "At fifty micrometers across, a sturdy cellulose cell wall frames this bustling green room. A giant central vacuole presses outward to keep everything turgid.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-2.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-6.mp3",
+      "captions": [
+        {
+          "w": "At fifty micrometers across, a sturdy",
+          "t": 0,
+          "d": 2640
+        },
+        {
+          "w": "cellulose",
+          "t": 2640,
+          "d": 560
+        },
+        {
+          "w": "cell",
+          "t": 3200,
+          "d": 240
+        },
+        {
+          "w": "wall",
+          "t": 3440,
+          "d": 320
+        },
+        {
+          "w": "frames",
+          "t": 3760,
+          "d": 320
+        },
+        {
+          "w": "this",
+          "t": 4080,
+          "d": 240
+        },
+        {
+          "w": "bustling",
+          "t": 4320,
+          "d": 480
+        },
+        {
+          "w": "green",
+          "t": 4800,
+          "d": 400
+        },
+        {
+          "w": "room.",
+          "t": 5200,
+          "d": 880
+        },
+        {
+          "w": "A",
+          "t": 6080,
+          "d": 80
+        },
+        {
+          "w": "giant",
+          "t": 6160,
+          "d": 400
+        },
+        {
+          "w": "central",
+          "t": 6560,
+          "d": 400
+        },
+        {
+          "w": "vacuole",
+          "t": 6960,
+          "d": 480
+        },
+        {
+          "w": "presses",
+          "t": 7440,
+          "d": 400
+        },
+        {
+          "w": "outward",
+          "t": 7840,
+          "d": 560
+        },
+        {
+          "w": "to",
+          "t": 8400,
+          "d": 160
+        },
+        {
+          "w": "keep",
+          "t": 8560,
+          "d": 240
+        },
+        {
+          "w": "everything",
+          "t": 8800,
+          "d": 400
+        },
+        {
+          "w": "turgid.",
+          "t": 9200,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:vacuole",
+        "dive_at_end": false,
+        "zoom": 1.1,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4186,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-6.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst vacuole = pick(\"vacuole\");\nconst tonoplast = pick(\"tonoplast\");\nconst chloroplast = pick(\"chloroplast\");\nconst nucleus = pick(\"nucleus\");\nconst nuclearEnvelope = pick(\"nuclear-envelope\");\nconst nucleolus = pick(\"nucleolus\");\nconst roughEr = pick(\"rough-er\");\nconst golgi = pick(\"golgi\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const phase = u * Math.PI * 2;\n  const turgor = 1 + 0.025 * Math.sin(phase);\n  const organellePulse = 1 + 0.015 * Math.sin(phase + 1.0);\n  const chloroOpacity = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(phase));\n\n  for (const p of vacuole) {\n    api.set(p, { scale: turgor, about: [26.83, -1.17] });\n  }\n  for (const p of tonoplast) {\n    api.set(p, { scale: turgor, about: [26.83, -1.17] });\n  }\n  for (const p of chloroplast) {\n    api.set(p, { opacity: chloroOpacity });\n  }\n  for (const p of nucleus) {\n    api.set(p, { scale: organellePulse, about: [-92.0, -48.0] });\n  }\n  for (const p of nuclearEnvelope) {\n    api.set(p, { scale: organellePulse, about: [-92.19, -48.0] });\n  }\n  for (const p of nucleolus) {\n    api.set(p, { scale: organellePulse, about: [-87.0, -28.0] });\n  }\n  for (const p of roughEr) {\n    api.set(p, { scale: organellePulse, about: [-76.06, -0.92] });\n  }\n  for (const p of golgi) {\n    api.set(p, { scale: organellePulse, about: [-101.22, 54.49] });\n  }\n});",
+      "highlights": [
+        {
+          "part": "vacuole",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-7",
+      "idx": 7,
+      "scene": 2,
+      "start_ms": 70240,
+      "duration_ms": 11600,
+      "status": "ready",
+      "narration": "Pushed into the narrow cytoplasm rim, dozens of emerald chloroplasts glide in slow circles. They actively tilt and gather wherever incoming sunlight shines brightest.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-2.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-7.mp3",
+      "captions": [
+        {
+          "w": "Pushed into the narrow cytoplasm rim,",
+          "t": 0,
+          "d": 2960
+        },
+        {
+          "w": "dozens",
+          "t": 2960,
+          "d": 480
+        },
+        {
+          "w": "of",
+          "t": 3440,
+          "d": 160
+        },
+        {
+          "w": "emerald",
+          "t": 3600,
+          "d": 320
+        },
+        {
+          "w": "chloroplasts",
+          "t": 3920,
+          "d": 1040
+        },
+        {
+          "w": "glide",
+          "t": 4960,
+          "d": 400
+        },
+        {
+          "w": "in",
+          "t": 5360,
+          "d": 160
+        },
+        {
+          "w": "slow",
+          "t": 5520,
+          "d": 240
+        },
+        {
+          "w": "circles.",
+          "t": 5760,
+          "d": 1200
+        },
+        {
+          "w": "They",
+          "t": 6960,
+          "d": 160
+        },
+        {
+          "w": "actively",
+          "t": 7120,
+          "d": 480
+        },
+        {
+          "w": "tilt",
+          "t": 7600,
+          "d": 400
+        },
+        {
+          "w": "and",
+          "t": 8000,
+          "d": 160
+        },
+        {
+          "w": "gather",
+          "t": 8160,
+          "d": 400
+        },
+        {
+          "w": "wherever",
+          "t": 8560,
+          "d": 480
+        },
+        {
+          "w": "incoming",
+          "t": 9040,
+          "d": 560
+        },
+        {
+          "w": "sunlight",
+          "t": 9600,
+          "d": 480
+        },
+        {
+          "w": "shines",
+          "t": 10080,
+          "d": 400
+        },
+        {
+          "w": "brightest.",
+          "t": 10480,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:cytoplasm",
+        "dive_at_end": false,
+        "zoom": 1.4,
+        "transition": "pan"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4186,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-7.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst chloro = pick(\"chloroplast\");\nconst vac = pick(\"vacuole\");\nconst dots = [\n  { list: pick(\"flow-dot-1\"), offset: 0.0 },\n  { list: pick(\"flow-dot-2\"), offset: 1 / 6 },\n  { list: pick(\"flow-dot-3\"), offset: 2 / 6 },\n  { list: pick(\"flow-dot-4\"), offset: 3 / 6 },\n  { list: pick(\"flow-dot-5\"), offset: 4 / 6 },\n  { list: pick(\"flow-dot-6\"), offset: 5 / 6 }\n];\n\nconst rimX = (u) => 122.0 * Math.sin(u * Math.PI * 2);\nconst rimY = (u) => -98.0 * Math.cos(u * Math.PI * 2);\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n\n  for (const p of chloro) {\n    api.set(p, { opacity: 0.85 + 0.15 * wave });\n  }\n\n  for (const p of vac) {\n    const s = 1.0 + 0.015 * wave;\n    api.set(p, { scale: s, about: [p.cx, p.cy] });\n  }\n\n  for (const item of dots) {\n    const du = (u + item.offset) % 1.0;\n    const px = rimX(du);\n    const py = rimY(du);\n    for (const dot of item.list) {\n      api.set(dot, {\n        x: px - dot.cx,\n        y: py - dot.cy,\n        opacity: 0.78\n      });\n    }\n  }\n});",
+      "highlights": [
+        {
+          "part": "cytoplasm",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-8",
+      "idx": 8,
+      "scene": 2,
+      "start_ms": 81840,
+      "duration_ms": 9840,
+      "status": "ready",
+      "narration": "Each lens-shaped chloroplast runs its own miniature solar power plant beside the cell nucleus. Let us dive straight inside a single chloroplast next.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-2.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-8.mp3",
+      "captions": [
+        {
+          "w": "Each lens-shaped chloroplast",
+          "t": 0,
+          "d": 1642
+        },
+        {
+          "w": "runs",
+          "t": 1642,
+          "d": 678
+        },
+        {
+          "w": "its",
+          "t": 2320,
+          "d": 160
+        },
+        {
+          "w": "own",
+          "t": 2480,
+          "d": 240
+        },
+        {
+          "w": "miniature",
+          "t": 2720,
+          "d": 400
+        },
+        {
+          "w": "solar",
+          "t": 3120,
+          "d": 400
+        },
+        {
+          "w": "power",
+          "t": 3520,
+          "d": 320
+        },
+        {
+          "w": "plant",
+          "t": 3840,
+          "d": 720
+        },
+        {
+          "w": "beside",
+          "t": 4560,
+          "d": 320
+        },
+        {
+          "w": "the",
+          "t": 4880,
+          "d": 160
+        },
+        {
+          "w": "cell",
+          "t": 5040,
+          "d": 240
+        },
+        {
+          "w": "nucleus.",
+          "t": 5280,
+          "d": 1200
+        },
+        {
+          "w": "Let",
+          "t": 6480,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 6640,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 6800,
+          "d": 240
+        },
+        {
+          "w": "straight",
+          "t": 7040,
+          "d": 400
+        },
+        {
+          "w": "inside",
+          "t": 7440,
+          "d": 400
+        },
+        {
+          "w": "a",
+          "t": 7840,
+          "d": 80
+        },
+        {
+          "w": "single",
+          "t": 7920,
+          "d": 320
+        },
+        {
+          "w": "chloroplast",
+          "t": 8240,
+          "d": 640
+        },
+        {
+          "w": "next.",
+          "t": 8880,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:chloroplast",
+        "dive_at_end": true,
+        "zoom": 1.85,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4186,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-8.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst chloroplasts = pick(\"chloroplast\");\nconst nuclei = pick(\"nucleus\");\nconst dots = [\n  ...pick(\"flow-dot-1\"),\n  ...pick(\"flow-dot-2\"),\n  ...pick(\"flow-dot-3\"),\n  ...pick(\"flow-dot-4\"),\n  ...pick(\"flow-dot-5\"),\n  ...pick(\"flow-dot-6\")\n];\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = Math.sin(u * Math.PI * 2);\n\n  for (const p of chloroplasts) {\n    api.set(p, { opacity: 0.91 + 0.09 * wave });\n  }\n\n  for (const p of nuclei) {\n    api.set(p, {\n      scale: 1 + 0.025 * wave,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  dots.forEach((dot, idx) => {\n    const phase = (u + idx / 6) % 1;\n    const angle = phase * Math.PI * 2;\n    const px = 15 + 65 * Math.cos(angle);\n    const py = 45 * Math.sin(angle);\n    api.set(dot, {\n      x: px - dot.cx,\n      y: py - dot.cy,\n      opacity: 0.85\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "chloroplast",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-9",
+      "idx": 9,
+      "scene": 3,
+      "start_ms": 91680,
+      "duration_ms": 11520,
+      "status": "ready",
+      "narration": "Now just five micrometers wide, smooth outer and inner membranes seal off this ancient organelle. Inside, thick stroma fluid swirls with sugar-building enzymes and starch.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-3.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-9.mp3",
+      "captions": [
+        {
+          "w": "Now just five micrometers wide, smooth outer and",
+          "t": 0,
+          "d": 3280
+        },
+        {
+          "w": "inner",
+          "t": 3280,
+          "d": 240
+        },
+        {
+          "w": "membranes",
+          "t": 3520,
+          "d": 640
+        },
+        {
+          "w": "seal",
+          "t": 4160,
+          "d": 320
+        },
+        {
+          "w": "off",
+          "t": 4480,
+          "d": 160
+        },
+        {
+          "w": "this",
+          "t": 4640,
+          "d": 240
+        },
+        {
+          "w": "ancient",
+          "t": 4880,
+          "d": 400
+        },
+        {
+          "w": "organelle.",
+          "t": 5280,
+          "d": 1040
+        },
+        {
+          "w": "Inside,",
+          "t": 6320,
+          "d": 880
+        },
+        {
+          "w": "thick",
+          "t": 7200,
+          "d": 320
+        },
+        {
+          "w": "stroma",
+          "t": 7520,
+          "d": 480
+        },
+        {
+          "w": "fluid",
+          "t": 8000,
+          "d": 400
+        },
+        {
+          "w": "swirls",
+          "t": 8400,
+          "d": 480
+        },
+        {
+          "w": "with",
+          "t": 8880,
+          "d": 160
+        },
+        {
+          "w": "sugar-building",
+          "t": 9040,
+          "d": 640
+        },
+        {
+          "w": "enzymes",
+          "t": 9680,
+          "d": 640
+        },
+        {
+          "w": "and",
+          "t": 10320,
+          "d": 160
+        },
+        {
+          "w": "starch.",
+          "t": 10480,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:stroma",
+        "dive_at_end": false,
+        "zoom": 1.1,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4186,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-9.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst starch = pick(\"starch-grain\");\nconst grana = pick(\"grana\");\nconst lamellae = pick(\"intergranal-lamellae\");\nconst thylakoid = pick(\"thylakoid\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const phase = u * Math.PI * 2;\n  const s = Math.sin(phase);\n  const c = Math.cos(phase);\n\n  for (const p of starch) {\n    api.set(p, {\n      y: s * 2.5,\n      x: c * 1.5,\n      rotate: s * 1.5,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  const glowVal = 0.88 + 0.12 * (0.5 + 0.5 * s);\n  for (const p of grana) {\n    api.set(p, { opacity: glowVal });\n  }\n  for (const p of thylakoid) {\n    api.set(p, { opacity: glowVal });\n  }\n\n  const lamGlow = 0.86 + 0.14 * (0.5 + 0.5 * c);\n  for (const p of lamellae) {\n    api.set(p, { opacity: lamGlow });\n  }\n});",
+      "highlights": [
+        {
+          "part": "stroma",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-10",
+      "idx": 10,
+      "scene": 3,
+      "start_ms": 103200,
+      "duration_ms": 10800,
+      "status": "ready",
+      "narration": "Suspended everywhere in the stroma stand towering green coin stacks called grana. Thin membrane bridges link these folded thylakoid discs into one connected labyrinth.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-3.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-10.mp3",
+      "captions": [
+        {
+          "w": "Suspended everywhere in the stroma stand towering",
+          "t": 0,
+          "d": 2960
+        },
+        {
+          "w": "green",
+          "t": 2960,
+          "d": 400
+        },
+        {
+          "w": "coin",
+          "t": 3360,
+          "d": 400
+        },
+        {
+          "w": "stacks",
+          "t": 3760,
+          "d": 480
+        },
+        {
+          "w": "called",
+          "t": 4240,
+          "d": 480
+        },
+        {
+          "w": "grana.",
+          "t": 4720,
+          "d": 880
+        },
+        {
+          "w": "Thin",
+          "t": 5600,
+          "d": 240
+        },
+        {
+          "w": "membrane",
+          "t": 5840,
+          "d": 480
+        },
+        {
+          "w": "bridges",
+          "t": 6320,
+          "d": 480
+        },
+        {
+          "w": "link",
+          "t": 6800,
+          "d": 240
+        },
+        {
+          "w": "these",
+          "t": 7040,
+          "d": 240
+        },
+        {
+          "w": "folded",
+          "t": 7280,
+          "d": 400
+        },
+        {
+          "w": "thylakoid",
+          "t": 7680,
+          "d": 640
+        },
+        {
+          "w": "discs",
+          "t": 8320,
+          "d": 400
+        },
+        {
+          "w": "into",
+          "t": 8720,
+          "d": 240
+        },
+        {
+          "w": "one",
+          "t": 8960,
+          "d": 240
+        },
+        {
+          "w": "connected",
+          "t": 9200,
+          "d": 480
+        },
+        {
+          "w": "labyrinth.",
+          "t": 9680,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:outer-membrane",
+        "dive_at_end": false,
+        "zoom": 1.4,
+        "transition": "pan"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4212,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-10.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst grana = pick(\"grana\");\nconst lamellae = pick(\"intergranal-lamellae\");\nconst thylakoids = pick(\"thylakoid\");\nconst starch = pick(\"starch-grain\");\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const twoPi = Math.PI * 2;\n\n  grana.forEach((p) => {\n    const offset = (p.cx + 120) / 240;\n    const wave = 0.5 + 0.5 * Math.sin(twoPi * (phase - offset * 0.5));\n    api.set(p, { opacity: 0.84 + 0.16 * wave });\n  });\n\n  lamellae.forEach((p) => {\n    const offset = (p.cx + 100) / 200;\n    const wave = 0.5 + 0.5 * Math.sin(twoPi * (phase - offset * 0.5 - 0.25));\n    api.set(p, { opacity: 0.80 + 0.20 * wave });\n  });\n\n  thylakoids.forEach((p) => {\n    const wave = 0.5 + 0.5 * Math.sin(twoPi * phase);\n    api.set(p, { opacity: 0.84 + 0.16 * wave });\n  });\n\n  starch.forEach((p) => {\n    const s = 1.0 + 0.025 * (0.5 - 0.5 * Math.cos(twoPi * phase));\n    api.set(p, { scale: s, about: [p.cx, p.cy] });\n  });\n});",
+      "highlights": [
+        {
+          "part": "outer-membrane",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-11",
+      "idx": 11,
+      "scene": 3,
+      "start_ms": 114000,
+      "duration_ms": 9360,
+      "status": "ready",
+      "narration": "Those stacked thylakoid discs hold all the green chlorophyll that traps raw solar energy. Dive into the grana stacks to inspect those membranes close up.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-3.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-11.mp3",
+      "captions": [
+        {
+          "w": "Those stacked thylakoid discs hold all the",
+          "t": 0,
+          "d": 2400
+        },
+        {
+          "w": "green",
+          "t": 2400,
+          "d": 320
+        },
+        {
+          "w": "chlorophyll",
+          "t": 2720,
+          "d": 640
+        },
+        {
+          "w": "that",
+          "t": 3360,
+          "d": 160
+        },
+        {
+          "w": "traps",
+          "t": 3520,
+          "d": 400
+        },
+        {
+          "w": "raw",
+          "t": 3920,
+          "d": 320
+        },
+        {
+          "w": "solar",
+          "t": 4240,
+          "d": 320
+        },
+        {
+          "w": "energy.",
+          "t": 4560,
+          "d": 1040
+        },
+        {
+          "w": "Dive",
+          "t": 5600,
+          "d": 240
+        },
+        {
+          "w": "into",
+          "t": 5840,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 6000,
+          "d": 160
+        },
+        {
+          "w": "grana",
+          "t": 6160,
+          "d": 320
+        },
+        {
+          "w": "stacks",
+          "t": 6480,
+          "d": 400
+        },
+        {
+          "w": "to",
+          "t": 6880,
+          "d": 160
+        },
+        {
+          "w": "inspect",
+          "t": 7040,
+          "d": 400
+        },
+        {
+          "w": "those",
+          "t": 7440,
+          "d": 240
+        },
+        {
+          "w": "membranes",
+          "t": 7680,
+          "d": 560
+        },
+        {
+          "w": "close",
+          "t": 8240,
+          "d": 320
+        },
+        {
+          "w": "up.",
+          "t": 8560,
+          "d": 400
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:inner-membrane",
+        "dive_at_end": true,
+        "zoom": 1.85,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4212,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-11.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst granaDiscs = pick('grana').filter((p) => p.box.width < 40);\nconst thylakoids = pick('thylakoid');\nconst lamellae = pick('intergranal-lamellae');\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const twoPi = Math.PI * 2;\n\n  granaDiscs.forEach((p, idx) => {\n    const phase = (idx % 6) * 0.12;\n    const w = 0.5 - 0.5 * Math.cos(twoPi * (u + phase));\n    const s = 1.0 + 0.03 * w;\n    api.set(p, {\n      scaleX: s,\n      scaleY: s,\n      about: [p.cx, p.cy],\n      opacity: 0.86 + 0.14 * w\n    });\n  });\n\n  thylakoids.forEach((p) => {\n    const w = 0.5 - 0.5 * Math.cos(twoPi * u);\n    const s = 1.0 + 0.03 * w;\n    api.set(p, {\n      scaleX: s,\n      scaleY: s,\n      about: [p.cx, p.cy],\n      opacity: 0.86 + 0.14 * w\n    });\n  });\n\n  lamellae.forEach((p, idx) => {\n    const phase = (idx % 4) * 0.15;\n    const w = 0.5 - 0.5 * Math.cos(twoPi * (u + phase));\n    api.set(p, {\n      opacity: 0.82 + 0.18 * w\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "inner-membrane",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-12",
+      "idx": 12,
+      "scene": 4,
+      "start_ms": 123360,
+      "duration_ms": 10160,
+      "status": "ready",
+      "narration": "At two hundred nanometers, stacked grana discs pack millions of green chlorophyll pigments together. They eagerly drink in red and blue wavelengths while reflecting green.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-4.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-12.mp3",
+      "captions": [
+        {
+          "w": "At two hundred nanometers, stacked grana discs",
+          "t": 0,
+          "d": 2880
+        },
+        {
+          "w": "pack",
+          "t": 2880,
+          "d": 320
+        },
+        {
+          "w": "millions",
+          "t": 3200,
+          "d": 400
+        },
+        {
+          "w": "of",
+          "t": 3600,
+          "d": 160
+        },
+        {
+          "w": "green",
+          "t": 3760,
+          "d": 320
+        },
+        {
+          "w": "chlorophyll",
+          "t": 4080,
+          "d": 560
+        },
+        {
+          "w": "pigments",
+          "t": 4640,
+          "d": 400
+        },
+        {
+          "w": "together.",
+          "t": 5040,
+          "d": 1040
+        },
+        {
+          "w": "They",
+          "t": 6080,
+          "d": 160
+        },
+        {
+          "w": "eagerly",
+          "t": 6240,
+          "d": 400
+        },
+        {
+          "w": "drink",
+          "t": 6640,
+          "d": 240
+        },
+        {
+          "w": "in",
+          "t": 6880,
+          "d": 160
+        },
+        {
+          "w": "red",
+          "t": 7040,
+          "d": 400
+        },
+        {
+          "w": "and",
+          "t": 7440,
+          "d": 160
+        },
+        {
+          "w": "blue",
+          "t": 7600,
+          "d": 240
+        },
+        {
+          "w": "wavelengths",
+          "t": 7840,
+          "d": 640
+        },
+        {
+          "w": "while",
+          "t": 8480,
+          "d": 160
+        },
+        {
+          "w": "reflecting",
+          "t": 8640,
+          "d": 560
+        },
+        {
+          "w": "green.",
+          "t": 9200,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:intermembrane-space",
+        "dive_at_end": false,
+        "zoom": 1.2,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4212,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-12.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst grana = pick(\"grana\");\nconst thylakoid = pick(\"thylakoid\");\nconst lamellae = pick(\"intergranal-lamellae\");\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const baseWave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);\n\n  grana.forEach((p) => {\n    const offset = (p.cx + 120) / 240;\n    const w = 0.5 - 0.5 * Math.cos((phase - offset * 0.25) * Math.PI * 2);\n    api.set(p, { opacity: 0.84 + 0.16 * w });\n  });\n\n  thylakoid.forEach((p) => {\n    api.set(p, { opacity: 0.84 + 0.16 * baseWave });\n  });\n\n  lamellae.forEach((p) => {\n    const offset = (p.cx + 100) / 200;\n    const w = 0.5 - 0.5 * Math.cos((phase - offset * 0.2) * Math.PI * 2);\n    api.set(p, { opacity: 0.86 + 0.14 * w });\n  });\n});",
+      "highlights": [
+        {
+          "part": "intermembrane-space",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-13",
+      "idx": 13,
+      "scene": 4,
+      "start_ms": 133520,
+      "duration_ms": 11600,
+      "status": "ready",
+      "narration": "Each hollow disc traps energy right across its ultra-thin lipid membrane beside tiny stroma ribosomes. Zoom past these ribosomes down to the nanoscale membrane machinery.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-4.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-13.mp3",
+      "captions": [
+        {
+          "w": "Each hollow disc traps energy right across its",
+          "t": 0,
+          "d": 2720
+        },
+        {
+          "w": "ultra-thin",
+          "t": 2720,
+          "d": 560
+        },
+        {
+          "w": "lipid",
+          "t": 3280,
+          "d": 320
+        },
+        {
+          "w": "membrane",
+          "t": 3600,
+          "d": 960
+        },
+        {
+          "w": "beside",
+          "t": 4560,
+          "d": 400
+        },
+        {
+          "w": "tiny",
+          "t": 4960,
+          "d": 400
+        },
+        {
+          "w": "stroma",
+          "t": 5360,
+          "d": 400
+        },
+        {
+          "w": "ribosomes.",
+          "t": 5760,
+          "d": 1600
+        },
+        {
+          "w": "Zoom",
+          "t": 7360,
+          "d": 240
+        },
+        {
+          "w": "past",
+          "t": 7600,
+          "d": 320
+        },
+        {
+          "w": "these",
+          "t": 7920,
+          "d": 240
+        },
+        {
+          "w": "ribosomes",
+          "t": 8160,
+          "d": 640
+        },
+        {
+          "w": "down",
+          "t": 8800,
+          "d": 240
+        },
+        {
+          "w": "to",
+          "t": 9040,
+          "d": 80
+        },
+        {
+          "w": "the",
+          "t": 9120,
+          "d": 160
+        },
+        {
+          "w": "nanoscale",
+          "t": 9280,
+          "d": 640
+        },
+        {
+          "w": "membrane",
+          "t": 9920,
+          "d": 560
+        },
+        {
+          "w": "machinery.",
+          "t": 10480,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:ribosomes",
+        "dive_at_end": true,
+        "zoom": 1.8,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4212,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-13.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst grana = pick(\"grana\");\nconst thylakoids = pick(\"thylakoid\");\nconst lamellae = pick(\"intergranal-lamellae\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n  const glowOp = 0.84 + 0.16 * wave;\n\n  for (const g of grana) {\n    api.set(g, { opacity: glowOp });\n  }\n\n  for (const th of thylakoids) {\n    api.set(th, { opacity: glowOp });\n  }\n\n  const lamWave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2 - 0.6);\n  const lamScale = 1.0 + 0.025 * lamWave;\n  for (const l of lamellae) {\n    api.set(l, { scaleX: lamScale, scaleY: lamScale, about: [l.cx, l.cy], opacity: 0.86 + 0.14 * lamWave });\n  }\n});",
+      "highlights": [
+        {
+          "part": "ribosomes",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-14",
+      "idx": 14,
+      "scene": 5,
+      "start_ms": 145120,
+      "duration_ms": 11600,
+      "status": "ready",
+      "narration": "At ten nanometers, photons strike the membrane and trigger photolysis to split water apart. Oxygen gas escapes into air while energized electrons race down protein carriers.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-5.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-14.mp3",
+      "captions": [
+        {
+          "w": "At ten nanometers, photons strike",
+          "t": 0,
+          "d": 2320
+        },
+        {
+          "w": "the",
+          "t": 2320,
+          "d": 160
+        },
+        {
+          "w": "membrane",
+          "t": 2480,
+          "d": 560
+        },
+        {
+          "w": "and",
+          "t": 3040,
+          "d": 160
+        },
+        {
+          "w": "trigger",
+          "t": 3200,
+          "d": 320
+        },
+        {
+          "w": "photolysis",
+          "t": 3520,
+          "d": 720
+        },
+        {
+          "w": "to",
+          "t": 4240,
+          "d": 160
+        },
+        {
+          "w": "split",
+          "t": 4400,
+          "d": 320
+        },
+        {
+          "w": "water",
+          "t": 4720,
+          "d": 320
+        },
+        {
+          "w": "apart.",
+          "t": 5040,
+          "d": 880
+        },
+        {
+          "w": "Oxygen",
+          "t": 5920,
+          "d": 480
+        },
+        {
+          "w": "gas",
+          "t": 6400,
+          "d": 320
+        },
+        {
+          "w": "escapes",
+          "t": 6720,
+          "d": 480
+        },
+        {
+          "w": "into",
+          "t": 7200,
+          "d": 320
+        },
+        {
+          "w": "air",
+          "t": 7520,
+          "d": 400
+        },
+        {
+          "w": "while",
+          "t": 7920,
+          "d": 240
+        },
+        {
+          "w": "energized",
+          "t": 8160,
+          "d": 560
+        },
+        {
+          "w": "electrons",
+          "t": 8720,
+          "d": 640
+        },
+        {
+          "w": "race",
+          "t": 9360,
+          "d": 320
+        },
+        {
+          "w": "down",
+          "t": 9680,
+          "d": 240
+        },
+        {
+          "w": "protein",
+          "t": 9920,
+          "d": 560
+        },
+        {
+          "w": "carriers.",
+          "t": 10480,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:atp-synthase",
+        "dive_at_end": false,
+        "zoom": 1.2,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 4212,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-14.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst psii = pick('psii');\nconst pq = pick('pq');\nconst b6f = pick('b6f');\nconst psi = pick('psi');\nconst atpSynthase = pick('atp-synthase');\nconst eDots = [pick('flow-dot-1'), pick('flow-dot-2'), pick('flow-dot-3')];\nconst hDots = [pick('flow-dot-4'), pick('flow-dot-5'), pick('flow-dot-6')];\n\nconst ePath = [[20.0, 0.0], [87.04, 0.0], [163.08, 0.0], [206.08, 30.0], [240.08, 0.0], [274.08, -30.0], [325.33, -40.0]];\nconst hPath = [[458.82, 42.0], [458.82, 0.0], [458.82, -45.0]];\n\nconst samplePath = (pts, u) => {\n  const n = pts.length - 1;\n  const scaled = u * n;\n  const idx = Math.min(n - 1, Math.floor(scaled));\n  const frac = scaled - idx;\n  let p0 = pts[0];\n  let p1 = pts[0];\n  pts.forEach((pt, i) => {\n    if (i === idx) p0 = pt;\n    if (i === idx + 1) p1 = pt;\n  });\n  return [p0[0] + (p1[0] - p0[0]) * frac, p0[1] + (p1[1] - p0[1]) * frac];\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const twoPi = Math.PI * 2;\n\n  psii.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin(phase * twoPi) }));\n  pq.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin((phase - 0.15) * twoPi) }));\n  b6f.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin((phase - 0.3) * twoPi) }));\n  psi.forEach((p) => api.set(p, { opacity: 0.91 + 0.09 * Math.sin((phase - 0.55) * twoPi) }));\n\n  const s = 1 + 0.03 * Math.sin(phase * twoPi * 2);\n  atpSynthase.forEach((p) => api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] }));\n\n  eDots.forEach((group, idx) => {\n    const u = (phase + idx / 3) % 1;\n    const pos = samplePath(ePath, u);\n    const op = Math.sin(u * Math.PI) * 0.92;\n    group.forEach((dot) => api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: op }));\n  });\n\n  hDots.forEach((group, idx) => {\n    const u = (phase + idx / 3) % 1;\n    const pos = samplePath(hPath, u);\n    const op = Math.sin(u * Math.PI) * 0.92;\n    group.forEach((dot) => api.set(dot, { x: pos[0] - dot.cx, y: pos[1] - dot.cy, opacity: op }));\n  });\n});",
+      "highlights": [
+        {
+          "part": "atp-synthase",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-15",
+      "idx": 15,
+      "scene": 5,
+      "start_ms": 156720,
+      "duration_ms": 12880,
+      "status": "ready",
+      "narration": "Trapped protons surge through spinning ATP synthase turbines as NADP reductase loads fresh NADPH fuel. Armed with both energy carriers, the plant now builds life-giving sugar.",
+      "svg": "/v1/demo/photosynthesis/assets/scenes-5.svg",
+      "audio": "/v1/demo/photosynthesis/assets/audio-seg-15.mp3",
+      "captions": [
+        {
+          "w": "Trapped protons surge through spinning ATP synthase",
+          "t": 0,
+          "d": 3040
+        },
+        {
+          "w": "turbines",
+          "t": 3040,
+          "d": 960
+        },
+        {
+          "w": "as",
+          "t": 4000,
+          "d": 160
+        },
+        {
+          "w": "NADP",
+          "t": 4160,
+          "d": 560
+        },
+        {
+          "w": "reductase",
+          "t": 4720,
+          "d": 720
+        },
+        {
+          "w": "loads",
+          "t": 5440,
+          "d": 480
+        },
+        {
+          "w": "fresh",
+          "t": 5920,
+          "d": 320
+        },
+        {
+          "w": "NADPH",
+          "t": 6240,
+          "d": 1200
+        },
+        {
+          "w": "fuel.",
+          "t": 7440,
+          "d": 880
+        },
+        {
+          "w": "Armed",
+          "t": 8320,
+          "d": 320
+        },
+        {
+          "w": "with",
+          "t": 8640,
+          "d": 160
+        },
+        {
+          "w": "both",
+          "t": 8800,
+          "d": 240
+        },
+        {
+          "w": "energy",
+          "t": 9040,
+          "d": 400
+        },
+        {
+          "w": "carriers,",
+          "t": 9440,
+          "d": 880
+        },
+        {
+          "w": "the",
+          "t": 10320,
+          "d": 160
+        },
+        {
+          "w": "plant",
+          "t": 10480,
+          "d": 320
+        },
+        {
+          "w": "now",
+          "t": 10800,
+          "d": 240
+        },
+        {
+          "w": "builds",
+          "t": 11040,
+          "d": 320
+        },
+        {
+          "w": "life-giving",
+          "t": 11360,
+          "d": 560
+        },
+        {
+          "w": "sugar.",
+          "t": 11920,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:atp-synthase",
+        "dive_at_end": false,
+        "zoom": 1.5,
+        "transition": "fade"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3498,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/photosynthesis/assets/anim-seg-15.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst atpSynthase = pick('atp-synthase');\nconst nadpReductase = pick('nadp-reductase');\nconst protonDots = [pick('flow-dot-1'), pick('flow-dot-2'), pick('flow-dot-3')].flat();\nconst electronDots = [pick('flow-dot-4'), pick('flow-dot-5'), pick('flow-dot-6')].flat();\n\nconst protonPath = [\n  [458.82, 60.0],\n  [458.82, 20.0],\n  [458.82, -20.0],\n  [449.82, -70.0]\n];\nconst electronPath = [\n  [240.08, -20.0],\n  [274.08, -30.0],\n  [325.33, -40.0],\n  [325.33, -89.31]\n];\n\nconst sample4 = (pts, u) => {\n  const seg = u * 3;\n  if (seg < 1) {\n    const f = seg;\n    return [pts[0][0] + (pts[1][0] - pts[0][0]) * f, pts[0][1] + (pts[1][1] - pts[0][1]) * f];\n  }\n  if (seg < 2) {\n    const f = seg - 1;\n    return [pts[1][0] + (pts[2][0] - pts[1][0]) * f, pts[1][1] + (pts[2][1] - pts[1][1]) * f];\n  }\n  const f = seg - 2;\n  return [pts[2][0] + (pts[3][0] - pts[2][0]) * f, pts[2][1] + (pts[3][1] - pts[2][1]) * f];\n};\n\napi.loop((t) => {\n  const phase = ((t % LOOP) + LOOP) % LOOP / LOOP;\n  const pulseA = 1 + 0.04 * Math.sin(phase * Math.PI * 4);\n  const pulseB = 1 + 0.035 * Math.sin(phase * Math.PI * 4 + Math.PI * 0.5);\n\n  for (const p of atpSynthase) {\n    api.set(p, { scaleX: pulseA, scaleY: pulseA, about: [p.cx, p.cy] });\n  }\n  for (const p of nadpReductase) {\n    api.set(p, { scaleX: pulseB, scaleY: pulseB, about: [p.cx, p.cy] });\n  }\n\n  protonDots.forEach((dot, idx) => {\n    const u = (phase + idx / 3) % 1;\n    const pos = sample4(protonPath, u);\n    api.set(dot, {\n      x: pos[0] - dot.cx,\n      y: pos[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n\n  electronDots.forEach((dot, idx) => {\n    const u = (phase + idx / 3 + 0.16) % 1;\n    const pos = sample4(electronPath, u);\n    api.set(dot, {\n      x: pos[0] - dot.cx,\n      y: pos[1] - dot.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "atp-synthase",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "part_key": "light",
+      "scene_idx": 0,
+      "name": "Light",
+      "note": "Solar photons supply the raw electromagnetic energy that powers every stage of photosynthesis.",
+      "note_audio_url": "/v1/demo/photosynthesis/assets/ask-0-light.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "carbon-dioxide",
+      "scene_idx": 0,
+      "name": "Carbon dioxide",
+      "note": "Atmospheric gas absorbed through tiny leaf pores to provide carbon atoms for building sugar.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "water",
+      "scene_idx": 0,
+      "name": "Water",
+      "note": "Absorbed from soil by deep roots and pulled skyward to supply electrons and hydrogen.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "oxygen",
+      "scene_idx": 0,
+      "name": "Oxygen",
+      "note": "Life-sustaining gas released into Earth's atmosphere when water molecules split inside leaves.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "glucose",
+      "scene_idx": 0,
+      "name": "Glucose",
+      "note": "Energy-rich simple sugar forged from sunlight, water, and air to fuel all plant growth.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "leaf",
+      "scene_idx": 0,
+      "name": "leaf",
+      "note": "leaf works inside a tree capturing light & water at the 15 m scale.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "air-space",
+      "scene_idx": 1,
+      "name": "Air space",
+      "note": "Open internal channels allowing carbon dioxide and oxygen gases to diffuse freely among cells.",
+      "note_audio_url": "/v1/demo/photosynthesis/assets/ask-1-air-space.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "palisade",
+      "scene_idx": 1,
+      "name": "Palisade mesophyll",
+      "note": "Tightly packed column-shaped cells near the top surface that capture most incoming sunlight.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "spongy",
+      "scene_idx": 1,
+      "name": "Spongy mesophyll",
+      "note": "Loosely arranged lower cells surrounded by air pockets for rapid internal gas exchange.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "chloroplast",
+      "scene_idx": 1,
+      "name": "Chloroplast",
+      "note": "Tiny green solar organelles packed inside leaf cells where photosynthesis actually takes place.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "vascular-bundle",
+      "scene_idx": 1,
+      "name": "Vascular bundle",
+      "note": "Leaf vein housing transport tubes that bring water in and carry sugars away.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "xylem",
+      "scene_idx": 1,
+      "name": "Xylem",
+      "note": "Hollow woody vessels conducting water and dissolved minerals upward from the plant roots.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "phloem",
+      "scene_idx": 1,
+      "name": "Phloem",
+      "note": "Living pipeline tissue distributing freshly made sugars from leaves to hungry growing tissues.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "upper-epidermis",
+      "scene_idx": 1,
+      "name": "Upper epidermis",
+      "note": "Transparent protective skin layer letting sunlight pass straight down to photosynthetic cells below.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "lower-epidermis",
+      "scene_idx": 1,
+      "name": "Lower epidermis",
+      "note": "Underside protective layer dotted with microscopic pores that regulate gas and water exchange.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "stoma",
+      "scene_idx": 1,
+      "name": "Stoma",
+      "note": "Microscopic breathing pore on the leaf underside where carbon dioxide enters and oxygen exits.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "guard-cell",
+      "scene_idx": 1,
+      "name": "Guard cell",
+      "note": "Pair of kidney-shaped cells that swell or shrink to open and close each stoma.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "cuticle",
+      "scene_idx": 1,
+      "name": "Waxy cuticle",
+      "note": "Thin waterproof wax coating sealing the leaf surface against excessive sun-driven evaporation.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "cell-wall",
+      "scene_idx": 2,
+      "name": "Cell wall",
+      "note": "Tough outer box woven from cellulose fibers that gives the plant cell sturdy shape.",
+      "note_audio_url": "/v1/demo/photosynthesis/assets/ask-2-cell-wall.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "cytoplasm",
+      "scene_idx": 2,
+      "name": "Cytoplasm",
+      "note": "Jelly-like fluid filling the cell where organelles float and metabolic reactions occur.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "cell-membrane",
+      "scene_idx": 2,
+      "name": "Cell membrane",
+      "note": "Selective lipid boundary just inside the wall controlling what enters and leaves the cell.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "vacuole",
+      "scene_idx": 2,
+      "name": "Permanent vacuole",
+      "note": "Large central water sac maintaining internal pressure so the leaf stays firm and flat.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "tonoplast",
+      "scene_idx": 2,
+      "name": "Tonoplast",
+      "note": "Specialized stretchy membrane surrounding the central vacuole and regulating its water balance.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "nucleus",
+      "scene_idx": 2,
+      "name": "Nucleus",
+      "note": "Command center housing genetic blueprints that direct cellular repair and protein building.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "nuclear-envelope",
+      "scene_idx": 2,
+      "name": "Nuclear envelope",
+      "note": "Double membrane perforated with pores protecting DNA inside the cell nucleus.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "nucleolus",
+      "scene_idx": 2,
+      "name": "Nucleolus",
+      "note": "Dense core inside the nucleus dedicated to assembling new ribosome subunits.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "rough-er",
+      "scene_idx": 2,
+      "name": "Rough endoplasmic reticulum",
+      "note": "Folded membrane network studded with ribosomes that folds and packages cellular proteins.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "golgi",
+      "scene_idx": 2,
+      "name": "Golgi apparatus",
+      "note": "Sorting station of flattened sacs shipping finished molecules to their proper destinations.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "chloroplast",
+      "scene_idx": 2,
+      "name": "Chloroplast",
+      "note": "Lens-shaped green organelle packed with chlorophyll pigments that convert light into chemical fuel.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "mitochondrion",
+      "scene_idx": 2,
+      "name": "Mitochondrion",
+      "note": "Cellular powerhouse burning sugars to supply usable energy even during dark nights.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "ribosome",
+      "scene_idx": 2,
+      "name": "Ribosome",
+      "note": "Tiny molecular machine translating genetic instructions into working enzyme proteins.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "plasmodesmata",
+      "scene_idx": 2,
+      "name": "Plasmodesmata",
+      "note": "Microscopic cytoplasmic tunnels through cell walls letting neighboring plant cells share nutrients.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "stroma",
+      "scene_idx": 3,
+      "name": "Stroma",
+      "note": "Enzyme-rich fluid filling the chloroplast where carbon dioxide gets stitched into sugar.",
+      "note_audio_url": "/v1/demo/photosynthesis/assets/ask-3-stroma.mp3",
+      "has_explainer": true
+    },
+    {
+      "part_key": "outer-membrane",
+      "scene_idx": 3,
+      "name": "Outer membrane",
+      "note": "Smooth protective outer boundary allowing small molecules to enter the chloroplast easily.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "inner-membrane",
+      "scene_idx": 3,
+      "name": "Inner membrane",
+      "note": "Selective inner barrier regulating which metabolites pass into the working stroma fluid.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "intergranal-lamellae",
+      "scene_idx": 3,
+      "name": "Intergranal lamella",
+      "note": "Flat membrane bridges connecting separate grana stacks into one continuous internal chamber.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "grana",
+      "scene_idx": 3,
+      "name": "Granum",
+      "note": "Towering coin-like stacks of thylakoid discs maximizing surface area for capturing photons.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "thylakoid",
+      "scene_idx": 3,
+      "name": "Thylakoid",
+      "note": "Individual flattened membrane sac embedded with green chlorophyll and light-reaction machinery.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "starch-grain",
+      "scene_idx": 3,
+      "name": "Starch grain",
+      "note": "Compact insoluble carbohydrate pellet storing surplus daytime sugar inside the chloroplast.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "lipid-droplets",
+      "scene_idx": 3,
+      "name": "Lipid droplet",
+      "note": "Tiny oil globules storing membrane lipids and protective antioxidants inside the stroma.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "dna",
+      "scene_idx": 3,
+      "name": "Circular DNA",
+      "note": "Circular genome inherited from ancient cyanobacterial ancestors encoding key photosynthetic proteins.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "ribosomes",
+      "scene_idx": 3,
+      "name": "70S ribosome",
+      "note": "Bacteria-like protein builders floating in the stroma that assemble chloroplast enzymes locally.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "stroma",
+      "scene_idx": 4,
+      "name": "Stroma",
+      "note": "Surrounding fluid space receiving chemical energy carriers produced on thylakoid surfaces.",
+      "note_audio_url": "/v1/demo/photosynthesis/assets/ask-3-stroma.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "outer-membrane",
+      "scene_idx": 4,
+      "name": "Outer membrane",
+      "note": "Outer envelope layer separating the chloroplast from the surrounding plant cytoplasm.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "inner-membrane",
+      "scene_idx": 4,
+      "name": "Inner membrane",
+      "note": "Inner envelope layer enclosing the dense stroma and internal thylakoid network.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "intergranal-lamellae",
+      "scene_idx": 4,
+      "name": "Intergranal lamella",
+      "note": "Sheet-like thylakoid extensions linking adjacent grana so protons share one lumen.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "grana",
+      "scene_idx": 4,
+      "name": "Granum",
+      "note": "Dense stacks of thylakoid discs packed with light-harvesting chlorophyll antenna complexes.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "thylakoid",
+      "scene_idx": 4,
+      "name": "Thylakoid",
+      "note": "Hollow disc-shaped membrane sac trapping protons inside its narrow internal lumen.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "starch-grain",
+      "scene_idx": 4,
+      "name": "Starch grain",
+      "note": "Temporary energy reserve built from newly fixed carbon during sunny afternoons.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "lipid-droplets",
+      "scene_idx": 4,
+      "name": "Lipid droplet",
+      "note": "Plastoglobule droplets supplying building blocks to repair sun-stressed thylakoid membranes.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "dna",
+      "scene_idx": 4,
+      "name": "Circular DNA",
+      "note": "Chloroplast genetic loop carrying vital instructions for photosystem core proteins.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "ribosomes",
+      "scene_idx": 4,
+      "name": "70S ribosome",
+      "note": "Tiny nanoscale protein factories hovering right beside the thylakoid stacks.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "membrane",
+      "scene_idx": 5,
+      "name": "Thylakoid membrane",
+      "note": "Insulating lipid bilayer holding photosystems in sequence while trapping protons underneath.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "pc",
+      "scene_idx": 5,
+      "name": "PC",
+      "note": "Plastocyanin copper protein shuttling electrons smoothly along the inner thylakoid surface.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "fd",
+      "scene_idx": 5,
+      "name": "Fd",
+      "note": "Ferredoxin iron-sulfur carrier passing high-energy electrons from Photosystem I to reductase.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "psii",
+      "scene_idx": 5,
+      "name": "PSII",
+      "note": "Photosystem II complex using photon energy to rip electrons from water molecules.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "pq",
+      "scene_idx": 5,
+      "name": "PQ",
+      "note": "Plastoquinone mobile carrier ferrying excited electrons inside the hydrophobic membrane core.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "b6f",
+      "scene_idx": 5,
+      "name": "Cyt b6f",
+      "note": "Cytochrome b6f pump using passing electrons to push extra protons into the lumen.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "psi",
+      "scene_idx": 5,
+      "name": "PSI",
+      "note": "Photosystem I complex re-energizing electrons with a second burst of captured sunlight.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "nadp-reductase",
+      "scene_idx": 5,
+      "name": "NADP reductase",
+      "note": "Final enzyme loading energized electrons and hydrogen onto NADP to make NADPH.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "atp-synthase",
+      "scene_idx": 5,
+      "name": "ATP synthase",
+      "note": "Rotary molecular turbine spun by rushing protons to stamp out energetic ATP molecules.",
+      "note_audio_url": null,
+      "has_explainer": false
+    }
+  ],
+  "checkpoints": [
+    {
+      "quiz_id": "photo-quiz-1",
+      "after_scene": 1,
+      "after_segment": 5,
+      "about_scene": 1,
+      "kind": "multiple_choice",
+      "question": "Which tightly packed leaf layer captures most of the incoming sunlight for photosynthesis?",
+      "options": [
+        "Palisade mesophyll",
+        "Waxy cuticle",
+        "Root hairs",
+        "Outer bark"
+      ],
+      "points": 10,
+      "replay": {
+        "scene_idx": 1,
+        "segment_idx": 3,
+        "t": 29.4
+      },
+      "audio_url": null
+    },
+    {
+      "quiz_id": "photo-quiz-2",
+      "after_scene": 3,
+      "after_segment": 11,
+      "about_scene": 3,
+      "kind": "multiple_choice",
+      "question": "Inside a chloroplast, what are the stacked membrane discs where the light reactions happen called?",
+      "options": [
+        "Thylakoids stacked into grana",
+        "Cellulose fibres",
+        "Mitochondrial cristae",
+        "Guard cell pores"
+      ],
+      "points": 15,
+      "replay": {
+        "scene_idx": 3,
+        "segment_idx": 9,
+        "t": 91.7
+      },
+      "audio_url": null
+    },
+    {
+      "quiz_id": "photo-quiz-3",
+      "after_scene": 5,
+      "after_segment": 15,
+      "about_scene": 5,
+      "kind": "multiple_choice",
+      "question": "Where does the oxygen gas released during photosynthesis actually come from?",
+      "options": [
+        "Splitting water molecules in Photosystem II",
+        "Breaking apart soil minerals",
+        "Heating nitrogen in the air",
+        "Dissolving waxy leaf cuticles"
+      ],
+      "points": 15,
+      "replay": {
+        "scene_idx": 5,
+        "segment_idx": 14,
+        "t": 145.1
+      },
+      "audio_url": null
+    }
+  ],
+  "sources": [
+    {
+      "id": null,
+      "title": "Sunlight Into Sugar: Photosynthesis — Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/science",
+      "snippet": "Explain how photosynthesis turns sunlight, water, and carbon dioxide into chemical energy, zooming from a whole tree down to leaf cells, chloroplasts, thylakoids, and the light reactions.",
+      "domain": "www.britannica.com",
+      "used_for": "lesson"
+    }
+  ]
+}

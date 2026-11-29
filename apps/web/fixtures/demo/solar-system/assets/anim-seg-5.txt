@@ -1,0 +1,32 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const coreParts = pick("core");
+const radParts = pick("radiation");
+const convParts = pick("convection");
+const photoParts = pick("photosphere");
+const coronaParts = pick("corona");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const w1 = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);
+  const w2 = 0.5 - 0.5 * Math.cos((u + 0.25) * Math.PI * 2);
+  const w3 = 0.5 - 0.5 * Math.cos((u + 0.5) * Math.PI * 2);
+
+  for (const p of coreParts) {
+    const s = 1 + 0.035 * w1;
+    api.set(p, { scale: s, about: [p.cx, p.cy], opacity: 0.88 + 0.12 * w1 });
+  }
+  for (const p of radParts) {
+    api.set(p, { opacity: 0.82 + 0.18 * w2 });
+  }
+  for (const p of convParts) {
+    const s = 1 + 0.025 * w3;
+    api.set(p, { scale: s, about: [p.cx, p.cy], opacity: 0.84 + 0.16 * w3 });
+  }
+  for (const p of photoParts) {
+    api.set(p, { opacity: 0.82 + 0.18 * w1 });
+  }
+  for (const p of coronaParts) {
+    api.set(p, { opacity: 0.84 + 0.16 * w2 });
+  }
+});

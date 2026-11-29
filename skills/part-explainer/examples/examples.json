@@ -1,0 +1,132 @@
+[
+  {
+    "name": "tricuspid-valve-teen-zoom",
+    "description": "Explains a heart valve for teens, offers a zoom into its leaflets, and cites lesson sources.",
+    "input": {
+      "question": "How does the tricuspid valve stop blood from going the wrong way?",
+      "audience": "teen",
+      "language": "en",
+      "lesson": {
+        "title": "Journey Into a Heartbeat",
+        "prompt": "Explain how the human heart pumps blood.",
+        "current_scene_idx": 1,
+        "narration_so_far": "Rivers of blood race constantly through your body. Four chambers and four one-way valves beat in rhythm over a hundred thousand times a day."
+      },
+      "part": {
+        "part_key": "tricuspid-valve",
+        "name": "Tricuspid valve",
+        "note": "Controls blood flow from the right atrium into the right ventricle.",
+        "scene_title": "The human heart",
+        "has_explainer": false
+      },
+      "research": {
+        "facts": [
+          {
+            "text": "Three leaflets tethered by chordae tendineae prevent backflow into the right atrium.",
+            "source_url": "https://my.clevelandclinic.org/health/body/21863-tricuspid-valve"
+          }
+        ],
+        "sources": [
+          {
+            "id": "src-1",
+            "title": "Tricuspid Valve: Anatomy & Function — Cleveland Clinic",
+            "url": "https://my.clevelandclinic.org/health/body/21863-tricuspid-valve",
+            "snippet": "Three leaflets tethered by chordae tendineae keep blood moving forward from the right atrium into the right ventricle."
+          }
+        ]
+      }
+    },
+    "output": {
+      "short_answer": "The tricuspid valve has three flexible flaps that open to let blood into the right ventricle, then snap shut so none leaks backward.",
+      "deeper_answer": "Tough tendon cords called chordae tendineae anchor those three leaflets to papillary muscles inside the ventricle, holding the flaps tight against rising pressure so blood moves forward toward the lungs.",
+      "part_key": "tricuspid-valve",
+      "needs_zoom": true,
+      "zoom_request": "cross-section of the tricuspid valve and chordae tendineae, labelled",
+      "cited_source_urls": [
+        "https://my.clevelandclinic.org/health/body/21863-tricuspid-valve"
+      ]
+    }
+  },
+  {
+    "name": "atp-phosphate-kid",
+    "description": "Playful kid-level explanation of ATP phosphate groups where the molecule is already fully zoomed in.",
+    "input": {
+      "question": "Why are those three little balls on ATP so special?",
+      "audience": "kid",
+      "language": "en",
+      "lesson": {
+        "title": "Journey Into a Heartbeat",
+        "prompt": "Explain how the human heart pumps blood.",
+        "current_scene_idx": 5,
+        "narration_so_far": "Meet ATP, your body's tiny rechargeable battery. Snapping the end off its chain of phosphate groups releases the exact spark that makes your heart contract."
+      },
+      "part": {
+        "part_key": "phosphate",
+        "name": "Phosphate groups",
+        "note": "Chain of three groups whose chemical bonds release energy when broken.",
+        "scene_title": "ATP molecule",
+        "has_explainer": false
+      },
+      "research": {
+        "facts": [],
+        "sources": []
+      }
+    },
+    "output": {
+      "short_answer": "Those three phosphate groups act like a coiled spring on a tiny battery. Popping the last one off gives your heart muscle the spark to squeeze!",
+      "deeper_answer": "Their negative charges push against one another like magnets held close together. Snipping off the third phosphate releases that stored energy to pull muscle fibres together before mitochondria recharge it.",
+      "part_key": "phosphate",
+      "needs_zoom": false,
+      "zoom_request": "",
+      "cited_source_urls": []
+    }
+  },
+  {
+    "name": "left-ventricle-pressure-adult",
+    "description": "Adult physiological answer grounded in Tavily research with quantitative systolic pressure.",
+    "input": {
+      "question": "Why is the left ventricular wall so much thicker than the right, and what pressure does it reach?",
+      "audience": "adult",
+      "language": "en",
+      "lesson": {
+        "title": "Journey Into a Heartbeat",
+        "prompt": "Explain how the human heart pumps blood.",
+        "current_scene_idx": 1,
+        "narration_so_far": "Four chambers and four one-way valves beat in rhythm. Zoom into the thick, muscular wall of the left ventricle."
+      },
+      "part": {
+        "part_key": "left-ventricle",
+        "name": "Left ventricle",
+        "note": "Thickest chamber that pumps oxygen-rich blood out to the whole body.",
+        "scene_title": "The human heart",
+        "has_explainer": false
+      },
+      "research": {
+        "facts": [
+          {
+            "text": "The left ventricle generates systemic systolic pressures near 120 mmHg, roughly five times pulmonary systolic pressure (~25 mmHg).",
+            "source_url": "https://www.nhlbi.nih.gov/health/heart"
+          }
+        ],
+        "sources": [
+          {
+            "id": "src-nhlbi",
+            "title": "How the Heart Works — NHLBI, NIH",
+            "url": "https://www.nhlbi.nih.gov/health/heart",
+            "snippet": "The left ventricle pumps oxygen-rich blood into systemic circulation at around 120 mmHg."
+          }
+        ]
+      }
+    },
+    "output": {
+      "short_answer": "The left ventricle overcomes high systemic vascular resistance across the whole body, generating roughly 120 millimetres of mercury compared with about 25 in the right ventricle.",
+      "deeper_answer": "Both ventricles eject the same stroke volume, but the right perfuses only the low-resistance lungs nearby while the left drives blood through the systemic arterial tree, requiring myocardium roughly three times thicker.",
+      "part_key": "left-ventricle",
+      "needs_zoom": false,
+      "zoom_request": "",
+      "cited_source_urls": [
+        "https://www.nhlbi.nih.gov/health/heart"
+      ]
+    }
+  }
+]

@@ -1,0 +1,43 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const vacuole = pick("vacuole");
+const tonoplast = pick("tonoplast");
+const chloroplast = pick("chloroplast");
+const nucleus = pick("nucleus");
+const nuclearEnvelope = pick("nuclear-envelope");
+const nucleolus = pick("nucleolus");
+const roughEr = pick("rough-er");
+const golgi = pick("golgi");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const phase = u * Math.PI * 2;
+  const turgor = 1 + 0.025 * Math.sin(phase);
+  const organellePulse = 1 + 0.015 * Math.sin(phase + 1.0);
+  const chloroOpacity = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(phase));
+
+  for (const p of vacuole) {
+    api.set(p, { scale: turgor, about: [26.83, -1.17] });
+  }
+  for (const p of tonoplast) {
+    api.set(p, { scale: turgor, about: [26.83, -1.17] });
+  }
+  for (const p of chloroplast) {
+    api.set(p, { opacity: chloroOpacity });
+  }
+  for (const p of nucleus) {
+    api.set(p, { scale: organellePulse, about: [-92.0, -48.0] });
+  }
+  for (const p of nuclearEnvelope) {
+    api.set(p, { scale: organellePulse, about: [-92.19, -48.0] });
+  }
+  for (const p of nucleolus) {
+    api.set(p, { scale: organellePulse, about: [-87.0, -28.0] });
+  }
+  for (const p of roughEr) {
+    api.set(p, { scale: organellePulse, about: [-76.06, -0.92] });
+  }
+  for (const p of golgi) {
+    api.set(p, { scale: organellePulse, about: [-101.22, 54.49] });
+  }
+});

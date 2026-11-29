@@ -1,0 +1,22 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const earthParts = pick("earth");
+const forceParts = pick("centripetal-force");
+const velocityParts = pick("velocity");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = Math.sin(2 * Math.PI * u);
+  const s = 1 + 0.025 * wave;
+  for (const p of earthParts) {
+    api.set(p, { scale: s, about: [p.cx, p.cy] });
+  }
+  const glowA = 0.86 + 0.14 * Math.sin(2 * Math.PI * u);
+  const glowB = 0.86 + 0.14 * Math.sin(2 * Math.PI * u + Math.PI);
+  for (const p of forceParts) {
+    api.set(p, { opacity: glowA });
+  }
+  for (const p of velocityParts) {
+    api.set(p, { opacity: glowB });
+  }
+});

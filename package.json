@@ -1,0 +1,23 @@
+{
+  "name": "wonderdive",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Wonderdive: learning doesn't have to be boring. Interactive F13 video lessons that play like a game (Big Berlin Hack 2026).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks && chmod +x .githooks/* || true",
+    "gemini:check": "node --env-file=.env labs/gemini-node/check.mjs",
+    "examples:assets": "node --env-file=.env labs/examples/fetch-assets.mjs",
+    "examples:build": "node labs/examples/build.mjs",
+    "security:scan": "node scripts/scan-secrets.mjs --all && if git rev-parse -q --verify HEAD >/dev/null; then gitleaks git --redact --no-banner -c .gitleaks.toml .; else echo 'gitleaks: no commits yet, history scan skipped'; fi",
+    "security:audit": "npm audit --omit=dev",
+    "prototype:zoom": "node --env-file=.env labs/zoom-theatre/make-dive.mjs",
+    "playground": "node --env-file=.env labs/f13-playground/server.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "3.6.1"
+  }
+}

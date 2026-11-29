@@ -1,0 +1,20 @@
+const iliumFound = api.byName("ilium");
+const filteredIlium = iliumFound.filter((p) => p.part_key === "ilium" || p.part_key === "ilium-2");
+const iliumTargets = filteredIlium.length ? filteredIlium : (iliumFound.length ? iliumFound : (parts.length ? parts : [api.root]));
+const sacrumFound = api.byName("sacrum");
+const sacrumRef = sacrumFound.length ? sacrumFound[0] : api.body;
+
+api.loop((t) => {
+  iliumTargets.forEach((p, idx) => {
+    const phase = t + idx * 0.4;
+    const w = api.wave(phase, 3.2);
+    const s = 1 + 0.025 * w;
+    const rot = (idx % 2 === 0 ? 1 : -1) * 1.4 * w;
+    const piv = p.box ? api.pivot(p, sacrumRef) : [api.body.cx, api.body.cy];
+    api.set(p, {
+      scale: s,
+      rotate: rot,
+      about: piv
+    });
+  });
+});

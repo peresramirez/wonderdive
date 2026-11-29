@@ -1,0 +1,245 @@
+{
+  "lesson_id": "demo-heart",
+  "select_part_prompt": {
+    "kind": "select_part",
+    "text": "Select the part you don't understand so I can give you more context.",
+    "deeper_text": null,
+    "audio_url": null,
+    "part_key": null,
+    "action": null,
+    "offer_explainer": false,
+    "job_id": null,
+    "eta_s": null,
+    "sources": []
+  },
+  "render_offer": {
+    "kind": "render_offer",
+    "text": "That is an interesting question! Let me draw that for you. Let us keep watching meanwhile.",
+    "deeper_text": null,
+    "audio_url": "/v1/demo/assets/render-offer.mp3",
+    "part_key": null,
+    "action": null,
+    "offer_explainer": false,
+    "job_id": "job-demo-explainer-rbc",
+    "eta_s": 20,
+    "sources": []
+  },
+  "ask": {
+    "right-ventricle": {
+      "kind": "answer",
+      "text": "Right ventricle: Lower right pumping chamber that gently pushes oxygen-poor blood over to the nearby lungs.",
+      "deeper_text": "Right ventricle: Lower right pumping chamber that gently pushes oxygen-poor blood over to the nearby lungs. Inside, a muscular wall called the septum splits the heart into twin side-by-side pumps. The right atrium and right ventricle collect used blood and send it out the pulmonary artery. Meanwhile, freshly oxygenated blood from the lungs pours directly into the left atrium. Next, dive into the thick-walled left ventricle to watch how one-way valves guide every p",
+      "audio_url": "/v1/demo/assets/ask-0-right-ventricle.mp3",
+      "part_key": "right-ventricle",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "How the Heart Works | UCSF Department of Surgery",
+          "url": "https://surgery.ucsf.edu/condition/how-heart-works",
+          "snippet": "### Pumping Action Your heart uses its four valves to ensure your blood flows only in one direction. Healthy valves open and close in coordination with the pumping action of your heart's atria and ventricles. Each valve has a set of flaps called leaflets or cusps. These seal or open the valves. This allows pumped blood to pass through the chambers and…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "Heart & Circulatory System",
+          "url": "https://kidshealth.org/en/parents/circulatory-system.html",
+          "snippet": "The heart gets messages from the body that tell it when to pump more or less blood depending on a person's needs. For example, when you're sleeping, it pumps just enough to provide for the lower amounts of oxygen your body needs when resting. But when you're exercising, the heart pumps faster so that your muscles get more oxygen and can work harder. The…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "pulmonary-valve": {
+      "kind": "answer",
+      "text": "Pulmonary valve: Three-cusped exit gate guiding blood from the right ventricle into the pulmonary artery.",
+      "deeper_text": "Pulmonary valve: Three-cusped exit gate guiding blood from the right ventricle into the pulmonary artery. Inside, a muscular wall called the septum splits the heart into twin side-by-side pumps. The right atrium and right ventricle collect used blood and send it out the pulmonary artery. Meanwhile, freshly oxygenated blood from the lungs pours directly into the left atrium. Next, dive into the thick-walled left ventricle to watch how one-way valves guide every p",
+      "audio_url": "/v1/demo/assets/ask-1-pulmonary-valve.mp3",
+      "part_key": "pulmonary-valve",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "How the Heart Works | UCSF Department of Surgery",
+          "url": "https://surgery.ucsf.edu/condition/how-heart-works",
+          "snippet": "### Pumping Action Your heart uses its four valves to ensure your blood flows only in one direction. Healthy valves open and close in coordination with the pumping action of your heart's atria and ventricles. Each valve has a set of flaps called leaflets or cusps. These seal or open the valves. This allows pumped blood to pass through the chambers and…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "Heart & Circulatory System",
+          "url": "https://kidshealth.org/en/parents/circulatory-system.html",
+          "snippet": "The heart gets messages from the body that tell it when to pump more or less blood depending on a person's needs. For example, when you're sleeping, it pumps just enough to provide for the lower amounts of oxygen your body needs when resting. But when you're exercising, the heart pumps faster so that your muscles get more oxygen and can work harder. The…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "right-atrium": {
+      "kind": "answer",
+      "text": "Right atrium: Upper right receiving chamber that collects oxygen-depleted blood returning from the entire body.",
+      "deeper_text": "Right atrium: Upper right receiving chamber that collects oxygen-depleted blood returning from the entire body. Inside, a muscular wall called the septum splits the heart into twin side-by-side pumps. The right atrium and right ventricle collect used blood and send it out the pulmonary artery. Meanwhile, freshly oxygenated blood from the lungs pours directly into the left atrium. Next, dive into the thick-walled left ventricle to watch how one-way valves guide every p",
+      "audio_url": "/v1/demo/assets/ask-2-right-atrium.mp3",
+      "part_key": "right-atrium",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "How the Heart Works | UCSF Department of Surgery",
+          "url": "https://surgery.ucsf.edu/condition/how-heart-works",
+          "snippet": "### Pumping Action Your heart uses its four valves to ensure your blood flows only in one direction. Healthy valves open and close in coordination with the pumping action of your heart's atria and ventricles. Each valve has a set of flaps called leaflets or cusps. These seal or open the valves. This allows pumped blood to pass through the chambers and…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "Heart & Circulatory System",
+          "url": "https://kidshealth.org/en/parents/circulatory-system.html",
+          "snippet": "The heart gets messages from the body that tell it when to pump more or less blood depending on a person's needs. For example, when you're sleeping, it pumps just enough to provide for the lower amounts of oxygen your body needs when resting. But when you're exercising, the heart pumps faster so that your muscles get more oxygen and can work harder. The…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "aorta": {
+      "kind": "answer",
+      "text": "Aorta: The body's largest main artery, arching out from the heart to supply oxygen-rich blood everywhere.",
+      "deeper_text": "Aorta: The body's largest main artery, arching out from the heart to supply oxygen-rich blood everywhere. Every single heartbeat drives a non-stop double loop through your entire body. First, oxygen-poor blood travels out to each lung to trade carbon dioxide for a fresh load of oxygen. Reloaded bright red blood returns to the center and surges through branching arteries to feed every organ from head to toe. Let us dive straight into your beating heart to see how",
+      "audio_url": "/v1/demo/assets/ask-3-aorta.mp3",
+      "part_key": "aorta",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "How the Heart Works | UCSF Department of Surgery",
+          "url": "https://surgery.ucsf.edu/condition/how-heart-works",
+          "snippet": "### Pumping Action Your heart uses its four valves to ensure your blood flows only in one direction. Healthy valves open and close in coordination with the pumping action of your heart's atria and ventricles. Each valve has a set of flaps called leaflets or cusps. These seal or open the valves. This allows pumped blood to pass through the chambers and…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "Heart & Circulatory System",
+          "url": "https://kidshealth.org/en/parents/circulatory-system.html",
+          "snippet": "The heart gets messages from the body that tell it when to pump more or less blood depending on a person's needs. For example, when you're sleeping, it pumps just enough to provide for the lower amounts of oxygen your body needs when resting. But when you're exercising, the heart pumps faster so that your muscles get more oxygen and can work harder. The…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "red-blood-cell": {
+      "kind": "render_offer",
+      "text": "That is an interesting question! Let me draw that for you. Let us keep watching meanwhile.",
+      "deeper_text": null,
+      "audio_url": "/v1/demo/assets/render-offer.mp3",
+      "part_key": null,
+      "action": null,
+      "offer_explainer": false,
+      "job_id": "job-demo-explainer-rbc",
+      "eta_s": 20,
+      "sources": []
+    }
+  },
+  "quiz": {
+    "quiz-1": {
+      "accepted_answers": [
+        "left atrium",
+        "the left atrium"
+      ],
+      "correct": {
+        "quiz_id": "quiz-1",
+        "correct": true,
+        "feedback": "Spot on! Left atrium is right — +10 XP!",
+        "points_delta": 10,
+        "total_points": 10,
+        "streak": 1,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "quiz-1",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 0,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 1,
+          "segment_idx": 2,
+          "t": 21.0
+        }
+      }
+    },
+    "quiz-2": {
+      "accepted_answers": [
+        "sinoatrial (sa) node",
+        "sa node",
+        "sinoatrial node"
+      ],
+      "correct": {
+        "quiz_id": "quiz-2",
+        "correct": true,
+        "feedback": "Spot on! Sinoatrial (SA) node is right — +20 XP!",
+        "points_delta": 20,
+        "total_points": 30,
+        "streak": 2,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "quiz-2",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 10,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 3,
+          "segment_idx": 6,
+          "t": 67.1
+        }
+      }
+    },
+    "quiz-3": {
+      "accepted_answers": [
+        "a stronger heart pumps more blood per beat (higher stroke volume)",
+        "higher stroke volume",
+        "pumps more blood per beat"
+      ],
+      "correct": {
+        "quiz_id": "quiz-3",
+        "correct": true,
+        "feedback": "Spot on! A stronger heart pumps more blood per beat (higher stroke volume) is right — +25 XP!",
+        "points_delta": 25,
+        "total_points": 55,
+        "streak": 3,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "quiz-3",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 30,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 7,
+          "segment_idx": 14,
+          "t": 164.9
+        }
+      }
+    }
+  }
+}

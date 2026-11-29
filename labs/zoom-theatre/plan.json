@@ -1,0 +1,238 @@
+{
+  "title": "Journey Into a Heartbeat",
+  "levels": [
+    {
+      "file": "b1-body.svg",
+      "narration": "Rivers of blood race constantly through your body to keep every cell alive. Let's dive straight into the engine driving it all: your heart.",
+      "scale": "1.7 m",
+      "diveInto": "heart",
+      "parts": [
+        {
+          "slug": "superior-vena-cava",
+          "note": "Brings oxygen-poor blood from the upper body back to the heart."
+        },
+        {
+          "slug": "lung",
+          "note": "Adds fresh oxygen to the blood and removes carbon dioxide."
+        },
+        {
+          "slug": "pulmonary-artery",
+          "note": "Carries oxygen-poor blood from the heart to the lungs."
+        },
+        {
+          "slug": "pulmonary-vein",
+          "note": "Delivers oxygen-rich blood from the lungs to the heart."
+        },
+        {
+          "slug": "heart",
+          "note": "Muscular pump that pushes blood throughout the entire body."
+        },
+        {
+          "slug": "aorta",
+          "note": "Main artery carrying oxygen-rich blood from the heart to the body."
+        },
+        {
+          "slug": "inferior-vena-cava",
+          "note": "Returns oxygen-poor blood from the lower body to the heart."
+        }
+      ]
+    },
+    {
+      "file": "b2-heart.svg",
+      "narration": "Four chambers and four one-way valves beat in rhythm over a hundred thousand times a day. Zoom into the thick, muscular wall of the left ventricle.",
+      "scale": "12 cm",
+      "diveInto": "left-ventricle",
+      "parts": [
+        {
+          "slug": "superior-vena-cava",
+          "note": "Drains deoxygenated blood from the head and arms into the right atrium."
+        },
+        {
+          "slug": "pulmonary-valve",
+          "note": "Stops blood from flowing backward into the right ventricle."
+        },
+        {
+          "slug": "right-atrium",
+          "note": "Receives oxygen-poor blood returning from the body."
+        },
+        {
+          "slug": "tricuspid-valve",
+          "note": "Controls blood flow from the right atrium into the right ventricle."
+        },
+        {
+          "slug": "inferior-vena-cava",
+          "note": "Drains deoxygenated blood from the lower body into the right atrium."
+        },
+        {
+          "slug": "right-ventricle",
+          "note": "Pumps oxygen-poor blood out toward the lungs."
+        },
+        {
+          "slug": "aorta",
+          "note": "Distributes freshly oxygenated blood to the rest of the body."
+        },
+        {
+          "slug": "pulmonary-artery",
+          "note": "Channels blood from the right ventricle to both lungs."
+        },
+        {
+          "slug": "aortic-valve",
+          "note": "Prevents blood in the aorta from leaking back into the left ventricle."
+        },
+        {
+          "slug": "pulmonary-vein",
+          "note": "Brings newly oxygenated blood from the lungs into the left atrium."
+        },
+        {
+          "slug": "left-atrium",
+          "note": "Receives oxygen-rich blood from the lungs and pushes it downward."
+        },
+        {
+          "slug": "bicuspid-valve",
+          "note": "Lets blood enter the left ventricle and blocks backflow."
+        },
+        {
+          "slug": "left-ventricle",
+          "note": "Thickest chamber that pumps oxygen-rich blood out to the whole body."
+        },
+        {
+          "slug": "septum",
+          "note": "Muscular wall separating the left and right sides of the heart."
+        }
+      ]
+    },
+    {
+      "file": "b3-wall.svg",
+      "narration": "Protective layers wrap the outside and smooth lining coats the inside. Between them lies the powerhouse layer doing the squeezing: the myocardium.",
+      "scale": "2 cm",
+      "diveInto": "myocardium",
+      "parts": [
+        {
+          "slug": "fibrous-pericardium",
+          "note": "Tough outer sac that protects the heart and anchors it in place."
+        },
+        {
+          "slug": "parietal-pericardium",
+          "note": "Outer slick layer that lines the inside of the fibrous sac."
+        },
+        {
+          "slug": "pericardial-cavity",
+          "note": "Fluid-filled gap that reduces friction every time the heart beats."
+        },
+        {
+          "slug": "epicardium",
+          "note": "Protective outer surface clinging directly to the heart muscle."
+        },
+        {
+          "slug": "myocardium",
+          "note": "Thick middle layer of cardiac muscle tissue that contracts to pump blood."
+        },
+        {
+          "slug": "endocardium",
+          "note": "Smooth inner lining keeping blood flowing cleanly through the chambers."
+        },
+        {
+          "slug": "chamber",
+          "note": "Open space inside the heart holding blood between beats."
+        },
+        {
+          "slug": "coronary-artery",
+          "note": "Supplies fresh oxygen and fuel directly to the working heart muscle."
+        },
+        {
+          "slug": "coronary-vein",
+          "note": "Carries waste and deoxygenated blood away from the heart muscle."
+        }
+      ]
+    },
+    {
+      "file": "b4-cell.svg",
+      "narration": "Webs of branching fibres lock together so the beat spreads in an instant. Let's enter a single muscle cell to see what fuels its tireless grip.",
+      "scale": "100 µm",
+      "diveInto": "cell",
+      "parts": [
+        {
+          "slug": "branch",
+          "note": "Connects with neighboring cells to form a tight, three-dimensional web."
+        },
+        {
+          "slug": "cell",
+          "note": "Specialized heart muscle cell that contracts tirelessly without resting."
+        },
+        {
+          "slug": "nucleus",
+          "note": "Holds the DNA instructions needed to maintain and repair the cell."
+        },
+        {
+          "slug": "intercalated-disc",
+          "note": "Junction linking cells mechanically and passing electrical signals rapidly."
+        },
+        {
+          "slug": "striations",
+          "note": "Striped bands of protein filaments that slide past each other to contract."
+        }
+      ]
+    },
+    {
+      "file": "b5-mito.svg",
+      "narration": "Heart cells are packed with thousands of tiny power plants called mitochondria. Dive onto the folded inner membrane where chemical energy is forged.",
+      "scale": "1 µm",
+      "diveInto": "inner-membrane",
+      "parts": [
+        {
+          "slug": "outer-membrane",
+          "note": "Smooth boundary letting small nutrient molecules enter the mitochondrion."
+        },
+        {
+          "slug": "intermembrane-space",
+          "note": "Narrow chamber that traps protons to drive energy production."
+        },
+        {
+          "slug": "inner-membrane",
+          "note": "Barrier studded with molecular machines that manufacture ATP."
+        },
+        {
+          "slug": "cristae",
+          "note": "Deep folds that vastly increase the surface area for making energy."
+        },
+        {
+          "slug": "matrix",
+          "note": "Inner fluid packed with enzymes that break down fuel molecules."
+        },
+        {
+          "slug": "dna",
+          "note": "Mitochondrion's own genetic loop coding for essential energy proteins."
+        },
+        {
+          "slug": "ribosomes",
+          "note": "Tiny builders inside the matrix that assemble mitochondrial proteins."
+        }
+      ]
+    },
+    {
+      "file": "b6-atp.svg",
+      "narration": "Meet ATP, your body's tiny rechargeable battery. Snapping the end off its chain of phosphate groups releases the exact spark that makes your heart contract.",
+      "scale": "1.5 nm",
+      "diveInto": "",
+      "parts": [
+        {
+          "slug": "phosphate",
+          "note": "Chain of three groups whose chemical bonds release energy when broken."
+        },
+        {
+          "slug": "sugar",
+          "note": "Five-carbon ribose ring forming the central structural bridge of ATP."
+        },
+        {
+          "slug": "adenine",
+          "note": "Nitrogen-rich base that helps enzymes recognize and grab the molecule."
+        },
+        {
+          "slug": "adenosine",
+          "note": "Combined adenine and ribose unit serving as the molecule's core handle."
+        }
+      ]
+    }
+  ],
+  "outro": "Trillions of these tiny ATP sparks fire in unison to create every single beat of your heart."
+}

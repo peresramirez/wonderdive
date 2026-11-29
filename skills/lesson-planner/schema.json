@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "audience": {
+      "type": "string",
+      "enum": ["kid", "teen", "adult"]
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 10
+    },
+    "complexity": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Assessed topic/document complexity: low (>=5 scenes), medium (6-8 scenes), high (>=10 scenes)."
+    },
+    "outro": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 140
+          },
+          "f13_request": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 220,
+            "description": "English F13 Espresso request (<= 15 words; charts may include explicit numbers)."
+          },
+          "f13_kind": {
+            "type": "string",
+            "enum": ["diagram", "drawing", "chart", "map"]
+          },
+          "f13_labels": {
+            "type": "boolean"
+          },
+          "scale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "dive_into": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "part_key of the anchor/dive part into scene idx+1; empty string on the last scene."
+          },
+          "transition": {
+            "type": "string",
+            "enum": ["zoom_dive", "step_reveal", "morph", "pan", "fade"],
+            "description": "Transition leaving this scene: zoom_dive only for spatial objects with area; step_reveal/morph/pan/fade for math, charts, maps, equations, or final scene."
+          },
+          "parts": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "part_key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                  "description": "Lowercase kebab-case slug, e.g. 'left-ventricle'."
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 6,
+                  "maxLength": 240
+                }
+              },
+              "required": ["part_key", "name", "note"]
+            }
+          }
+        },
+        "required": [
+          "idx",
+          "title",
+          "f13_request",
+          "f13_kind",
+          "f13_labels",
+          "scale",
+          "dive_into",
+          "transition",
+          "parts"
+        ]
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 28,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 32
+          },
+          "idx": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "scene": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600000
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 5000,
+            "maximum": 10000,
+            "description": "Segment playback duration in milliseconds (strictly 5000..10000 ms = 5-10 s)."
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 360
+          },
+          "animation_wish": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 220
+          },
+          "camera": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hold": {
+                "type": "string",
+                "enum": ["full", "part", "tight"]
+              },
+              "push_to": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "dive_at_end": {
+                "type": "boolean"
+              },
+              "zoom": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 20
+              },
+              "transition": {
+                "type": "string",
+                "enum": ["zoom_dive", "step_reveal", "morph", "pan", "fade"]
+              }
+            },
+            "required": ["hold", "push_to", "dive_at_end", "zoom", "transition"]
+          },
+          "highlights": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "part": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "at": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "duration_ms": {
+                  "type": "integer",
+                  "minimum": 200,
+                  "maximum": 6000
+                }
+              },
+              "required": ["part", "at", "duration_ms"]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "idx",
+          "scene",
+          "start_ms",
+          "duration_ms",
+          "narration",
+          "animation_wish",
+          "camera",
+          "highlights"
+        ]
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "quiz_id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64
+          },
+          "after_scene": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "after_segment": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "about_scene": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["multiple_choice", "short_answer"]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 420
+          },
+          "options": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 140
+            }
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "points": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 50
+          },
+          "replay": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "scene_idx": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20
+              },
+              "segment_idx": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 30
+              },
+              "t": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 600
+              }
+            },
+            "required": ["scene_idx", "segment_idx", "t"]
+          }
+        },
+        "required": [
+          "quiz_id",
+          "after_scene",
+          "after_segment",
+          "about_scene",
+          "kind",
+          "question",
+          "options",
+          "answer",
+          "points",
+          "replay"
+        ]
+      }
+    }
+  },
+  "required": [
+    "title",
+    "audience",
+    "language",
+    "complexity",
+    "outro",
+    "scenes",
+    "segments",
+    "checkpoints"
+  ]
+}

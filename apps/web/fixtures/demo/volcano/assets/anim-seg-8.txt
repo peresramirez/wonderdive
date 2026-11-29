@@ -1,0 +1,68 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const magmaChambers = pick("magma-chamber");
+const ashClouds = pick("ash-cloud");
+const lavaFlows = pick("lava-flow");
+const dots = [
+  ...pick("flow-dot-1"),
+  ...pick("flow-dot-2"),
+  ...pick("flow-dot-3"),
+  ...pick("flow-dot-4"),
+  ...pick("flow-dot-5"),
+  ...pick("flow-dot-6")
+];
+
+const sampleVentPath = (u) => {
+  const scaled = u * 3;
+  const seg = Math.min(2, Math.floor(scaled));
+  const f = scaled - seg;
+  let x0 = 151.0;
+  let y0 = 230.0;
+  let x1 = 151.0;
+  let y1 = 185.0;
+  if (seg === 1) {
+    y0 = 185.0;
+    y1 = 140.0;
+  } else if (seg === 2) {
+    y0 = 140.0;
+    y1 = 95.0;
+  }
+  return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f];
+};
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const theta = phase * Math.PI * 2;
+
+  for (const mc of magmaChambers) {
+    const s = 1 + 0.025 * Math.sin(theta);
+    api.set(mc, {
+      scaleX: s,
+      scaleY: s,
+      about: [mc.cx, mc.cy]
+    });
+  }
+
+  for (const ac of ashClouds) {
+    api.set(ac, {
+      y: -4.0 * Math.sin(theta),
+      opacity: 0.9 + 0.1 * Math.cos(theta)
+    });
+  }
+
+  for (const lf of lavaFlows) {
+    api.set(lf, {
+      opacity: 0.88 + 0.12 * Math.sin(theta)
+    });
+  }
+
+  dots.forEach((dot, idx) => {
+    const u = (phase + idx / 6) % 1;
+    const pt = sampleVentPath(u);
+    api.set(dot, {
+      x: pt[0] - dot.cx,
+      y: pt[1] - dot.cy,
+      opacity: Math.sin(u * Math.PI) * 0.92
+    });
+  });
+});

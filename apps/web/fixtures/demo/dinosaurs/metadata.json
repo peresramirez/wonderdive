@@ -1,0 +1,373 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-11-29T08:11:17.979563+00:00",
+  "demo": "dinosaurs",
+  "lesson_id": "demo-dinosaurs",
+  "share_slug": "dinosaurs-demo",
+  "prompt": "Explain dinosaurs: what a dinosaur is and isn't, the Triassic-Jurassic-Cretaceous timeline, anatomy of a T. rex and a sauropod (skull, teeth, hips, tail), how fossils reveal the past, and how the asteroid impact caused extinction while birds survived.",
+  "voice_id": "Bla6SbVMczYnOhfK",
+  "prepared_triggers": {
+    "job-demo-dino-tail": [
+      "dinosaur tail",
+      "tail balance",
+      "counterweight",
+      "how t rex ran",
+      "caudofemoralis"
+    ],
+    "job-demo-dino-teeth": [
+      "serrated teeth",
+      "dinosaur teeth",
+      "bite force",
+      "carnivore tooth",
+      "herbivore teeth"
+    ],
+    "job-demo-dino-airsacs": [
+      "hollow bones",
+      "air sacs",
+      "sauropod neck",
+      "how sauropods breathed"
+    ],
+    "job-demo-dino-iridium": [
+      "iridium",
+      "k-pg boundary",
+      "k-t boundary",
+      "clay layer",
+      "asteroid dust"
+    ],
+    "job-demo-dino-feathers": [
+      "birds are dinosaurs",
+      "feathered dinosaurs",
+      "archaeopteryx",
+      "living dinosaurs",
+      "feathers",
+      "survived"
+    ]
+  },
+  "models": {
+    "f13": "espresso",
+    "gemini_live": "gemini-4-hydrogen",
+    "gemini_prep": "gemini-4-carbon",
+    "sandbox_agent": "antigravity-preview-latest"
+  },
+  "timings_s": {
+    "research_s": 6.2,
+    "f13_s": 535.76,
+    "planner_s": 27.45,
+    "sandbox_anim_s": 224.67,
+    "gradium_tts_s": 86.38,
+    "total_export_s": 880.57
+  },
+  "counts": {
+    "scenes": 8,
+    "segments": 16,
+    "duration_ms": 216160,
+    "parts": 41,
+    "prepared_dives": 5,
+    "checkpoints": 3,
+    "sources": 4,
+    "assets": 70
+  },
+  "demo_bundle_bytes": 2306021,
+  "files": {
+    "answers.json": {
+      "bytes": 12226,
+      "sha256": "5cf0345f5f1ecd12"
+    },
+    "assets/anim-seg-0.txt": {
+      "bytes": 989,
+      "sha256": "a529773d0310a345"
+    },
+    "assets/anim-seg-1.txt": {
+      "bytes": 1071,
+      "sha256": "3b20379ae64aeee9"
+    },
+    "assets/anim-seg-10.txt": {
+      "bytes": 1276,
+      "sha256": "a97381343f7df608"
+    },
+    "assets/anim-seg-11.txt": {
+      "bytes": 750,
+      "sha256": "958f84c054603ccc"
+    },
+    "assets/anim-seg-12.txt": {
+      "bytes": 783,
+      "sha256": "997c0b650eeaaedd"
+    },
+    "assets/anim-seg-13.txt": {
+      "bytes": 579,
+      "sha256": "05cfcbf4ecdb949a"
+    },
+    "assets/anim-seg-14.txt": {
+      "bytes": 889,
+      "sha256": "7f30d49673636a4b"
+    },
+    "assets/anim-seg-15.txt": {
+      "bytes": 1411,
+      "sha256": "e9657d90c14a42b8"
+    },
+    "assets/anim-seg-2.txt": {
+      "bytes": 817,
+      "sha256": "ff42e8ad51e04046"
+    },
+    "assets/anim-seg-3.txt": {
+      "bytes": 573,
+      "sha256": "1ac240f9f1cd644b"
+    },
+    "assets/anim-seg-4.txt": {
+      "bytes": 1585,
+      "sha256": "1b3581fe0af3a4bf"
+    },
+    "assets/anim-seg-5.txt": {
+      "bytes": 1234,
+      "sha256": "12379e79193125b1"
+    },
+    "assets/anim-seg-6.txt": {
+      "bytes": 1124,
+      "sha256": "9eb62affde133a73"
+    },
+    "assets/anim-seg-7.txt": {
+      "bytes": 518,
+      "sha256": "36e6d4d4faf25a09"
+    },
+    "assets/anim-seg-8.txt": {
+      "bytes": 1127,
+      "sha256": "67126b43ad1b02d4"
+    },
+    "assets/anim-seg-9.txt": {
+      "bytes": 585,
+      "sha256": "b10335184f49859a"
+    },
+    "assets/ask-0-lizard-body.mp3": {
+      "bytes": 18380,
+      "sha256": "a4cc87caa8cf1339"
+    },
+    "assets/ask-1-title.mp3": {
+      "bytes": 22988,
+      "sha256": "59574aed2cf78915"
+    },
+    "assets/ask-2-head.mp3": {
+      "bytes": 19820,
+      "sha256": "1a1170355191e1fa"
+    },
+    "assets/ask-3-skull.mp3": {
+      "bytes": 23420,
+      "sha256": "3606e551dc8bdfcf"
+    },
+    "assets/audio-seg-0.mp3": {
+      "bytes": 36380,
+      "sha256": "5936b7b2b2549e36"
+    },
+    "assets/audio-seg-1.mp3": {
+      "bytes": 32780,
+      "sha256": "5552d4a946c33267"
+    },
+    "assets/audio-seg-10.mp3": {
+      "bytes": 42140,
+      "sha256": "22b5e85611639830"
+    },
+    "assets/audio-seg-11.mp3": {
+      "bytes": 40988,
+      "sha256": "83beebca4fc6806f"
+    },
+    "assets/audio-seg-12.mp3": {
+      "bytes": 39548,
+      "sha256": "5ff5851fb08b925b"
+    },
+    "assets/audio-seg-13.mp3": {
+      "bytes": 34508,
+      "sha256": "d6523d96ff02e9ee"
+    },
+    "assets/audio-seg-14.mp3": {
+      "bytes": 44084,
+      "sha256": "872d71aed82268f9"
+    },
+    "assets/audio-seg-15.mp3": {
+      "bytes": 48404,
+      "sha256": "7a98054752f0796d"
+    },
+    "assets/audio-seg-2.mp3": {
+      "bytes": 40268,
+      "sha256": "a314391f50dd14e9"
+    },
+    "assets/audio-seg-3.mp3": {
+      "bytes": 44084,
+      "sha256": "a8cc401fcbc2a9ee"
+    },
+    "assets/audio-seg-4.mp3": {
+      "bytes": 41420,
+      "sha256": "b9f2ab3d025a1bab"
+    },
+    "assets/audio-seg-5.mp3": {
+      "bytes": 35228,
+      "sha256": "5b13a65501c18b6d"
+    },
+    "assets/audio-seg-6.mp3": {
+      "bytes": 42644,
+      "sha256": "28bbf66ab12a8ec4"
+    },
+    "assets/audio-seg-7.mp3": {
+      "bytes": 45020,
+      "sha256": "f0a02ef60d65d4cf"
+    },
+    "assets/audio-seg-8.mp3": {
+      "bytes": 44588,
+      "sha256": "6ca431372c77aa42"
+    },
+    "assets/audio-seg-9.mp3": {
+      "bytes": 42860,
+      "sha256": "ba1d4beb43d3246f"
+    },
+    "assets/bonus-0-anim-0.txt": {
+      "bytes": 972,
+      "sha256": "31cd0c164cc89bfd"
+    },
+    "assets/bonus-0-anim-1.txt": {
+      "bytes": 900,
+      "sha256": "aaf78aaaed6c063e"
+    },
+    "assets/bonus-0-scene.svg": {
+      "bytes": 44398,
+      "sha256": "9b329575271de150"
+    },
+    "assets/bonus-0-seg-0.mp3": {
+      "bytes": 32780,
+      "sha256": "6bc77ef33f5ffa5c"
+    },
+    "assets/bonus-0-seg-1.mp3": {
+      "bytes": 32780,
+      "sha256": "7152758cb7ed20bf"
+    },
+    "assets/bonus-1-anim-0.txt": {
+      "bytes": 931,
+      "sha256": "f9c881c0f70befc0"
+    },
+    "assets/bonus-1-anim-1.txt": {
+      "bytes": 834,
+      "sha256": "2b8d060c4cf4f48a"
+    },
+    "assets/bonus-1-scene.svg": {
+      "bytes": 28828,
+      "sha256": "6a1e10534814975a"
+    },
+    "assets/bonus-1-seg-0.mp3": {
+      "bytes": 32348,
+      "sha256": "8ac240baf492daf1"
+    },
+    "assets/bonus-1-seg-1.mp3": {
+      "bytes": 39044,
+      "sha256": "b05e0811f4b22765"
+    },
+    "assets/bonus-2-anim-0.txt": {
+      "bytes": 616,
+      "sha256": "638dbf6a05836775"
+    },
+    "assets/bonus-2-anim-1.txt": {
+      "bytes": 606,
+      "sha256": "dfa55d9ca4fcd1c3"
+    },
+    "assets/bonus-2-scene.svg": {
+      "bytes": 10628,
+      "sha256": "b943f8d19d84f70c"
+    },
+    "assets/bonus-2-seg-0.mp3": {
+      "bytes": 32060,
+      "sha256": "b02a4d5b964f5ad0"
+    },
+    "assets/bonus-2-seg-1.mp3": {
+      "bytes": 32564,
+      "sha256": "25ad4be07b0b0d09"
+    },
+    "assets/bonus-3-anim-0.txt": {
+      "bytes": 253,
+      "sha256": "6e36570b9eb7e5c8"
+    },
+    "assets/bonus-3-anim-1.txt": {
+      "bytes": 898,
+      "sha256": "ab9db781b58a2637"
+    },
+    "assets/bonus-3-scene.svg": {
+      "bytes": 204318,
+      "sha256": "3a35b9b6e6ec1da7"
+    },
+    "assets/bonus-3-seg-0.mp3": {
+      "bytes": 31844,
+      "sha256": "64c0093267cca798"
+    },
+    "assets/bonus-3-seg-1.mp3": {
+      "bytes": 36164,
+      "sha256": "2c28590d7c6cf55b"
+    },
+    "assets/bonus-4-anim-0.txt": {
+      "bytes": 668,
+      "sha256": "cc660e8528239c87"
+    },
+    "assets/bonus-4-anim-1.txt": {
+      "bytes": 860,
+      "sha256": "b981c4da428b5678"
+    },
+    "assets/bonus-4-scene.svg": {
+      "bytes": 108447,
+      "sha256": "9909a5a7325ea80a"
+    },
+    "assets/bonus-4-seg-0.mp3": {
+      "bytes": 37604,
+      "sha256": "c4a1117de8ad0f61"
+    },
+    "assets/bonus-4-seg-1.mp3": {
+      "bytes": 30620,
+      "sha256": "d4ba74feeaadf42b"
+    },
+    "assets/render-offer.mp3": {
+      "bytes": 16724,
+      "sha256": "2d1a1678dd70f10e"
+    },
+    "assets/scenes-0.svg": {
+      "bytes": 74564,
+      "sha256": "34c66738213467b6"
+    },
+    "assets/scenes-1.svg": {
+      "bytes": 7327,
+      "sha256": "6a3d412283477d6a"
+    },
+    "assets/scenes-2.svg": {
+      "bytes": 16903,
+      "sha256": "12ad839e2e00c255"
+    },
+    "assets/scenes-3.svg": {
+      "bytes": 43230,
+      "sha256": "47708557573e114a"
+    },
+    "assets/scenes-4.svg": {
+      "bytes": 78055,
+      "sha256": "3565afab7d0a5a62"
+    },
+    "assets/scenes-5.svg": {
+      "bytes": 12944,
+      "sha256": "621a8f0a301920ed"
+    },
+    "assets/scenes-6.svg": {
+      "bytes": 59935,
+      "sha256": "e33136d8bfeb960f"
+    },
+    "assets/scenes-7.svg": {
+      "bytes": 161118,
+      "sha256": "a05f5e6e13527623"
+    },
+    "events.json": {
+      "bytes": 151394,
+      "sha256": "229cc1068743bdeb"
+    },
+    "explainer.json": {
+      "bytes": 10004,
+      "sha256": "7ed6ac9dbef07f89"
+    },
+    "explainers.json": {
+      "bytes": 51843,
+      "sha256": "ec20082584d3d239"
+    },
+    "lesson.json": {
+      "bytes": 112926,
+      "sha256": "e5ebba17a4742ae6"
+    }
+  }
+}

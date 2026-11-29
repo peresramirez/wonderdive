@@ -1,0 +1,475 @@
+# Security checks on every push to main and every pull request.
+# Keys belong only in the local .env (git-ignored) and in the hosting platforms' secret stores, never in git.
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets:
+    name: Secrets in files and history
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Secret guard (key formats, secret files, Supabase service-role JWTs)
+        run: node scripts/scan-secrets.mjs --all
+      - name: Install gitleaks (pinned version, checksum verified)
+        env:
+          GITLEAKS_VERSION: 8.30.1
+        run: |
+          cd "$RUNNER_TEMP"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "$base/$tarball"
+          curl -sSfLO "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " ${tarball}\$" "gitleaks_${GITLEAKS_VERSION}_checksums.txt" | sha256sum -c -
+          tar -xzf "$tarball" gitleaks
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Gitleaks over the whole git history
+        run: gitleaks git --redact --no-banner --exit-code 1 -c .gitleaks.toml .
+
+  hygiene:
+    name: No secret files tracked, no server keys in browser code
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: No tracked file matches .gitignore (.env, keys, local tool workspaces)
+        run: |
+          bad="$(git ls-files -ci --exclude-standard)"
+          if [ -n "$bad" ]; then
+            echo "::error::Tracked files that .gitignore says must never be committed:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "ok: nothing ignored is tracked"
+      - name: Browser code uses only public values
+        run: |
+          [ -d apps/web ] || { echo "no apps/web yet"; exit 0; }
+          scan() { grep -rnE "$1" apps/web --include='*.ts' --include='*.tsx' --include='*.js' --include='*.jsx' --include='*.mjs' --include='*.json' --include='*.html' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=fixtures --exclude-dir=tests --exclude-dir=e2e --exclude='*.test.*' --exclude='*.spec.*' || true; }
+          server="$(scan '(ESPRESSO_API_KEY|GEMINI_API_KEY|GRADIUM_API_KEY|TAVILY_API_KEY|SUPABASE_SERVICE_ROLE_KEY|SUPABASE_DB_PASSWORD|SUPABASE_JWT_SECRET|service_role)')"
+          if [ -n "$server" ]; then
+            echo "::error::Server-only secret names in browser code (every third-party call goes through apps/api):"
+            echo "$server"
+            exit 1
+          fi
+          public="$(scan 'NEXT_PUBLIC_[A-Z0-9_]+' | grep -oE 'NEXT_PUBLIC_[A-Z0-9_]+' | sort -u | grep -vxE 'NEXT_PUBLIC_(API_BASE_URL|SUPABASE_URL|SUPABASE_ANON_KEY)' || true)"
+          if [ -n "$public" ]; then
+            echo "::error::Only NEXT_PUBLIC_API_BASE_URL, NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY may be public. Found:"
+            echo "$public"
+            exit 1
+          fi
+          echo "ok: browser code holds no server secrets"
+      - name: Every API write endpoint enforces auth and rate_limit
+        run: |
+          python3 -c '
+          import ast
+          import pathlib
+          import sys
+
+          WRITE_METHODS = {"post", "put", "patch", "delete"}
+          ROUTER_DIR = pathlib.Path("apps/api/app/routers")
+
+          def callee_name(node: ast.AST) -> str | None:
+              if isinstance(node, ast.Name):
+                  return node.id
+              if isinstance(node, ast.Attribute):
+                  return node.attr
+              return None
+
+          def collect_file_helpers(tree: ast.AST) -> tuple[set[str], set[str]]:
+              rl_names = {"rate_limit"}
+              auth_names = {"current_user"}
+              changed = True
+              while changed:
+                  changed = False
+                  for fn in ast.walk(tree):
+                      if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                          continue
+                      if fn.name not in rl_names:
+                          if any(isinstance(s, ast.Call) and callee_name(s.func) in rl_names for s in ast.walk(fn)):
+                              rl_names.add(fn.name)
+                              changed = True
+                      if fn.name not in auth_names:
+                          if any(
+                              (isinstance(s, ast.Name) and s.id in auth_names)
+                              or (isinstance(s, ast.Attribute) and s.attr in auth_names)
+                              for s in ast.walk(fn.args)
+                          ):
+                              auth_names.add(fn.name)
+                              changed = True
+              return rl_names, auth_names
+
+          def has_rate_limit(trees: list[ast.AST], rl_names: set[str]) -> bool:
+              for root in trees:
+                  for sub in ast.walk(root):
+                      if isinstance(sub, ast.Call) and callee_name(sub.func) in rl_names:
+                          return True
+              return False
+
+          def has_current_user(trees: list[ast.AST], auth_names: set[str]) -> bool:
+              for root in trees:
+                  for sub in ast.walk(root):
+                      if isinstance(sub, ast.Name) and sub.id in auth_names:
+                          return True
+                      if isinstance(sub, ast.Attribute) and sub.attr in auth_names:
+                          return True
+              return False
+
+          def write_methods_for_decorator(dec: ast.AST) -> list[str]:
+              if not isinstance(dec, ast.Call) or not isinstance(dec.func, ast.Attribute):
+                  return []
+              attr = dec.func.attr
+              if attr in WRITE_METHODS:
+                  return [attr.upper()]
+              if attr == "api_route":
+                  found: list[str] = []
+                  for kw in dec.keywords:
+                      if kw.arg == "methods" and isinstance(kw.value, (ast.List, ast.Tuple, ast.Set)):
+                          for elt in kw.value.elts:
+                              if isinstance(elt, ast.Constant) and isinstance(elt.value, str):
+                                  m = elt.value.strip().lower()
+                                  if m in WRITE_METHODS:
+                                      found.append(m.upper())
+                  return found
+              return []
+
+          files = sorted(f for f in ROUTER_DIR.glob("*.py") if not f.name.startswith("_"))
+          count = 0
+          errors: list[str] = []
+          for file in files:
+              tree = ast.parse(file.read_text(encoding="utf-8"), filename=str(file))
+              rl_names, auth_names = collect_file_helpers(tree)
+              for node in ast.walk(tree):
+                  if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                      continue
+                  for dec in node.decorator_list:
+                      methods = write_methods_for_decorator(dec)
+                      if not methods:
+                          continue
+                      count += 1
+                      label = "/".join(methods)
+                      scope_nodes: list[ast.AST] = [dec, node.args]
+                      if not has_rate_limit(scope_nodes, rl_names):
+                          errors.append(f"{file.name}:{node.lineno}:{node.name} ({label}) is missing rate_limit(...)")
+                      if not has_current_user(scope_nodes, auth_names):
+                          errors.append(f"{file.name}:{node.lineno}:{node.name} ({label}) is missing Depends(current_user)")
+
+          if count == 0:
+              raise RuntimeError(f"No write routes discovered in {ROUTER_DIR}")
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print(f"ok: all {count} API write endpoints enforce current_user + rate_limit")
+          '
+
+  web-bundle-and-headers:
+    name: Next bundle secret guard and CSP headers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install web dependencies
+        run: npm ci
+      - name: Build Next.js production bundle with server-only canaries
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          NEXT_PUBLIC_API_BASE_URL: "https://api.wonderdive.example"
+          NEXT_PUBLIC_SUPABASE_URL: "https://lhtkjtujrwcnpgjrfrre.supabase.co"
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: "public-anon-placeholder"
+        run: |
+          pfx="wd_server_canary"
+          sfx="do_not_bundle"
+          ESPRESSO_API_KEY="${pfx}_espresso_${sfx}" \
+          GEMINI_API_KEY="${pfx}_gemini_${sfx}" \
+          GRADIUM_API_KEY="${pfx}_gradium_${sfx}" \
+          TAVILY_API_KEY="${pfx}_tavily_${sfx}" \
+          SUPABASE_SERVICE_ROLE_KEY="${pfx}_supa_admin_${sfx}" \
+          SUPABASE_DB_PASSWORD="${pfx}_db_pw_${sfx}" \
+          SUPABASE_JWT_SECRET="${pfx}_jwt_sec_${sfx}" \
+          npm run build
+      - name: Scan Next build output for leaked keys, canaries, and disallowed env vars
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+
+            function walk(dir, out = []) {
+              if (!fs.existsSync(dir)) return out;
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, ent.name);
+                if (ent.isDirectory()) walk(full, out);
+                else if (/\.(js|mjs|cjs|json|html|rsc|txt|css)$/.test(ent.name)) out.push(full);
+              }
+              return out;
+            }
+
+            const patterns = [
+              ["server canary leaked into build", /wd_server_canary_[a-z0-9_]+_do_not_bundle/],
+              ["F13 Espresso key", /f13_esp_[A-Za-z0-9_]{20,}/],
+              ["Google AI Studio key (AQ.)", /\bAQ\.[A-Za-z0-9_\-]{30,}/],
+              ["Google API key (AIza)", /AIza[0-9A-Za-z_\-]{35}/],
+              ["OpenAI-style key", /\bsk-[A-Za-z0-9_\-]{20,}/],
+              ["Tavily key", /tvly-[A-Za-z0-9_\-]{20,}/],
+              ["Gradium key", /\bgsk_[A-Za-z0-9]{32,}/],
+              ["GitHub token", /\bgh[pousr]_[A-Za-z0-9]{30,}/],
+              ["Private key block", /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+              ["Supabase secret key", /\bsb_secret_[A-Za-z0-9_\-]{20,}/],
+              ["Server env name in client bundle", /\b(ESPRESSO_API_KEY|GEMINI_API_KEY|GRADIUM_API_KEY|TAVILY_API_KEY|SUPABASE_SERVICE_ROLE_KEY|SUPABASE_DB_PASSWORD|SUPABASE_JWT_SECRET)\b/],
+            ];
+            const jwtRe = /eyJ[A-Za-z0-9_\-]{10,}\.(eyJ[A-Za-z0-9_\-]{10,})\.[A-Za-z0-9_\-]{10,}/g;
+            const allowedPublic = new Set([
+              "NEXT_PUBLIC_API_BASE_URL",
+              "NEXT_PUBLIC_SUPABASE_URL",
+              "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+            ]);
+
+            const clientFiles = [...walk(".next/static"), ...walk(".next/server/app")];
+            if (clientFiles.length === 0) throw new Error("No compiled files found under .next/static");
+
+            const problems = [];
+            for (const file of clientFiles) {
+              const text = fs.readFileSync(file, "utf8");
+              for (const [label, re] of patterns) {
+                if (re.test(text)) problems.push(`${file}: ${label}`);
+              }
+              for (const m of text.matchAll(jwtRe)) {
+                try {
+                  const payload = Buffer.from(m[1], "base64url").toString("utf8");
+                  if (/"role"\s*:\s*"service_role"/.test(payload)) {
+                    problems.push(`${file}: Supabase service-role JWT`);
+                  }
+                } catch {}
+              }
+              if (file.startsWith(".next/static")) {
+                const pubMatches = text.match(/\bNEXT_PUBLIC_[A-Z0-9_]+\b/g) || [];
+                for (const name of pubMatches) {
+                  if (!allowedPublic.has(name)) {
+                    problems.push(`${file}: disallowed public env ${name}`);
+                  }
+                }
+              }
+            }
+
+            if (problems.length) {
+              console.error("Build bundle check failed:\n  - " + problems.join("\n  - "));
+              process.exit(1);
+            }
+            console.log(`ok: ${clientFiles.length} compiled Next.js files checked, zero leaked keys or canaries`);
+          '
+      - name: Verify live HTTP security headers and CSP on app routes and /sandbox.html
+        env:
+          NEXT_PUBLIC_API_BASE_URL: "https://api.wonderdive.example"
+          NEXT_PUBLIC_SUPABASE_URL: "https://lhtkjtujrwcnpgjrfrre.supabase.co"
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: "public-anon"
+        run: |
+          npx next start --port 3199 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -sSf -o /dev/null http://127.0.0.1:3199/; then break; fi
+            sleep 0.5
+          done
+          node -e '
+            (async () => {
+              const home = await fetch("http://127.0.0.1:3199/");
+              if (!home.ok) throw new Error("GET / failed: " + home.status);
+              const csp = home.headers.get("content-security-policy") || "";
+              const requiredAppTokens = [
+                "default-src \x27self\x27",
+                "frame-ancestors \x27none\x27",
+                "object-src \x27none\x27",
+                "base-uri \x27self\x27",
+                "form-action \x27self\x27",
+                "https://api.wonderdive.example",
+                "https://lhtkjtujrwcnpgjrfrre.supabase.co",
+                "wss://lhtkjtujrwcnpgjrfrre.supabase.co",
+                "wss://api.gradium.ai",
+              ];
+              for (const tok of requiredAppTokens) {
+                if (!csp.includes(tok)) {
+                  throw new Error(`App CSP missing "${tok}". Got: ${csp}`);
+                }
+              }
+              const frameSrcDirective = csp
+                .split(";")
+                .map((d) => d.trim())
+                .find((d) => d.startsWith("frame-src "));
+              if (!frameSrcDirective) {
+                throw new Error(`App CSP missing frame-src directive: ${csp}`);
+              }
+              const frameSrcTokens = frameSrcDirective.slice("frame-src ".length).trim().split(/\s+/);
+              if (
+                !frameSrcTokens.includes("http://127.0.0.1:3199/sandbox.html") ||
+                !frameSrcTokens.every((t) => /^https?:\/\/[^/\s]+\/sandbox\.html$/.test(t))
+              ) {
+                throw new Error(`frame-src must allow only /sandbox.html. Got: ${frameSrcDirective}`);
+              }
+              if (csp.includes("unsafe-eval")) {
+                throw new Error("Production app CSP must not allow unsafe-eval: " + csp);
+              }
+              if (home.headers.get("x-frame-options") !== "DENY") {
+                throw new Error("Expected X-Frame-Options: DENY on /");
+              }
+              if (home.headers.get("x-content-type-options") !== "nosniff") {
+                throw new Error("Expected X-Content-Type-Options: nosniff on /");
+              }
+              if (!(home.headers.get("strict-transport-security") || "").includes("max-age=")) {
+                throw new Error("Expected Strict-Transport-Security on /");
+              }
+              if (!(home.headers.get("permissions-policy") || "").includes("microphone=(self)")) {
+                throw new Error("Expected microphone=(self) in Permissions-Policy on /");
+              }
+              if (home.headers.get("cross-origin-opener-policy") !== "same-origin") {
+                throw new Error("Expected Cross-Origin-Opener-Policy: same-origin on /");
+              }
+
+              const sbx = await fetch("http://127.0.0.1:3199/sandbox.html");
+              if (!sbx.ok) throw new Error("GET /sandbox.html failed: " + sbx.status);
+              const sbxCsp = sbx.headers.get("content-security-policy") || "";
+              for (const tok of ["sandbox allow-scripts", "frame-ancestors \x27self\x27", "default-src \x27none\x27", "connect-src \x27none\x27", "frame-src \x27none\x27"]) {
+                if (!sbxCsp.includes(tok)) {
+                  throw new Error(`/sandbox.html CSP missing "${tok}". Got: ${sbxCsp}`);
+                }
+              }
+              if (sbx.headers.get("x-frame-options") !== "SAMEORIGIN") {
+                throw new Error("Expected X-Frame-Options: SAMEORIGIN on /sandbox.html");
+              }
+              if (sbx.headers.get("referrer-policy") !== "no-referrer") {
+                throw new Error("Expected Referrer-Policy: no-referrer on /sandbox.html");
+              }
+              console.log("ok: live HTTP security headers & CSP verified on / and /sandbox.html");
+            })().catch((err) => { console.error(err); process.exit(1); });
+          '
+
+  dependencies:
+    name: Known vulnerabilities in dependencies (high, critical)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: npm audit (repo root and apps/web)
+        run: |
+          for dir in . apps/web; do
+            if [ -f "$dir/package-lock.json" ]; then
+              echo "== $dir"
+              (cd "$dir" && npm audit --omit=dev --audit-level=high)
+            fi
+          done
+      - name: pip-audit (apps/api)
+        run: |
+          [ -f apps/api/pyproject.toml ] || { echo "no apps/api yet"; exit 0; }
+          uv pip compile apps/api/pyproject.toml --extra dev --quiet -o "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit==2.10.1 -r "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip --progress-spinner off
+
+  sast:
+    name: Static analysis (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize CodeQL (${{ matrix.language }})
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-and-quality
+          config-file: ./.github/workflows/codeql-config.yml
+      - name: Run CodeQL analysis
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: "/language:${{ matrix.language }}"
+          output: ${{ runner.temp }}/codeql-sarif
+          upload: ${{ github.event.repository.visibility == 'public' && 'always' || 'never' }}
+      - name: Gate on high/critical CodeQL security findings
+        env:
+          SARIF_DIR: ${{ runner.temp }}/codeql-sarif
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const dir = process.env.SARIF_DIR;
+            const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".sarif")) : [];
+            if (!files.length) throw new Error("No SARIF output found in " + dir);
+            const findings = [];
+            for (const file of files) {
+              const sarif = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+              for (const run of sarif.runs || []) {
+                const rules = new Map();
+                for (const r of run.tool?.driver?.rules || []) rules.set(r.id, r);
+                for (const ext of run.tool?.extensions || []) {
+                  for (const r of ext.rules || []) rules.set(r.id, r);
+                }
+                for (const res of run.results || []) {
+                  if (res.suppressions && res.suppressions.length > 0) continue;
+                  const rule = rules.get(res.ruleId);
+                  const secSeverity = Number(rule?.properties?.["security-severity"] || 0);
+                  const level = res.level || rule?.defaultConfiguration?.level || "warning";
+                  if (secSeverity >= 7.0 || (secSeverity > 0 && level === "error")) {
+                    const loc = res.locations?.[0]?.physicalLocation;
+                    const uri = loc?.artifactLocation?.uri || "unknown";
+                    const line = loc?.region?.startLine || 0;
+                    findings.push(`${res.ruleId} (severity ${secSeverity || level}) at ${uri}:${line}: ${res.message?.text || ""}`);
+                  }
+                }
+              }
+            }
+            if (findings.length) {
+              console.error("High/critical CodeQL security findings:\n  - " + findings.join("\n  - "));
+              process.exit(1);
+            }
+            console.log(`ok: ${files.length} SARIF file(s) inspected, 0 high/critical CodeQL security findings`);
+          '
+      - name: Bandit high-severity Python SAST (apps/api)
+        if: matrix.language == 'python'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Run Bandit on apps/api
+        if: matrix.language == 'python'
+        run: uvx bandit==1.9.4 -r apps/api/app -lll -ii

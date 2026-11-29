@@ -1,0 +1,43 @@
+const outerA = api.byName('outer a ring');
+const innerB = api.byName('inner b ring');
+const cassini = api.byName('cassini');
+const fallback = parts.length ? parts : api.root;
+const outerTarget = outerA.length ? outerA : fallback;
+const innerTarget = innerB.length ? innerB : fallback;
+const cassiniTarget = cassini.length ? cassini : fallback;
+const center = [api.body.cx, api.body.cy];
+
+api.loop((t) => {
+  const outerWave = api.wave(t, 5.2);
+  const innerWave = api.wave(t + 0.8, 4.1);
+  const cassiniWave = api.wave(t + 1.6, 4.6);
+
+  outerTarget.forEach((p, idx) => {
+    const shimmer = 0.84 + 0.16 * api.wave(t + idx * 0.7, 2.3);
+    api.set(p, {
+      rotate: outerWave * 1.4,
+      about: center,
+      scale: 1 + 0.008 * outerWave,
+      opacity: shimmer
+    });
+  });
+
+  innerTarget.forEach((p, idx) => {
+    const shimmer = 0.86 + 0.14 * api.wave(t + idx * 0.9, 1.9);
+    api.set(p, {
+      rotate: innerWave * 1.9,
+      about: center,
+      scale: 1 + 0.01 * innerWave,
+      opacity: shimmer
+    });
+  });
+
+  cassiniTarget.forEach((p, idx) => {
+    const shimmer = 0.88 + 0.12 * api.wave(t + idx * 0.6, 2.7);
+    api.set(p, {
+      rotate: cassiniWave * 1.6,
+      about: center,
+      opacity: shimmer
+    });
+  });
+});

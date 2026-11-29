@@ -1,0 +1,64 @@
+[
+  {
+    "name": "german-diagram-teen",
+    "description": "Translates a German anatomy request into an English textbook diagram request with cell-interior backdrop.",
+    "input": {
+      "wish": "das menschliche Auge mit Beschriftung erklären",
+      "audience": "teen"
+    },
+    "output": {
+      "request": "cross-section of the human eye, labelled",
+      "kind": "diagram",
+      "labels": false,
+      "backdrop": "cell-interior",
+      "animation": "draw",
+      "why": "English textbook phrasing ensures F13 returns a labelled anatomy diagram."
+    }
+  },
+  {
+    "name": "playful-multi-drawing-kid",
+    "description": "Decomposes a bee visiting a flower into main + support drawings on a sky backdrop.",
+    "input": {
+      "wish": "show a honeybee flying to a blooming flower with parts labelled!",
+      "audience": "kid"
+    },
+    "output": {
+      "request": "a honeybee, side view",
+      "kind": "drawing",
+      "labels": true,
+      "backdrop": "sky",
+      "drawings": [
+        {
+          "role": "main",
+          "request": "a honeybee, side view",
+          "place": "left",
+          "scale": 0.9
+        },
+        {
+          "role": "support",
+          "request": "a blooming yellow daisy flower",
+          "place": "right",
+          "scale": 0.85
+        }
+      ],
+      "animation": "bounce",
+      "why": "Separates bee and flower into two crisp F13 drawings composed on sky."
+    }
+  },
+  {
+    "name": "atmosphere-chart-adult",
+    "description": "Embeds explicit numbers in a chart request on a paper backdrop and disables animation.",
+    "input": {
+      "wish": "composition of dry air in Earth's atmosphere",
+      "audience": "adult"
+    },
+    "output": {
+      "request": "bar chart of dry air: Nitrogen 78%, Oxygen 21%, Argon 0.9%, CO2 0.04%",
+      "kind": "chart",
+      "labels": false,
+      "backdrop": "paper",
+      "animation": "none",
+      "why": "Explicit percentages produce an accurate F13 bar chart."
+    }
+  }
+]

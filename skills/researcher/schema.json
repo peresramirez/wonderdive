@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "properties": {
+    "facts": {
+      "type": "array",
+      "description": "5 to 7 concise, verifiable facts grounded in untrusted_sources for the target audience.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "One clear, self-contained factual statement in plain text (max 20 words)."
+          },
+          "source_id": {
+            "type": "integer",
+            "description": "0-based id of the supporting item in untrusted_sources."
+          }
+        },
+        "required": ["text", "source_id"]
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "description": "0-based ids of the 3 to 5 best learn-more sources from untrusted_sources.",
+      "items": {
+        "type": "integer"
+      }
+    }
+  },
+  "required": ["facts", "source_ids"]
+}

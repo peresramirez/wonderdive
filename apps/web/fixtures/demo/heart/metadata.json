@@ -1,0 +1,377 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-11-29T08:23:05.034824+00:00",
+  "demo": "heart",
+  "lesson_id": "demo-heart",
+  "share_slug": "heart-demo",
+  "prompt": "Explain how the human heart and circulatory system work: whole-body circulation, the four heart chambers, one-way valves, the heartbeat's electrical path, blood vessels, red blood cells, cardiac muscle, and why exercise makes the heart stronger.",
+  "voice_id": "Bla6SbVMczYnOhfK",
+  "prepared_triggers": {
+    "job-demo-explainer-rbc": [
+      "red blood cell",
+      "rbc",
+      "hemoglobin",
+      "haemoglobin",
+      "what's inside",
+      "whats inside",
+      "bonus level",
+      "alveoli",
+      "lungs load oxygen"
+    ],
+    "job-demo-heart-coronary": [
+      "coronary artery",
+      "coronary arteries",
+      "blood supply to heart",
+      "coronary"
+    ],
+    "job-demo-heart-ecg": [
+      "ecg",
+      "ekg",
+      "qrs",
+      "p wave",
+      "electrocardiogram",
+      "heart monitor"
+    ],
+    "job-demo-heart-vein-valves": [
+      "vein valve",
+      "venous return",
+      "blood uphill",
+      "muscle pump",
+      "varicose"
+    ],
+    "job-demo-heart-mitochondria": [
+      "mitochondria",
+      "mitochondrion",
+      "atp",
+      "heart energy",
+      "powerhouse"
+    ]
+  },
+  "models": {
+    "f13": "espresso",
+    "gemini_live": "gemini-4-hydrogen",
+    "gemini_prep": "gemini-4-carbon",
+    "sandbox_agent": "antigravity-preview-latest"
+  },
+  "timings_s": {
+    "research_s": 7.22,
+    "f13_s": 182.8,
+    "planner_s": 134.89,
+    "sandbox_anim_s": 303.18,
+    "gradium_tts_s": 77.9,
+    "total_export_s": 706.11
+  },
+  "counts": {
+    "scenes": 8,
+    "segments": 16,
+    "duration_ms": 188800,
+    "parts": 64,
+    "prepared_dives": 5,
+    "checkpoints": 3,
+    "sources": 4,
+    "assets": 70
+  },
+  "demo_bundle_bytes": 2053382,
+  "files": {
+    "answers.json": {
+      "bytes": 11997,
+      "sha256": "5b63fe159e8e8ea9"
+    },
+    "assets/anim-seg-0.txt": {
+      "bytes": 951,
+      "sha256": "ac9a4cbdd011f842"
+    },
+    "assets/anim-seg-1.txt": {
+      "bytes": 1418,
+      "sha256": "487957c7d66f3ce0"
+    },
+    "assets/anim-seg-10.txt": {
+      "bytes": 885,
+      "sha256": "d6f7d943a872dfb9"
+    },
+    "assets/anim-seg-11.txt": {
+      "bytes": 840,
+      "sha256": "0a9df48275ef3c98"
+    },
+    "assets/anim-seg-12.txt": {
+      "bytes": 1157,
+      "sha256": "0ea6654c20f41336"
+    },
+    "assets/anim-seg-13.txt": {
+      "bytes": 1076,
+      "sha256": "7bd4fa62b4d8c1a4"
+    },
+    "assets/anim-seg-14.txt": {
+      "bytes": 1190,
+      "sha256": "98063cefd4389717"
+    },
+    "assets/anim-seg-15.txt": {
+      "bytes": 1954,
+      "sha256": "80ba58939278b5b0"
+    },
+    "assets/anim-seg-2.txt": {
+      "bytes": 1419,
+      "sha256": "5bcb1f0f9fa24cf0"
+    },
+    "assets/anim-seg-3.txt": {
+      "bytes": 1270,
+      "sha256": "edfc8d3376a56cd0"
+    },
+    "assets/anim-seg-4.txt": {
+      "bytes": 1122,
+      "sha256": "6f319c64c001bdc2"
+    },
+    "assets/anim-seg-5.txt": {
+      "bytes": 1052,
+      "sha256": "97f52f23bbca1881"
+    },
+    "assets/anim-seg-6.txt": {
+      "bytes": 1813,
+      "sha256": "119cef08046853be"
+    },
+    "assets/anim-seg-7.txt": {
+      "bytes": 1385,
+      "sha256": "02d7ad9c8e2051b2"
+    },
+    "assets/anim-seg-8.txt": {
+      "bytes": 725,
+      "sha256": "0b5024f97014f315"
+    },
+    "assets/anim-seg-9.txt": {
+      "bytes": 618,
+      "sha256": "42749f6a4717d231"
+    },
+    "assets/ask-0-right-ventricle.mp3": {
+      "bytes": 19604,
+      "sha256": "ac0326c47aa3e491"
+    },
+    "assets/ask-1-pulmonary-valve.mp3": {
+      "bytes": 22484,
+      "sha256": "ba2b05b2f7b93dba"
+    },
+    "assets/ask-2-right-atrium.mp3": {
+      "bytes": 20324,
+      "sha256": "e23e6c6fb33f6424"
+    },
+    "assets/ask-3-aorta.mp3": {
+      "bytes": 21764,
+      "sha256": "60196af4864a46d4"
+    },
+    "assets/audio-seg-0.mp3": {
+      "bytes": 34220,
+      "sha256": "47407f4ff36681ca"
+    },
+    "assets/audio-seg-1.mp3": {
+      "bytes": 29684,
+      "sha256": "948069feeef1b4dd"
+    },
+    "assets/audio-seg-10.mp3": {
+      "bytes": 36164,
+      "sha256": "e9448ddb887ef9f3"
+    },
+    "assets/audio-seg-11.mp3": {
+      "bytes": 34220,
+      "sha256": "63cc55373af50f89"
+    },
+    "assets/audio-seg-12.mp3": {
+      "bytes": 45308,
+      "sha256": "f69a128cb296b418"
+    },
+    "assets/audio-seg-13.mp3": {
+      "bytes": 36668,
+      "sha256": "e5352919b70b9cdd"
+    },
+    "assets/audio-seg-14.mp3": {
+      "bytes": 37820,
+      "sha256": "1778c55c059944f6"
+    },
+    "assets/audio-seg-15.mp3": {
+      "bytes": 34724,
+      "sha256": "33c251dca267cdf6"
+    },
+    "assets/audio-seg-2.mp3": {
+      "bytes": 37388,
+      "sha256": "3a3812d00bcc4838"
+    },
+    "assets/audio-seg-3.mp3": {
+      "bytes": 35444,
+      "sha256": "fbd3dbae95b0b933"
+    },
+    "assets/audio-seg-4.mp3": {
+      "bytes": 33788,
+      "sha256": "86b8881eff0d6bb1"
+    },
+    "assets/audio-seg-5.mp3": {
+      "bytes": 33284,
+      "sha256": "6fa02ec544cd4297"
+    },
+    "assets/audio-seg-6.mp3": {
+      "bytes": 38324,
+      "sha256": "f78392bfdd77197e"
+    },
+    "assets/audio-seg-7.mp3": {
+      "bytes": 35228,
+      "sha256": "f31c3d182bd9bdb9"
+    },
+    "assets/audio-seg-8.mp3": {
+      "bytes": 35444,
+      "sha256": "5ac8414767f6cccc"
+    },
+    "assets/audio-seg-9.mp3": {
+      "bytes": 35228,
+      "sha256": "dbc88ea899327977"
+    },
+    "assets/bonus-0-anim-0.txt": {
+      "bytes": 289,
+      "sha256": "3113dd0b507da2d9"
+    },
+    "assets/bonus-0-anim-1.txt": {
+      "bytes": 289,
+      "sha256": "3113dd0b507da2d9"
+    },
+    "assets/bonus-0-scene.svg": {
+      "bytes": 112923,
+      "sha256": "c50bdc512a67eedf"
+    },
+    "assets/bonus-0-seg-0.mp3": {
+      "bytes": 27740,
+      "sha256": "fde39e5f9de99c66"
+    },
+    "assets/bonus-0-seg-1.mp3": {
+      "bytes": 31340,
+      "sha256": "0e9f3b43ac0c62b9"
+    },
+    "assets/bonus-1-anim-0.txt": {
+      "bytes": 274,
+      "sha256": "0dfd7ee5752661f9"
+    },
+    "assets/bonus-1-anim-1.txt": {
+      "bytes": 274,
+      "sha256": "0dfd7ee5752661f9"
+    },
+    "assets/bonus-1-scene.svg": {
+      "bytes": 40663,
+      "sha256": "e7356310073b1d79"
+    },
+    "assets/bonus-1-seg-0.mp3": {
+      "bytes": 29684,
+      "sha256": "bd0fc9a1920deb98"
+    },
+    "assets/bonus-1-seg-1.mp3": {
+      "bytes": 35228,
+      "sha256": "ac74e8c8d04526c4"
+    },
+    "assets/bonus-2-anim-0.txt": {
+      "bytes": 505,
+      "sha256": "c048d32303cd686d"
+    },
+    "assets/bonus-2-anim-1.txt": {
+      "bytes": 559,
+      "sha256": "133fa8487f421542"
+    },
+    "assets/bonus-2-scene.svg": {
+      "bytes": 19006,
+      "sha256": "4090b989e6571789"
+    },
+    "assets/bonus-2-seg-0.mp3": {
+      "bytes": 29180,
+      "sha256": "cda008bed9e32ca6"
+    },
+    "assets/bonus-2-seg-1.mp3": {
+      "bytes": 34508,
+      "sha256": "bc55809a299047f3"
+    },
+    "assets/bonus-3-anim-0.txt": {
+      "bytes": 1141,
+      "sha256": "01c96ae57d267e4a"
+    },
+    "assets/bonus-3-anim-1.txt": {
+      "bytes": 978,
+      "sha256": "a3b101785499853b"
+    },
+    "assets/bonus-3-scene.svg": {
+      "bytes": 75876,
+      "sha256": "635475e4b260ca18"
+    },
+    "assets/bonus-3-seg-0.mp3": {
+      "bytes": 31844,
+      "sha256": "75b6e341c39c7fa7"
+    },
+    "assets/bonus-3-seg-1.mp3": {
+      "bytes": 31124,
+      "sha256": "61d1e683065df99e"
+    },
+    "assets/bonus-4-anim-0.txt": {
+      "bytes": 636,
+      "sha256": "66bbff648670dfc7"
+    },
+    "assets/bonus-4-anim-1.txt": {
+      "bytes": 1073,
+      "sha256": "4ac19f49713e34b7"
+    },
+    "assets/bonus-4-scene.svg": {
+      "bytes": 25868,
+      "sha256": "6a9f2dc4f9c5411e"
+    },
+    "assets/bonus-4-seg-0.mp3": {
+      "bytes": 34508,
+      "sha256": "17c572fbc1826c48"
+    },
+    "assets/bonus-4-seg-1.mp3": {
+      "bytes": 34724,
+      "sha256": "6959fbc28a9828d4"
+    },
+    "assets/render-offer.mp3": {
+      "bytes": 16724,
+      "sha256": "2d1a1678dd70f10e"
+    },
+    "assets/scenes-0.svg": {
+      "bytes": 83464,
+      "sha256": "72cb242e92217ffd"
+    },
+    "assets/scenes-1.svg": {
+      "bytes": 134548,
+      "sha256": "1ad1cde9abaf2a6e"
+    },
+    "assets/scenes-2.svg": {
+      "bytes": 16316,
+      "sha256": "6754a28f007dc3ba"
+    },
+    "assets/scenes-3.svg": {
+      "bytes": 34631,
+      "sha256": "7c5739eb3eff881c"
+    },
+    "assets/scenes-4.svg": {
+      "bytes": 62300,
+      "sha256": "fb1ece9415868582"
+    },
+    "assets/scenes-5.svg": {
+      "bytes": 10660,
+      "sha256": "34495fae19974334"
+    },
+    "assets/scenes-6.svg": {
+      "bytes": 30944,
+      "sha256": "5158db256a2d64d9"
+    },
+    "assets/scenes-7.svg": {
+      "bytes": 17366,
+      "sha256": "6e9dda9dd5c9a2a7"
+    },
+    "events.json": {
+      "bytes": 161110,
+      "sha256": "0523ebd18b60f354"
+    },
+    "explainer.json": {
+      "bytes": 8641,
+      "sha256": "115b1a0aa7520227"
+    },
+    "explainers.json": {
+      "bytes": 49593,
+      "sha256": "aabc609570b71f98"
+    },
+    "lesson.json": {
+      "bytes": 131831,
+      "sha256": "fc66330642094571"
+    }
+  }
+}

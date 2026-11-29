@@ -1,0 +1,45 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const forceParts = pick("centripetal-force");
+const accelParts = pick("centripetal-acceleration");
+const velParts = pick("velocity");
+const earthParts = pick("earth");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const phase = u * Math.PI * 2;
+  const s1 = 0.5 - 0.5 * Math.cos(phase);
+  const s2 = 0.5 - 0.5 * Math.cos(phase + Math.PI);
+
+  for (const p of forceParts) {
+    const sc = 1 + 0.06 * s1;
+    api.set(p, {
+      scaleX: sc,
+      scaleY: sc,
+      about: [p.cx, p.cy],
+      opacity: 0.88 + 0.12 * s1
+    });
+  }
+
+  for (const p of accelParts) {
+    api.set(p, {
+      opacity: 0.82 + 0.18 * s1
+    });
+  }
+
+  for (const p of velParts) {
+    api.set(p, {
+      opacity: 0.82 + 0.18 * s2
+    });
+  }
+
+  for (const p of earthParts) {
+    const esc = 1 + 0.02 * s1;
+    api.set(p, {
+      scaleX: esc,
+      scaleY: esc,
+      about: [p.cx, p.cy]
+    });
+  }
+});

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "heart-pump",
+    "topic": "how does the human heart pump blood",
+    "concepts": ["four chambers", "heart valves", "pulmonary and systemic circulation"],
+    "audience": "teen",
+    "min_sources": 3,
+    "min_facts": 5,
+    "max_latency_ms": 6000,
+    "expected_terms": ["atrium", "ventricle", "valve", "lung", "blood"]
+  },
+  {
+    "id": "photosynthesis",
+    "topic": "how photosynthesis works in plant leaves",
+    "concepts": ["chloroplasts and chlorophyll", "light reactions", "glucose and oxygen"],
+    "audience": "kid",
+    "min_sources": 3,
+    "min_facts": 5,
+    "max_latency_ms": 6000,
+    "expected_terms": ["light", "water", "carbon dioxide", "oxygen", "chloroplast"]
+  },
+  {
+    "id": "plate-tectonics",
+    "topic": "what causes tectonic plates to move and volcanoes to erupt",
+    "concepts": ["mantle convection", "subduction zones", "magma and lava"],
+    "audience": "teen",
+    "min_sources": 3,
+    "min_facts": 5,
+    "max_latency_ms": 6000,
+    "expected_terms": ["plate", "mantle", "magma", "crust", "subduction"]
+  },
+  {
+    "id": "lithium-batteries",
+    "topic": "how lithium-ion batteries store and release electrical energy",
+    "concepts": ["anode and cathode", "electrolyte", "charging vs discharging"],
+    "audience": "adult",
+    "min_sources": 3,
+    "min_facts": 5,
+    "max_latency_ms": 6000,
+    "expected_terms": ["lithium", "anode", "cathode", "electrolyte", "ion"]
+  },
+  {
+    "id": "dna-replication",
+    "topic": "how DNA replication copies genetic information before cell division",
+    "concepts": ["double helix unwinding", "complementary base pairing", "DNA polymerase"],
+    "audience": "teen",
+    "min_sources": 3,
+    "min_facts": 5,
+    "max_latency_ms": 6000,
+    "expected_terms": ["dna", "strand", "polymerase", "helicase", "base"]
+  }
+]

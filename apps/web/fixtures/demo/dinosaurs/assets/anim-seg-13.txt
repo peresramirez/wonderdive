@@ -1,0 +1,19 @@
+const skullParts = api.byName("skull");
+const tailParts = api.byName("tail");
+const combined = skullParts.concat(tailParts);
+const target = combined.length ? combined : (parts.length ? parts : [api.root]);
+
+api.loop((t) => {
+  target.forEach((p, idx) => {
+    const w = api.wave(t - idx * 0.22, 3.4);
+    const op = 0.8 + 0.2 * (0.5 + 0.5 * w);
+    const sc = 1 + 0.012 * w;
+    const cx = p.cx !== undefined ? p.cx : api.body.cx;
+    const cy = p.cy !== undefined ? p.cy : api.body.cy;
+    api.set(p, {
+      opacity: op,
+      scale: sc,
+      about: [cx, cy]
+    });
+  });
+});

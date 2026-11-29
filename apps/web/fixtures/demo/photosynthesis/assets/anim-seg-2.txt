@@ -1,0 +1,58 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const leaf = pick("leaf");
+const light = pick("light");
+const glucose = pick("glucose");
+
+const waterPath = [[-121.94, 24.64], [-60.0, 5.0], [-10.0, -10.0]];
+const co2Path = [[-11.15, 75.0], [-11.15, 35.0], [-11.15, -5.0]];
+const o2Path = [[30.0, -25.0], [65.0, -50.0], [98.31, -71.19]];
+
+const stepPath3 = (pts, u) => {
+  const p0 = pts[0];
+  const p1 = pts[1];
+  const p2 = pts[2];
+  if (u < 0.5) {
+    const f = u * 2.0;
+    return [p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f];
+  }
+  const f = (u - 0.5) * 2.0;
+  return [p1[0] + (p2[0] - p1[0]) * f, p1[1] + (p2[1] - p1[1]) * f];
+};
+
+const dots = [
+  { list: pick("flow-dot-1"), pts: waterPath, phase: 0.0 },
+  { list: pick("flow-dot-2"), pts: waterPath, phase: 0.5 },
+  { list: pick("flow-dot-3"), pts: co2Path, phase: 0.15 },
+  { list: pick("flow-dot-4"), pts: co2Path, phase: 0.65 },
+  { list: pick("flow-dot-5"), pts: o2Path, phase: 0.3 },
+  { list: pick("flow-dot-6"), pts: o2Path, phase: 0.8 }
+];
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const wave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+
+  for (const p of leaf) {
+    api.set(p, { opacity: 0.90 + 0.10 * wave });
+  }
+
+  for (const p of light) {
+    api.set(p, { opacity: 0.82 + 0.18 * wave });
+  }
+
+  for (const p of glucose) {
+    const s = 1.0 + 0.06 * wave;
+    api.set(p, { scale: s, about: [p.cx, p.cy], opacity: 0.88 + 0.12 * wave });
+  }
+
+  for (const item of dots) {
+    const u = (phase + item.phase) % 1.0;
+    const pos = stepPath3(item.pts, u);
+    const alpha = Math.sin(u * Math.PI) * 0.92;
+    for (const d of item.list) {
+      api.set(d, { x: pos[0] - d.cx, y: pos[1] - d.cy, opacity: alpha });
+    }
+  }
+});

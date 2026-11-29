@@ -1,0 +1,32 @@
+const s3Found = api.byName("solar-wind-stream-3");
+const s3 = s3Found.length ? s3Found : (parts.length ? parts[0] : api.root);
+const s4Found = api.byName("solar-wind-stream-4");
+const s4 = s4Found.length ? s4Found : (parts.length ? parts[0] : api.root);
+const arcticFound = api.byName("arctic-landmass");
+const arctic = arcticFound.length ? arcticFound : (parts.length ? parts[0] : api.root);
+
+api.loop((t) => {
+  const w1 = api.wave(t, 4.0);
+  const w2 = api.wave(t + 1.0, 4.0);
+  api.set(s3, {
+    x: w1 * 6,
+    y: w2 * 4,
+    rotate: w1 * 2.5,
+    scale: 1 + 0.02 * w2
+  });
+
+  const w3 = api.wave(t + 0.8, 4.5);
+  const w4 = api.wave(t + 1.8, 4.5);
+  api.set(s4, {
+    x: w3 * 6,
+    y: -w4 * 4,
+    rotate: -w3 * 2.5,
+    scale: 1 + 0.02 * w4
+  });
+
+  const glow = 0.5 + 0.5 * api.wave(t, 3.0);
+  api.set(arctic, {
+    opacity: 0.72 + 0.28 * glow,
+    scale: 1 + 0.03 * glow
+  });
+});

@@ -1,0 +1,76 @@
+# API and web tests plus the web production build on every push to main and every pull request.
+# Runs offline with zero secrets: live API smoke tests skip without keys, and web builds in fixture mode.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: API tests (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.13"
+      - name: Install API dependencies
+        run: uv venv && uv pip install -e ".[dev]"
+      - name: Run API tests
+        run: uv run pytest -q
+      - name: Check standalone API import (FastAPI Cloud layout)
+        run: |
+          PYTHON_BIN="$PWD/.venv/bin/python"
+          TMP_ROOT="$(mktemp -d /tmp/wd-api-XXXXXX)"
+          trap 'rm -rf "$TMP_ROOT"' EXIT
+          STANDALONE_DIR="$TMP_ROOT/app"
+          mkdir -p "$STANDALONE_DIR"
+          cp -R app pyproject.toml "$STANDALONE_DIR/"
+          cp -R ../../skills "$STANDALONE_DIR/"
+          cd "$STANDALONE_DIR"
+          env -u PYTHONPATH "$PYTHON_BIN" -c 'from pathlib import Path; import app as pkg; from app.main import app; from app.services.tavily.researcher import load_researcher_skill; cwd = Path.cwd().resolve(); assert Path(pkg.__file__).resolve().is_relative_to(cwd), pkg.__file__; assert load_researcher_skill().name == "researcher"; paths = set(app.openapi()["paths"]); assert {"/v1/lessons", "/v1/lessons/{lesson_id}/ask", "/v1/animate"} <= paths, sorted(paths)'
+
+  web:
+    name: Web lint, tests, and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install web dependencies
+        run: npm ci
+      - name: Verify vendored Acorn matches lockfile (sha256)
+        run: node ../../skills/svg-animator/vendor/sync_acorn.mjs --check --require-node-modules
+      - name: Lint web app
+        run: npm run lint
+      - name: Run web tests
+        run: npm test
+      - name: Build web app (fixture mode)
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build

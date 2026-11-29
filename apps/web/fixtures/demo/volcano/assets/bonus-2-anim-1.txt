@@ -1,0 +1,77 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const TAU = Math.PI * 2;
+
+const ashClouds = pick('ash-cloud');
+const gasesList = pick('gases');
+const pyroFlows = pick('pyroclastic-flow');
+const ashFalls = pick('ash-fall');
+
+const dots = [
+  ...pick('flow-dot-1'),
+  ...pick('flow-dot-2'),
+  ...pick('flow-dot-3'),
+  ...pick('flow-dot-4')
+];
+
+const samplePath = (u) => {
+  if (u < 0.333) {
+    const s = u / 0.333;
+    return [0.0 + (37.0 - 0.0) * s, -92.0 + (-132.0 - -92.0) * s];
+  }
+  if (u < 0.666) {
+    const s = (u - 0.333) / 0.333;
+    return [37.0 + (70.0 - 37.0) * s, -132.0 + (-165.0 - -132.0) * s];
+  }
+  const s = (u - 0.666) / 0.334;
+  return [70.0 + (105.0 - 70.0) * s, -165.0 + (-185.0 - -165.0) * s];
+};
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const wave = Math.sin(phase * TAU);
+  const wave2 = Math.sin(phase * TAU * 2.0);
+
+  for (const p of ashClouds) {
+    const sc = 1.0 + 0.025 * wave;
+    api.set(p, {
+      scaleX: sc,
+      scaleY: sc,
+      about: [p.cx, p.cy]
+    });
+  }
+
+  for (const p of gasesList) {
+    api.set(p, {
+      y: -4.0 * (0.5 - 0.5 * Math.cos(phase * TAU)),
+      opacity: 0.85 + 0.15 * wave
+    });
+  }
+
+  for (const p of pyroFlows) {
+    const sc = 1.0 + 0.03 * wave2;
+    api.set(p, {
+      scaleX: sc,
+      scaleY: sc,
+      about: [p.cx, p.cy]
+    });
+  }
+
+  for (const p of ashFalls) {
+    api.set(p, {
+      y: 4.0 * (0.5 - 0.5 * Math.cos(phase * TAU)),
+      opacity: 0.85 + 0.15 * wave
+    });
+  }
+
+  dots.forEach((dot, idx) => {
+    const u = (phase + idx * 0.25) % 1.0;
+    const pt = samplePath(u);
+    const op = Math.sin(u * Math.PI) * 0.92;
+    api.set(dot, {
+      x: pt[0] - dot.cx,
+      y: pt[1] - dot.cy,
+      opacity: op
+    });
+  });
+});

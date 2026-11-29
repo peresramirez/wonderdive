@@ -1,0 +1,21 @@
+const foundHip = api.byName('hip');
+const hipPivot = foundHip.length ? [foundHip[0].cx, foundHip[0].cy] : [api.body.cx, api.body.cy];
+const foundTail = api.byName('tail');
+const tailTarget = foundTail.length ? foundTail : (parts.length ? parts : api.root);
+const foundHead = api.byName('head');
+const headTarget = foundHead.length ? foundHead : (parts.length ? parts : api.root);
+const foundNeck = api.byName('neck');
+const foundTeeth = api.byName('teeth');
+api.loop((t) => {
+  const sway = api.wave(t, 4.2);
+  const tailAngle = sway * 3.5;
+  const headAngle = -sway * 3.5;
+  api.set(tailTarget, { rotate: tailAngle, about: hipPivot });
+  api.set(headTarget, { rotate: headAngle, about: hipPivot });
+  if (foundNeck.length) {
+    api.set(foundNeck, { rotate: headAngle * 0.75, about: hipPivot });
+  }
+  if (foundTeeth.length) {
+    api.set(foundTeeth, { rotate: headAngle, about: hipPivot });
+  }
+});

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagram Showdown · F13 examples</title>
+<style>
+  :root { --ink:#141414; --muted:#6b6b6b; --paper:#f7f5f0; --card:#fff; --line:#e6e2d8; --yellow:#ffcf22; --green:#16824a; --red:#c8382f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Saans, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 28px; }
+  #logo svg { width: 100%; max-width: 880px; height: auto; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  main { display: grid; gap: 24px; padding-bottom: 48px; margin-top: 16px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  h2 { margin: 2px 0 4px; font-size: 24px; line-height: 1.2; }
+  .lede { margin: 0 0 14px; color: var(--muted); max-width: 70ch; }
+  .layout { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  .stage { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .stage > svg { display: block; width: 100%; height: auto; max-height: 72vh; }
+  .side { display: grid; gap: 10px; align-content: start; }
+  button { font: inherit; font-size: 15px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  button.primary { background: var(--ink); color: #fff; }
+  button[aria-pressed="true"] { background: var(--yellow); }
+  input[type="text"] { font: inherit; padding: 7px 12px; border: 1.5px solid var(--ink); border-radius: 999px; min-width: 0; flex: 1; }
+  .big { font-size: 22px; font-weight: 700; line-height: 1.25; }
+  .feedback { min-height: 1.6em; font-weight: 600; }
+  .ok { color: var(--green); } .bad { color: var(--red); }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--ink); }
+  .meta { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+  ol.key { margin: 0; padding-left: 26px; columns: 2; column-gap: 18px; font-size: 14px; }
+  ol.key li { break-inside: avoid; }
+  .pin rect { fill: var(--yellow); stroke: var(--ink); }
+  .pin text { font-weight: 700; fill: var(--ink); }
+  .hover { filter: brightness(1.12) drop-shadow(0 0 4px #ffcf22); cursor: pointer; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; clip-path: inset(0 100% 0 0); pointer-events: none; }
+  input[type="range"] { width: 100%; accent-color: var(--ink); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  code { font-size: 13px; background: #f1eee6; padding: 1px 5px; border-radius: 5px; }
+  footer { padding-bottom: 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div id="logo"></div>
+  <div class="row"><button id="replay-logo">Replay logo</button>
+    <span class="meta" style="margin:0">Logo: F13 drew the pencil (<code>"a yellow pencil"</code>); we animate its vector parts. Standalone file: <code>logo-animated.svg</code></span></div>
+</header>
+
+<main>
+  <section id="guess">
+    <p class="kicker">Mode 1 · the tease</p>
+    <h2>What am I drawing?</h2>
+    <p class="lede">An F13 drawing arrives as one SVG made of named parts. We draw it part by part; players guess before it's finished. Earlier guesses score more.</p>
+    <div class="layout">
+      <div class="stage" id="guess-stage"></div>
+      <div class="side">
+        <div class="bar"><i id="guess-bar"></i></div>
+        <div class="row"><input id="guess-input" type="text" placeholder="Your guess, any language" aria-label="Your guess"><button class="primary" id="guess-go">Guess</button></div>
+        <div class="feedback" id="guess-feedback"></div>
+        <div class="row"><button id="guess-play">Play again</button></div>
+        <p class="meta">F13 request <code>"a giraffe"</code> · 20 parts · 9.7 s the first time, 0.7 s cached.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="parts">
+    <p class="kicker">Mode 2 · the core</p>
+    <h2>Name the parts</h2>
+    <p class="lede">F13 diagrams mark every label as <code>data-role="label"</code>. We hide them and put numbered pins in their place: that list is the answer key. Each student can see the labels in their own language (translated by Gemini 4 Carbon).</p>
+    <div class="layout">
+      <div class="stage" id="parts-stage"></div>
+      <div class="side">
+        <div class="row" id="lang-buttons"></div>
+        <div class="row"><button class="primary" id="parts-reveal">Reveal answers</button><button id="parts-hide">Back to pins</button></div>
+        <ol class="key" id="parts-key"></ol>
+        <p class="meta">F13 request <code>"the human heart, labelled"</code> · 1.2 s · 14 labels.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tap">
+    <p class="kicker">Mode 3 · on the phone</p>
+    <h2>Tap the part</h2>
+    <p class="lede">Every part of an F13 drawing is its own group with its name inside (<code>&lt;!--wing--&gt;</code>), so the host can call a part and the game knows which shape is right. No typing, any language.</p>
+    <div class="layout">
+      <div class="stage" id="tap-stage"></div>
+      <div class="side">
+        <div class="big" id="tap-prompt">…</div>
+        <div class="feedback" id="tap-feedback"></div>
+        <div class="row"><span id="tap-score" class="meta" style="margin:0"></span><button id="tap-restart">New game</button></div>
+        <p class="meta">F13 request <code>"a friendly dragon"</code> with <code>labels: true</code> · 94 parts, 19 named · 21.5 s (prefetch it).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="photo">
+    <p class="kicker">End of round</p>
+    <h2>The photo reveal</h2>
+    <p class="lede">With <code>photo: true</code> F13 also returns a photo in exactly the drawing's frame. Drag to wipe from "as the textbook draws it" to "as it looks".</p>
+    <div class="layout">
+      <div class="stage" id="photo-stage"><img class="photo" id="photo-img" src="assets/heart-photo.png" alt="Photo-style rendering of the human heart"></div>
+      <div class="side">
+        <input type="range" id="photo-range" min="0" max="100" value="0" aria-label="Drawing to photo">
+        <div class="row"><button class="primary" id="photo-play">Play the reveal</button><button id="photo-reset">Reset</button></div>
+        <p class="meta">F13 request <code>"the human heart, labelled"</code> with <code>photo: true</code> · 6.5 s · PNG 1121×1054 over the SVG.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">How these were made</p>
+    <h2>Requests and timings</h2>
+    <table>
+      <tr><th>Example</th><th>F13 request</th><th>Time</th><th>What we use</th></tr>
+      <tr><td>Logo</td><td><code>a yellow pencil</code></td><td>10.8 s</td><td>9 named parts, traced then filled; CSS only</td></tr>
+      <tr><td>What am I drawing?</td><td><code>a giraffe</code></td><td>9.7 s / 0.7 s cached</td><td>20 <code>component-N</code> groups drawn in order</td></tr>
+      <tr><td>Name the parts</td><td><code>the human heart, labelled</code></td><td>1.2 s</td><td>14 <code>data-role="label"</code> texts → pins; Gemini 4 Carbon translations (de, uk, ar, es)</td></tr>
+      <tr><td>Tap the part</td><td><code>a friendly dragon</code> + <code>labels</code></td><td>21.5 s</td><td>part names from the comment in each group</td></tr>
+      <tr><td>Photo reveal</td><td><code>the human heart, labelled</code> + <code>photo</code></td><td>6.5 s</td><td><code>generated_image</code> PNG, same frame</td></tr>
+    </table>
+  </section>
+</main>
+<footer>Diagram Showdown · Big Berlin Hack 2026 · pictures by F13 Espresso, translations by Gemini. Rebuild: <code>npm run examples:assets && npm run examples:build</code>.</footer>
+
+<script src="assets.js"></script>
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// F13 SVGs are untrusted input: parse, strip anything executable, then insert (SECURITY.md §2).
+function safeSvg(text) {
+  const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+  const svg = doc.documentElement;
+  if (svg.nodeName.toLowerCase() !== "svg" || doc.querySelector("parsererror")) throw new Error("not an SVG");
+  svg.querySelectorAll("script, foreignObject, iframe, object, embed, use[href^='http'], a").forEach((n) => n.remove());
+  for (const el of [svg, ...svg.querySelectorAll("*")]) {
+    for (const a of [...el.attributes]) {
+      const v = a.value.trim().toLowerCase();
+      if (a.name.toLowerCase().startsWith("on") || v.startsWith("javascript:") || (/href$/i.test(a.name) && !v.startsWith("#"))) el.removeAttribute(a.name);
+    }
+  }
+  return document.importNode(svg, true);
+}
+function mount(stage, text) {
+  const svg = safeSvg(text);
+  stage.querySelector("svg")?.remove();
+  stage.prepend(svg);
+  return svg;
+}
+const SHAPES = "path, polygon, polyline, line, circle, ellipse, rect";
+const componentsOf = (svg) => [...svg.querySelectorAll('g[id^="component-"]')];
+function partName(g) {
+  const w = document.createTreeWalker(g, NodeFilter.SHOW_COMMENT);
+  const c = w.nextNode();
+  return c ? c.nodeValue.trim() : "";
+}
+
+// Draw parts one after another: trace the outline, then fade the fill in.
+function drawOn(svg, parts, { stagger = 300, dur = 1000 } = {}) {
+  const vb = svg.viewBox.baseVal;
+  const width = Math.max(vb.width, vb.height) / 260;
+  const runs = [];
+  parts.forEach((part, i) => {
+    const shapes = part.matches?.(SHAPES) ? [part] : [...part.querySelectorAll(SHAPES)];
+    for (const el of shapes) {
+      let len = 0;
+      try { len = el.getTotalLength(); } catch {}
+      if (!len) { runs.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur / 2, delay: i * stagger + dur / 2, fill: "both" }).finished); continue; }
+      const cs = getComputedStyle(el);
+      const hadStroke = cs.stroke !== "none" && parseFloat(cs.strokeWidth) > 0;
+      if (!hadStroke) { el.style.stroke = "#141414"; el.style.strokeWidth = width; }
+      el.style.strokeDasharray = len;
+      const a = el.animate([
+        { strokeDashoffset: len, fillOpacity: 0, strokeOpacity: 1 },
+        { strokeDashoffset: 0, fillOpacity: 0, strokeOpacity: 1, offset: 0.6 },
+        { strokeDashoffset: 0, fillOpacity: 1, strokeOpacity: hadStroke ? 1 : 0 },
+      ], { duration: dur, delay: i * stagger, easing: "ease-in-out", fill: "both" });
+      runs.push(a.finished.then(() => { el.style.strokeDasharray = ""; if (!hadStroke) { el.style.stroke = ""; el.style.strokeWidth = ""; } a.cancel(); }));
+    }
+  });
+  return Promise.all(runs);
+}
+
+// ── Logo ───────────────────────────────────────────────────────────────────────
+function playLogo() { $("#logo").replaceChildren(safeSvg(F13.logo)); }
+$("#replay-logo").onclick = playLogo;
+playLogo();
+
+// ── Mode 1: What am I drawing? ─────────────────────────────────────────────────
+const GIRAFFE = ["giraffe", "giraffa", "jirafa", "girafe", "girafa", "жираф", "زرافة", "zürafa", "żyrafa"];
+let guessStart = 0, guessDone = false, guessRun = 0;
+async function playGuess() {
+  const run = ++guessRun;
+  guessDone = false;
+  $("#guess-feedback").textContent = ""; $("#guess-feedback").className = "feedback";
+  $("#guess-input").value = "";
+  const svg = mount($("#guess-stage"), F13.giraffe);
+  const parts = componentsOf(svg);
+  const total = parts.length * 350 + 1100;
+  const bar = $("#guess-bar");
+  bar.getAnimations().forEach((a) => a.cancel());
+  bar.animate([{ width: "0%" }, { width: "100%" }], { duration: total, fill: "forwards" });
+  guessStart = performance.now();
+  await drawOn(svg, parts, { stagger: 350, dur: 1100 });
+  if (run === guessRun && !guessDone) { guessDone = true; $("#guess-feedback").innerHTML = 'Time! It was a <b>giraffe</b>.'; }
+}
+function submitGuess() {
+  if (guessDone) return;
+  const g = $("#guess-input").value.trim().toLowerCase();
+  if (!g) return;
+  const fb = $("#guess-feedback");
+  if (GIRAFFE.some((w) => g.includes(w))) {
+    guessDone = true;
+    const s = (performance.now() - guessStart) / 1000;
+    fb.className = "feedback ok"; fb.textContent = `Correct after ${s.toFixed(1)} s: +${Math.max(100, Math.round(1000 - s * 90))} points`;
+  } else { fb.className = "feedback bad"; fb.textContent = `Not "${g}". Keep watching…`; }
+}
+$("#guess-go").onclick = submitGuess;
+$("#guess-input").addEventListener("keydown", (e) => { if (e.key === "Enter") submitGuess(); });
+$("#guess-play").onclick = playGuess;
+// Start the tease the first time the section scrolls into view.
+new IntersectionObserver((entries, obs) => {
+  if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); playGuess(); }
+}, { threshold: 0.35 }).observe($("#guess"));
+
+// ── Mode 2: Name the parts ─────────────────────────────────────────────────────
+const LANGS = [["en", "English"], ["de", "Deutsch"], ["uk", "Українська"], ["ar", "العربية"], ["es", "Español"]];
+const tr = {};
+for (const t of F13.translations) (tr[t.label] ??= {})[t.language] = t.text;
+let lang = "en", labelGroups = [];
+function setupParts() {
+  const svg = mount($("#parts-stage"), F13.heart);
+  labelGroups = [...svg.querySelectorAll("g[data-label]")].map((g, i) => {
+    const texts = [...g.querySelectorAll('text[data-role="label"]')];
+    if (!texts.length) return null;
+    const en = texts.map((t) => t.textContent.trim()).join(" ");
+    let box = null;
+    for (const t of texts) {
+      const b = t.getBBox();
+      box = box ? { x: Math.min(box.x, b.x), y: Math.min(box.y, b.y), x2: Math.max(box.x2, b.x + b.width), y2: Math.max(box.y2, b.y + b.height) } : { x: b.x, y: b.y, x2: b.x + b.width, y2: b.y + b.height };
+    }
+    const n = i + 1, cx = (box.x + box.x2) / 2, cy = (box.y + box.y2) / 2;
+    const pin = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    pin.setAttribute("class", "pin");
+    pin.innerHTML = `<rect x="${cx - 13}" y="${cy - 11}" width="26" height="22" rx="11" stroke-width="1.2"/><text x="${cx}" y="${cy + 4.5}" font-size="13" text-anchor="middle">${n}</text>`;
+    g.appendChild(pin);
+    texts.forEach((t) => (t.style.opacity = 0));
+    return { n, en, texts, pin };
+  }).filter(Boolean);
+  labelGroups.forEach((l, i) => (l.n = i + 1, l.pin.querySelector("text").textContent = i + 1));
+  drawOn(svg, [...svg.querySelectorAll(SHAPES)].filter((el) => !el.closest(".pin")), { stagger: 6, dur: 700 });
+  renderKey(false);
+}
+function labelIn(l, code) { return code === "en" ? l.en : tr[l.en]?.[code] ?? l.en; }
+// Translated labels can be longer than the English ones: grow the frame so nothing is cut off.
+function fitViewBox(svg) {
+  const o = (svg.dataset.vb ??= svg.getAttribute("viewBox")).split(/[\s,]+/).map(Number);
+  const b = svg.getBBox(), pad = 10;
+  const x = Math.min(o[0], b.x - pad), y = Math.min(o[1], b.y - pad);
+  const w = Math.max(o[0] + o[2], b.x + b.width + pad) - x, h = Math.max(o[1] + o[3], b.y + b.height + pad) - y;
+  svg.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+  svg.setAttribute("width", w); svg.setAttribute("height", h);
+}
+function applyLang() {
+  for (const l of labelGroups) {
+    const text = labelIn(l, lang);
+    l.texts.forEach((t, i) => (t.textContent = i === 0 ? text : ""));
+  }
+  fitViewBox($("#parts-stage svg"));
+  document.querySelectorAll("#lang-buttons button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  renderKey(revealed);
+}
+let revealed = false;
+function renderKey(show) {
+  $("#parts-key").replaceChildren(...labelGroups.map((l) => {
+    const li = document.createElement("li");
+    li.textContent = show ? labelIn(l, lang) : "?";
+    li.dir = "auto";
+    return li;
+  }));
+}
+async function reveal() {
+  revealed = true;
+  for (const l of labelGroups) {
+    l.pin.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" });
+    l.texts.forEach((t) => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, fill: "forwards" }));
+    await sleep(140);
+  }
+  renderKey(true);
+}
+function hideLabels() {
+  revealed = false;
+  for (const l of labelGroups) {
+    l.pin.getAnimations().forEach((a) => a.cancel());
+    l.texts.forEach((t) => { t.getAnimations().forEach((a) => a.cancel()); t.style.opacity = 0; });
+  }
+  renderKey(false);
+}
+for (const [code, name] of LANGS) {
+  const b = document.createElement("button");
+  b.textContent = name; b.dataset.lang = code; b.onclick = () => { lang = code; applyLang(); };
+  $("#lang-buttons").append(b);
+}
+$("#parts-reveal").onclick = reveal;
+$("#parts-hide").onclick = hideLabels;
+setupParts();
+applyLang();
+
+// ── Mode 3: Tap the part ───────────────────────────────────────────────────────
+let tapSvg, tapTargets = [], tapRound = 0, tapScore = 0, tapBusy = false;
+const ROUNDS = 5;
+function setupTap() {
+  tapSvg = mount($("#tap-stage"), F13.dragon);
+  // Hide the labels and leader lines: everything that is not inside a part group.
+  for (const el of tapSvg.querySelectorAll("text, " + SHAPES)) if (!el.closest('g[id^="component-"]')) el.style.display = "none";
+  const labelled = new Set([...F13.dragon.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((m) => m[1].trim()));
+  const names = [...new Set(componentsOf(tapSvg).map(partName))].filter((n) => labelled.has(n));
+  tapTargets = names.sort(() => Math.random() - 0.5).slice(0, ROUNDS);
+  tapRound = 0; tapScore = 0; tapBusy = false;
+  nextTap();
+}
+function nextTap() {
+  $("#tap-score").textContent = `Round ${Math.min(tapRound + 1, ROUNDS)} of ${ROUNDS} · score ${tapScore}`;
+  if (tapRound >= ROUNDS) { $("#tap-prompt").textContent = `Done: ${tapScore} of ${ROUNDS}!`; $("#tap-feedback").textContent = ""; return; }
+  $("#tap-prompt").textContent = `Tap the dragon's ${tapTargets[tapRound]}!`;
+  $("#tap-feedback").textContent = "";
+}
+function flash(groups, color) {
+  for (const g of groups) g.animate([{ filter: `drop-shadow(0 0 0 ${color})` }, { filter: `drop-shadow(0 0 10px ${color}) brightness(1.15)` }, { filter: "none" }], { duration: 900 });
+}
+$("#tap-stage").addEventListener("pointerover", (e) => e.target.closest?.('g[id^="component-"]')?.classList.add("hover"));
+$("#tap-stage").addEventListener("pointerout", (e) => e.target.closest?.('g[id^="component-"]')?.classList.remove("hover"));
+$("#tap-stage").addEventListener("click", async (e) => {
+  const part = e.target.closest?.('g[id^="component-"]');
+  if (!part || tapBusy || tapRound >= ROUNDS) return;
+  tapBusy = true;
+  const name = partName(part), target = tapTargets[tapRound];
+  const fb = $("#tap-feedback");
+  if (name === target) {
+    tapScore++; fb.className = "feedback ok"; fb.textContent = `Yes, that's the ${name}!`;
+    flash(componentsOf(tapSvg).filter((g) => partName(g) === name), "#16824a");
+  } else {
+    fb.className = "feedback bad"; fb.textContent = `That's the ${name || "outline"}. The ${target} is here:`;
+    flash([part], "#c8382f");
+    flash(componentsOf(tapSvg).filter((g) => partName(g) === target), "#ffcf22");
+  }
+  await sleep(1300);
+  tapRound++; tapBusy = false; nextTap();
+});
+$("#tap-restart").onclick = setupTap;
+setupTap();
+
+// ── Photo reveal ───────────────────────────────────────────────────────────────
+mount($("#photo-stage"), F13.heart);
+const range = $("#photo-range"), photo = $("#photo-img");
+const setWipe = (v) => { range.value = v; photo.style.clipPath = `inset(0 ${100 - v}% 0 0)`; };
+range.oninput = () => setWipe(+range.value);
+$("#photo-reset").onclick = () => setWipe(0);
+$("#photo-play").onclick = async () => {
+  for (let v = +range.value; v <= 100; v += 2) { setWipe(v); await sleep(16); }
+};
+</script>
+</body>
+</html>

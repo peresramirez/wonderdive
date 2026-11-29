@@ -1,0 +1,3832 @@
+{
+  "id": "demo-solar-system",
+  "title": "Voyage Across the Solar System",
+  "prompt": "Explain the Solar System: the Sun and planets in order, scale and orbits, inner rocky worlds versus outer gas and ice giants, Earth's Moon, the asteroid belt, and why planets orbit.",
+  "audience": "teen",
+  "style": "cutout",
+  "language": "en",
+  "voice_id": "Bla6SbVMczYnOhfK",
+  "speaking_rate": null,
+  "presentation_profile": {
+    "voice_id": "Bla6SbVMczYnOhfK",
+    "language": "en",
+    "audience": "teen",
+    "visual_style": "cutout",
+    "speaking_rate": null
+  },
+  "status": "ready",
+  "visibility": "unlisted",
+  "share_slug": "solar-system-demo",
+  "outro": "Bound together by the Sun's gravity, eight distinct worlds, rocky belts, and icy moons trace a clockwork dance across billions of kilometres of space.",
+  "scenes": [
+    {
+      "idx": 0,
+      "title": "The Sun & Eight Planets in Order",
+      "f13_request": "the solar system planets in order from the Sun, labelled",
+      "svg_url": "/v1/demo/solar-system/assets/scenes-0.svg",
+      "scale": "4.5 billion km",
+      "dive_into": "sun",
+      "transition": "zoom_dive",
+      "narration": "Welcome to our cosmic neighborhood, anchored by a blazing star holding nearly ninety-nine point nine percent of everything here. Eight diverse worlds circle outward in strict cosmic order. Mercury, Venus, Earth, and Mars hug the inner warmth, while Jupiter, Saturn, Uranus, and Neptune patrol the deep cold. Now let us dive straight toward the Sun's gravity.",
+      "audio_url": "/v1/demo/solar-system/assets/audio-seg-0.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst sunList = pick('sun');\nconst mercuryList = pick('mercury');\nconst venusList = pick('venus');\nconst earthList = pick('earth');\nconst marsList = pick('mars');\nconst jupiterList = pick('jupiter');\nconst saturnList = pick('saturn');\nconst ringsList = pick('saturns-rings');\nconst uranusList = pick('uranus');\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const tau = Math.PI * 2;\n  const sunWave = 0.5 - 0.5 * Math.cos(u * tau);\n  for (const s of sunList) {\n    api.set(s, {\n      scale: 1 + 0.035 * sunWave,\n      opacity: 0.92 + 0.08 * sunWave,\n      about: [s.cx, s.cy]\n    });\n  }\n  const bob = (list, phase, amp) => {\n    const dy = Math.sin(u * tau + phase) * amp;\n    for (const p of list) {\n      api.set(p, { y: dy });\n    }\n  };\n  bob(mercuryList, 0.0, 2.2);\n  bob(venusList, 0.6, 2.2);\n  bob(earthList, 1.2, 2.2);\n  bob(marsList, 1.8, 2.2);\n  bob(jupiterList, 2.4, 2.0);\n  bob(saturnList, 3.0, 2.0);\n  bob(ringsList, 3.0, 2.0);\n  bob(uranusList, 3.6, 2.0);\n});",
+      "parts": [
+        {
+          "part_key": "sun",
+          "scene_idx": 0,
+          "name": "Sun",
+          "note": "Our central star containing over ninety-nine point eight percent of all Solar System mass.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-0-sun.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "asteroid-belt",
+          "scene_idx": 0,
+          "name": "Asteroid belt",
+          "note": "Millions of ancient rocky remnants orbiting between Mars and giant Jupiter.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-3-asteroid-belt.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "mercury",
+          "scene_idx": 0,
+          "name": "Mercury",
+          "note": "The smallest, innermost rocky planet baking closest to the blazing Sun.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "venus",
+          "scene_idx": 0,
+          "name": "Venus",
+          "note": "Earth-sized rocky neighbor wrapped in thick carbon dioxide clouds that trap extreme heat.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "earth",
+          "scene_idx": 0,
+          "name": "Earth",
+          "note": "Our ocean-covered rocky homeworld sitting comfortably inside the liquid-water habitable zone.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "mars",
+          "scene_idx": 0,
+          "name": "Mars",
+          "note": "Cold desert world coated in rusty iron oxide dust and towering ancient volcanoes.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "jupiter",
+          "scene_idx": 0,
+          "name": "Jupiter",
+          "note": "Colossal gas giant larger than all other planets combined, swirling with storm bands.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "saturn",
+          "scene_idx": 0,
+          "name": "Saturn",
+          "note": "Golden gas giant famous for its dazzling, wide rings of bright water ice.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "uranus",
+          "scene_idx": 0,
+          "name": "Uranus",
+          "note": "Cyan ice giant knocked completely onto its side, rolling around the distant Sun.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "neptune",
+          "scene_idx": 0,
+          "name": "Neptune",
+          "note": "Outermost deep-blue ice giant whipped by supersonic methane winds four billion kilometers away.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "title": "Why Planets Orbit: Gravity & Inertia",
+      "f13_request": "Earth orbiting the Sun gravity and inertia velocity diagram, labelled",
+      "svg_url": "/v1/demo/solar-system/assets/scenes-1.svg",
+      "scale": "150 million km",
+      "dive_into": "earth",
+      "transition": "zoom_dive",
+      "narration": "Why don't planets simply fall straight into the Sun or fly off into deep space? Every orbit is a tug-of-war between inward gravity and fast sideways inertia. Without gravity, sideways velocity would fling a world away, so balanced planets perpetually fall around their star instead. Let us dive inside Earth and our Sun's nuclear engine next.",
+      "audio_url": "/v1/demo/solar-system/assets/audio-seg-2.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst forceParts = pick(\"centripetal-force\");\nconst accelParts = pick(\"centripetal-acceleration\");\nconst velParts = pick(\"velocity\");\nconst earthParts = pick(\"earth\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const phase = u * Math.PI * 2;\n  const s1 = 0.5 - 0.5 * Math.cos(phase);\n  const s2 = 0.5 - 0.5 * Math.cos(phase + Math.PI);\n\n  for (const p of forceParts) {\n    const sc = 1 + 0.06 * s1;\n    api.set(p, {\n      scaleX: sc,\n      scaleY: sc,\n      about: [p.cx, p.cy],\n      opacity: 0.88 + 0.12 * s1\n    });\n  }\n\n  for (const p of accelParts) {\n    api.set(p, {\n      opacity: 0.82 + 0.18 * s1\n    });\n  }\n\n  for (const p of velParts) {\n    api.set(p, {\n      opacity: 0.82 + 0.18 * s2\n    });\n  }\n\n  for (const p of earthParts) {\n    const esc = 1 + 0.02 * s1;\n    api.set(p, {\n      scaleX: esc,\n      scaleY: esc,\n      about: [p.cx, p.cy]\n    });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "earth",
+          "scene_idx": 1,
+          "name": "Earth",
+          "note": "Central massive body pulling nearby satellites inward through invisible gravitational attraction.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "circular-path",
+          "scene_idx": 1,
+          "name": "Circular path",
+          "note": "Curved closed orbit created when sideways speed perfectly balances inward gravitational pull.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "release-path",
+          "scene_idx": 1,
+          "name": "Path with no gravity",
+          "note": "Straight-line path an orbiting body would fly along if gravity suddenly vanished.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "centripetal-acceleration",
+          "scene_idx": 1,
+          "name": "Centripetal acceleration",
+          "note": "Continuous inward change in direction caused by gravity tugging toward the center.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "velocity",
+          "scene_idx": 1,
+          "name": "Velocity",
+          "note": "Fast sideways motion driven by inertia that keeps an orbiting world from crashing inward.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "centripetal-force",
+          "scene_idx": 1,
+          "name": "Centripetal force (gravity)",
+          "note": "Inward gravitational pull constantly bending straight-line motion into a smooth closed orbit.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "object",
+          "scene_idx": 1,
+          "name": "Satellite",
+          "note": "Orbiting body perpetually falling around its parent world without ever hitting the surface.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "title": "Inside the Sun: Nuclear Furnace",
+      "f13_request": "internal structure of the Sun cross-section core radiative zone corona, labelled",
+      "svg_url": "/v1/demo/solar-system/assets/scenes-2.svg",
+      "scale": "1.4 million km",
+      "dive_into": "core",
+      "transition": "zoom_dive",
+      "narration": "Deep inside the Sun's fifteen-million-degree core, crushing pressure fuses hydrogen atoms into helium every single second. That nuclear furnace unleashes all the heat and light warming our worlds. Energy zigzags through the dense radiative zone, churns up the convective zone, and shines from the glowing photosphere. Next, let us dive outward from the core to rocky planets.",
+      "audio_url": "/v1/demo/solar-system/assets/audio-seg-4.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst coreParts = pick(\"core\");\nconst radParts = pick(\"radiation\");\nconst convParts = pick(\"convection\");\nconst coronaParts = pick(\"corona\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const w1 = Math.sin(u * Math.PI * 2);\n  const w2 = Math.sin((u + 0.25) * Math.PI * 2);\n  const w3 = Math.sin((u + 0.5) * Math.PI * 2);\n\n  const coreScale = 1 + 0.04 * w1;\n  for (const p of coreParts) {\n    api.set(p, { scale: coreScale, about: [p.cx, p.cy], opacity: 0.92 + 0.08 * w1 });\n  }\n\n  const radOp = 0.86 + 0.14 * w2;\n  for (const p of radParts) {\n    api.set(p, { opacity: radOp });\n  }\n\n  const convOp = 0.88 + 0.12 * w3;\n  for (const p of convParts) {\n    api.set(p, { opacity: convOp });\n  }\n\n  const coronaOp = 0.9 + 0.1 * w1;\n  for (const p of coronaParts) {\n    api.set(p, { opacity: coronaOp });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "corona",
+          "scene_idx": 2,
+          "name": "Corona",
+          "note": "Ghostly outer atmosphere superheated to millions of degrees and streaming outward into space.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-2-corona.mp3",
+          "has_explainer": true
+        },
+        {
+          "part_key": "chromosphere",
+          "scene_idx": 2,
+          "name": "Chromosphere",
+          "note": "Thin reddish atmospheric layer above the surface sculpted by powerful magnetic fields.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "photosphere",
+          "scene_idx": 2,
+          "name": "Photosphere",
+          "note": "Visible glowing surface layer from which sunlight finally escapes freely toward the planets.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "convective-zone",
+          "scene_idx": 2,
+          "name": "Convective zone",
+          "note": "Churning outer interior where rising hot plasma bubbles carry heat up to the surface.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "radiative-zone",
+          "scene_idx": 2,
+          "name": "Radiative zone",
+          "note": "Dense middle interior where photons bounce endlessly, taking thousands of years to escape.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "core",
+          "scene_idx": 2,
+          "name": "Core",
+          "note": "Fifteen-million-degree central furnace crushing hydrogen nuclei into helium to unleash immense energy.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "title": "Inner Rocky Worlds: Mercury to Mars",
+      "f13_request": "inner terrestrial planets Mercury Venus Earth Mars comparison, labelled",
+      "svg_url": "/v1/demo/solar-system/assets/scenes-3.svg",
+      "scale": "230 million km",
+      "dive_into": "mars",
+      "transition": "zoom_dive",
+      "narration": "Close to the young Sun's fierce heat, light gases boiled away, leaving dense rock and metal behind. Those hardy materials forged four compact worlds: Mercury, Venus, Earth, and Mars. Cratered Mercury bakes, cloud-choked Venus broils, blue Earth thrives with oceans, and rusty Mars freezes on the frontier. Let us dive toward red Mars and the outer realms beyond.",
+      "audio_url": "/v1/demo/solar-system/assets/audio-seg-6.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst sun = pick('sun');\nconst innerKeys = ['mercury', 'venus', 'earth', 'mars'];\nconst innerGroups = innerKeys.map((k) => pick(k));\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const sunPulse = 1 + 0.03 * Math.sin(2 * Math.PI * u);\n  for (const s of sun) {\n    api.set(s, { scale: sunPulse, about: [s.cx, s.cy] });\n  }\n  innerGroups.forEach((group, idx) => {\n    const phase = u - idx * 0.12;\n    const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * phase);\n    const sc = 1 + 0.08 * w;\n    for (const p of group) {\n      api.set(p, { scale: sc, about: [p.cx, p.cy] });\n    }\n  });\n});",
+      "parts": [
+        {
+          "part_key": "sun",
+          "scene_idx": 3,
+          "name": "Sun",
+          "note": "Fierce solar heat boiled away light gases nearby, leaving only rock and metal behind.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-0-sun.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "asteroid-belt",
+          "scene_idx": 3,
+          "name": "Asteroid belt",
+          "note": "Rocky boundary zone marking the transition from compact inner worlds to giant outer planets.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-3-asteroid-belt.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "mercury",
+          "scene_idx": 3,
+          "name": "Mercury",
+          "note": "Airless, heavily cratered iron-rich world swinging from scorching noon to freezing night.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "venus",
+          "scene_idx": 3,
+          "name": "Venus",
+          "note": "Runaway greenhouse planet hotter than Mercury beneath crushing sulfuric acid clouds.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "earth",
+          "scene_idx": 3,
+          "name": "Earth",
+          "note": "Dynamic rocky planet with liquid oceans, protective magnetism, and a life-sustaining atmosphere.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+          "has_explainer": true
+        },
+        {
+          "part_key": "mars",
+          "scene_idx": 3,
+          "name": "Mars",
+          "note": "Rusty red terrestrial planet scarred by giant canyons and dried ancient riverbeds.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "jupiter",
+          "scene_idx": 3,
+          "name": "Jupiter",
+          "note": "Massive outer gas giant whose gravity marks the realm beyond the inner rocky worlds.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "saturn",
+          "scene_idx": 3,
+          "name": "Saturn",
+          "note": "Ringed gas giant orbiting far out where icy materials could survive solar heat.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "uranus",
+          "scene_idx": 3,
+          "name": "Uranus",
+          "note": "Frigid tilted ice giant rich in water, ammonia, and methane ices.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "neptune",
+          "scene_idx": 3,
+          "name": "Neptune",
+          "note": "Windy blue frontier planet patrolling the icy edge of the eight-planet system.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 4,
+      "title": "Earth's Moon & Ocean Tides",
+      "f13_request": "phases of the Moon orbiting Earth diagram, labelled",
+      "svg_url": "/v1/demo/solar-system/assets/scenes-4.svg",
+      "scale": "384,400 km",
+      "dive_into": "moon",
+      "transition": "zoom_dive",
+      "narration": "Earth's oversized Moon circles us every twenty-seven days while keeping the exact same face turned inward. As sunlight strikes its shifting orbital angles, we watch glowing phases cycle smoothly. Meanwhile, lunar gravity pulls Earth's oceans into two sweeping tidal bulges that bring two high tides daily. Let us dive past our Moon toward the rocky frontier beyond Mars.",
+      "audio_url": "/v1/demo/solar-system/assets/audio-seg-8.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst moon = pick(\"moon\");\nconst earth = pick(\"earth\");\nconst sunlight = pick(\"sunlight\");\nconst phaseKeys = [\n  \"new-moon\",\n  \"waxing-crescent\",\n  \"first-quarter\",\n  \"waxing-gibbous\",\n  \"full-moon\",\n  \"waning-gibbous\",\n  \"third-quarter\"\n];\nconst phaseParts = phaseKeys.map((k, idx) => ({\n  items: pick(k),\n  phaseOffset: idx / 8\n}));\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const angle = u * 360;\n  for (const p of moon) {\n    api.set(p, { rotate: -angle, about: [0, 0] });\n  }\n  for (const p of earth) {\n    api.set(p, { rotate: angle, about: [0, 0] });\n  }\n  const sunGlow = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(u * Math.PI * 2));\n  for (const p of sunlight) {\n    api.set(p, { opacity: sunGlow });\n  }\n  for (const entry of phaseParts) {\n    const wave = 0.5 + 0.5 * Math.cos((u - entry.phaseOffset) * Math.PI * 2);\n    const op = 0.82 + 0.18 * wave;\n    for (const p of entry.items) {\n      api.set(p, { opacity: op });\n    }\n  }\n});",
+      "parts": [
+        {
+          "part_key": "sunlight",
+          "scene_idx": 4,
+          "name": "Sunlight",
+          "note": "Parallel solar rays illuminating half of Earth and half of the orbiting Moon at all times.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "earth",
+          "scene_idx": 4,
+          "name": "Earth",
+          "note": "Our ocean-covered world whose surface waters stretch into two tidal bulges under lunar gravity.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "moon",
+          "scene_idx": 4,
+          "name": "Moon",
+          "note": "Earth's large rocky satellite locked in synchronous rotation so one face always points toward us.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "new-moon",
+          "scene_idx": 4,
+          "name": "New moon",
+          "note": "Phase when the Moon sits toward the Sun, turning its dark unlit hemisphere toward Earth.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "waxing-crescent",
+          "scene_idx": 4,
+          "name": "Waxing crescent",
+          "note": "Slender sunlit sliver appearing in the evening sky just days after the new moon.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "first-quarter",
+          "scene_idx": 4,
+          "name": "First quarter",
+          "note": "Half-lit lunar disk seen one week into the orbit at a right angle to sunlight.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "waxing-gibbous",
+          "scene_idx": 4,
+          "name": "Waxing gibbous",
+          "note": "Swelling sunlit phase growing brighter each night as the Moon approaches full illumination.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "full-moon",
+          "scene_idx": 4,
+          "name": "Full moon",
+          "note": "Fully illuminated lunar face seen when Earth lies nearly between the Sun and Moon.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "waning-gibbous",
+          "scene_idx": 4,
+          "name": "Waning gibbous",
+          "note": "Shrinking sunlit face after full moon as the illuminated portion begins to recede.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "third-quarter",
+          "scene_idx": 4,
+          "name": "Third quarter",
+          "note": "Opposite half-lit lunar phase visible late at night three quarters through the lunar cycle.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "waning-crescent",
+          "scene_idx": 4,
+          "name": "Waning crescent",
+          "note": "Final morning sliver before the Moon slips back toward alignment with the bright Sun.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 5,
+      "title": "The Main Asteroid Belt",
+      "f13_request": "asteroid belt between Mars and Jupiter in the solar system, labelled",
+      "svg_url": "/v1/demo/solar-system/assets/scenes-5.svg",
+      "scale": "400 million km",
+      "dive_into": "jupiter",
+      "transition": "zoom_dive",
+      "narration": "Between rusty Mars and colossal Jupiter swirls the main asteroid belt, home to millions of ancient rocky leftovers. Despite movie myths, vast empty space separates nearly every tumbling boulder. Why did these fragments never fuse into a fifth rocky planet? Jupiter's immense gravity kept stirring their orbits apart, so let us dive straight into mighty Jupiter next.",
+      "audio_url": "/v1/demo/solar-system/assets/audio-seg-10.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst marsParts = pick('mars');\nconst beltParts = pick('asteroid-belt');\nconst jupiterParts = pick('jupiter');\nconst sunParts = pick('sun');\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = Math.sin(u * Math.PI * 2);\n  const pulse = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n\n  for (const p of marsParts) {\n    const s = 1.0 + 0.08 * pulse;\n    api.set(p, { scale: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of beltParts) {\n    api.set(p, { y: wave * 2.5 });\n  }\n\n  for (const p of jupiterParts) {\n    const s = 1.0 + 0.03 * pulse;\n    api.set(p, { scale: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of sunParts) {\n    api.set(p, { opacity: 0.88 + 0.12 * pulse });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "sun",
+          "scene_idx": 5,
+          "name": "Sun",
+          "note": "Central star containing over ninety-nine percent of solar system mass and anchoring every orbit.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-0-sun.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "asteroid-belt",
+          "scene_idx": 5,
+          "name": "Asteroid belt",
+          "note": "Vast zone of millions of ancient rocky fragments orbiting in the gap between Mars and Jupiter.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-3-asteroid-belt.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "mercury",
+          "scene_idx": 5,
+          "name": "Mercury",
+          "note": "Smallest innermost rocky planet zipping swiftly around the Sun on an eccentric eighty-eight-day orbit.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "venus",
+          "scene_idx": 5,
+          "name": "Venus",
+          "note": "Cloud-shrouded rocky world trapped under a crushing carbon dioxide atmosphere and scorching surface heat.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "earth",
+          "scene_idx": 5,
+          "name": "Earth",
+          "note": "Temperate rocky planet orbiting inside the habitable zone where liquid water oceans thrive.",
+          "note_audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "mars",
+          "scene_idx": 5,
+          "name": "Mars",
+          "note": "Cold rusty fourth planet marking the outer boundary of the compact inner rocky worlds.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "jupiter",
+          "scene_idx": 5,
+          "name": "Jupiter",
+          "note": "Colossal fifth planet whose fierce gravitational tug stirred nearby rocks too fast to merge.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "saturn",
+          "scene_idx": 5,
+          "name": "Saturn",
+          "note": "Golden gas giant encircled by magnificent rings of bright water ice and dusty particles.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "uranus",
+          "scene_idx": 5,
+          "name": "Uranus",
+          "note": "Cyan ice giant orbiting far beyond Saturn with its spin axis tilted onto its side.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "neptune",
+          "scene_idx": 5,
+          "name": "Neptune",
+          "note": "Deep-blue outermost giant planet sweeping around the distant cold edge of the planetary system.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 6,
+      "title": "Gas Giants: Jupiter & Saturn",
+      "f13_request": "internal structure of Jupiter gas giant cross-section, labelled",
+      "svg_url": "/v1/demo/solar-system/assets/scenes-6.svg",
+      "scale": "1.4 billion km",
+      "dive_into": "upper-tan-cloud-band",
+      "transition": "zoom_dive",
+      "narration": "Beyond the chilly frost line, young Jupiter and Saturn Vacuumed up enormous blankets of hydrogen and helium gas. Crushing interior pressure squeezes that deep hydrogen into an electrically conducting liquid metal. While Saturn flaunts dazzling icy rings, rapid rotation wraps both giants in vivid jet-stream cloud bands and centuries-long storms. Dive into this upper tan cloud band to journey farther outward.",
+      "audio_url": "/v1/demo/solar-system/assets/audio-seg-12.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst centralOrange = pick(\"central-orange-cloud-band\");\nconst upperStorm = pick(\"upper-white-storm-band\");\nconst centralPale = pick(\"central-pale-cloud-band\");\nconst smallCloud = pick(\"small-pale-cloud\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const w = Math.sin(u * Math.PI * 2);\n\n  for (const p of centralOrange) {\n    api.set(p, {\n      scaleX: 1 + 0.012 * w,\n      scaleY: 1 + 0.008 * w,\n      opacity: 0.92 + 0.08 * w,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  for (const p of upperStorm) {\n    api.set(p, {\n      opacity: 0.86 + 0.14 * Math.sin(u * Math.PI * 2 + 1.0)\n    });\n  }\n\n  for (const p of centralPale) {\n    api.set(p, {\n      opacity: 0.86 + 0.14 * Math.sin(u * Math.PI * 2 + 2.0)\n    });\n  }\n\n  for (const p of smallCloud) {\n    api.set(p, {\n      x: 6 * w\n    });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "upper-tan-cloud-band",
+          "scene_idx": 6,
+          "name": "Upper tan cloud band",
+          "note": "High-altitude ammonia haze ribbon whipped eastward by ferocious jet streams in the upper atmosphere.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "central-orange-cloud-band",
+          "scene_idx": 6,
+          "name": "Central orange cloud band",
+          "note": "Churning equatorial belt tinted rusty orange by sunlight reacting with upwelling trace chemicals.",
+          "note_audio_url": null,
+          "has_explainer": true
+        },
+        {
+          "part_key": "central-pale-cloud-band",
+          "scene_idx": 6,
+          "name": "Central pale cloud band",
+          "note": "Bright icy ammonia cloud zone rising from deep within the turbulent hydrogen-helium envelope.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "lower-tan-cloud-band",
+          "scene_idx": 6,
+          "name": "Lower tan cloud band",
+          "note": "Southern temperate cloud stream racing rapidly around the giant planet's fast-spinning interior.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "upper-white-storm-band",
+          "scene_idx": 6,
+          "name": "Upper white storm band",
+          "note": "Swirling band of towering white convective storms powered by intense internal planetary heat.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    },
+    {
+      "idx": 7,
+      "title": "Ice Giants & the Outer Edge",
+      "f13_request": "Uranus and Neptune ice giants internal structure cross-section, labelled",
+      "svg_url": "/v1/demo/solar-system/assets/scenes-7.svg",
+      "scale": "4.5 billion km",
+      "dive_into": null,
+      "transition": "pan",
+      "narration": "Billions of kilometers from sunlight, Uranus and Neptune are true ice giants built over slushy mantles of pressurized water and ammonia. Methane gas tints both frigid atmospheres in striking blue. Sideways-tilted Uranus rolls through decades-long seasons while dark Neptune unleashes supersonic winds faster than sound on Earth. Beyond them, icy Kuiper Belt worlds guard the twilight edge of our solar home.",
+      "audio_url": "/v1/demo/solar-system/assets/audio-seg-14.mp3",
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst uranusTop = pick(\"uranus-atmosphere\");\nconst uranusBot = pick(\"uranus-atmosphere-2\");\nconst uranusBand = pick(\"uranus-cloud-band\");\nconst neptuneBot = pick(\"neptune-atmosphere\");\nconst neptuneTop = pick(\"neptune-atmosphere-2\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const w1 = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n  const w2 = 0.5 - 0.5 * Math.cos((u + 0.5) * Math.PI * 2);\n\n  for (const p of uranusTop) {\n    api.set(p, { opacity: 0.84 + 0.16 * w1 });\n  }\n  for (const p of uranusBot) {\n    api.set(p, { opacity: 0.84 + 0.16 * w1 });\n  }\n  for (const p of uranusBand) {\n    api.set(p, {\n      scaleX: 1 + 0.012 * w1,\n      scaleY: 1 + 0.008 * w1,\n      about: [p.cx, p.cy],\n      opacity: 0.9 + 0.1 * w1\n    });\n  }\n  for (const p of neptuneBot) {\n    api.set(p, { opacity: 0.86 + 0.14 * w2 });\n  }\n  for (const p of neptuneTop) {\n    api.set(p, { opacity: 0.86 + 0.14 * w2 });\n  }\n});",
+      "parts": [
+        {
+          "part_key": "neptune-atmosphere",
+          "scene_idx": 7,
+          "name": "Neptune atmosphere",
+          "note": "Dynamic azure hydrogen-helium-methane sky Whipped by the fastest supersonic winds in the solar system.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "uranus-atmosphere",
+          "scene_idx": 7,
+          "name": "Uranus atmosphere",
+          "note": "Frigid pale-cyan atmosphere rich in methane gas that absorbs red sunlight and reflects blue-green.",
+          "note_audio_url": null,
+          "has_explainer": false
+        },
+        {
+          "part_key": "uranus-cloud-band",
+          "scene_idx": 7,
+          "name": "Uranus cloud band",
+          "note": "Subtle sideways cloud banding revealing Uranus's extreme ninety-eight-degree axial tilt along its orbit.",
+          "note_audio_url": null,
+          "has_explainer": false
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "seg-0",
+      "idx": 0,
+      "scene": 0,
+      "start_ms": 0,
+      "duration_ms": 11920,
+      "status": "ready",
+      "narration": "Welcome to our cosmic neighborhood, anchored by a blazing star holding nearly ninety-nine point nine percent of everything here. Eight diverse worlds circle outward in strict cosmic order.",
+      "svg": "/v1/demo/solar-system/assets/scenes-0.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-0.mp3",
+      "captions": [
+        {
+          "w": "Welcome to our cosmic neighborhood, anchored",
+          "t": 0,
+          "d": 2640
+        },
+        {
+          "w": "by",
+          "t": 2640,
+          "d": 160
+        },
+        {
+          "w": "a",
+          "t": 2800,
+          "d": 80
+        },
+        {
+          "w": "blazing",
+          "t": 2880,
+          "d": 480
+        },
+        {
+          "w": "star",
+          "t": 3360,
+          "d": 480
+        },
+        {
+          "w": "holding",
+          "t": 3840,
+          "d": 320
+        },
+        {
+          "w": "nearly",
+          "t": 4160,
+          "d": 400
+        },
+        {
+          "w": "ninety-nine",
+          "t": 4560,
+          "d": 400
+        },
+        {
+          "w": "point",
+          "t": 4960,
+          "d": 80
+        },
+        {
+          "w": "nine",
+          "t": 5040,
+          "d": 800
+        },
+        {
+          "w": "percent",
+          "t": 5840,
+          "d": 640
+        },
+        {
+          "w": "of",
+          "t": 6480,
+          "d": 160
+        },
+        {
+          "w": "everything",
+          "t": 6640,
+          "d": 400
+        },
+        {
+          "w": "here.",
+          "t": 7040,
+          "d": 880
+        },
+        {
+          "w": "Eight",
+          "t": 7920,
+          "d": 240
+        },
+        {
+          "w": "diverse",
+          "t": 8160,
+          "d": 480
+        },
+        {
+          "w": "worlds",
+          "t": 8640,
+          "d": 480
+        },
+        {
+          "w": "circle",
+          "t": 9120,
+          "d": 400
+        },
+        {
+          "w": "outward",
+          "t": 9520,
+          "d": 480
+        },
+        {
+          "w": "in",
+          "t": 10000,
+          "d": 160
+        },
+        {
+          "w": "strict",
+          "t": 10160,
+          "d": 320
+        },
+        {
+          "w": "cosmic",
+          "t": 10480,
+          "d": 480
+        },
+        {
+          "w": "order.",
+          "t": 10960,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:sun",
+        "dive_at_end": false,
+        "zoom": 1.0,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 7412,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-0.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst sunList = pick('sun');\nconst mercuryList = pick('mercury');\nconst venusList = pick('venus');\nconst earthList = pick('earth');\nconst marsList = pick('mars');\nconst jupiterList = pick('jupiter');\nconst saturnList = pick('saturn');\nconst ringsList = pick('saturns-rings');\nconst uranusList = pick('uranus');\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const tau = Math.PI * 2;\n  const sunWave = 0.5 - 0.5 * Math.cos(u * tau);\n  for (const s of sunList) {\n    api.set(s, {\n      scale: 1 + 0.035 * sunWave,\n      opacity: 0.92 + 0.08 * sunWave,\n      about: [s.cx, s.cy]\n    });\n  }\n  const bob = (list, phase, amp) => {\n    const dy = Math.sin(u * tau + phase) * amp;\n    for (const p of list) {\n      api.set(p, { y: dy });\n    }\n  };\n  bob(mercuryList, 0.0, 2.2);\n  bob(venusList, 0.6, 2.2);\n  bob(earthList, 1.2, 2.2);\n  bob(marsList, 1.8, 2.2);\n  bob(jupiterList, 2.4, 2.0);\n  bob(saturnList, 3.0, 2.0);\n  bob(ringsList, 3.0, 2.0);\n  bob(uranusList, 3.6, 2.0);\n});",
+      "highlights": [
+        {
+          "part": "sun",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-1",
+      "idx": 1,
+      "scene": 0,
+      "start_ms": 11920,
+      "duration_ms": 13200,
+      "status": "ready",
+      "narration": "Mercury, Venus, Earth, and Mars hug the inner warmth, while Jupiter, Saturn, Uranus, and Neptune patrol the deep cold. Now let us dive straight toward the Sun's gravity.",
+      "svg": "/v1/demo/solar-system/assets/scenes-0.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-1.mp3",
+      "captions": [
+        {
+          "w": "Mercury, Venus, Earth, and Mars hug",
+          "t": 0,
+          "d": 3840
+        },
+        {
+          "w": "the",
+          "t": 3840,
+          "d": 80
+        },
+        {
+          "w": "inner",
+          "t": 3920,
+          "d": 320
+        },
+        {
+          "w": "warmth,",
+          "t": 4240,
+          "d": 960
+        },
+        {
+          "w": "while",
+          "t": 5200,
+          "d": 240
+        },
+        {
+          "w": "Jupiter,",
+          "t": 5440,
+          "d": 880
+        },
+        {
+          "w": "Saturn,",
+          "t": 6320,
+          "d": 720
+        },
+        {
+          "w": "Uranus,",
+          "t": 7040,
+          "d": 1120
+        },
+        {
+          "w": "and",
+          "t": 8160,
+          "d": 160
+        },
+        {
+          "w": "Neptune",
+          "t": 8320,
+          "d": 400
+        },
+        {
+          "w": "patrol",
+          "t": 8720,
+          "d": 400
+        },
+        {
+          "w": "the",
+          "t": 9120,
+          "d": 80
+        },
+        {
+          "w": "deep",
+          "t": 9200,
+          "d": 240
+        },
+        {
+          "w": "cold.",
+          "t": 9440,
+          "d": 880
+        },
+        {
+          "w": "Now",
+          "t": 10320,
+          "d": 160
+        },
+        {
+          "w": "let",
+          "t": 10480,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 10640,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 10800,
+          "d": 240
+        },
+        {
+          "w": "straight",
+          "t": 11040,
+          "d": 320
+        },
+        {
+          "w": "toward",
+          "t": 11360,
+          "d": 320
+        },
+        {
+          "w": "the",
+          "t": 11680,
+          "d": 80
+        },
+        {
+          "w": "Sun's",
+          "t": 11760,
+          "d": 320
+        },
+        {
+          "w": "gravity.",
+          "t": 12080,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:sun",
+        "dive_at_end": true,
+        "zoom": 1.6,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 7412,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-1.txt"
+      },
+      "animation_code": "const LOOP = 4.0; const pick = (k) => parts.filter((p) => p.part_key === k); const sunList = pick('sun'); const inner = [{ list: pick('mercury'), phase: 0.0 }, { list: pick('venus'), phase: 0.25 }, { list: pick('earth'), phase: 0.5 }, { list: pick('mars'), phase: 0.75 }]; const outer = [{ list: pick('jupiter'), phase: 0.0 }, { list: pick('saturn'), phase: 0.33 }, { list: pick('uranus'), phase: 0.66 }]; api.loop((t) => { const u = (t % LOOP) / LOOP; const w = Math.sin(u * Math.PI * 2); for (const s of sunList) { api.set(s, { scale: 1 + 0.035 * w, about: [s.cx, s.cy], opacity: 0.93 + 0.07 * w }); } for (const item of inner) { const dy = 2.0 * Math.sin((u + item.phase) * Math.PI * 2); for (const p of item.list) { api.set(p, { y: dy }); } } for (const item of outer) { const g = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin((u + item.phase) * Math.PI * 2)); for (const p of item.list) { api.set(p, { opacity: g }); } } });",
+      "highlights": [
+        {
+          "part": "sun",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-2",
+      "idx": 2,
+      "scene": 1,
+      "start_ms": 25120,
+      "duration_ms": 10160,
+      "status": "ready",
+      "narration": "Why don't planets simply fall straight into the Sun or fly off into deep space? Every orbit is a tug-of-war between inward gravity and fast sideways inertia.",
+      "svg": "/v1/demo/solar-system/assets/scenes-1.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-2.mp3",
+      "captions": [
+        {
+          "w": "Why don't planets simply fall straight into",
+          "t": 0,
+          "d": 2006
+        },
+        {
+          "w": "the",
+          "t": 2006,
+          "d": 314
+        },
+        {
+          "w": "Sun",
+          "t": 2320,
+          "d": 560
+        },
+        {
+          "w": "or",
+          "t": 2880,
+          "d": 160
+        },
+        {
+          "w": "fly",
+          "t": 3040,
+          "d": 320
+        },
+        {
+          "w": "off",
+          "t": 3360,
+          "d": 240
+        },
+        {
+          "w": "into",
+          "t": 3600,
+          "d": 160
+        },
+        {
+          "w": "deep",
+          "t": 3760,
+          "d": 320
+        },
+        {
+          "w": "space?",
+          "t": 4080,
+          "d": 880
+        },
+        {
+          "w": "Every",
+          "t": 4960,
+          "d": 320
+        },
+        {
+          "w": "orbit",
+          "t": 5280,
+          "d": 400
+        },
+        {
+          "w": "is",
+          "t": 5680,
+          "d": 160
+        },
+        {
+          "w": "a",
+          "t": 5840,
+          "d": 80
+        },
+        {
+          "w": "tug-of-war",
+          "t": 5920,
+          "d": 640
+        },
+        {
+          "w": "between",
+          "t": 6560,
+          "d": 400
+        },
+        {
+          "w": "inward",
+          "t": 6960,
+          "d": 400
+        },
+        {
+          "w": "gravity",
+          "t": 7360,
+          "d": 560
+        },
+        {
+          "w": "and",
+          "t": 7920,
+          "d": 160
+        },
+        {
+          "w": "fast",
+          "t": 8080,
+          "d": 400
+        },
+        {
+          "w": "sideways",
+          "t": 8480,
+          "d": 560
+        },
+        {
+          "w": "inertia.",
+          "t": 9040,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:centripetal-force",
+        "dive_at_end": false,
+        "zoom": 1.15,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 7412,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-2.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst forceParts = pick(\"centripetal-force\");\nconst accelParts = pick(\"centripetal-acceleration\");\nconst velParts = pick(\"velocity\");\nconst earthParts = pick(\"earth\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const phase = u * Math.PI * 2;\n  const s1 = 0.5 - 0.5 * Math.cos(phase);\n  const s2 = 0.5 - 0.5 * Math.cos(phase + Math.PI);\n\n  for (const p of forceParts) {\n    const sc = 1 + 0.06 * s1;\n    api.set(p, {\n      scaleX: sc,\n      scaleY: sc,\n      about: [p.cx, p.cy],\n      opacity: 0.88 + 0.12 * s1\n    });\n  }\n\n  for (const p of accelParts) {\n    api.set(p, {\n      opacity: 0.82 + 0.18 * s1\n    });\n  }\n\n  for (const p of velParts) {\n    api.set(p, {\n      opacity: 0.82 + 0.18 * s2\n    });\n  }\n\n  for (const p of earthParts) {\n    const esc = 1 + 0.02 * s1;\n    api.set(p, {\n      scaleX: esc,\n      scaleY: esc,\n      about: [p.cx, p.cy]\n    });\n  }\n});",
+      "highlights": [
+        {
+          "part": "centripetal-force",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-3",
+      "idx": 3,
+      "scene": 1,
+      "start_ms": 35280,
+      "duration_ms": 12080,
+      "status": "ready",
+      "narration": "Without gravity, sideways velocity would fling a world away, so balanced planets perpetually fall around their star instead. Let us dive inside Earth and our Sun's nuclear engine next.",
+      "svg": "/v1/demo/solar-system/assets/scenes-1.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-3.mp3",
+      "captions": [
+        {
+          "w": "Without gravity, sideways velocity would fling",
+          "t": 0,
+          "d": 2880
+        },
+        {
+          "w": "a",
+          "t": 2880,
+          "d": 80
+        },
+        {
+          "w": "world",
+          "t": 2960,
+          "d": 400
+        },
+        {
+          "w": "away,",
+          "t": 3360,
+          "d": 880
+        },
+        {
+          "w": "so",
+          "t": 4240,
+          "d": 160
+        },
+        {
+          "w": "balanced",
+          "t": 4400,
+          "d": 480
+        },
+        {
+          "w": "planets",
+          "t": 4880,
+          "d": 480
+        },
+        {
+          "w": "perpetually",
+          "t": 5360,
+          "d": 640
+        },
+        {
+          "w": "fall",
+          "t": 6000,
+          "d": 320
+        },
+        {
+          "w": "around",
+          "t": 6320,
+          "d": 320
+        },
+        {
+          "w": "their",
+          "t": 6640,
+          "d": 160
+        },
+        {
+          "w": "star",
+          "t": 6800,
+          "d": 320
+        },
+        {
+          "w": "instead.",
+          "t": 7120,
+          "d": 1040
+        },
+        {
+          "w": "Let",
+          "t": 8160,
+          "d": 80
+        },
+        {
+          "w": "us",
+          "t": 8240,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 8400,
+          "d": 240
+        },
+        {
+          "w": "inside",
+          "t": 8640,
+          "d": 480
+        },
+        {
+          "w": "Earth",
+          "t": 9120,
+          "d": 480
+        },
+        {
+          "w": "and",
+          "t": 9600,
+          "d": 160
+        },
+        {
+          "w": "our",
+          "t": 9760,
+          "d": 160
+        },
+        {
+          "w": "Sun's",
+          "t": 9920,
+          "d": 320
+        },
+        {
+          "w": "nuclear",
+          "t": 10240,
+          "d": 480
+        },
+        {
+          "w": "engine",
+          "t": 10720,
+          "d": 320
+        },
+        {
+          "w": "next.",
+          "t": 11040,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:earth",
+        "dive_at_end": true,
+        "zoom": 1.55,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 7412,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-3.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst earthParts = pick(\"earth\");\nconst forceParts = pick(\"centripetal-force\");\nconst velocityParts = pick(\"velocity\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = Math.sin(2 * Math.PI * u);\n  const s = 1 + 0.025 * wave;\n  for (const p of earthParts) {\n    api.set(p, { scale: s, about: [p.cx, p.cy] });\n  }\n  const glowA = 0.86 + 0.14 * Math.sin(2 * Math.PI * u);\n  const glowB = 0.86 + 0.14 * Math.sin(2 * Math.PI * u + Math.PI);\n  for (const p of forceParts) {\n    api.set(p, { opacity: glowA });\n  }\n  for (const p of velocityParts) {\n    api.set(p, { opacity: glowB });\n  }\n});",
+      "highlights": [
+        {
+          "part": "earth",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-4",
+      "idx": 4,
+      "scene": 2,
+      "start_ms": 47360,
+      "duration_ms": 13280,
+      "status": "ready",
+      "narration": "Deep inside the Sun's fifteen-million-degree core, crushing pressure fuses hydrogen atoms into helium every single second. That nuclear furnace unleashes all the heat and light warming our worlds.",
+      "svg": "/v1/demo/solar-system/assets/scenes-2.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-4.mp3",
+      "captions": [
+        {
+          "w": "Deep inside the Sun's fifteen-million-degree",
+          "t": 0,
+          "d": 2560
+        },
+        {
+          "w": "core,",
+          "t": 2560,
+          "d": 880
+        },
+        {
+          "w": "crushing",
+          "t": 3440,
+          "d": 400
+        },
+        {
+          "w": "pressure",
+          "t": 3840,
+          "d": 480
+        },
+        {
+          "w": "fuses",
+          "t": 4320,
+          "d": 480
+        },
+        {
+          "w": "hydrogen",
+          "t": 4800,
+          "d": 640
+        },
+        {
+          "w": "atoms",
+          "t": 5440,
+          "d": 560
+        },
+        {
+          "w": "into",
+          "t": 6000,
+          "d": 240
+        },
+        {
+          "w": "helium",
+          "t": 6240,
+          "d": 480
+        },
+        {
+          "w": "every",
+          "t": 6720,
+          "d": 320
+        },
+        {
+          "w": "single",
+          "t": 7040,
+          "d": 400
+        },
+        {
+          "w": "second.",
+          "t": 7440,
+          "d": 1040
+        },
+        {
+          "w": "That",
+          "t": 8480,
+          "d": 240
+        },
+        {
+          "w": "nuclear",
+          "t": 8720,
+          "d": 480
+        },
+        {
+          "w": "furnace",
+          "t": 9200,
+          "d": 480
+        },
+        {
+          "w": "unleashes",
+          "t": 9680,
+          "d": 640
+        },
+        {
+          "w": "all",
+          "t": 10320,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 10480,
+          "d": 160
+        },
+        {
+          "w": "heat",
+          "t": 10640,
+          "d": 400
+        },
+        {
+          "w": "and",
+          "t": 11040,
+          "d": 160
+        },
+        {
+          "w": "light",
+          "t": 11200,
+          "d": 400
+        },
+        {
+          "w": "warming",
+          "t": 11600,
+          "d": 400
+        },
+        {
+          "w": "our",
+          "t": 12000,
+          "d": 160
+        },
+        {
+          "w": "worlds.",
+          "t": 12160,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:core",
+        "dive_at_end": false,
+        "zoom": 1.7,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 7412,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-4.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst coreParts = pick(\"core\");\nconst radParts = pick(\"radiation\");\nconst convParts = pick(\"convection\");\nconst coronaParts = pick(\"corona\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const w1 = Math.sin(u * Math.PI * 2);\n  const w2 = Math.sin((u + 0.25) * Math.PI * 2);\n  const w3 = Math.sin((u + 0.5) * Math.PI * 2);\n\n  const coreScale = 1 + 0.04 * w1;\n  for (const p of coreParts) {\n    api.set(p, { scale: coreScale, about: [p.cx, p.cy], opacity: 0.92 + 0.08 * w1 });\n  }\n\n  const radOp = 0.86 + 0.14 * w2;\n  for (const p of radParts) {\n    api.set(p, { opacity: radOp });\n  }\n\n  const convOp = 0.88 + 0.12 * w3;\n  for (const p of convParts) {\n    api.set(p, { opacity: convOp });\n  }\n\n  const coronaOp = 0.9 + 0.1 * w1;\n  for (const p of coronaParts) {\n    api.set(p, { opacity: coronaOp });\n  }\n});",
+      "highlights": [
+        {
+          "part": "core",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-5",
+      "idx": 5,
+      "scene": 2,
+      "start_ms": 60640,
+      "duration_ms": 10880,
+      "status": "ready",
+      "narration": "Energy zigzags through the dense radiative zone, churns up the convective zone, and shines from the glowing photosphere. Next, let us dive outward from the core to rocky planets.",
+      "svg": "/v1/demo/solar-system/assets/scenes-2.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-5.mp3",
+      "captions": [
+        {
+          "w": "Energy zigzags through the dense",
+          "t": 0,
+          "d": 1277
+        },
+        {
+          "w": "radiative",
+          "t": 1277,
+          "d": 365
+        },
+        {
+          "w": "zone,",
+          "t": 1642,
+          "d": 1158
+        },
+        {
+          "w": "churns",
+          "t": 2800,
+          "d": 400
+        },
+        {
+          "w": "up",
+          "t": 3200,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 3360,
+          "d": 80
+        },
+        {
+          "w": "convective",
+          "t": 3440,
+          "d": 480
+        },
+        {
+          "w": "zone,",
+          "t": 3920,
+          "d": 800
+        },
+        {
+          "w": "and",
+          "t": 4720,
+          "d": 160
+        },
+        {
+          "w": "shines",
+          "t": 4880,
+          "d": 400
+        },
+        {
+          "w": "from",
+          "t": 5280,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 5440,
+          "d": 160
+        },
+        {
+          "w": "glowing",
+          "t": 5600,
+          "d": 400
+        },
+        {
+          "w": "photosphere.",
+          "t": 6000,
+          "d": 1040
+        },
+        {
+          "w": "Next,",
+          "t": 7040,
+          "d": 800
+        },
+        {
+          "w": "let",
+          "t": 7840,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 8000,
+          "d": 80
+        },
+        {
+          "w": "dive",
+          "t": 8080,
+          "d": 240
+        },
+        {
+          "w": "outward",
+          "t": 8320,
+          "d": 400
+        },
+        {
+          "w": "from",
+          "t": 8720,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 8880,
+          "d": 80
+        },
+        {
+          "w": "core",
+          "t": 8960,
+          "d": 320
+        },
+        {
+          "w": "to",
+          "t": 9280,
+          "d": 160
+        },
+        {
+          "w": "rocky",
+          "t": 9440,
+          "d": 320
+        },
+        {
+          "w": "planets.",
+          "t": 9760,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:core",
+        "dive_at_end": true,
+        "zoom": 1.2,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 7412,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-5.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst coreParts = pick(\"core\");\nconst radParts = pick(\"radiation\");\nconst convParts = pick(\"convection\");\nconst photoParts = pick(\"photosphere\");\nconst coronaParts = pick(\"corona\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const w1 = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n  const w2 = 0.5 - 0.5 * Math.cos((u + 0.25) * Math.PI * 2);\n  const w3 = 0.5 - 0.5 * Math.cos((u + 0.5) * Math.PI * 2);\n\n  for (const p of coreParts) {\n    const s = 1 + 0.035 * w1;\n    api.set(p, { scale: s, about: [p.cx, p.cy], opacity: 0.88 + 0.12 * w1 });\n  }\n  for (const p of radParts) {\n    api.set(p, { opacity: 0.82 + 0.18 * w2 });\n  }\n  for (const p of convParts) {\n    const s = 1 + 0.025 * w3;\n    api.set(p, { scale: s, about: [p.cx, p.cy], opacity: 0.84 + 0.16 * w3 });\n  }\n  for (const p of photoParts) {\n    api.set(p, { opacity: 0.82 + 0.18 * w1 });\n  }\n  for (const p of coronaParts) {\n    api.set(p, { opacity: 0.84 + 0.16 * w2 });\n  }\n});",
+      "highlights": [
+        {
+          "part": "core",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-6",
+      "idx": 6,
+      "scene": 3,
+      "start_ms": 71520,
+      "duration_ms": 12640,
+      "status": "ready",
+      "narration": "Close to the young Sun's fierce heat, light gases boiled away, leaving dense rock and metal behind. Those hardy materials forged four compact worlds: Mercury, Venus, Earth, and Mars.",
+      "svg": "/v1/demo/solar-system/assets/scenes-3.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-6.mp3",
+      "captions": [
+        {
+          "w": "Close to the young Sun's fierce heat, light",
+          "t": 0,
+          "d": 2640
+        },
+        {
+          "w": "gases",
+          "t": 2640,
+          "d": 480
+        },
+        {
+          "w": "boiled",
+          "t": 3120,
+          "d": 320
+        },
+        {
+          "w": "away,",
+          "t": 3440,
+          "d": 720
+        },
+        {
+          "w": "leaving",
+          "t": 4160,
+          "d": 320
+        },
+        {
+          "w": "dense",
+          "t": 4480,
+          "d": 320
+        },
+        {
+          "w": "rock",
+          "t": 4800,
+          "d": 320
+        },
+        {
+          "w": "and",
+          "t": 5120,
+          "d": 80
+        },
+        {
+          "w": "metal",
+          "t": 5200,
+          "d": 240
+        },
+        {
+          "w": "behind.",
+          "t": 5440,
+          "d": 1040
+        },
+        {
+          "w": "Those",
+          "t": 6480,
+          "d": 240
+        },
+        {
+          "w": "hardy",
+          "t": 6720,
+          "d": 320
+        },
+        {
+          "w": "materials",
+          "t": 7040,
+          "d": 560
+        },
+        {
+          "w": "forged",
+          "t": 7600,
+          "d": 400
+        },
+        {
+          "w": "four",
+          "t": 8000,
+          "d": 320
+        },
+        {
+          "w": "compact",
+          "t": 8320,
+          "d": 480
+        },
+        {
+          "w": "worlds:",
+          "t": 8800,
+          "d": 880
+        },
+        {
+          "w": "Mercury,",
+          "t": 9680,
+          "d": 720
+        },
+        {
+          "w": "Venus,",
+          "t": 10400,
+          "d": 480
+        },
+        {
+          "w": "Earth,",
+          "t": 10880,
+          "d": 560
+        },
+        {
+          "w": "and",
+          "t": 11440,
+          "d": 160
+        },
+        {
+          "w": "Mars.",
+          "t": 11600,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:earth",
+        "dive_at_end": false,
+        "zoom": 1.65,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 24394,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-6.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst sun = pick('sun');\nconst innerKeys = ['mercury', 'venus', 'earth', 'mars'];\nconst innerGroups = innerKeys.map((k) => pick(k));\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const sunPulse = 1 + 0.03 * Math.sin(2 * Math.PI * u);\n  for (const s of sun) {\n    api.set(s, { scale: sunPulse, about: [s.cx, s.cy] });\n  }\n  innerGroups.forEach((group, idx) => {\n    const phase = u - idx * 0.12;\n    const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * phase);\n    const sc = 1 + 0.08 * w;\n    for (const p of group) {\n      api.set(p, { scale: sc, about: [p.cx, p.cy] });\n    }\n  });\n});",
+      "highlights": [
+        {
+          "part": "earth",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-7",
+      "idx": 7,
+      "scene": 3,
+      "start_ms": 84160,
+      "duration_ms": 11680,
+      "status": "ready",
+      "narration": "Cratered Mercury bakes, cloud-choked Venus broils, blue Earth thrives with oceans, and rusty Mars freezes on the frontier. Let us dive toward red Mars and the outer realms beyond.",
+      "svg": "/v1/demo/solar-system/assets/scenes-3.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-7.mp3",
+      "captions": [
+        {
+          "w": "Cratered Mercury bakes, cloud-choked",
+          "t": 0,
+          "d": 1824
+        },
+        {
+          "w": "Venus",
+          "t": 1824,
+          "d": 656
+        },
+        {
+          "w": "broils,",
+          "t": 2480,
+          "d": 800
+        },
+        {
+          "w": "blue",
+          "t": 3280,
+          "d": 320
+        },
+        {
+          "w": "Earth",
+          "t": 3600,
+          "d": 240
+        },
+        {
+          "w": "thrives",
+          "t": 3840,
+          "d": 480
+        },
+        {
+          "w": "with",
+          "t": 4320,
+          "d": 160
+        },
+        {
+          "w": "oceans,",
+          "t": 4480,
+          "d": 960
+        },
+        {
+          "w": "and",
+          "t": 5440,
+          "d": 160
+        },
+        {
+          "w": "rusty",
+          "t": 5600,
+          "d": 400
+        },
+        {
+          "w": "Mars",
+          "t": 6000,
+          "d": 320
+        },
+        {
+          "w": "freezes",
+          "t": 6320,
+          "d": 480
+        },
+        {
+          "w": "on",
+          "t": 6800,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 6960,
+          "d": 80
+        },
+        {
+          "w": "frontier.",
+          "t": 7040,
+          "d": 1040
+        },
+        {
+          "w": "Let",
+          "t": 8080,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 8240,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 8400,
+          "d": 240
+        },
+        {
+          "w": "toward",
+          "t": 8640,
+          "d": 320
+        },
+        {
+          "w": "red",
+          "t": 8960,
+          "d": 240
+        },
+        {
+          "w": "Mars",
+          "t": 9200,
+          "d": 480
+        },
+        {
+          "w": "and",
+          "t": 9680,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 9840,
+          "d": 80
+        },
+        {
+          "w": "outer",
+          "t": 9920,
+          "d": 320
+        },
+        {
+          "w": "realms",
+          "t": 10240,
+          "d": 400
+        },
+        {
+          "w": "beyond.",
+          "t": 10640,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:mars",
+        "dive_at_end": true,
+        "zoom": 1.85,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 6605,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-7.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst sun = pick('sun');\nconst mercury = pick('mercury');\nconst venus = pick('venus');\nconst earth = pick('earth');\nconst mars = pick('mars');\nconst belt = pick('asteroid-belt');\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const phase = u * Math.PI * 2;\n  const s = Math.sin(phase);\n  const c = Math.cos(phase);\n\n  for (const p of sun) {\n    api.set(p, { opacity: 0.91 + 0.09 * s });\n  }\n  for (const p of mercury) {\n    api.set(p, { rotate: u * 360, about: [p.cx, p.cy] });\n  }\n  for (const p of venus) {\n    api.set(p, { rotate: -u * 360, about: [p.cx, p.cy] });\n  }\n  for (const p of earth) {\n    api.set(p, { rotate: u * 360, about: [p.cx, p.cy] });\n  }\n  for (const p of mars) {\n    const sc = 1.0 + 0.14 * (0.5 - 0.5 * c);\n    api.set(p, { scale: sc, about: [p.cx, p.cy] });\n  }\n  for (const p of belt) {\n    api.set(p, { y: 1.5 * s });\n  }\n});",
+      "highlights": [
+        {
+          "part": "mars",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-8",
+      "idx": 8,
+      "scene": 4,
+      "start_ms": 95840,
+      "duration_ms": 12480,
+      "status": "ready",
+      "narration": "Earth's oversized Moon circles us every twenty-seven days while keeping the exact same face turned inward. As sunlight strikes its shifting orbital angles, we watch glowing phases cycle smoothly.",
+      "svg": "/v1/demo/solar-system/assets/scenes-4.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-8.mp3",
+      "captions": [
+        {
+          "w": "Earth's oversized Moon circles us every",
+          "t": 0,
+          "d": 2560
+        },
+        {
+          "w": "twenty-seven",
+          "t": 2560,
+          "d": 640
+        },
+        {
+          "w": "days",
+          "t": 3200,
+          "d": 480
+        },
+        {
+          "w": "while",
+          "t": 3680,
+          "d": 160
+        },
+        {
+          "w": "keeping",
+          "t": 3840,
+          "d": 320
+        },
+        {
+          "w": "the",
+          "t": 4160,
+          "d": 160
+        },
+        {
+          "w": "exact",
+          "t": 4320,
+          "d": 400
+        },
+        {
+          "w": "same",
+          "t": 4720,
+          "d": 240
+        },
+        {
+          "w": "face",
+          "t": 4960,
+          "d": 400
+        },
+        {
+          "w": "turned",
+          "t": 5360,
+          "d": 320
+        },
+        {
+          "w": "inward.",
+          "t": 5680,
+          "d": 1040
+        },
+        {
+          "w": "As",
+          "t": 6720,
+          "d": 160
+        },
+        {
+          "w": "sunlight",
+          "t": 6880,
+          "d": 480
+        },
+        {
+          "w": "strikes",
+          "t": 7360,
+          "d": 400
+        },
+        {
+          "w": "its",
+          "t": 7760,
+          "d": 160
+        },
+        {
+          "w": "shifting",
+          "t": 7920,
+          "d": 400
+        },
+        {
+          "w": "orbital",
+          "t": 8320,
+          "d": 400
+        },
+        {
+          "w": "angles,",
+          "t": 8720,
+          "d": 1040
+        },
+        {
+          "w": "we",
+          "t": 9760,
+          "d": 80
+        },
+        {
+          "w": "watch",
+          "t": 9840,
+          "d": 240
+        },
+        {
+          "w": "glowing",
+          "t": 10080,
+          "d": 400
+        },
+        {
+          "w": "phases",
+          "t": 10480,
+          "d": 480
+        },
+        {
+          "w": "cycle",
+          "t": 10960,
+          "d": 400
+        },
+        {
+          "w": "smoothly.",
+          "t": 11360,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:moons-orbit",
+        "dive_at_end": false,
+        "zoom": 1.15,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 6605,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-8.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst moon = pick(\"moon\");\nconst earth = pick(\"earth\");\nconst sunlight = pick(\"sunlight\");\nconst phaseKeys = [\n  \"new-moon\",\n  \"waxing-crescent\",\n  \"first-quarter\",\n  \"waxing-gibbous\",\n  \"full-moon\",\n  \"waning-gibbous\",\n  \"third-quarter\"\n];\nconst phaseParts = phaseKeys.map((k, idx) => ({\n  items: pick(k),\n  phaseOffset: idx / 8\n}));\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const angle = u * 360;\n  for (const p of moon) {\n    api.set(p, { rotate: -angle, about: [0, 0] });\n  }\n  for (const p of earth) {\n    api.set(p, { rotate: angle, about: [0, 0] });\n  }\n  const sunGlow = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(u * Math.PI * 2));\n  for (const p of sunlight) {\n    api.set(p, { opacity: sunGlow });\n  }\n  for (const entry of phaseParts) {\n    const wave = 0.5 + 0.5 * Math.cos((u - entry.phaseOffset) * Math.PI * 2);\n    const op = 0.82 + 0.18 * wave;\n    for (const p of entry.items) {\n      api.set(p, { opacity: op });\n    }\n  }\n});",
+      "highlights": [
+        {
+          "part": "moons-orbit",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-9",
+      "idx": 9,
+      "scene": 4,
+      "start_ms": 108320,
+      "duration_ms": 11040,
+      "status": "ready",
+      "narration": "Meanwhile, lunar gravity pulls Earth's oceans into two sweeping tidal bulges that bring two high tides daily. Let us dive past our Moon toward the rocky frontier beyond Mars.",
+      "svg": "/v1/demo/solar-system/assets/scenes-4.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-9.mp3",
+      "captions": [
+        {
+          "w": "Meanwhile, lunar gravity pulls Earth's",
+          "t": 0,
+          "d": 2189
+        },
+        {
+          "w": "oceans",
+          "t": 2189,
+          "d": 531
+        },
+        {
+          "w": "into",
+          "t": 2720,
+          "d": 320
+        },
+        {
+          "w": "two",
+          "t": 3040,
+          "d": 240
+        },
+        {
+          "w": "sweeping",
+          "t": 3280,
+          "d": 400
+        },
+        {
+          "w": "tidal",
+          "t": 3680,
+          "d": 400
+        },
+        {
+          "w": "bulges",
+          "t": 4080,
+          "d": 560
+        },
+        {
+          "w": "that",
+          "t": 4640,
+          "d": 160
+        },
+        {
+          "w": "bring",
+          "t": 4800,
+          "d": 240
+        },
+        {
+          "w": "two",
+          "t": 5040,
+          "d": 240
+        },
+        {
+          "w": "high",
+          "t": 5280,
+          "d": 240
+        },
+        {
+          "w": "tides",
+          "t": 5520,
+          "d": 320
+        },
+        {
+          "w": "daily.",
+          "t": 5840,
+          "d": 880
+        },
+        {
+          "w": "Let",
+          "t": 6720,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 6880,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 7040,
+          "d": 240
+        },
+        {
+          "w": "past",
+          "t": 7280,
+          "d": 320
+        },
+        {
+          "w": "our",
+          "t": 7600,
+          "d": 160
+        },
+        {
+          "w": "Moon",
+          "t": 7760,
+          "d": 480
+        },
+        {
+          "w": "toward",
+          "t": 8240,
+          "d": 240
+        },
+        {
+          "w": "the",
+          "t": 8480,
+          "d": 160
+        },
+        {
+          "w": "rocky",
+          "t": 8640,
+          "d": 320
+        },
+        {
+          "w": "frontier",
+          "t": 8960,
+          "d": 640
+        },
+        {
+          "w": "beyond",
+          "t": 9600,
+          "d": 400
+        },
+        {
+          "w": "Mars.",
+          "t": 10000,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:moon",
+        "dive_at_end": true,
+        "zoom": 1.45,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 6605,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-9.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst moonParts = pick(\"moon\");\nconst earthParts = pick(\"earth\");\nconst sunlightParts = pick(\"sunlight\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = Math.sin(2 * Math.PI * u);\n  const doubleWave = Math.sin(4 * Math.PI * u);\n\n  for (const m of moonParts) {\n    api.set(m, {\n      rotate: u * 360,\n      about: [0.0, 0.0]\n    });\n  }\n\n  for (const e of earthParts) {\n    const s = 1.0 + 0.04 * doubleWave;\n    api.set(e, {\n      scale: s,\n      about: [0.0, 0.0]\n    });\n  }\n\n  for (const s of sunlightParts) {\n    api.set(s, {\n      opacity: 0.88 + 0.12 * wave\n    });\n  }\n});",
+      "highlights": [
+        {
+          "part": "moon",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-10",
+      "idx": 10,
+      "scene": 5,
+      "start_ms": 119360,
+      "duration_ms": 13040,
+      "status": "ready",
+      "narration": "Between rusty Mars and colossal Jupiter swirls the main asteroid belt, home to millions of ancient rocky leftovers. Despite movie myths, vast empty space separates nearly every tumbling boulder.",
+      "svg": "/v1/demo/solar-system/assets/scenes-5.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-10.mp3",
+      "captions": [
+        {
+          "w": "Between rusty Mars and colossal",
+          "t": 0,
+          "d": 1824
+        },
+        {
+          "w": "Jupiter",
+          "t": 1824,
+          "d": 656
+        },
+        {
+          "w": "swirls",
+          "t": 2480,
+          "d": 800
+        },
+        {
+          "w": "the",
+          "t": 3280,
+          "d": 80
+        },
+        {
+          "w": "main",
+          "t": 3360,
+          "d": 240
+        },
+        {
+          "w": "asteroid",
+          "t": 3600,
+          "d": 560
+        },
+        {
+          "w": "belt,",
+          "t": 4160,
+          "d": 800
+        },
+        {
+          "w": "home",
+          "t": 4960,
+          "d": 320
+        },
+        {
+          "w": "to",
+          "t": 5280,
+          "d": 160
+        },
+        {
+          "w": "millions",
+          "t": 5440,
+          "d": 480
+        },
+        {
+          "w": "of",
+          "t": 5920,
+          "d": 160
+        },
+        {
+          "w": "ancient",
+          "t": 6080,
+          "d": 400
+        },
+        {
+          "w": "rocky",
+          "t": 6480,
+          "d": 320
+        },
+        {
+          "w": "leftovers.",
+          "t": 6800,
+          "d": 1200
+        },
+        {
+          "w": "Despite",
+          "t": 8000,
+          "d": 320
+        },
+        {
+          "w": "movie",
+          "t": 8320,
+          "d": 320
+        },
+        {
+          "w": "myths,",
+          "t": 8640,
+          "d": 800
+        },
+        {
+          "w": "vast",
+          "t": 9440,
+          "d": 320
+        },
+        {
+          "w": "empty",
+          "t": 9760,
+          "d": 320
+        },
+        {
+          "w": "space",
+          "t": 10080,
+          "d": 320
+        },
+        {
+          "w": "separates",
+          "t": 10400,
+          "d": 480
+        },
+        {
+          "w": "nearly",
+          "t": 10880,
+          "d": 400
+        },
+        {
+          "w": "every",
+          "t": 11280,
+          "d": 320
+        },
+        {
+          "w": "tumbling",
+          "t": 11600,
+          "d": 400
+        },
+        {
+          "w": "boulder.",
+          "t": 12000,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:mars",
+        "dive_at_end": false,
+        "zoom": 1.2,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 6605,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-10.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst marsParts = pick('mars');\nconst beltParts = pick('asteroid-belt');\nconst jupiterParts = pick('jupiter');\nconst sunParts = pick('sun');\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = Math.sin(u * Math.PI * 2);\n  const pulse = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n\n  for (const p of marsParts) {\n    const s = 1.0 + 0.08 * pulse;\n    api.set(p, { scale: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of beltParts) {\n    api.set(p, { y: wave * 2.5 });\n  }\n\n  for (const p of jupiterParts) {\n    const s = 1.0 + 0.03 * pulse;\n    api.set(p, { scale: s, about: [p.cx, p.cy] });\n  }\n\n  for (const p of sunParts) {\n    api.set(p, { opacity: 0.88 + 0.12 * pulse });\n  }\n});",
+      "highlights": [
+        {
+          "part": "mars",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-11",
+      "idx": 11,
+      "scene": 5,
+      "start_ms": 132400,
+      "duration_ms": 10320,
+      "status": "ready",
+      "narration": "Why did these fragments never fuse into a fifth rocky planet? Jupiter's immense gravity kept stirring their orbits apart, so let us dive straight into mighty Jupiter next.",
+      "svg": "/v1/demo/solar-system/assets/scenes-5.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-11.mp3",
+      "captions": [
+        {
+          "w": "Why did these fragments never fuse into a fifth rocky",
+          "t": 0,
+          "d": 2880
+        },
+        {
+          "w": "planet?",
+          "t": 2880,
+          "d": 1040
+        },
+        {
+          "w": "Jupiter's",
+          "t": 3920,
+          "d": 480
+        },
+        {
+          "w": "immense",
+          "t": 4400,
+          "d": 400
+        },
+        {
+          "w": "gravity",
+          "t": 4800,
+          "d": 560
+        },
+        {
+          "w": "kept",
+          "t": 5360,
+          "d": 240
+        },
+        {
+          "w": "stirring",
+          "t": 5600,
+          "d": 400
+        },
+        {
+          "w": "their",
+          "t": 6000,
+          "d": 160
+        },
+        {
+          "w": "orbits",
+          "t": 6160,
+          "d": 400
+        },
+        {
+          "w": "apart,",
+          "t": 6560,
+          "d": 800
+        },
+        {
+          "w": "so",
+          "t": 7360,
+          "d": 160
+        },
+        {
+          "w": "let",
+          "t": 7520,
+          "d": 160
+        },
+        {
+          "w": "us",
+          "t": 7680,
+          "d": 160
+        },
+        {
+          "w": "dive",
+          "t": 7840,
+          "d": 240
+        },
+        {
+          "w": "straight",
+          "t": 8080,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 8400,
+          "d": 240
+        },
+        {
+          "w": "mighty",
+          "t": 8640,
+          "d": 320
+        },
+        {
+          "w": "Jupiter",
+          "t": 8960,
+          "d": 400
+        },
+        {
+          "w": "next.",
+          "t": 9360,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:jupiter",
+        "dive_at_end": true,
+        "zoom": 1.5,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 6605,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-11.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst jupiters = pick('jupiter');\nconst belts = pick('asteroid-belt');\nconst suns = pick('sun');\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const wave = Math.sin(u * Math.PI * 2);\n  const cosWave = Math.cos(u * Math.PI * 2);\n  for (const p of jupiters) {\n    const s = 1 + 0.06 * wave;\n    api.set(p, { scale: s, about: [p.cx, p.cy] });\n  }\n  for (const p of belts) {\n    api.set(p, { scaleX: 1 + 0.04 * wave, scaleY: 1 + 0.03 * cosWave, about: [p.cx, p.cy] });\n  }\n  for (const p of suns) {\n    api.set(p, { opacity: 0.9 + 0.1 * wave });\n  }\n});",
+      "highlights": [
+        {
+          "part": "jupiter",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-12",
+      "idx": 12,
+      "scene": 6,
+      "start_ms": 142720,
+      "duration_ms": 13200,
+      "status": "ready",
+      "narration": "Beyond the chilly frost line, young Jupiter and Saturn Vacuumed up enormous blankets of hydrogen and helium gas. Crushing interior pressure squeezes that deep hydrogen into an electrically conducting liquid metal.",
+      "svg": "/v1/demo/solar-system/assets/scenes-6.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-12.mp3",
+      "captions": [
+        {
+          "w": "Beyond the chilly frost line, young Jupiter",
+          "t": 0,
+          "d": 2800
+        },
+        {
+          "w": "and",
+          "t": 2800,
+          "d": 160
+        },
+        {
+          "w": "Saturn",
+          "t": 2960,
+          "d": 320
+        },
+        {
+          "w": "Vacuumed",
+          "t": 3280,
+          "d": 480
+        },
+        {
+          "w": "up",
+          "t": 3760,
+          "d": 160
+        },
+        {
+          "w": "enormous",
+          "t": 3920,
+          "d": 560
+        },
+        {
+          "w": "blankets",
+          "t": 4480,
+          "d": 480
+        },
+        {
+          "w": "of",
+          "t": 4960,
+          "d": 160
+        },
+        {
+          "w": "hydrogen",
+          "t": 5120,
+          "d": 960
+        },
+        {
+          "w": "and",
+          "t": 6080,
+          "d": 160
+        },
+        {
+          "w": "helium",
+          "t": 6240,
+          "d": 480
+        },
+        {
+          "w": "gas.",
+          "t": 6720,
+          "d": 880
+        },
+        {
+          "w": "Crushing",
+          "t": 7600,
+          "d": 320
+        },
+        {
+          "w": "interior",
+          "t": 7920,
+          "d": 480
+        },
+        {
+          "w": "pressure",
+          "t": 8400,
+          "d": 400
+        },
+        {
+          "w": "squeezes",
+          "t": 8800,
+          "d": 480
+        },
+        {
+          "w": "that",
+          "t": 9280,
+          "d": 240
+        },
+        {
+          "w": "deep",
+          "t": 9520,
+          "d": 320
+        },
+        {
+          "w": "hydrogen",
+          "t": 9840,
+          "d": 560
+        },
+        {
+          "w": "into",
+          "t": 10400,
+          "d": 240
+        },
+        {
+          "w": "an",
+          "t": 10640,
+          "d": 80
+        },
+        {
+          "w": "electrically",
+          "t": 10720,
+          "d": 640
+        },
+        {
+          "w": "conducting",
+          "t": 11360,
+          "d": 560
+        },
+        {
+          "w": "liquid",
+          "t": 11920,
+          "d": 320
+        },
+        {
+          "w": "metal.",
+          "t": 12240,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:central-orange-cloud-band",
+        "dive_at_end": false,
+        "zoom": 1.15,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3884,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-12.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst centralOrange = pick(\"central-orange-cloud-band\");\nconst upperStorm = pick(\"upper-white-storm-band\");\nconst centralPale = pick(\"central-pale-cloud-band\");\nconst smallCloud = pick(\"small-pale-cloud\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const w = Math.sin(u * Math.PI * 2);\n\n  for (const p of centralOrange) {\n    api.set(p, {\n      scaleX: 1 + 0.012 * w,\n      scaleY: 1 + 0.008 * w,\n      opacity: 0.92 + 0.08 * w,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  for (const p of upperStorm) {\n    api.set(p, {\n      opacity: 0.86 + 0.14 * Math.sin(u * Math.PI * 2 + 1.0)\n    });\n  }\n\n  for (const p of centralPale) {\n    api.set(p, {\n      opacity: 0.86 + 0.14 * Math.sin(u * Math.PI * 2 + 2.0)\n    });\n  }\n\n  for (const p of smallCloud) {\n    api.set(p, {\n      x: 6 * w\n    });\n  }\n});",
+      "highlights": [
+        {
+          "part": "central-orange-cloud-band",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-13",
+      "idx": 13,
+      "scene": 6,
+      "start_ms": 155920,
+      "duration_ms": 12880,
+      "status": "ready",
+      "narration": "While Saturn flaunts dazzling icy rings, rapid rotation wraps both giants in vivid jet-stream cloud bands and centuries-long storms. Dive into this upper tan cloud band to journey farther outward.",
+      "svg": "/v1/demo/solar-system/assets/scenes-6.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-13.mp3",
+      "captions": [
+        {
+          "w": "While Saturn flaunts dazzling icy",
+          "t": 0,
+          "d": 1459
+        },
+        {
+          "w": "rings,",
+          "t": 1459,
+          "d": 1101
+        },
+        {
+          "w": "rapid",
+          "t": 2560,
+          "d": 320
+        },
+        {
+          "w": "rotation",
+          "t": 2880,
+          "d": 560
+        },
+        {
+          "w": "wraps",
+          "t": 3440,
+          "d": 320
+        },
+        {
+          "w": "both",
+          "t": 3760,
+          "d": 320
+        },
+        {
+          "w": "giants",
+          "t": 4080,
+          "d": 480
+        },
+        {
+          "w": "in",
+          "t": 4560,
+          "d": 160
+        },
+        {
+          "w": "vivid",
+          "t": 4720,
+          "d": 320
+        },
+        {
+          "w": "jet-stream",
+          "t": 5040,
+          "d": 640
+        },
+        {
+          "w": "cloud",
+          "t": 5680,
+          "d": 320
+        },
+        {
+          "w": "bands",
+          "t": 6000,
+          "d": 720
+        },
+        {
+          "w": "and",
+          "t": 6720,
+          "d": 160
+        },
+        {
+          "w": "centuries-long",
+          "t": 6880,
+          "d": 880
+        },
+        {
+          "w": "storms.",
+          "t": 7760,
+          "d": 1200
+        },
+        {
+          "w": "Dive",
+          "t": 8960,
+          "d": 240
+        },
+        {
+          "w": "into",
+          "t": 9200,
+          "d": 160
+        },
+        {
+          "w": "this",
+          "t": 9360,
+          "d": 240
+        },
+        {
+          "w": "upper",
+          "t": 9600,
+          "d": 240
+        },
+        {
+          "w": "tan",
+          "t": 9840,
+          "d": 320
+        },
+        {
+          "w": "cloud",
+          "t": 10160,
+          "d": 320
+        },
+        {
+          "w": "band",
+          "t": 10480,
+          "d": 400
+        },
+        {
+          "w": "to",
+          "t": 10880,
+          "d": 160
+        },
+        {
+          "w": "journey",
+          "t": 11040,
+          "d": 320
+        },
+        {
+          "w": "farther",
+          "t": 11360,
+          "d": 400
+        },
+        {
+          "w": "outward.",
+          "t": 11760,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "tight",
+        "push_to": "part:upper-tan-cloud-band",
+        "dive_at_end": true,
+        "zoom": 1.5,
+        "transition": "zoom_dive"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3884,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-13.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\n\nconst upperTan = pick(\"upper-tan-cloud-band\");\nconst upperWhite = pick(\"upper-white-cloud-band\");\nconst upperStorm = pick(\"upper-white-storm-band\");\nconst smallPale = pick(\"small-pale-cloud\");\nconst centralOrange = pick(\"central-orange-cloud-band\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const w1 = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n  const w2 = 0.5 - 0.5 * Math.cos((u + 0.25) * Math.PI * 2);\n  const w3 = 0.5 - 0.5 * Math.cos((u + 0.5) * Math.PI * 2);\n\n  for (const p of upperTan) {\n    const s = 1.0 + 0.028 * w1;\n    api.set(p, {\n      scaleX: s,\n      scaleY: s,\n      about: [p.cx, p.cy],\n      opacity: 0.9 + 0.1 * w1\n    });\n  }\n\n  for (const p of upperWhite) {\n    api.set(p, { opacity: 0.85 + 0.15 * w2 });\n  }\n\n  for (const p of upperStorm) {\n    api.set(p, { opacity: 0.84 + 0.16 * w3 });\n  }\n\n  for (const p of smallPale) {\n    api.set(p, { opacity: 0.82 + 0.18 * w1 });\n  }\n\n  for (const p of centralOrange) {\n    api.set(p, { opacity: 0.86 + 0.14 * w2 });\n  }\n});",
+      "highlights": [
+        {
+          "part": "upper-tan-cloud-band",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-14",
+      "idx": 14,
+      "scene": 7,
+      "start_ms": 168800,
+      "duration_ms": 14240,
+      "status": "ready",
+      "narration": "Billions of kilometers from sunlight, Uranus and Neptune are true ice giants built over slushy mantles of pressurized water and ammonia. Methane gas tints both frigid atmospheres in striking blue.",
+      "svg": "/v1/demo/solar-system/assets/scenes-7.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-14.mp3",
+      "captions": [
+        {
+          "w": "Billions of kilometers from sunlight, Uranus",
+          "t": 0,
+          "d": 3360
+        },
+        {
+          "w": "and",
+          "t": 3360,
+          "d": 160
+        },
+        {
+          "w": "Neptune",
+          "t": 3520,
+          "d": 1200
+        },
+        {
+          "w": "are",
+          "t": 4720,
+          "d": 160
+        },
+        {
+          "w": "true",
+          "t": 4880,
+          "d": 320
+        },
+        {
+          "w": "ice",
+          "t": 5200,
+          "d": 240
+        },
+        {
+          "w": "giants",
+          "t": 5440,
+          "d": 400
+        },
+        {
+          "w": "built",
+          "t": 5840,
+          "d": 240
+        },
+        {
+          "w": "over",
+          "t": 6080,
+          "d": 240
+        },
+        {
+          "w": "slushy",
+          "t": 6320,
+          "d": 400
+        },
+        {
+          "w": "mantles",
+          "t": 6720,
+          "d": 480
+        },
+        {
+          "w": "of",
+          "t": 7200,
+          "d": 160
+        },
+        {
+          "w": "pressurized",
+          "t": 7360,
+          "d": 640
+        },
+        {
+          "w": "water",
+          "t": 8000,
+          "d": 480
+        },
+        {
+          "w": "and",
+          "t": 8480,
+          "d": 160
+        },
+        {
+          "w": "ammonia.",
+          "t": 8640,
+          "d": 1200
+        },
+        {
+          "w": "Methane",
+          "t": 9840,
+          "d": 480
+        },
+        {
+          "w": "gas",
+          "t": 10320,
+          "d": 400
+        },
+        {
+          "w": "tints",
+          "t": 10720,
+          "d": 400
+        },
+        {
+          "w": "both",
+          "t": 11120,
+          "d": 240
+        },
+        {
+          "w": "frigid",
+          "t": 11360,
+          "d": 480
+        },
+        {
+          "w": "atmospheres",
+          "t": 11840,
+          "d": 800
+        },
+        {
+          "w": "in",
+          "t": 12640,
+          "d": 160
+        },
+        {
+          "w": "striking",
+          "t": 12800,
+          "d": 480
+        },
+        {
+          "w": "blue.",
+          "t": 13280,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:uranus-atmosphere",
+        "dive_at_end": false,
+        "zoom": 1.15,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3884,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-14.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst uranusTop = pick(\"uranus-atmosphere\");\nconst uranusBot = pick(\"uranus-atmosphere-2\");\nconst uranusBand = pick(\"uranus-cloud-band\");\nconst neptuneBot = pick(\"neptune-atmosphere\");\nconst neptuneTop = pick(\"neptune-atmosphere-2\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const w1 = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);\n  const w2 = 0.5 - 0.5 * Math.cos((u + 0.5) * Math.PI * 2);\n\n  for (const p of uranusTop) {\n    api.set(p, { opacity: 0.84 + 0.16 * w1 });\n  }\n  for (const p of uranusBot) {\n    api.set(p, { opacity: 0.84 + 0.16 * w1 });\n  }\n  for (const p of uranusBand) {\n    api.set(p, {\n      scaleX: 1 + 0.012 * w1,\n      scaleY: 1 + 0.008 * w1,\n      about: [p.cx, p.cy],\n      opacity: 0.9 + 0.1 * w1\n    });\n  }\n  for (const p of neptuneBot) {\n    api.set(p, { opacity: 0.86 + 0.14 * w2 });\n  }\n  for (const p of neptuneTop) {\n    api.set(p, { opacity: 0.86 + 0.14 * w2 });\n  }\n});",
+      "highlights": [
+        {
+          "part": "uranus-atmosphere",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "seg-15",
+      "idx": 15,
+      "scene": 7,
+      "start_ms": 183040,
+      "duration_ms": 13120,
+      "status": "ready",
+      "narration": "Sideways-tilted Uranus rolls through decades-long seasons while dark Neptune unleashes supersonic winds faster than sound on Earth. Beyond them, icy Kuiper Belt worlds guard the twilight edge of our solar home.",
+      "svg": "/v1/demo/solar-system/assets/scenes-7.svg",
+      "audio": "/v1/demo/solar-system/assets/audio-seg-15.mp3",
+      "captions": [
+        {
+          "w": "Sideways-tilted Uranus rolls",
+          "t": 0,
+          "d": 912
+        },
+        {
+          "w": "through",
+          "t": 912,
+          "d": 547
+        },
+        {
+          "w": "decades-long",
+          "t": 1459,
+          "d": 1261
+        },
+        {
+          "w": "seasons",
+          "t": 2720,
+          "d": 560
+        },
+        {
+          "w": "while",
+          "t": 3280,
+          "d": 240
+        },
+        {
+          "w": "dark",
+          "t": 3520,
+          "d": 320
+        },
+        {
+          "w": "Neptune",
+          "t": 3840,
+          "d": 480
+        },
+        {
+          "w": "unleashes",
+          "t": 4320,
+          "d": 640
+        },
+        {
+          "w": "supersonic",
+          "t": 4960,
+          "d": 640
+        },
+        {
+          "w": "winds",
+          "t": 5600,
+          "d": 800
+        },
+        {
+          "w": "faster",
+          "t": 6400,
+          "d": 320
+        },
+        {
+          "w": "than",
+          "t": 6720,
+          "d": 160
+        },
+        {
+          "w": "sound",
+          "t": 6880,
+          "d": 240
+        },
+        {
+          "w": "on",
+          "t": 7120,
+          "d": 160
+        },
+        {
+          "w": "Earth.",
+          "t": 7280,
+          "d": 880
+        },
+        {
+          "w": "Beyond",
+          "t": 8160,
+          "d": 320
+        },
+        {
+          "w": "them,",
+          "t": 8480,
+          "d": 640
+        },
+        {
+          "w": "icy",
+          "t": 9120,
+          "d": 400
+        },
+        {
+          "w": "Kuiper",
+          "t": 9520,
+          "d": 320
+        },
+        {
+          "w": "Belt",
+          "t": 9840,
+          "d": 320
+        },
+        {
+          "w": "worlds",
+          "t": 10160,
+          "d": 400
+        },
+        {
+          "w": "guard",
+          "t": 10560,
+          "d": 240
+        },
+        {
+          "w": "the",
+          "t": 10800,
+          "d": 160
+        },
+        {
+          "w": "twilight",
+          "t": 10960,
+          "d": 480
+        },
+        {
+          "w": "edge",
+          "t": 11440,
+          "d": 240
+        },
+        {
+          "w": "of",
+          "t": 11680,
+          "d": 80
+        },
+        {
+          "w": "our",
+          "t": 11760,
+          "d": 160
+        },
+        {
+          "w": "solar",
+          "t": 11920,
+          "d": 320
+        },
+        {
+          "w": "home.",
+          "t": 12240,
+          "d": 480
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:neptune-atmosphere",
+        "dive_at_end": false,
+        "zoom": 1.35,
+        "transition": "pan"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 3884,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/solar-system/assets/anim-seg-15.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst neptuneLow = pick(\"neptune-atmosphere\");\nconst neptuneHigh = pick(\"neptune-atmosphere-2\");\nconst uranusBand = pick(\"uranus-cloud-band\");\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const phase = u * Math.PI * 2;\n  const s = Math.sin(phase);\n  const c = 0.5 - 0.5 * Math.cos(phase);\n\n  for (const p of neptuneLow) {\n    api.set(p, {\n      scaleX: 1 + 0.015 * s,\n      scaleY: 1 - 0.008 * s,\n      opacity: 0.9 + 0.1 * c,\n      about: [p.cx, p.cy]\n    });\n  }\n\n  for (const p of neptuneHigh) {\n    api.set(p, {\n      opacity: 0.84 + 0.16 * c\n    });\n  }\n\n  for (const p of uranusBand) {\n    api.set(p, {\n      opacity: 0.85 + 0.15 * (1 - c)\n    });\n  }\n});",
+      "highlights": [
+        {
+          "part": "neptune-atmosphere",
+          "at": 1400,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "part_key": "sun",
+      "scene_idx": 0,
+      "name": "Sun",
+      "note": "Our central star containing over ninety-nine point eight percent of all Solar System mass.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-0-sun.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "asteroid-belt",
+      "scene_idx": 0,
+      "name": "Asteroid belt",
+      "note": "Millions of ancient rocky remnants orbiting between Mars and giant Jupiter.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-3-asteroid-belt.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "mercury",
+      "scene_idx": 0,
+      "name": "Mercury",
+      "note": "The smallest, innermost rocky planet baking closest to the blazing Sun.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "venus",
+      "scene_idx": 0,
+      "name": "Venus",
+      "note": "Earth-sized rocky neighbor wrapped in thick carbon dioxide clouds that trap extreme heat.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "earth",
+      "scene_idx": 0,
+      "name": "Earth",
+      "note": "Our ocean-covered rocky homeworld sitting comfortably inside the liquid-water habitable zone.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "mars",
+      "scene_idx": 0,
+      "name": "Mars",
+      "note": "Cold desert world coated in rusty iron oxide dust and towering ancient volcanoes.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "jupiter",
+      "scene_idx": 0,
+      "name": "Jupiter",
+      "note": "Colossal gas giant larger than all other planets combined, swirling with storm bands.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "saturn",
+      "scene_idx": 0,
+      "name": "Saturn",
+      "note": "Golden gas giant famous for its dazzling, wide rings of bright water ice.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "uranus",
+      "scene_idx": 0,
+      "name": "Uranus",
+      "note": "Cyan ice giant knocked completely onto its side, rolling around the distant Sun.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "neptune",
+      "scene_idx": 0,
+      "name": "Neptune",
+      "note": "Outermost deep-blue ice giant whipped by supersonic methane winds four billion kilometers away.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "earth",
+      "scene_idx": 1,
+      "name": "Earth",
+      "note": "Central massive body pulling nearby satellites inward through invisible gravitational attraction.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "circular-path",
+      "scene_idx": 1,
+      "name": "Circular path",
+      "note": "Curved closed orbit created when sideways speed perfectly balances inward gravitational pull.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "release-path",
+      "scene_idx": 1,
+      "name": "Path with no gravity",
+      "note": "Straight-line path an orbiting body would fly along if gravity suddenly vanished.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "centripetal-acceleration",
+      "scene_idx": 1,
+      "name": "Centripetal acceleration",
+      "note": "Continuous inward change in direction caused by gravity tugging toward the center.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "velocity",
+      "scene_idx": 1,
+      "name": "Velocity",
+      "note": "Fast sideways motion driven by inertia that keeps an orbiting world from crashing inward.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "centripetal-force",
+      "scene_idx": 1,
+      "name": "Centripetal force (gravity)",
+      "note": "Inward gravitational pull constantly bending straight-line motion into a smooth closed orbit.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "object",
+      "scene_idx": 1,
+      "name": "Satellite",
+      "note": "Orbiting body perpetually falling around its parent world without ever hitting the surface.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "corona",
+      "scene_idx": 2,
+      "name": "Corona",
+      "note": "Ghostly outer atmosphere superheated to millions of degrees and streaming outward into space.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-2-corona.mp3",
+      "has_explainer": true
+    },
+    {
+      "part_key": "chromosphere",
+      "scene_idx": 2,
+      "name": "Chromosphere",
+      "note": "Thin reddish atmospheric layer above the surface sculpted by powerful magnetic fields.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "photosphere",
+      "scene_idx": 2,
+      "name": "Photosphere",
+      "note": "Visible glowing surface layer from which sunlight finally escapes freely toward the planets.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "convective-zone",
+      "scene_idx": 2,
+      "name": "Convective zone",
+      "note": "Churning outer interior where rising hot plasma bubbles carry heat up to the surface.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "radiative-zone",
+      "scene_idx": 2,
+      "name": "Radiative zone",
+      "note": "Dense middle interior where photons bounce endlessly, taking thousands of years to escape.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "core",
+      "scene_idx": 2,
+      "name": "Core",
+      "note": "Fifteen-million-degree central furnace crushing hydrogen nuclei into helium to unleash immense energy.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "sun",
+      "scene_idx": 3,
+      "name": "Sun",
+      "note": "Fierce solar heat boiled away light gases nearby, leaving only rock and metal behind.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-0-sun.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "asteroid-belt",
+      "scene_idx": 3,
+      "name": "Asteroid belt",
+      "note": "Rocky boundary zone marking the transition from compact inner worlds to giant outer planets.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-3-asteroid-belt.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "mercury",
+      "scene_idx": 3,
+      "name": "Mercury",
+      "note": "Airless, heavily cratered iron-rich world swinging from scorching noon to freezing night.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "venus",
+      "scene_idx": 3,
+      "name": "Venus",
+      "note": "Runaway greenhouse planet hotter than Mercury beneath crushing sulfuric acid clouds.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "earth",
+      "scene_idx": 3,
+      "name": "Earth",
+      "note": "Dynamic rocky planet with liquid oceans, protective magnetism, and a life-sustaining atmosphere.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+      "has_explainer": true
+    },
+    {
+      "part_key": "mars",
+      "scene_idx": 3,
+      "name": "Mars",
+      "note": "Rusty red terrestrial planet scarred by giant canyons and dried ancient riverbeds.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "jupiter",
+      "scene_idx": 3,
+      "name": "Jupiter",
+      "note": "Massive outer gas giant whose gravity marks the realm beyond the inner rocky worlds.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "saturn",
+      "scene_idx": 3,
+      "name": "Saturn",
+      "note": "Ringed gas giant orbiting far out where icy materials could survive solar heat.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "uranus",
+      "scene_idx": 3,
+      "name": "Uranus",
+      "note": "Frigid tilted ice giant rich in water, ammonia, and methane ices.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "neptune",
+      "scene_idx": 3,
+      "name": "Neptune",
+      "note": "Windy blue frontier planet patrolling the icy edge of the eight-planet system.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "sunlight",
+      "scene_idx": 4,
+      "name": "Sunlight",
+      "note": "Parallel solar rays illuminating half of Earth and half of the orbiting Moon at all times.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "earth",
+      "scene_idx": 4,
+      "name": "Earth",
+      "note": "Our ocean-covered world whose surface waters stretch into two tidal bulges under lunar gravity.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "moon",
+      "scene_idx": 4,
+      "name": "Moon",
+      "note": "Earth's large rocky satellite locked in synchronous rotation so one face always points toward us.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "new-moon",
+      "scene_idx": 4,
+      "name": "New moon",
+      "note": "Phase when the Moon sits toward the Sun, turning its dark unlit hemisphere toward Earth.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "waxing-crescent",
+      "scene_idx": 4,
+      "name": "Waxing crescent",
+      "note": "Slender sunlit sliver appearing in the evening sky just days after the new moon.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "first-quarter",
+      "scene_idx": 4,
+      "name": "First quarter",
+      "note": "Half-lit lunar disk seen one week into the orbit at a right angle to sunlight.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "waxing-gibbous",
+      "scene_idx": 4,
+      "name": "Waxing gibbous",
+      "note": "Swelling sunlit phase growing brighter each night as the Moon approaches full illumination.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "full-moon",
+      "scene_idx": 4,
+      "name": "Full moon",
+      "note": "Fully illuminated lunar face seen when Earth lies nearly between the Sun and Moon.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "waning-gibbous",
+      "scene_idx": 4,
+      "name": "Waning gibbous",
+      "note": "Shrinking sunlit face after full moon as the illuminated portion begins to recede.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "third-quarter",
+      "scene_idx": 4,
+      "name": "Third quarter",
+      "note": "Opposite half-lit lunar phase visible late at night three quarters through the lunar cycle.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "waning-crescent",
+      "scene_idx": 4,
+      "name": "Waning crescent",
+      "note": "Final morning sliver before the Moon slips back toward alignment with the bright Sun.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "sun",
+      "scene_idx": 5,
+      "name": "Sun",
+      "note": "Central star containing over ninety-nine percent of solar system mass and anchoring every orbit.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-0-sun.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "asteroid-belt",
+      "scene_idx": 5,
+      "name": "Asteroid belt",
+      "note": "Vast zone of millions of ancient rocky fragments orbiting in the gap between Mars and Jupiter.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-3-asteroid-belt.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "mercury",
+      "scene_idx": 5,
+      "name": "Mercury",
+      "note": "Smallest innermost rocky planet zipping swiftly around the Sun on an eccentric eighty-eight-day orbit.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "venus",
+      "scene_idx": 5,
+      "name": "Venus",
+      "note": "Cloud-shrouded rocky world trapped under a crushing carbon dioxide atmosphere and scorching surface heat.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "earth",
+      "scene_idx": 5,
+      "name": "Earth",
+      "note": "Temperate rocky planet orbiting inside the habitable zone where liquid water oceans thrive.",
+      "note_audio_url": "/v1/demo/solar-system/assets/ask-1-earth.mp3",
+      "has_explainer": false
+    },
+    {
+      "part_key": "mars",
+      "scene_idx": 5,
+      "name": "Mars",
+      "note": "Cold rusty fourth planet marking the outer boundary of the compact inner rocky worlds.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "jupiter",
+      "scene_idx": 5,
+      "name": "Jupiter",
+      "note": "Colossal fifth planet whose fierce gravitational tug stirred nearby rocks too fast to merge.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "saturn",
+      "scene_idx": 5,
+      "name": "Saturn",
+      "note": "Golden gas giant encircled by magnificent rings of bright water ice and dusty particles.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "uranus",
+      "scene_idx": 5,
+      "name": "Uranus",
+      "note": "Cyan ice giant orbiting far beyond Saturn with its spin axis tilted onto its side.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "neptune",
+      "scene_idx": 5,
+      "name": "Neptune",
+      "note": "Deep-blue outermost giant planet sweeping around the distant cold edge of the planetary system.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "upper-tan-cloud-band",
+      "scene_idx": 6,
+      "name": "Upper tan cloud band",
+      "note": "High-altitude ammonia haze ribbon whipped eastward by ferocious jet streams in the upper atmosphere.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "central-orange-cloud-band",
+      "scene_idx": 6,
+      "name": "Central orange cloud band",
+      "note": "Churning equatorial belt tinted rusty orange by sunlight reacting with upwelling trace chemicals.",
+      "note_audio_url": null,
+      "has_explainer": true
+    },
+    {
+      "part_key": "central-pale-cloud-band",
+      "scene_idx": 6,
+      "name": "Central pale cloud band",
+      "note": "Bright icy ammonia cloud zone rising from deep within the turbulent hydrogen-helium envelope.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "lower-tan-cloud-band",
+      "scene_idx": 6,
+      "name": "Lower tan cloud band",
+      "note": "Southern temperate cloud stream racing rapidly around the giant planet's fast-spinning interior.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "upper-white-storm-band",
+      "scene_idx": 6,
+      "name": "Upper white storm band",
+      "note": "Swirling band of towering white convective storms powered by intense internal planetary heat.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "neptune-atmosphere",
+      "scene_idx": 7,
+      "name": "Neptune atmosphere",
+      "note": "Dynamic azure hydrogen-helium-methane sky Whipped by the fastest supersonic winds in the solar system.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "uranus-atmosphere",
+      "scene_idx": 7,
+      "name": "Uranus atmosphere",
+      "note": "Frigid pale-cyan atmosphere rich in methane gas that absorbs red sunlight and reflects blue-green.",
+      "note_audio_url": null,
+      "has_explainer": false
+    },
+    {
+      "part_key": "uranus-cloud-band",
+      "scene_idx": 7,
+      "name": "Uranus cloud band",
+      "note": "Subtle sideways cloud banding revealing Uranus's extreme ninety-eight-degree axial tilt along its orbit.",
+      "note_audio_url": null,
+      "has_explainer": false
+    }
+  ],
+  "checkpoints": [
+    {
+      "quiz_id": "solar-quiz-1",
+      "after_scene": 1,
+      "after_segment": 3,
+      "about_scene": 1,
+      "kind": "multiple_choice",
+      "question": "What two physical effects balance to keep every planet moving in a stable orbit around the Sun?",
+      "options": [
+        "Gravity pulling inward and sideways inertia",
+        "Solar wind pushing planets outward alone",
+        "Magnetic attraction between rocky cores",
+        "Friction from thick interplanetary air"
+      ],
+      "points": 10,
+      "replay": {
+        "scene_idx": 1,
+        "segment_idx": 2,
+        "t": 25.1
+      },
+      "audio_url": null
+    },
+    {
+      "quiz_id": "solar-quiz-2",
+      "after_scene": 4,
+      "after_segment": 9,
+      "about_scene": 4,
+      "kind": "multiple_choice",
+      "question": "What is the primary cause of the two daily high tides moving across Earth's oceans?",
+      "options": [
+        "The Moon's gravity pulling Earth's water into tidal bulges",
+        "Ocean currents heated by underwater volcanoes",
+        "Earth passing closer to Mars each evening",
+        "Wind blowing over the equator at sunset"
+      ],
+      "points": 15,
+      "replay": {
+        "scene_idx": 4,
+        "segment_idx": 8,
+        "t": 95.8
+      },
+      "audio_url": null
+    },
+    {
+      "quiz_id": "solar-quiz-3",
+      "after_scene": 7,
+      "after_segment": 15,
+      "about_scene": 5,
+      "kind": "multiple_choice",
+      "question": "Why didn't the rocky fragments in the asteroid belt between Mars and Jupiter form a single planet?",
+      "options": [
+        "Jupiter's immense gravity kept stirring the fragments apart",
+        "The Sun evaporated all rocky dust in that region",
+        "Saturn's rings blocked rocks from colliding",
+        "Asteroids are too cold to touch each other"
+      ],
+      "points": 15,
+      "replay": {
+        "scene_idx": 5,
+        "segment_idx": 10,
+        "t": 119.4
+      },
+      "audio_url": null
+    }
+  ],
+  "sources": [
+    {
+      "id": null,
+      "title": "Studying our solar system",
+      "url": "https://science.nasa.gov/planetary-science/focus-areas",
+      "snippet": "- The inner solar system planets – Mercury, Venus, Earth, and Mars – are rocky and are thought to have formed from the accumulation of dust into small planetesimals, then into larger protoplanets, and then into the planets, though their evolutions likely differed. [...] Outer solar system planets –Jupiter, Saturn, Uranus, and Neptune – are known as gas…",
+      "domain": "None",
+      "used_for": "lesson"
+    },
+    {
+      "id": null,
+      "title": "List of largest exoplanets - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_largest_exoplanets",
+      "snippet": "| Illustration | Name (Alternates) | Radius (RJ) | Key | Mass (MJ) | Notes | --- --- --- | | Sun (Sol) | 9.731 (1 R☉) (695 700 km) | # | 1047.569 (1 M☉) (1.988 416 × 1030 kg) | The only star in the Solar System. Responsible for life on Earth and keeping the planets on orbit. The Sun is the brightest object in the Earth's sky, with an apparent magnitude of…",
+      "domain": "None",
+      "used_for": "lesson"
+    },
+    {
+      "id": null,
+      "title": "Solar system planets, order and formation: A guide | Space",
+      "url": "https://web.archive.org/web/20220701105208/https://www.space.com/16080-solar-system-planets.html",
+      "snippet": "The sun is by far the largest object in our solar system, containing 99.8% of the solar system's mass. It sheds most of the heat and light that makes life possible on Earth and possibly elsewhere. Planets orbit the sun in oval-shaped paths called ellipses, with the sun slightly off-center of each ellipse. [...] The solar system extends from the sun…",
+      "domain": "None",
+      "used_for": "lesson"
+    },
+    {
+      "id": null,
+      "title": "Inner vs Outer Planets – Key Differences Explained",
+      "url": "https://solarsystem-guide.space/guides/inner-vs-outer-planets.html",
+      "snippet": "| Feature | Inner Planets | Outer Planets | --- | Size | Smaller | Larger | | Composition | Rocky | Gas / Ice | | Distance from the Sun | Closer | Farther | | Number of Moons | Few or none | Many | | Rings | No | Some have rings | These differences make inner and outer planets easy to tell apart. Inner planets tend to be compact rocky bodies, while outer…",
+      "domain": "None",
+      "used_for": "lesson"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+name: "Wonderdive CodeQL configuration"
+
+# Exclude offline reference prototypes (`labs/zoom-theatre`, `labs/f13-playground`,
+# `labs/examples`, `labs/gemini-node`). Per SECURITY.md §6,
+# `labs/**` is kept solely as local design/API reference and is never imported by or
+# deployed with `apps/web` (Vercel) or `apps/api` (FastAPI Cloud).
+paths-ignore:
+  - "labs"
+  - "labs/**"

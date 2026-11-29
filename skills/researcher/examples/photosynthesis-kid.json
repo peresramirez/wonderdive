@@ -1,0 +1,107 @@
+{
+  "name": "photosynthesis-kid",
+  "description": "Kid-level biology research on photosynthesis showing simple phrasing and verified source attribution.",
+  "input": {
+    "topic": "how plants make food from sunlight",
+    "concepts": [
+      "chloroplasts and chlorophyll",
+      "water and carbon dioxide",
+      "sugar and oxygen"
+    ],
+    "audience": "kid",
+    "untrusted_sources": [
+      {
+        "id": 0,
+        "url": "https://kids.nationalgeographic.com/science/article/photosynthesis",
+        "title": "Photosynthesis | National Geographic Kids",
+        "text": "Plants use sunlight, water from soil, and carbon dioxide air entering tiny leaf pores called stomata. Inside leaf cells, green chloroplasts hold chlorophyll that catches sun energy."
+      },
+      {
+        "id": 1,
+        "url": "https://www.britannica.com/science/photosynthesis",
+        "title": "Photosynthesis | Definition, Formula, Process | Britannica",
+        "text": "Chlorophyll absorbs red and blue light and reflects green light, making leaves look green. Chloroplasts combine water and carbon dioxide into glucose sugar and release oxygen gas."
+      },
+      {
+        "id": 2,
+        "url": "https://www.khanacademy.org/science/biology/photosynthesis-in-plants",
+        "title": "Intro to photosynthesis | Khan Academy",
+        "text": "Plants use glucose to grow new leaves and roots or pack extra sugar away as starch, while releasing the oxygen animals breathe."
+      }
+    ]
+  },
+  "model_output": {
+    "facts": [
+      {
+        "text": "Plants make food from three ingredients: sunlight, water from soil, and carbon dioxide air.",
+        "source_id": 0
+      },
+      {
+        "text": "Tiny pores on leaves called stomata open up to let carbon dioxide gas inside.",
+        "source_id": 0
+      },
+      {
+        "text": "Green cell parts called chloroplasts hold chlorophyll that catches energy from sunlight.",
+        "source_id": 0
+      },
+      {
+        "text": "Leaves look green because chlorophyll soaks up red and blue light and bounces green back.",
+        "source_id": 1
+      },
+      {
+        "text": "Chloroplasts turn water and carbon dioxide into sweet glucose food and fresh oxygen gas.",
+        "source_id": 1
+      },
+      {
+        "text": "Plants store extra sugar as starch and release the oxygen that animals breathe.",
+        "source_id": 2
+      }
+    ],
+    "source_ids": [0, 1, 2]
+  },
+  "output": {
+    "facts": [
+      {
+        "text": "Plants make food from three ingredients: sunlight, water from soil, and carbon dioxide air.",
+        "source_url": "https://kids.nationalgeographic.com/science/article/photosynthesis"
+      },
+      {
+        "text": "Tiny pores on leaves called stomata open up to let carbon dioxide gas inside.",
+        "source_url": "https://kids.nationalgeographic.com/science/article/photosynthesis"
+      },
+      {
+        "text": "Green cell parts called chloroplasts hold chlorophyll that catches energy from sunlight.",
+        "source_url": "https://kids.nationalgeographic.com/science/article/photosynthesis"
+      },
+      {
+        "text": "Leaves look green because chlorophyll soaks up red and blue light and bounces green back.",
+        "source_url": "https://www.britannica.com/science/photosynthesis"
+      },
+      {
+        "text": "Chloroplasts turn water and carbon dioxide into sweet glucose food and fresh oxygen gas.",
+        "source_url": "https://www.britannica.com/science/photosynthesis"
+      },
+      {
+        "text": "Plants store extra sugar as starch and release the oxygen that animals breathe.",
+        "source_url": "https://www.khanacademy.org/science/biology/photosynthesis-in-plants"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://kids.nationalgeographic.com/science/article/photosynthesis",
+        "title": "Photosynthesis | National Geographic Kids",
+        "snippet": "Plants use sunlight, water from soil, and carbon dioxide air entering tiny leaf pores called stomata."
+      },
+      {
+        "url": "https://www.britannica.com/science/photosynthesis",
+        "title": "Photosynthesis | Definition, Formula, Process | Britannica",
+        "snippet": "Chlorophyll absorbs red and blue light and reflects green light, making leaves look green."
+      },
+      {
+        "url": "https://www.khanacademy.org/science/biology/photosynthesis-in-plants",
+        "title": "Intro to photosynthesis | Khan Academy",
+        "snippet": "Plants use glucose to grow new leaves and roots or pack extra sugar away as starch."
+      }
+    ]
+  }
+}

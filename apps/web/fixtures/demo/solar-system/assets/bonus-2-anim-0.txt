@@ -1,0 +1,43 @@
+const sunParts = api.byName("sun");
+const orbitParts = api.byName("orbit");
+const axisParts = api.byName("axis");
+const tiltParts = api.byName("tilt");
+
+const sunTarget = sunParts.length ? sunParts : (parts.length ? parts[0] : api.root);
+const orbitTarget = orbitParts.length ? orbitParts : null;
+const axisTarget = axisParts.length ? axisParts : null;
+const tiltTarget = tiltParts.length ? tiltParts : null;
+
+api.loop((t) => {
+  const sunWave = api.wave(t, 4.0);
+  const sunScale = 1 + 0.04 * sunWave;
+  const sunOpacity = 0.92 + 0.08 * sunWave;
+  if (Array.isArray(sunTarget)) {
+    sunTarget.forEach((p) => {
+      api.set(p, { scale: sunScale, about: [p.cx, p.cy], opacity: sunOpacity });
+    });
+  } else {
+    api.set(sunTarget, { scale: sunScale, about: [api.body.cx, api.body.cy], opacity: sunOpacity });
+  }
+
+  if (orbitTarget) {
+    const orbitWave = api.wave(t + 0.7, 5.0);
+    orbitTarget.forEach((p) => {
+      api.set(p, { opacity: 0.78 + 0.22 * (0.5 + 0.5 * orbitWave) });
+    });
+  }
+
+  if (axisTarget) {
+    axisTarget.forEach((p, idx) => {
+      const axisWave = api.wave(t + idx * 0.4, 3.6);
+      api.set(p, { opacity: 0.72 + 0.28 * (0.5 + 0.5 * axisWave) });
+    });
+  }
+
+  if (tiltTarget) {
+    const tiltWave = api.wave(t + 1.2, 3.6);
+    tiltTarget.forEach((p) => {
+      api.set(p, { opacity: 0.75 + 0.25 * (0.5 + 0.5 * tiltWave) });
+    });
+  }
+});

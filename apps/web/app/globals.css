@@ -1,0 +1,359 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Default app theme: Wonderdive · Field Guide (outside the lesson).
+ * Source of truth: docs/branding/tokens.css
+ */
+:root,
+.field-guide {
+  color-scheme: light;
+
+  --fg-paper: #f7f1df;
+  --fg-paper-rgb: 247 241 223;
+  --fg-sheet: #fffdf4;
+  --fg-sheet-rgb: 255 253 244;
+  --fg-ink: #23362d;
+  --fg-ink-rgb: 35 54 45;
+  --fg-muted: #576457;
+  --fg-muted-rgb: 87 100 87;
+  --fg-forest: #245642;
+  --fg-forest-rgb: 36 86 66;
+  --fg-ochre: #e8bb60;
+  --fg-ochre-rgb: 232 187 96;
+  --fg-russet: #a43e2f;
+  --fg-russet-rgb: 164 62 47;
+  --fg-line: #bdb9a5;
+  --fg-line-rgb: 189 185 165;
+  --fg-focus: #245642;
+  --fg-heading: Georgia, "Times New Roman", serif;
+  --fg-body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui,
+    sans-serif;
+  --fg-label: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --fg-page-max: 76rem;
+  --fg-sheet-radius: 0.65rem;
+  --fg-control-radius: 0.5rem;
+  --fg-target: 2.75rem;
+  --fg-reveal-time: 220ms;
+
+  /* Light semantic defaults outside .theatre */
+  --stage-void: #fffdf4;
+  --stage-void-rgb: 255 253 244;
+  --stage-bg: #f7f1df;
+  --stage-bg-rgb: 247 241 223;
+  --stage-glow: #efe7cf;
+  --stage-glow-rgb: 239 231 207;
+  --stage-panel: #fffdf4;
+  --stage-panel-rgb: 255 253 244;
+  --stage-panel-raised: #f7f1df;
+  --stage-panel-raised-rgb: 247 241 223;
+  --stage-line: #bdb9a5;
+  --stage-line-rgb: 189 185 165;
+  --stage-paper: #fffdf4;
+  --stage-paper-rgb: 255 253 244;
+
+  --ink: #23362d;
+  --ink-rgb: 35 54 45;
+  --ink-muted: #576457;
+  --ink-muted-rgb: 87 100 87;
+  --ink-dim: #576457;
+  --ink-dim-rgb: 87 100 87;
+  --ink-paper: #23362d;
+  --ink-paper-rgb: 35 54 45;
+
+  --hud-gold: #245642;
+  --hud-gold-rgb: 36 86 66;
+  --hud-gold-deep: #1a3f30;
+  --hud-gold-deep-rgb: 26 63 48;
+  --hud-ember: #a43e2f;
+  --hud-ember-rgb: 164 62 47;
+  --hud-mint: #245642;
+  --hud-mint-rgb: 36 86 66;
+  --hud-coral: #a43e2f;
+  --hud-coral-rgb: 164 62 47;
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+/*
+ * Dark game theatre scope: used inside /lesson/* and once a player enters a
+ * shared lesson from /play/[slug], keeping F13 drawings & arcade HUD vibrant.
+ */
+.theatre {
+  color-scheme: dark;
+
+  --stage-void: #090908;
+  --stage-void-rgb: 9 9 8;
+  --stage-bg: #0e0e0d;
+  --stage-bg-rgb: 14 14 13;
+  --stage-glow: #24221e;
+  --stage-glow-rgb: 36 34 30;
+  --stage-panel: #181714;
+  --stage-panel-rgb: 24 23 20;
+  --stage-panel-raised: #22201b;
+  --stage-panel-raised-rgb: 34 32 27;
+  --stage-line: #332f29;
+  --stage-line-rgb: 51 47 41;
+  --stage-paper: #fffdf8;
+  --stage-paper-rgb: 255 253 248;
+
+  --ink: #f4f1ea;
+  --ink-rgb: 244 241 234;
+  --ink-muted: #a39e94;
+  --ink-muted-rgb: 163 158 148;
+  --ink-dim: #6d685e;
+  --ink-dim-rgb: 109 104 94;
+  --ink-paper: #171614;
+  --ink-paper-rgb: 23 22 20;
+
+  --hud-gold: #ffcf22;
+  --hud-gold-rgb: 255 207 34;
+  --hud-gold-deep: #b58900;
+  --hud-gold-deep-rgb: 181 137 0;
+  --hud-ember: #ff6b35;
+  --hud-ember-rgb: 255 107 53;
+  --hud-mint: #2dd4bf;
+  --hud-mint-rgb: 45 212 191;
+  --hud-coral: #f43f5e;
+  --hud-coral-rgb: 244 63 94;
+
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  background-color: var(--stage-bg);
+  background-image: radial-gradient(
+      rgba(255, 207, 34, 0.055) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      ellipse 90% 55% at 50% 10%,
+      var(--stage-glow) 0%,
+      var(--stage-bg) 62%,
+      var(--stage-void) 100%
+    );
+  background-size:
+    26px 26px,
+    100% 100%;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--fg-paper);
+  color: var(--fg-ink);
+  font-family: var(--fg-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+html:has(.theatre) {
+  color-scheme: dark;
+  background-color: #0e0e0d;
+}
+
+body:has(.theatre) {
+  background-color: #0e0e0d;
+  color: #f4f1ea;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fg-focus);
+  outline-offset: 3px;
+}
+
+.theatre :focus-visible {
+  outline: 2px solid var(--hud-gold);
+  outline-offset: 2px;
+}
+
+kbd {
+  font-family: var(--fg-label);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  padding: 0.1rem 0.38rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--fg-muted);
+  background: var(--fg-sheet);
+  color: var(--fg-ink);
+  box-shadow: 0 1px 0 0 rgba(35, 54, 45, 0.16);
+}
+
+.theatre kbd {
+  font-family: var(--font-mono);
+  border-radius: 0.32rem;
+  border: 1px solid var(--stage-line);
+  background: var(--stage-void);
+  color: var(--ink-muted);
+  box-shadow: 0 1px 0 0 #000;
+}
+
+@layer components {
+  /* Field Guide notebook surfaces & controls (outside the lesson) */
+  .fg-sheet-card {
+    border: 1px solid var(--fg-line);
+    border-radius: var(--fg-sheet-radius);
+    background-color: var(--fg-sheet);
+    box-shadow: 0 2px 0 rgba(35, 54, 45, 0.06);
+  }
+
+  .fg-plate {
+    position: relative;
+    border: 1px solid var(--fg-line);
+    border-radius: var(--fg-sheet-radius);
+    background-color: var(--fg-sheet);
+    padding: 0.6rem;
+    box-shadow: 4px 6px 0 rgba(36, 86, 66, 0.08);
+  }
+
+  .fg-plate::before {
+    content: "";
+    position: absolute;
+    width: 24%;
+    height: 1.15rem;
+    left: 38%;
+    top: -0.55rem;
+    background: rgba(232, 187, 96, 0.78);
+    border: 1px solid rgba(36, 86, 66, 0.16);
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+
+  .fg-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--fg-label);
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--fg-forest);
+  }
+
+  .fg-eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 2px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .fg-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: var(--fg-target);
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--fg-control-radius);
+    border: 1px solid var(--fg-forest);
+    background-color: var(--fg-forest);
+    color: var(--fg-sheet);
+    font-family: var(--fg-body);
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.25;
+    transition: background-color var(--fg-reveal-time) ease,
+      transform 100ms ease;
+  }
+
+  .fg-btn-primary:hover {
+    background-color: #1c4434;
+  }
+
+  .fg-btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  .fg-btn-primary:disabled {
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  .fg-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: var(--fg-target);
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--fg-control-radius);
+    border: 1px solid var(--fg-muted);
+    background-color: var(--fg-sheet);
+    color: var(--fg-forest);
+    font-family: var(--fg-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color var(--fg-reveal-time) ease,
+      border-color var(--fg-reveal-time) ease;
+  }
+
+  .fg-btn-secondary:hover {
+    border-color: var(--fg-forest);
+    background-color: rgba(232, 187, 96, 0.24);
+  }
+
+  .fg-btn-secondary:disabled {
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  /* Dark theatre game controls (inside .theatre) */
+  .btn-arcade {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-hud-gold px-5 py-2.5 font-display font-bold tracking-tight text-ink-paper shadow-arcade transition-transform duration-100 hover:brightness-105 active:translate-y-[2px] disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-console {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-stage-line bg-stage-raised px-4 py-2 text-sm font-semibold text-ink shadow-arcade-dark transition-colors duration-150 hover:border-hud-gold/70 hover:text-hud-gold active:translate-y-[1px] disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .hud-panel {
+    @apply rounded-2xl border border-stage-line bg-stage-panel/95 shadow-hud backdrop-blur-md;
+  }
+
+  .hud-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-stage-line bg-stage-panel/95 px-3 py-1 font-mono text-xs font-medium tabular-nums text-ink;
+  }
+
+  .stage-screen {
+    @apply relative aspect-video w-full overflow-hidden rounded-2xl bg-stage-paper text-ink-paper shadow-stage isolate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  .field-guide {
+    --fg-reveal-time: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

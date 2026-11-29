@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>F13 animation sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
+  svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<script>
+"use strict";
+// Runs Gemini-written animation code for one F13 drawing. This page is served with a CSP that blocks all network
+// access and is loaded in <iframe sandbox="allow-scripts"> without allow-same-origin, so it has an opaque origin:
+// it cannot read the playground page, its storage or anything else. It only talks through postMessage.
+const NS = "http://www.w3.org/2000/svg";
+const host = window.parent;
+const report = (type, data = {}) => host.postMessage({ src: "f13-sandbox", type, ...data }, "*");
+let loops = [], raf = 0, failed = false, startedAt = 0;
+
+function fail(message) {
+  if (failed) return;
+  failed = true; loops = []; cancelAnimationFrame(raf);
+  report("error", { message: String(message).slice(0, 500) });
+}
+window.addEventListener("error", (e) => fail(e.message || "Script error"));
+window.addEventListener("unhandledrejection", (e) => fail(String(e.reason?.message ?? e.reason)));
+
+function clean(text) {
+  const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+  const svg = doc.documentElement;
+  if (svg.nodeName.toLowerCase() !== "svg" || doc.querySelector("parsererror")) throw new Error("not an SVG");
+  svg.querySelectorAll("script, foreignObject, iframe, object, embed, a").forEach((n) => n.remove());
+  for (const el of [svg, ...svg.querySelectorAll("*")]) for (const a of [...el.attributes]) {
+    const v = a.value.trim().toLowerCase();
+    if (a.name.toLowerCase().startsWith("on") || v.startsWith("javascript:") || (/href$/i.test(a.name) && !v.startsWith("#"))) el.removeAttribute(a.name);
+  }
+  return document.importNode(svg, true);
+}
+
+function nameOf(g) {
+  const w = document.createTreeWalker(g, NodeFilter.SHOW_COMMENT);
+  const c = w.nextNode();
+  return c ? c.nodeValue.trim() : "";
+}
+
+function buildApi(svg) {
+  const vb = svg.viewBox.baseVal;
+  // Everything goes into one root group, so the whole drawing can move as one part.
+  const rootG = document.createElementNS(NS, "g");
+  while (svg.firstChild) rootG.append(svg.firstChild);
+  svg.append(rootG);
+  const box = (el) => { const b = el.getBBox(); return { x: b.x, y: b.y, width: b.width, height: b.height }; };
+  const part = (el, id, name) => { const b = box(el); return { id, name, el, box: b, cx: b.x + b.width / 2, cy: b.y + b.height / 2 }; };
+  const parts = [...svg.querySelectorAll('g[id^="component-"]')].map((g) => part(g, +g.id.replace("component-", ""), nameOf(g)));
+  const root = part(rootG, 0, "all");
+  const biggest = parts.reduce((a, p) => (!a || p.box.width * p.box.height > a.box.width * a.box.height ? p : a), null);
+  const body = biggest ? { cx: biggest.cx, cy: biggest.cy } : { cx: root.cx, cy: root.cy };
+
+  const list = (t) => (Array.isArray(t) ? t.flatMap(list) : t && t.parts ? t.parts : t ? [t] : []);
+  function set(target, o = {}) {
+    for (const p of list(target)) {
+      if (!p || !p.el) continue;
+      const [px, py] = o.about ?? [p.cx, p.cy];
+      const sx = o.scaleX ?? o.scale ?? 1, sy = o.scaleY ?? o.scale ?? 1;
+      let tr = "";
+      if (o.x || o.y) tr += `translate(${+o.x || 0} ${+o.y || 0}) `;
+      if (o.rotate) tr += `rotate(${+o.rotate} ${+px} ${+py}) `;
+      if (sx !== 1 || sy !== 1) tr += `translate(${+px} ${+py}) scale(${+sx} ${+sy}) translate(${-px} ${-py})`;
+      p.el.setAttribute("transform", tr.trim());
+      if (o.opacity !== undefined) p.el.style.opacity = Math.max(0, Math.min(1, +o.opacity));
+    }
+  }
+  function clusters(ps) {
+    const out = [];
+    for (const p of [...list(ps)].sort((a, b) => b.box.width * b.box.height - a.box.width * a.box.height)) {
+      const c = out.find((c) => Math.hypot(c.cx - p.cx, c.cy - p.cy) < c.r * 0.55);
+      if (c) c.parts.push(p); else out.push({ parts: [p], cx: p.cx, cy: p.cy, r: Math.max(p.box.width, p.box.height) / 2 });
+    }
+    return out.sort((a, b) => a.cx - b.cx);
+  }
+  const pivot = (p, to = body) => [Math.max(p.box.x, Math.min(to.cx, p.box.x + p.box.width)), Math.max(p.box.y, Math.min(to.cy, p.box.y + p.box.height))];
+  const byName = (text) => parts.filter((p) => p.name.toLowerCase().includes(String(text).toLowerCase()));
+  const wrap = (v, min, max) => { const span = max - min; return ((((v - min) % span) + span) % span) + min; };
+  return {
+    parts,
+    api: Object.freeze({
+      root, body, x: vb.x, y: vb.y, width: vb.width, height: vb.height, set, clusters, pivot, byName, wrap,
+      loop: (fn) => { if (typeof fn === "function") loops.push(fn); },
+      wave: (t, period = 1) => Math.sin((t / period) * Math.PI * 2),
+      ease: Object.freeze({ inOut: (u) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2), out: (u) => 1 - Math.pow(1 - u, 3) }),
+    }),
+  };
+}
+
+function frame(now) {
+  if (failed) return;
+  const t = (now - startedAt) / 1000;
+  for (const fn of loops) {
+    try { fn(t, 1 / 60); } catch (err) { return fail(err?.message ?? err); }
+  }
+  raf = requestAnimationFrame(frame);
+}
+
+window.addEventListener("message", (e) => {
+  if (e.source !== host || !e.data || e.data.type !== "run") return;
+  cancelAnimationFrame(raf); loops = []; failed = false;
+  try {
+    const svg = clean(String(e.data.svg));
+    svg.removeAttribute("width"); svg.removeAttribute("height");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    document.body.replaceChildren(svg);
+    const { parts, api } = buildApi(svg);
+    window.__run = { svg, parts, api };
+    const s = document.createElement("script");
+    s.textContent = `(function (svg, parts, api) { "use strict";\n${String(e.data.code)}\n})(__run.svg, __run.parts, __run.api); __run = undefined;`;
+    document.body.append(s);
+    if (failed) return;
+    if (!loops.length) return fail("The code never called api.loop, so nothing moves.");
+    startedAt = performance.now();
+    raf = requestAnimationFrame(frame);
+    setTimeout(() => { if (!failed) report("running"); }, 1500); // survived 1.5 s of frames
+  } catch (err) { fail(err?.message ?? err); }
+});
+report("ready");
+</script>
+</body>
+</html>

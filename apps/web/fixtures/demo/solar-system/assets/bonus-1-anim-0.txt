@@ -1,0 +1,44 @@
+const sunFound = api.byName('sun');
+const sunTarget = sunFound.length ? sunFound : (parts.length ? parts : api.root);
+const windFound = api.byName('solar wind');
+const windTarget = windFound.length ? windFound : (parts.length ? parts : api.root);
+
+api.loop((t) => {
+  const sunPulse = api.wave(t, 3.0);
+  if (Array.isArray(sunTarget)) {
+    sunTarget.forEach((p) => {
+      api.set(p, {
+        scale: 1 + 0.04 * sunPulse,
+        about: [p.cx, p.cy],
+        opacity: 0.92 + 0.08 * sunPulse
+      });
+    });
+  } else {
+    api.set(sunTarget, {
+      scale: 1 + 0.04 * sunPulse,
+      about: [api.body.cx, api.body.cy],
+      opacity: 0.92 + 0.08 * sunPulse
+    });
+  }
+
+  if (Array.isArray(windTarget)) {
+    windTarget.forEach((p, idx) => {
+      const phase = (p.cx / api.width) * 1.8 + idx * 0.08;
+      const ripple = api.wave(t - phase, 2.2);
+      const flow = api.wrap(t * 0.45 - phase * 0.25, 0, 1);
+      const shiftX = api.ease.inOut(flow) * 14;
+      api.set(p, {
+        x: shiftX,
+        scale: 1 + 0.03 * ripple,
+        about: [p.cx, p.cy],
+        opacity: 0.65 + 0.35 * (0.5 + 0.5 * ripple)
+      });
+    });
+  } else {
+    const ripple = api.wave(t, 2.2);
+    api.set(windTarget, {
+      x: 8 * (0.5 + 0.5 * ripple),
+      opacity: 0.75 + 0.25 * ripple
+    });
+  }
+});

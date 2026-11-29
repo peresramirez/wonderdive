@@ -1,0 +1,76 @@
+[
+  {
+    "name": "heart-rbc-mid-lesson",
+    "description": "At 0:20 (seg-2, scene 2), seg-3 ends cardiac muscle cells before mitochondria without crossing any checkpoint span.",
+    "input": {
+      "outline": [
+        {"scene_idx": 0, "title": "Human circulatory system", "summary": "Vessels carry blood between lungs, heart, and body."},
+        {"scene_idx": 1, "title": "The human heart", "summary": "Four chambers and valves pump blood."},
+        {"scene_idx": 2, "title": "Layers of the heart wall", "summary": "Pericardium, myocardium, and endocardium."},
+        {"scene_idx": 3, "title": "Cardiac muscle cell", "summary": "Cardiomyocytes contract using oxygen and fuel."},
+        {"scene_idx": 4, "title": "Mitochondrion", "summary": "Inner membrane uses oxygen to manufacture ATP."},
+        {"scene_idx": 5, "title": "ATP molecule", "summary": "Phosphate bond powers contraction."}
+      ],
+      "segments": [
+        {"id": "seg-0", "idx": 0, "scene": 0, "start_ms": 0, "duration_ms": 7498},
+        {"id": "seg-1", "idx": 1, "scene": 1, "start_ms": 7498, "duration_ms": 8870},
+        {"id": "seg-2", "idx": 2, "scene": 2, "start_ms": 16368, "duration_ms": 8756},
+        {"id": "seg-3", "idx": 3, "scene": 3, "start_ms": 25124, "duration_ms": 8966},
+        {"id": "seg-4", "idx": 4, "scene": 4, "start_ms": 34090, "duration_ms": 8710},
+        {"id": "seg-5", "idx": 5, "scene": 5, "start_ms": 42800, "duration_ms": 8200}
+      ],
+      "checkpoints": [
+        {"after_scene": 2, "after_segment": 2, "about_scene": 1},
+        {"after_scene": 5, "after_segment": 5, "about_scene": 4}
+      ],
+      "playhead": {"scene_idx": 2, "segment_idx": 2, "t": 20.0},
+      "bonus": {
+        "topic": "What's inside a red blood cell?",
+        "title": "Inside a Red Blood Cell",
+        "summary": "Hemoglobin proteins inside biconcave red blood cells bind oxygen and deliver it to heart muscle cells."
+      }
+    },
+    "output": {
+      "after_segment_id": "seg-3",
+      "at_end": false,
+      "reason": "Placed right after cardiac muscle cells and before mitochondria, connecting how red blood cells deliver oxygen to cellular ATP synthesis."
+    }
+  },
+  {
+    "name": "heart-asked-during-last-scene",
+    "description": "Asked during the final scene (scene 5); no interior scene boundary remains ahead so placement is at_end.",
+    "input": {
+      "outline": [
+        {"scene_idx": 0, "title": "Human circulatory system", "summary": "Vessels and heart."},
+        {"scene_idx": 1, "title": "The human heart", "summary": "Chambers and valves."},
+        {"scene_idx": 2, "title": "Layers of the heart wall", "summary": "Myocardium."},
+        {"scene_idx": 3, "title": "Cardiac muscle cell", "summary": "Contracting fibres."},
+        {"scene_idx": 4, "title": "Mitochondrion", "summary": "Power plant."},
+        {"scene_idx": 5, "title": "ATP molecule", "summary": "Phosphate spark."}
+      ],
+      "segments": [
+        {"id": "seg-0", "idx": 0, "scene": 0, "start_ms": 0, "duration_ms": 7498},
+        {"id": "seg-1", "idx": 1, "scene": 1, "start_ms": 7498, "duration_ms": 8870},
+        {"id": "seg-2", "idx": 2, "scene": 2, "start_ms": 16368, "duration_ms": 8756},
+        {"id": "seg-3", "idx": 3, "scene": 3, "start_ms": 25124, "duration_ms": 8966},
+        {"id": "seg-4", "idx": 4, "scene": 4, "start_ms": 34090, "duration_ms": 8710},
+        {"id": "seg-5", "idx": 5, "scene": 5, "start_ms": 42800, "duration_ms": 8200}
+      ],
+      "checkpoints": [
+        {"after_scene": 2, "after_segment": 2, "about_scene": 1},
+        {"after_scene": 5, "after_segment": 5, "about_scene": 4}
+      ],
+      "playhead": {"scene_idx": 5, "segment_idx": 5, "t": 45.0},
+      "bonus": {
+        "topic": "What's inside a red blood cell?",
+        "title": "Inside a Red Blood Cell",
+        "summary": "Hemoglobin binds oxygen inside red blood cells."
+      }
+    },
+    "output": {
+      "after_segment_id": null,
+      "at_end": true,
+      "reason": "Since the lesson is already in its final scene on ATP, your bonus level plays right at the end as a bonus round."
+    }
+  }
+]

@@ -1,0 +1,29 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const walls = pick("lignified-wall");
+const dotKeys = [
+  "flow-dot-1",
+  "flow-dot-2",
+  "flow-dot-3",
+  "flow-dot-4",
+  "flow-dot-5",
+  "flow-dot-6"
+];
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wallOpacity = 0.88 + 0.12 * (0.5 - 0.5 * Math.cos(2 * Math.PI * u));
+  for (const w of walls) {
+    api.set(w, { opacity: wallOpacity });
+  }
+  dotKeys.forEach((key, idx) => {
+    const dots = pick(key);
+    const phase = (u + idx / 6) % 1;
+    const px = -75;
+    const py = 165 - 330 * phase;
+    const alpha = Math.sin(phase * Math.PI) * 0.92;
+    for (const dot of dots) {
+      api.set(dot, { x: px - dot.cx, y: py - dot.cy, opacity: alpha });
+    }
+  });
+});

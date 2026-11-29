@@ -1,0 +1,22 @@
+const tailFound = api.byName("tail vertebra");
+const pelvisFound = api.byName("pelvis");
+const anchor = pelvisFound.length ? pelvisFound[0] : api.body;
+const tailTargets = tailFound.length ? tailFound : (parts.length ? parts : [api.root]);
+
+api.loop((t) => {
+  tailTargets.forEach((p, idx) => {
+    const phase = idx * 0.35;
+    const sway = api.wave(t - phase, 3.2);
+    if (p.box) {
+      const joint = api.pivot(p, anchor);
+      api.set(p, {
+        rotate: sway * 6,
+        about: joint
+      });
+    } else {
+      api.set(p, {
+        rotate: sway * 4
+      });
+    }
+  });
+});

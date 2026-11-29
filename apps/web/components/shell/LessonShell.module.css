@@ -1,0 +1,455 @@
+/* Scoped layout helpers for the zero-scroll Field Guide LessonShell (#94, #168) */
+
+.workspaceRow {
+  min-width: 0;
+}
+
+.stageColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (max-width: 1023px) {
+  .stageColumn {
+    justify-content: flex-start;
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .workspaceRow :global([data-testid="notification-bell-button"]) {
+    min-width: 44px;
+    min-height: 44px;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .workspaceRow :global([data-testid="notification-bell-panel"] button),
+  .workspaceRow :global([data-testid="controls-bottom-sheet"] button) {
+    min-height: 44px;
+  }
+
+  .workspaceRow :global([data-testid="controls-bottom-sheet"] a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Field Guide plate card framing the 16:9 vector stage */
+.stagePlate {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+  border: 1px solid #bdb9a5;
+  border-radius: 0.85rem;
+  background-color: #fffdf4;
+  padding: 0.5rem 0.6rem 0.55rem;
+  box-shadow:
+    4px 6px 0 rgba(36, 86, 66, 0.08),
+    0 10px 24px -16px rgba(35, 54, 45, 0.16);
+}
+
+/* Single Field Guide ochre masking-tape accent when lesson is playing */
+.stagePlate:not(.gateActive)::before {
+  content: "";
+  position: absolute;
+  top: -0.42rem;
+  left: 50%;
+  width: 5rem;
+  height: 0.78rem;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: rgba(232, 187, 96, 0.82);
+  border: 1px solid rgba(36, 86, 66, 0.16);
+  pointer-events: none;
+  z-index: 25;
+}
+
+.plateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+  padding-inline: 0.15rem;
+  font-family: var(--fg-label, ui-monospace, monospace);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: #576457;
+}
+
+.plateHeaderLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.plateNumber {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #245642;
+  flex-shrink: 0;
+}
+
+.plateTitle {
+  color: #23362d;
+  font-family: var(--fg-body, "Plus Jakarta Sans", system-ui, sans-serif);
+  font-size: 0.74rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plateMeta {
+  flex-shrink: 0;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #576457;
+}
+
+.stageFrame {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .stagePlate {
+    /* Constrain 16:9 stage plate by available viewport height minus TopBar (48px),
+       ChaptersStrip (44px), stage padding (24px), plate chrome + header (40px),
+       and slim block timeline (24px), so desktop NEVER scrolls at 1440×900 or 1280×720. */
+    max-width: min(100%, calc((100dvh - 188px) * 16 / 9));
+  }
+}
+
+/* Keep the stage flush with a slim timeline and remove legacy Player chrome */
+.playerHost :global([data-stub="Player"]) {
+  gap: 0.45rem;
+}
+
+.playerHost :global([data-stub="Player"] > div:last-child:not([data-testid="player-stage"]):not([data-testid="block-timeline"])) {
+  display: none;
+}
+
+/* LessonShell owns the end-of-lesson Finish gate and EndScreen leaderboard */
+.playerHost :global([data-testid="lesson-ended-overlay"]) {
+  display: none;
+}
+
+/* ControlsPanel sidebar owns the Bonus Level Ready card so the stage stays 100% clear (#130) */
+.playerHost :global([data-testid="bonus-ready-toast"]) {
+  display: none;
+}
+
+/* ListeningIndicator owns the paused/listening indicator on the stage */
+.playerHost :global([data-testid="player-stage"] > div.left-1\/2.top-3) {
+  display: none;
+}
+
+/* Hide Player's scene title pill inside LessonShell since .plateHeader shows the Plate number & title */
+.playerHost :global([data-stage-level-badge="scene"]) {
+  display: none;
+}
+
+/* Hide Player's legacy building canvas while StartGate is covering the stage */
+.gateActive :global([data-testid="building-canvas"]) {
+  visibility: hidden;
+}
+
+/* Mobile & tablet (< 1024px):
+ * - Let StartGate / BuildProgress flow naturally at auto height (never trapped in a 16:9 box).
+ * - Place subtitles right below the 16:9 vector stage so captions never cover parts or D1..Dn badges.
+ * - Ensure PlateHeader chips wrap cleanly with >= 44px tap targets and zero horizontal overflow. */
+@media (max-width: 1023px) {
+  .stagePlate :global([data-testid="plate-header"]) > div {
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+  }
+
+  .stagePlate :global([data-testid="plate-proof-chip"][data-proof-status="verified"]) {
+    min-height: 44px;
+    padding: 0.35rem 0.65rem;
+    text-align: left;
+  }
+
+  .playerHost.gateActive > :global([data-stub="Player"]) {
+    display: none;
+  }
+
+  .playerHost.gateActive :global([data-testid="start-gate"]) {
+    position: relative;
+    inset: auto;
+  }
+
+  .playerHost :global([data-testid="player-stage"]) {
+    overflow: visible;
+  }
+
+  .playerHost :global([data-testid="player-stage"] > [data-testid="stage-layer-a"]),
+  .playerHost :global([data-testid="player-stage"] > [data-testid="stage-layer-b"]),
+  .playerHost :global([data-testid="player-stage"] > [data-testid="stage-sandbox-layer"]) {
+    overflow: hidden;
+    border-radius: 0.65rem;
+  }
+
+  .playerHost :global([data-testid="player-stage"]:has([data-testid="player-captions"])) {
+    margin-bottom: 3.75rem;
+  }
+
+  .playerHost :global([data-testid="player-captions"]) {
+    top: calc(100% + 0.45rem);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    padding: 0.42rem 0.75rem;
+    border-radius: 0.6rem;
+  }
+
+  .playerHost :global([data-testid="listening-indicator"] button),
+  .playerHost :global([data-testid="listening-typing-fallback"] input) {
+    min-height: 44px;
+  }
+}
+
+/* Subtle Field Guide paper scrollbar for vertical scrolling inside ControlsPanel / EndScreen */
+.slimScroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(87, 100, 87, 0.35) transparent;
+}
+
+.slimScroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.slimScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.slimScroll::-webkit-scrollbar-thumb {
+  background: rgba(87, 100, 87, 0.3);
+  border-radius: 999px;
+}
+
+/* Clean horizontal-only scrollbar for ChaptersStrip (zero visible scrollbar, zero page scroll) */
+.stripScroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.stripScroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Under-construction dive-in row in ChaptersStrip (#130):
+   Field Guide ochre + sheet diagonal stripes, forest ink, 1.2s pulse ("titilar") */
+.diveBuildingChip {
+  background-color: rgb(var(--fg-sheet-rgb, 255 253 244));
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(var(--fg-ochre-rgb, 232 187 96) / 0.42) 0px,
+    rgb(var(--fg-ochre-rgb, 232 187 96) / 0.42) 6px,
+    rgb(var(--fg-sheet-rgb, 255 253 244) / 0.96) 6px,
+    rgb(var(--fg-sheet-rgb, 255 253 244) / 0.96) 12px
+  );
+  border-color: rgb(var(--fg-ochre-rgb, 232 187 96));
+  color: rgb(var(--fg-forest-rgb, 36 86 66));
+  box-shadow: 0 1px 0 rgb(var(--fg-forest-rgb, 36 86 66) / 0.14);
+}
+
+@keyframes diveBuildingBlink {
+  0%,
+  100% {
+    opacity: 1;
+    border-color: rgb(var(--fg-forest-rgb, 36 86 66) / 0.75);
+    box-shadow: 0 0 0 1px rgb(var(--fg-ochre-rgb, 232 187 96) / 0.65);
+  }
+  50% {
+    opacity: 0.56;
+    border-color: rgb(var(--fg-ochre-rgb, 232 187 96));
+    box-shadow: 0 0 0 2px rgb(var(--fg-ochre-rgb, 232 187 96) / 0.28);
+  }
+}
+
+.diveBuildingBlink {
+  animation: diveBuildingBlink 1.2s ease-in-out infinite;
+}
+
+@keyframes diveSpinnerTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.diveBuildingSpinner {
+  width: 0.68rem;
+  height: 0.68rem;
+  border-radius: 999px;
+  border: 1.75px solid rgb(var(--fg-forest-rgb, 36 86 66) / 0.28);
+  border-top-color: rgb(var(--fg-forest-rgb, 36 86 66));
+  flex-shrink: 0;
+}
+
+.diveBuildingSpinnerSpin {
+  animation: diveSpinnerTurn 0.9s linear infinite;
+}
+
+@keyframes bonusReadyFlash {
+  0% {
+    background-color: rgb(var(--fg-ochre-rgb, 232 187 96) / 0.52);
+    border-color: rgb(var(--fg-forest-rgb, 36 86 66));
+    box-shadow:
+      0 0 0 3px rgb(var(--fg-ochre-rgb, 232 187 96) / 0.85),
+      0 2px 6px rgb(var(--fg-forest-rgb, 36 86 66) / 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--fg-ochre-rgb, 232 187 96) / 0);
+  }
+}
+
+.bonusReadyHighlight {
+  animation: bonusReadyFlash 1.5s ease-out 1;
+}
+
+.bonusReadyHighlightStatic {
+  border-color: rgb(var(--fg-forest-rgb, 36 86 66));
+  box-shadow: 0 0 0 2px rgb(var(--fg-ochre-rgb, 232 187 96) / 0.72);
+}
+
+/* Under-construction pill portaled into the segment bar under the plate (#130) */
+.segmentBarBuildingPill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 0.875rem;
+  min-width: 1.5rem;
+  border-radius: 0.25rem;
+  border: 1.5px solid #c58418;
+  background-color: rgb(var(--fg-sheet-rgb, 255 253 244));
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(var(--fg-ochre-rgb, 232 187 96) / 0.52) 0px,
+    rgb(var(--fg-ochre-rgb, 232 187 96) / 0.52) 5px,
+    rgb(var(--fg-sheet-rgb, 255 253 244) / 0.96) 5px,
+    rgb(var(--fg-sheet-rgb, 255 253 244) / 0.96) 10px
+  );
+  color: rgb(var(--fg-forest-rgb, 36 86 66));
+  cursor: default;
+  user-select: none;
+}
+
+.segmentBarBuildingStar {
+  font-size: 0.56rem;
+  line-height: 1;
+  font-weight: 800;
+  color: #3a2505;
+  pointer-events: none;
+}
+
+/* ~600 ms flying ✦ token in soft ochre glow from stage part -> new blinking strip row (#130) */
+@keyframes diveTokenFly {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.76);
+    opacity: 0.95;
+  }
+  24% {
+    transform: translate3d(
+        calc(var(--flight-dx, 0px) * 0.24),
+        calc(var(--flight-dy, 0px) * 0.24 - 14px),
+        0
+      )
+      scale(1.16);
+    opacity: 1;
+  }
+  88% {
+    transform: translate3d(var(--flight-dx, 0px), var(--flight-dy, 0px), 0)
+      scale(0.96);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--flight-dx, 0px), var(--flight-dy, 0px), 0)
+      scale(0.55);
+    opacity: 0;
+  }
+}
+
+.diveFlightToken {
+  position: fixed;
+  z-index: 60;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-left: -0.8rem;
+  margin-top: -0.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1.5px solid rgb(var(--fg-forest-rgb, 36 86 66) / 0.72);
+  background: radial-gradient(
+    circle,
+    rgb(var(--fg-sheet-rgb, 255 253 244)) 0%,
+    rgb(var(--fg-ochre-rgb, 232 187 96)) 72%
+  );
+  color: rgb(var(--fg-forest-rgb, 36 86 66));
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow:
+    0 0 0 5px rgb(var(--fg-ochre-rgb, 232 187 96) / 0.36),
+    0 4px 14px rgb(var(--fg-ochre-rgb, 232 187 96) / 0.68);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: diveTokenFly 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes diveRowLandingBump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-2px) scale(1.055);
+    border-color: rgb(var(--fg-forest-rgb, 36 86 66));
+    box-shadow:
+      0 0 0 3px rgb(var(--fg-ochre-rgb, 232 187 96) / 0.78),
+      0 3px 8px rgb(var(--fg-forest-rgb, 36 86 66) / 0.18);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.diveBuildingLandingBump {
+  animation: diveRowLandingBump 380ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.diveBuildingArrivalHighlightStatic {
+  border-color: rgb(var(--fg-forest-rgb, 36 86 66));
+  box-shadow: 0 0 0 2px rgb(var(--fg-ochre-rgb, 232 187 96) / 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diveFlightToken {
+    display: none !important;
+    animation: none !important;
+  }
+  .diveBuildingLandingBump {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diveBuildingBlink,
+  .diveBuildingSpinnerSpin,
+  .bonusReadyHighlight {
+    animation: none !important;
+  }
+}

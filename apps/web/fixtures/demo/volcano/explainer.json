@@ -1,0 +1,292 @@
+{
+  "type": "explainer.ready",
+  "lesson_id": "demo-volcano",
+  "job_id": "job-demo-volcano-core",
+  "source": "part",
+  "part_key": "outer-core",
+  "title": "Why Earth's Core Stays Superheated",
+  "segments": [
+    {
+      "id": "bonus-job-demo-volcano-core-0",
+      "idx": 0,
+      "scene": 0,
+      "start_ms": 0,
+      "duration_ms": 10320,
+      "status": "ready",
+      "narration": "Why hasn't Earth cooled solid after four and a half billion years? Leftover formation heat and radioactive decay keep the outer core above four thousand degrees.",
+      "svg": "/v1/demo/volcano/assets/bonus-0-scene.svg",
+      "audio": "/v1/demo/volcano/assets/bonus-0-seg-0.mp3",
+      "captions": [
+        {
+          "w": "Why hasn't Earth cooled solid after four and a half",
+          "t": 0,
+          "d": 2800
+        },
+        {
+          "w": "billion",
+          "t": 2800,
+          "d": 480
+        },
+        {
+          "w": "years?",
+          "t": 3280,
+          "d": 880
+        },
+        {
+          "w": "Leftover",
+          "t": 4160,
+          "d": 560
+        },
+        {
+          "w": "formation",
+          "t": 4720,
+          "d": 560
+        },
+        {
+          "w": "heat",
+          "t": 5280,
+          "d": 400
+        },
+        {
+          "w": "and",
+          "t": 5680,
+          "d": 160
+        },
+        {
+          "w": "radioactive",
+          "t": 5840,
+          "d": 640
+        },
+        {
+          "w": "decay",
+          "t": 6480,
+          "d": 560
+        },
+        {
+          "w": "keep",
+          "t": 7040,
+          "d": 240
+        },
+        {
+          "w": "the",
+          "t": 7280,
+          "d": 160
+        },
+        {
+          "w": "outer",
+          "t": 7440,
+          "d": 240
+        },
+        {
+          "w": "core",
+          "t": 7680,
+          "d": 320
+        },
+        {
+          "w": "above",
+          "t": 8000,
+          "d": 400
+        },
+        {
+          "w": "four",
+          "t": 8400,
+          "d": 80
+        },
+        {
+          "w": "thousand",
+          "t": 8480,
+          "d": 640
+        },
+        {
+          "w": "degrees.",
+          "t": 9120,
+          "d": 800
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:outer-core",
+        "dive_at_end": false,
+        "zoom": 1.08,
+        "transition": "step_reveal"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 8855,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/bonus-0-anim-0.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst outerCore = pick('outer-core');\nconst dot1 = pick('flow-dot-1');\nconst dot2 = pick('flow-dot-2');\nconst dot3 = pick('flow-dot-3');\nconst dot4 = pick('flow-dot-4');\nconst dot5 = pick('flow-dot-5');\nconst dot6 = pick('flow-dot-6');\n\nconst interp3 = (p0x, p0y, p1x, p1y, p2x, p2y, u) => {\n  if (u < 0.5) {\n    const k = u * 2.0;\n    return [p0x + (p1x - p0x) * k, p0y + (p1y - p0y) * k];\n  }\n  const k = (u - 0.5) * 2.0;\n  return [p1x + (p2x - p1x) * k, p1y + (p2y - p1y) * k];\n};\n\nconst moveDot = (list, p0x, p0y, p1x, p1y, p2x, p2y, u) => {\n  for (const d of list) {\n    const pos = interp3(p0x, p0y, p1x, p1y, p2x, p2y, u);\n    api.set(d, {\n      x: pos[0] - d.cx,\n      y: pos[1] - d.cy,\n      opacity: Math.sin(u * Math.PI) * 0.92\n    });\n  }\n};\n\napi.loop((t) => {\n  const phase = (t % LOOP) / LOOP;\n  const glowVal = 0.86 + 0.14 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2.0));\n  for (const c of outerCore) {\n    api.set(c, { opacity: glowVal });\n  }\n\n  moveDot(dot1, -30.0, -20.0, -55.0, -85.0, -35.0, -150.0, phase);\n  moveDot(dot2, 30.0, -20.0, 55.0, -85.0, 35.0, -150.0, (phase + 0.17) % 1.0);\n  moveDot(dot3, -30.0, -20.0, -55.0, -85.0, -35.0, -150.0, (phase + 0.5) % 1.0);\n  moveDot(dot4, 30.0, -20.0, 55.0, -85.0, 35.0, -150.0, (phase + 0.67) % 1.0);\n  moveDot(dot5, 0.0, -20.0, -12.0, -85.0, 0.0, -155.0, (phase + 0.33) % 1.0);\n  moveDot(dot6, 0.0, -20.0, 12.0, -85.0, 0.0, -155.0, (phase + 0.83) % 1.0);\n});",
+      "highlights": [
+        {
+          "part": "outer-core",
+          "at": 1000,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "bonus-job-demo-volcano-core-1",
+      "idx": 1,
+      "scene": 0,
+      "start_ms": 10320,
+      "duration_ms": 8720,
+      "status": "ready",
+      "narration": "As liquid iron swirls around the solid inner core, it generates Earth's protective magnetic shield while pouring relentless heat into the mantle above.",
+      "svg": "/v1/demo/volcano/assets/bonus-0-scene.svg",
+      "audio": "/v1/demo/volcano/assets/bonus-0-seg-1.mp3",
+      "captions": [
+        {
+          "w": "As liquid iron swirls around the solid",
+          "t": 0,
+          "d": 1642
+        },
+        {
+          "w": "inner",
+          "t": 1642,
+          "d": 547
+        },
+        {
+          "w": "core,",
+          "t": 2189,
+          "d": 931
+        },
+        {
+          "w": "it",
+          "t": 3120,
+          "d": 80
+        },
+        {
+          "w": "generates",
+          "t": 3200,
+          "d": 480
+        },
+        {
+          "w": "Earth's",
+          "t": 3680,
+          "d": 320
+        },
+        {
+          "w": "protective",
+          "t": 4000,
+          "d": 560
+        },
+        {
+          "w": "magnetic",
+          "t": 4560,
+          "d": 560
+        },
+        {
+          "w": "shield",
+          "t": 5120,
+          "d": 560
+        },
+        {
+          "w": "while",
+          "t": 5680,
+          "d": 160
+        },
+        {
+          "w": "pouring",
+          "t": 5840,
+          "d": 400
+        },
+        {
+          "w": "relentless",
+          "t": 6240,
+          "d": 480
+        },
+        {
+          "w": "heat",
+          "t": 6720,
+          "d": 320
+        },
+        {
+          "w": "into",
+          "t": 7040,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 7200,
+          "d": 160
+        },
+        {
+          "w": "mantle",
+          "t": 7360,
+          "d": 400
+        },
+        {
+          "w": "above.",
+          "t": 7760,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:inner-core",
+        "dive_at_end": false,
+        "zoom": 1.35,
+        "transition": "fade"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-hydrogen",
+        "sandbox_ms": 13069,
+        "checks_passed": [
+          "code_screen",
+          "acorn_ast",
+          "sandbox_vm_frames",
+          "dom_verdict",
+          "loop_0_1s",
+          "visual_contact_sheet"
+        ],
+        "url": "/v1/demo/volcano/assets/bonus-0-anim-1.txt"
+      },
+      "animation_code": "const LOOP = 4.0;\nconst pick = (k) => parts.filter((p) => p.part_key === k);\nconst dot1 = pick('flow-dot-1');\nconst dot2 = pick('flow-dot-2');\nconst outerCore = pick('outer-core');\n\napi.loop((t) => {\n  const u = (t % LOOP) / LOOP;\n  const a1 = u * Math.PI * 2;\n  const a2 = ((u + 0.5) % 1) * Math.PI * 2;\n\n  for (const d of dot1) {\n    const px = 55 * Math.cos(a1);\n    const py = -80 + 32 * Math.sin(a1);\n    api.set(d, {\n      x: px - d.cx,\n      y: py - d.cy,\n      opacity: 0.85\n    });\n  }\n\n  for (const d of dot2) {\n    const px = 55 * Math.cos(a2);\n    const py = -80 + 32 * Math.sin(a2);\n    api.set(d, {\n      x: px - d.cx,\n      y: py - d.cy,\n      opacity: 0.85\n    });\n  }\n\n  const glowVal = 0.86 + 0.14 * (0.5 - 0.5 * Math.cos(u * Math.PI * 2));\n  for (const oc of outerCore) {\n    api.set(oc, { opacity: glowVal });\n  }\n});",
+      "highlights": [
+        {
+          "part": "inner-core",
+          "at": 1000,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  ],
+  "placement": {
+    "after_segment_id": "seg-2",
+    "at_end": false,
+    "reason": "Explains the deep planetary heat source introduced in Chapter 0 before following mantle convection upward."
+  },
+  "sources": [
+    {
+      "title": "Earth’s Internal Heat: Mantle Convection, Plumes & “Core Stopping” Myths - Strange Sounds",
+      "url": "https://strangesounds.org/earth-internal-heat-mantle-convection",
+      "snippet": "- Earth’s interior remains hot because of primordial heat left over from planetary formation andradiogenic heat produced by radioactive decay. - Earth is gradually cooling, but the process operates over billions of years—not over a news cycle. - The mantle is mostly solid rock, although it can deform and flow over geological time. - The outer core is…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-volcano-core"
+    },
+    {
+      "title": "How does Earth's core transmit heat? - Answers",
+      "url": "https://www.answers.com/earth-science/How_does_Earth's_core_transmit_heat",
+      "snippet": "the mantle, which indirectly drive tectonic plate movements on the surface. ### What is earths heat source? The Earth's heat source primarily comes from its core, which is made up of a solid inner core and a liquid outer core composed mainly of iron and nickel. The heat in the core is generated through the process of radioactive decay and leftover heat…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-volcano-core"
+    },
+    {
+      "title": "Earth's outer core",
+      "url": "https://canonica.ai/page/Earth's_outer_core",
+      "snippet": "in turn generate magnetic fields. ### Heat Transfer and Convection. Heat transfer within the outer core occurs primarily through convection. The heat originates from several sources, including the residual heat from the planet's formation, radioactive decay, and the crystallization of the inner core. As the inner core grows, it releases latent heat, which…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-volcano-core"
+    }
+  ]
+}

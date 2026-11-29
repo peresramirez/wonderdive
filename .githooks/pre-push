@@ -1,0 +1,10 @@
+#!/bin/sh
+# Last line of defence before anything leaves this machine: scan the files and the whole history.
+set -e
+node scripts/scan-secrets.mjs --all
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --redact --no-banner -c .gitleaks.toml .
+else
+  echo "✗ gitleaks is required before pushing (brew install gitleaks)." >&2
+  exit 1
+fi

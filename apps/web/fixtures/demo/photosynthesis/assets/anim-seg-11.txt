@@ -1,0 +1,41 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const granaDiscs = pick('grana').filter((p) => p.box.width < 40);
+const thylakoids = pick('thylakoid');
+const lamellae = pick('intergranal-lamellae');
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const twoPi = Math.PI * 2;
+
+  granaDiscs.forEach((p, idx) => {
+    const phase = (idx % 6) * 0.12;
+    const w = 0.5 - 0.5 * Math.cos(twoPi * (u + phase));
+    const s = 1.0 + 0.03 * w;
+    api.set(p, {
+      scaleX: s,
+      scaleY: s,
+      about: [p.cx, p.cy],
+      opacity: 0.86 + 0.14 * w
+    });
+  });
+
+  thylakoids.forEach((p) => {
+    const w = 0.5 - 0.5 * Math.cos(twoPi * u);
+    const s = 1.0 + 0.03 * w;
+    api.set(p, {
+      scaleX: s,
+      scaleY: s,
+      about: [p.cx, p.cy],
+      opacity: 0.86 + 0.14 * w
+    });
+  });
+
+  lamellae.forEach((p, idx) => {
+    const phase = (idx % 4) * 0.15;
+    const w = 0.5 - 0.5 * Math.cos(twoPi * (u + phase));
+    api.set(p, {
+      opacity: 0.82 + 0.18 * w
+    });
+  });
+});

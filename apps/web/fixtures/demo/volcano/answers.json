@@ -1,0 +1,232 @@
+{
+  "lesson_id": "demo-volcano",
+  "select_part_prompt": {
+    "kind": "select_part",
+    "text": "Select the part you don't understand so I can give you more context.",
+    "deeper_text": null,
+    "audio_url": null,
+    "part_key": null,
+    "action": null,
+    "offer_explainer": false,
+    "job_id": null,
+    "eta_s": null,
+    "sources": []
+  },
+  "render_offer": {
+    "kind": "render_offer",
+    "text": "That is an interesting question! Let me draw that for you. Let us keep watching meanwhile.",
+    "deeper_text": null,
+    "audio_url": "/v1/demo/volcano/assets/render-offer.mp3",
+    "part_key": null,
+    "action": null,
+    "offer_explainer": false,
+    "job_id": "job-demo-volcano-core",
+    "eta_s": 20,
+    "sources": []
+  },
+  "ask": {
+    "crust": {
+      "kind": "answer",
+      "text": "Crust: Earth's thin, brittle outer shell of solid rock where oceans, continents, and volcanoes sit.",
+      "deeper_text": "Crust: Earth's thin, brittle outer shell of solid rock where oceans, continents, and volcanoes sit. Every volcanic eruption on Earth begins thousands of kilometers beneath your feet. Our planet's thin, brittle rocky crust floats atop a vast, churning interior. Deep inside, the scorching iron inner core and liquid outer core radiate tremendous heat outward. That relentless thermal engine keeps Earth geologically alive. Heated from below, solid rock in the t",
+      "audio_url": "/v1/demo/volcano/assets/ask-0-crust.mp3",
+      "part_key": "crust",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Did You Know? Trivia and more about heating, thermal materials, climate change, global warming, decarbonization and fun science facts.…",
+          "url": "https://mhi-inc.com/did-you-know-did-you-know-trivia-and-more-about-heating-thermal-materials-and-fun-science-facts",
+          "snippet": "- As glaciers and ice sheets melt, the pressure on the Earth’s surface decreases. This can produce more molten rock, or magma, in the mantle. - Reducing pressure lowers the melting temperature, making it easier for more deeply buried magma chambers to escape their confinement and erupt. - Volcano Steaming of a rock can reduce its melting point. [...]…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "Welcome | Lunar and Planetary Laboratory & Department of Planetary Sciences",
+          "url": "https://lpl.arizona.edu/digitalsignage",
+          "snippet": "Dr. Hamilton's research focuses on geological surface processes to better understand the evolution of the Earth and other planetary bodies. His specialty relates to volcanology and specifically to lava flows, magma-water interactions, and explosive eruptions using a combination of field observations, remote sensing, geospatial analysis, machine learning…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "mantle": {
+      "kind": "answer",
+      "text": "Mantle: Hot solid rock wedge where released seawater triggers partial melting into rising magma.",
+      "deeper_text": "Mantle: Hot solid rock wedge where released seawater triggers partial melting into rising magma. Where tectonic plates collide, a dense oceanic plate plunges beneath a lighter continental plate. As it sinks, it drags seawater locked inside seafloor minerals. Around one hundred kilometers down, crushing heat squeezes that water out into the hot mantle wedge. Water lowers the rock's melting temperature, creating magma. Because liquid magma is less dense t",
+      "audio_url": "/v1/demo/volcano/assets/ask-1-mantle.mp3",
+      "part_key": "mantle",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Did You Know? Trivia and more about heating, thermal materials, climate change, global warming, decarbonization and fun science facts.…",
+          "url": "https://mhi-inc.com/did-you-know-did-you-know-trivia-and-more-about-heating-thermal-materials-and-fun-science-facts",
+          "snippet": "- As glaciers and ice sheets melt, the pressure on the Earth’s surface decreases. This can produce more molten rock, or magma, in the mantle. - Reducing pressure lowers the melting temperature, making it easier for more deeply buried magma chambers to escape their confinement and erupt. - Volcano Steaming of a rock can reduce its melting point. [...]…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "Welcome | Lunar and Planetary Laboratory & Department of Planetary Sciences",
+          "url": "https://lpl.arizona.edu/digitalsignage",
+          "snippet": "Dr. Hamilton's research focuses on geological surface processes to better understand the evolution of the Earth and other planetary bodies. His specialty relates to volcanology and specifically to lava flows, magma-water interactions, and explosive eruptions using a combination of field observations, remote sensing, geospatial analysis, machine learning…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "ash-cloud": {
+      "kind": "answer",
+      "text": "Ash cloud: Billowing plume of pulverized volcanic glass, rock fragments, and hot expanding gases.",
+      "deeper_text": "Ash cloud: Billowing plume of pulverized volcanic glass, rock fragments, and hot expanding gases. Over thousands of years, repeated eruptions build a towering stratovolcano. Its steep cone grows from alternating layers of hardened lava flows and settled ash. Inside the mountain, pressurized melt blasts up the main vent toward the summit crater. Smaller branches feed side vents and build a secondary cone. Above the peak, shattered rock and gas billow into",
+      "audio_url": "/v1/demo/volcano/assets/ask-2-ash-cloud.mp3",
+      "part_key": "ash-cloud",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Did You Know? Trivia and more about heating, thermal materials, climate change, global warming, decarbonization and fun science facts.…",
+          "url": "https://mhi-inc.com/did-you-know-did-you-know-trivia-and-more-about-heating-thermal-materials-and-fun-science-facts",
+          "snippet": "- As glaciers and ice sheets melt, the pressure on the Earth’s surface decreases. This can produce more molten rock, or magma, in the mantle. - Reducing pressure lowers the melting temperature, making it easier for more deeply buried magma chambers to escape their confinement and erupt. - Volcano Steaming of a rock can reduce its melting point. [...]…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "Welcome | Lunar and Planetary Laboratory & Department of Planetary Sciences",
+          "url": "https://lpl.arizona.edu/digitalsignage",
+          "snippet": "Dr. Hamilton's research focuses on geological surface processes to better understand the evolution of the Earth and other planetary bodies. His specialty relates to volcanology and specifically to lava flows, magma-water interactions, and explosive eruptions using a combination of field observations, remote sensing, geospatial analysis, machine learning…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "crater": {
+      "kind": "answer",
+      "text": "Crater: Summit exit point where decompressing magma bursts violently into the atmosphere.",
+      "deeper_text": "Crater: Summit exit point where decompressing magma bursts violently into the atmosphere. Kilometers beneath the volcano, molten rock stalls inside a vast underground magma chamber. Heavy layers of bedrock press down tightly from every side. As fresh buoyant melt keeps arriving from below, internal pressure climbs dramatically. Eventually the chamber cracks its roof rock and forces open the main vent. Yet what happens inside this waiting melt det",
+      "audio_url": "/v1/demo/volcano/assets/ask-3-crater.mp3",
+      "part_key": "crater",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Did You Know? Trivia and more about heating, thermal materials, climate change, global warming, decarbonization and fun science facts.…",
+          "url": "https://mhi-inc.com/did-you-know-did-you-know-trivia-and-more-about-heating-thermal-materials-and-fun-science-facts",
+          "snippet": "- As glaciers and ice sheets melt, the pressure on the Earth’s surface decreases. This can produce more molten rock, or magma, in the mantle. - Reducing pressure lowers the melting temperature, making it easier for more deeply buried magma chambers to escape their confinement and erupt. - Volcano Steaming of a rock can reduce its melting point. [...]…",
+          "domain": "None",
+          "used_for": "lesson"
+        },
+        {
+          "id": null,
+          "title": "Welcome | Lunar and Planetary Laboratory & Department of Planetary Sciences",
+          "url": "https://lpl.arizona.edu/digitalsignage",
+          "snippet": "Dr. Hamilton's research focuses on geological surface processes to better understand the evolution of the Earth and other planetary bodies. His specialty relates to volcanology and specifically to lava flows, magma-water interactions, and explosive eruptions using a combination of field observations, remote sensing, geospatial analysis, machine learning…",
+          "domain": "None",
+          "used_for": "lesson"
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "volcano-quiz-1": {
+      "accepted_answers": [
+        "water released from the sinking oceanic slab",
+        "water",
+        "trapped water"
+      ],
+      "correct": {
+        "quiz_id": "volcano-quiz-1",
+        "correct": true,
+        "feedback": "Spot on! Water released from the sinking oceanic slab is right — +10 XP!",
+        "points_delta": 10,
+        "total_points": 10,
+        "streak": 1,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "volcano-quiz-1",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 0,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 1,
+          "segment_idx": 3,
+          "t": 31.2
+        }
+      }
+    },
+    "volcano-quiz-2": {
+      "accepted_answers": [
+        "alternating layers of hardened lava and volcanic ash",
+        "layers of lava and ash"
+      ],
+      "correct": {
+        "quiz_id": "volcano-quiz-2",
+        "correct": true,
+        "feedback": "Spot on! Alternating layers of hardened lava and volcanic ash is right — +20 XP!",
+        "points_delta": 20,
+        "total_points": 30,
+        "streak": 2,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "volcano-quiz-2",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 10,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 2,
+          "segment_idx": 6,
+          "t": 63.0
+        }
+      }
+    },
+    "volcano-quiz-3": {
+      "accepted_answers": [
+        "expanding gas bubbles cannot escape easily until pressure shatters the magma",
+        "trapped gas bubbles"
+      ],
+      "correct": {
+        "quiz_id": "volcano-quiz-3",
+        "correct": true,
+        "feedback": "Spot on! Expanding gas bubbles cannot escape easily until pressure shatters the magma is right — +25 XP!",
+        "points_delta": 25,
+        "total_points": 55,
+        "streak": 3,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "volcano-quiz-3",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 30,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 5,
+          "segment_idx": 14,
+          "t": 144.0
+        }
+      }
+    }
+  }
+}

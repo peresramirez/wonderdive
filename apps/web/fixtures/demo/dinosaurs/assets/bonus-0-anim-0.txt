@@ -1,0 +1,34 @@
+const tailFound = api.byName("tail muscle");
+const thighFound = api.byName("thigh muscle");
+const tailMuscle = tailFound.length ? tailFound : (parts.length ? [parts[0]] : api.root);
+const thighMuscle = thighFound.length ? thighFound : (parts.length ? [parts[0]] : api.root);
+
+api.loop((t) => {
+  const u = (api.wave(t, 2.8) + 1) * 0.5;
+  const eased = api.ease.inOut(u);
+
+  if (Array.isArray(tailMuscle)) {
+    for (const p of tailMuscle) {
+      api.set(p, {
+        scaleX: 1 - 0.12 * eased,
+        scaleY: 1 + 0.06 * eased,
+        about: [p.cx, p.cy]
+      });
+    }
+  } else {
+    api.set(tailMuscle, { scaleX: 1 - 0.12 * eased, scaleY: 1 + 0.06 * eased });
+  }
+
+  if (Array.isArray(thighMuscle)) {
+    for (const p of thighMuscle) {
+      const piv = api.pivot(p, api.body);
+      api.set(p, {
+        x: -14 * eased,
+        rotate: -4 * eased,
+        about: piv
+      });
+    }
+  } else {
+    api.set(thighMuscle, { x: -14 * eased, rotate: -4 * eased });
+  }
+});

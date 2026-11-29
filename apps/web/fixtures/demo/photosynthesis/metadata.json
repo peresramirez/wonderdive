@@ -1,0 +1,336 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-11-29T00:44:33.273935+00:00",
+  "demo": "photosynthesis",
+  "lesson_id": "demo-photosynthesis",
+  "share_slug": "photosynthesis-demo",
+  "prompt": "Explain how photosynthesis turns sunlight, water, and carbon dioxide into chemical energy, zooming from a whole tree down to leaf cells, chloroplasts, thylakoids, and the light reactions.",
+  "voice_id": "Bla6SbVMczYnOhfK",
+  "prepared_triggers": {
+    "job-demo-photo-xylem": [
+      "xylem",
+      "transpiration",
+      "phloem",
+      "capillary",
+      "roots pull water"
+    ],
+    "job-demo-photo-stomata": [
+      "stomata",
+      "stoma",
+      "guard cells",
+      "leaf pores",
+      "lose water"
+    ],
+    "job-demo-photo-vacuole": [
+      "turgor",
+      "vacuole",
+      "wilt",
+      "wilting"
+    ],
+    "job-demo-photo-calvin": [
+      "calvin cycle",
+      "rubisco",
+      "dark reactions",
+      "make glucose"
+    ]
+  },
+  "models": {
+    "f13": "espresso",
+    "gemini_live": "gemini-4-hydrogen",
+    "gemini_prep": "gemini-4-carbon",
+    "sandbox_agent": "antigravity-preview-latest"
+  },
+  "timings_s": {
+    "research_s": 4.98,
+    "f13_s": 91.05,
+    "planner_s": 51.79,
+    "sandbox_anim_s": 155.72,
+    "gradium_tts_s": 69.24,
+    "total_export_s": 372.83
+  },
+  "counts": {
+    "scenes": 6,
+    "segments": 16,
+    "duration_ms": 169600,
+    "parts": 61,
+    "prepared_dives": 4,
+    "checkpoints": 3,
+    "sources": 1,
+    "assets": 63
+  },
+  "demo_bundle_bytes": 1590636,
+  "files": {
+    "answers.json": {
+      "bytes": 8534,
+      "sha256": "b3a13c209f92f16a"
+    },
+    "assets/anim-seg-0.txt": {
+      "bytes": 1715,
+      "sha256": "459977b803bb8e32"
+    },
+    "assets/anim-seg-1.txt": {
+      "bytes": 1411,
+      "sha256": "0b0456cde7b48f47"
+    },
+    "assets/anim-seg-10.txt": {
+      "bytes": 997,
+      "sha256": "6ca5ab97045daee9"
+    },
+    "assets/anim-seg-11.txt": {
+      "bytes": 1012,
+      "sha256": "844966820d98ef20"
+    },
+    "assets/anim-seg-12.txt": {
+      "bytes": 784,
+      "sha256": "1471cb6924a18ffd"
+    },
+    "assets/anim-seg-13.txt": {
+      "bytes": 729,
+      "sha256": "60ee10ea0bd2a7a8"
+    },
+    "assets/anim-seg-14.txt": {
+      "bytes": 2053,
+      "sha256": "0a94234acc6278b8"
+    },
+    "assets/anim-seg-15.txt": {
+      "bytes": 1916,
+      "sha256": "ddc34b00bc996054"
+    },
+    "assets/anim-seg-2.txt": {
+      "bytes": 1748,
+      "sha256": "16fb46dc6f483298"
+    },
+    "assets/anim-seg-3.txt": {
+      "bytes": 1438,
+      "sha256": "142a7fe18180d343"
+    },
+    "assets/anim-seg-4.txt": {
+      "bytes": 2290,
+      "sha256": "a88cc048ff0b8eb2"
+    },
+    "assets/anim-seg-5.txt": {
+      "bytes": 892,
+      "sha256": "fda3a7e346bb7049"
+    },
+    "assets/anim-seg-6.txt": {
+      "bytes": 1405,
+      "sha256": "efa52a8ef9df4478"
+    },
+    "assets/anim-seg-7.txt": {
+      "bytes": 1120,
+      "sha256": "9558299a25b58f75"
+    },
+    "assets/anim-seg-8.txt": {
+      "bytes": 900,
+      "sha256": "8c37deac252b368d"
+    },
+    "assets/anim-seg-9.txt": {
+      "bytes": 828,
+      "sha256": "811b2c7ebffaaa5f"
+    },
+    "assets/ask-0-light.mp3": {
+      "bytes": 20324,
+      "sha256": "4ae2f3d2dfa99619"
+    },
+    "assets/ask-1-air-space.mp3": {
+      "bytes": 23708,
+      "sha256": "d87dbb4e22706e8c"
+    },
+    "assets/ask-2-cell-wall.mp3": {
+      "bytes": 18884,
+      "sha256": "80a00f58af2dfc33"
+    },
+    "assets/ask-3-stroma.mp3": {
+      "bytes": 19100,
+      "sha256": "572e162d7f98867a"
+    },
+    "assets/audio-seg-0.mp3": {
+      "bytes": 31340,
+      "sha256": "33f41988ffa61911"
+    },
+    "assets/audio-seg-1.mp3": {
+      "bytes": 32780,
+      "sha256": "80ebd18f26114444"
+    },
+    "assets/audio-seg-10.mp3": {
+      "bytes": 32780,
+      "sha256": "e53ee7bdb61d98e7"
+    },
+    "assets/audio-seg-11.mp3": {
+      "bytes": 28460,
+      "sha256": "698567a667d203b0"
+    },
+    "assets/audio-seg-12.mp3": {
+      "bytes": 30908,
+      "sha256": "fea5959c249a4895"
+    },
+    "assets/audio-seg-13.mp3": {
+      "bytes": 35228,
+      "sha256": "8b6cd9f0bf50d4f8"
+    },
+    "assets/audio-seg-14.mp3": {
+      "bytes": 35228,
+      "sha256": "1fd0140217bd3f02"
+    },
+    "assets/audio-seg-15.mp3": {
+      "bytes": 39044,
+      "sha256": "b396597ac163c1a2"
+    },
+    "assets/audio-seg-2.mp3": {
+      "bytes": 25364,
+      "sha256": "500037a246b7cd1c"
+    },
+    "assets/audio-seg-3.mp3": {
+      "bytes": 29900,
+      "sha256": "96472e844007b085"
+    },
+    "assets/audio-seg-4.mp3": {
+      "bytes": 33500,
+      "sha256": "046d41ddb597d7f6"
+    },
+    "assets/audio-seg-5.mp3": {
+      "bytes": 29180,
+      "sha256": "6e227f6eb73b06e9"
+    },
+    "assets/audio-seg-6.mp3": {
+      "bytes": 31340,
+      "sha256": "ef4e1415d736c1e8"
+    },
+    "assets/audio-seg-7.mp3": {
+      "bytes": 35228,
+      "sha256": "4c2fbd660e9e593d"
+    },
+    "assets/audio-seg-8.mp3": {
+      "bytes": 29900,
+      "sha256": "2a47c6aaca29245c"
+    },
+    "assets/audio-seg-9.mp3": {
+      "bytes": 34940,
+      "sha256": "ec88eb34f73f055e"
+    },
+    "assets/bonus-0-anim-0.txt": {
+      "bytes": 753,
+      "sha256": "522aaf0495c7fec5"
+    },
+    "assets/bonus-0-anim-1.txt": {
+      "bytes": 1295,
+      "sha256": "4efde310a9b0b235"
+    },
+    "assets/bonus-0-scene.svg": {
+      "bytes": 19669,
+      "sha256": "0f247e9c9a9f17c9"
+    },
+    "assets/bonus-0-seg-0.mp3": {
+      "bytes": 34004,
+      "sha256": "15b578e64a44a7b1"
+    },
+    "assets/bonus-0-seg-1.mp3": {
+      "bytes": 29900,
+      "sha256": "b465107454ef0c95"
+    },
+    "assets/bonus-1-anim-0.txt": {
+      "bytes": 1286,
+      "sha256": "7c91f07526816f41"
+    },
+    "assets/bonus-1-anim-1.txt": {
+      "bytes": 1321,
+      "sha256": "ab924d3d2338ad90"
+    },
+    "assets/bonus-1-scene.svg": {
+      "bytes": 13458,
+      "sha256": "f801ae24f4490eff"
+    },
+    "assets/bonus-1-seg-0.mp3": {
+      "bytes": 29468,
+      "sha256": "947f287917e7ea64"
+    },
+    "assets/bonus-1-seg-1.mp3": {
+      "bytes": 34508,
+      "sha256": "aa7d2c3ac3912f40"
+    },
+    "assets/bonus-2-anim-0.txt": {
+      "bytes": 1435,
+      "sha256": "e028599df058f245"
+    },
+    "assets/bonus-2-anim-1.txt": {
+      "bytes": 1479,
+      "sha256": "48baff6162061215"
+    },
+    "assets/bonus-2-scene.svg": {
+      "bytes": 34578,
+      "sha256": "25068112a02dbca1"
+    },
+    "assets/bonus-2-seg-0.mp3": {
+      "bytes": 32564,
+      "sha256": "2026d2929b9e1891"
+    },
+    "assets/bonus-2-seg-1.mp3": {
+      "bytes": 33500,
+      "sha256": "59ce5dbcb384b7be"
+    },
+    "assets/bonus-3-anim-0.txt": {
+      "bytes": 1606,
+      "sha256": "84bcbaa51b6770aa"
+    },
+    "assets/bonus-3-anim-1.txt": {
+      "bytes": 2253,
+      "sha256": "281bac731e7cb57e"
+    },
+    "assets/bonus-3-scene.svg": {
+      "bytes": 9111,
+      "sha256": "3a2b53f7f40bd6a7"
+    },
+    "assets/bonus-3-seg-0.mp3": {
+      "bytes": 34940,
+      "sha256": "36d8fde149c51700"
+    },
+    "assets/bonus-3-seg-1.mp3": {
+      "bytes": 34508,
+      "sha256": "f24b3b2e2e1a8731"
+    },
+    "assets/render-offer.mp3": {
+      "bytes": 17948,
+      "sha256": "71539c2421fa6bc4"
+    },
+    "assets/scenes-0.svg": {
+      "bytes": 9993,
+      "sha256": "3d92cfff23bb3558"
+    },
+    "assets/scenes-1.svg": {
+      "bytes": 115608,
+      "sha256": "60d1b676c2ba4c9f"
+    },
+    "assets/scenes-2.svg": {
+      "bytes": 34578,
+      "sha256": "072fad6766d84e03"
+    },
+    "assets/scenes-3.svg": {
+      "bytes": 48059,
+      "sha256": "1d5c8e2b47f91081"
+    },
+    "assets/scenes-4.svg": {
+      "bytes": 48107,
+      "sha256": "5611dde7cc82fa67"
+    },
+    "assets/scenes-5.svg": {
+      "bytes": 13598,
+      "sha256": "fc0cc83f3c9d286a"
+    },
+    "events.json": {
+      "bytes": 141963,
+      "sha256": "05a63d461157e1b6"
+    },
+    "explainer.json": {
+      "bytes": 10063,
+      "sha256": "739b9c57ad12d653"
+    },
+    "explainers.json": {
+      "bytes": 47452,
+      "sha256": "644d0e09356a187f"
+    },
+    "lesson.json": {
+      "bytes": 118483,
+      "sha256": "fe4bd8e4e9458a15"
+    }
+  }
+}

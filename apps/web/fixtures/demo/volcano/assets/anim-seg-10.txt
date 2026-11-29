@@ -1,0 +1,30 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const chambers = pick("magma-chamber");
+const vents = pick("main-vent");
+const dots = ["flow-dot-1", "flow-dot-2", "flow-dot-3"].map((k) => pick(k)[0]).filter((d) => Boolean(d));
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);
+
+  for (const ch of chambers) {
+    const s = 0.98 + 0.05 * wave;
+    api.set(ch, { scaleX: s, scaleY: s, about: [ch.cx, ch.cy] });
+  }
+
+  for (const v of vents) {
+    api.set(v, { opacity: 0.84 + 0.16 * wave });
+  }
+
+  dots.forEach((dot, idx) => {
+    const phase = (u + idx / 3) % 1.0;
+    const py = 260.0 + (70.0 - 260.0) * phase;
+    const px = 151.0;
+    api.set(dot, {
+      x: px - dot.cx,
+      y: py - dot.cy,
+      opacity: Math.sin(phase * Math.PI) * 0.92
+    });
+  });
+});

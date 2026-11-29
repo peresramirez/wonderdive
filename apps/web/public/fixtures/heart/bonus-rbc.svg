@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="rbc-title rbc-desc" font-family="Saans, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="rbc-title">Inside a red blood cell (erythrocyte)</title>
+  <desc id="rbc-desc">Cross-section of a biconcave red blood cell showing its flexible plasma membrane, cytoplasm packed with hemoglobin tetramers, iron-bearing heme groups, and bound oxygen molecules.</desc>
+  <rect x="0" y="0" width="640" height="360" fill="#ffffff" data-role="background"/>
+
+  <!-- Outer biconcave disc body -->
+  <g data-part="biconcave-disc">
+    <path d="M 110,180 C 110,108 188,88 242,108 C 282,123 358,123 398,108 C 452,88 530,108 530,180 C 530,252 452,272 398,252 C 358,237 282,237 242,252 C 188,272 110,252 110,180 Z" fill="#e84b4b" stroke="#9e1f1f" stroke-width="3"/>
+    <path d="M 142,180 C 142,128 202,116 248,132 C 286,145 354,145 392,132 C 438,116 498,128 498,180 C 498,232 438,244 392,228 C 354,215 286,215 248,228 C 202,244 142,232 142,180 Z" fill="#f67878" stroke="#c53030" stroke-width="2"/>
+    <ellipse cx="320" cy="180" rx="92" ry="34" fill="#d93838" opacity="0.55"/>
+  </g>
+
+  <!-- Hemoglobin tetramers and iron-heme oxygen sites -->
+  <g data-part="hemoglobin">
+    <circle cx="240" cy="168" r="18" fill="#ffb703" stroke="#8a5a00" stroke-width="2"/>
+    <circle cx="264" cy="168" r="18" fill="#fb8500" stroke="#8a5a00" stroke-width="2"/>
+    <circle cx="240" cy="192" r="18" fill="#fb8500" stroke="#8a5a00" stroke-width="2"/>
+    <circle cx="264" cy="192" r="18" fill="#ffb703" stroke="#8a5a00" stroke-width="2"/>
+
+    <circle cx="372" cy="168" r="18" fill="#ffb703" stroke="#8a5a00" stroke-width="2"/>
+    <circle cx="396" cy="168" r="18" fill="#fb8500" stroke="#8a5a00" stroke-width="2"/>
+    <circle cx="372" cy="192" r="18" fill="#fb8500" stroke="#8a5a00" stroke-width="2"/>
+    <circle cx="396" cy="192" r="18" fill="#ffb703" stroke="#8a5a00" stroke-width="2"/>
+  </g>
+
+  <!-- Heme iron centers + O2 -->
+  <g data-part="heme-iron">
+    <circle cx="240" cy="168" r="5" fill="#fffdf8" stroke="#1b1b1b" stroke-width="1.5"/>
+    <circle cx="264" cy="168" r="5" fill="#fffdf8" stroke="#1b1b1b" stroke-width="1.5"/>
+    <circle cx="372" cy="168" r="5" fill="#fffdf8" stroke="#1b1b1b" stroke-width="1.5"/>
+    <circle cx="396" cy="168" r="5" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.5"/>
+    <circle cx="408" cy="158" r="4" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.2"/>
+  </g>
+
+  <!-- F13-compatible data-label groups -->
+  <g data-label="biconcave-disc">
+    <circle cx="172" cy="128" r="3.5" fill="#1b1b1b"/>
+    <line x1="172" y1="128" x2="112" y2="62" stroke="#1b1b1b" stroke-width="1.4"/>
+    <text x="106" y="58" text-anchor="end" font-size="13" fill="#1b1b1b" data-role="label">Biconcave disc</text>
+  </g>
+
+  <g data-label="plasma-membrane">
+    <circle cx="122" cy="212" r="3.5" fill="#1b1b1b"/>
+    <line x1="122" y1="212" x2="108" y2="286" stroke="#1b1b1b" stroke-width="1.4"/>
+    <text x="104" y="300" text-anchor="end" font-size="13" fill="#1b1b1b" data-role="label">Flexible membrane</text>
+  </g>
+
+  <g data-label="hemoglobin">
+    <circle cx="252" cy="180" r="3.5" fill="#1b1b1b"/>
+    <line x1="252" y1="180" x2="226" y2="306" stroke="#1b1b1b" stroke-width="1.4"/>
+    <text x="226" y="324" text-anchor="middle" font-size="13" fill="#1b1b1b" data-role="label">Hemoglobin protein</text>
+  </g>
+
+  <g data-label="heme-iron">
+    <circle cx="396" cy="168" r="3.5" fill="#1b1b1b"/>
+    <line x1="396" y1="168" x2="466" y2="66" stroke="#1b1b1b" stroke-width="1.4"/>
+    <text x="472" y="62" text-anchor="start" font-size="13" fill="#1b1b1b" data-role="label">Heme iron + O₂</text>
+  </g>
+</svg>

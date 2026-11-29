@@ -1,0 +1,52 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const atria = [...pick("right-atrium"), ...pick("left-atrium")];
+const ventricles = [
+  ...pick("left-ventricle"),
+  ...pick("heart-wall"),
+  ...pick("ventricular-cavity"),
+  ...pick("ventricular-cavity-2"),
+  ...pick("ventricular-cavity-3")
+];
+const aorta = pick("aorta");
+
+const beatWave = (u, phase) => {
+  const x = (u - phase + 1) % 1;
+  return Math.sin(x * Math.PI * 2);
+};
+
+api.loop((t) => {
+  const u = (((t % 2.0) + 2.0) % 2.0) / 2.0;
+
+  const aWave = beatWave(u, 0.0);
+  const aScale = 1 + 0.03 * aWave;
+  for (const p of atria) {
+    api.set(p, {
+      scaleX: aScale,
+      scaleY: 1 - 0.025 * aWave,
+      about: [p.cx, p.cy]
+    });
+  }
+
+  const vWave = beatWave(u, 0.22);
+  const vScaleX = 1 - 0.045 * vWave;
+  const vScaleY = 1 + 0.03 * vWave;
+  for (const p of ventricles) {
+    api.set(p, {
+      scaleX: vScaleX,
+      scaleY: vScaleY,
+      about: [p.cx, p.cy]
+    });
+  }
+
+  const aoWave = Math.max(0, beatWave(u, 0.42));
+  const aoScale = 1 + 0.035 * aoWave;
+  for (const p of aorta) {
+    api.set(p, {
+      scaleX: aoScale,
+      scaleY: aoScale,
+      about: [p.cx, p.cy]
+    });
+  }
+});

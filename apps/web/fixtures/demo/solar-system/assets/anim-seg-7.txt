@@ -1,0 +1,35 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const sun = pick('sun');
+const mercury = pick('mercury');
+const venus = pick('venus');
+const earth = pick('earth');
+const mars = pick('mars');
+const belt = pick('asteroid-belt');
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const phase = u * Math.PI * 2;
+  const s = Math.sin(phase);
+  const c = Math.cos(phase);
+
+  for (const p of sun) {
+    api.set(p, { opacity: 0.91 + 0.09 * s });
+  }
+  for (const p of mercury) {
+    api.set(p, { rotate: u * 360, about: [p.cx, p.cy] });
+  }
+  for (const p of venus) {
+    api.set(p, { rotate: -u * 360, about: [p.cx, p.cy] });
+  }
+  for (const p of earth) {
+    api.set(p, { rotate: u * 360, about: [p.cx, p.cy] });
+  }
+  for (const p of mars) {
+    const sc = 1.0 + 0.14 * (0.5 - 0.5 * c);
+    api.set(p, { scale: sc, about: [p.cx, p.cy] });
+  }
+  for (const p of belt) {
+    api.set(p, { y: 1.5 * s });
+  }
+});

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "plan": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "description": "Per-part motion plan grounded in SVG geometry and the narration line before writing code.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "part_key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Exact part_key (or name) of a movable part, carrier dot (flow-dot-N), or composite support group (d-support-N). Never 'all', 'root', 'background', arrows, equations, or labels."
+          },
+          "motion": {
+            "type": "string",
+            "enum": [
+              "flow-along-path",
+              "rotate-about-pivot",
+              "hinge-open-close",
+              "pulse-scale",
+              "pump",
+              "rise-fall",
+              "glow",
+              "draw-on",
+              "none"
+            ]
+          },
+          "pivot": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "description": "[px, py] pivot/hinge in SVG user units from part geometry, or [] when motion does not pivot."
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "maxItems": 8,
+            "description": "Waypoints [[x1, y1], [x2, y2], ...] in SVG user units for flow-along-path or rise-fall, or [] otherwise."
+          },
+          "why": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 240,
+            "description": "Why this part moves this way, tied directly to the narration line or wish."
+          }
+        },
+        "required": ["part_key", "motion", "pivot", "path", "why"]
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200,
+      "description": "One short sentence describing what moves and how."
+    },
+    "code": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 12000,
+      "description": "The JavaScript body of function (svg, parts, api) animating ONLY the planned active parts over a seamless 4.0s loop."
+    }
+  },
+  "required": ["plan", "summary", "code"]
+}

@@ -1,0 +1,311 @@
+{
+  "type": "explainer.ready",
+  "lesson_id": "demo-dinosaurs",
+  "job_id": "job-demo-dino-tail",
+  "source": "part",
+  "part_key": "hind-leg",
+  "title": "How the Tail Powered T. rex's Stride",
+  "segments": [
+    {
+      "id": "bonus-job-demo-dino-tail-0",
+      "idx": 0,
+      "scene": 0,
+      "start_ms": 0,
+      "duration_ms": 10800,
+      "status": "ready",
+      "narration": "A massive muscle called the caudofemoralis anchored inside the tail and attached directly to the thigh. It pulled each leg backward like an elastic cable.",
+      "svg": "/v1/demo/dinosaurs/assets/bonus-0-scene.svg",
+      "audio": "/v1/demo/dinosaurs/assets/bonus-0-seg-0.mp3",
+      "captions": [
+        {
+          "w": "A massive muscle called the caudofemoralis",
+          "t": 0,
+          "d": 2880
+        },
+        {
+          "w": "anchored",
+          "t": 2880,
+          "d": 480
+        },
+        {
+          "w": "inside",
+          "t": 3360,
+          "d": 400
+        },
+        {
+          "w": "the",
+          "t": 3760,
+          "d": 160
+        },
+        {
+          "w": "tail",
+          "t": 3920,
+          "d": 880
+        },
+        {
+          "w": "and",
+          "t": 4800,
+          "d": 80
+        },
+        {
+          "w": "attached",
+          "t": 4880,
+          "d": 480
+        },
+        {
+          "w": "directly",
+          "t": 5360,
+          "d": 480
+        },
+        {
+          "w": "to",
+          "t": 5840,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 6000,
+          "d": 160
+        },
+        {
+          "w": "thigh.",
+          "t": 6160,
+          "d": 1200
+        },
+        {
+          "w": "It",
+          "t": 7360,
+          "d": 160
+        },
+        {
+          "w": "pulled",
+          "t": 7520,
+          "d": 320
+        },
+        {
+          "w": "each",
+          "t": 7840,
+          "d": 240
+        },
+        {
+          "w": "leg",
+          "t": 8080,
+          "d": 320
+        },
+        {
+          "w": "backward",
+          "t": 8400,
+          "d": 560
+        },
+        {
+          "w": "like",
+          "t": 8960,
+          "d": 160
+        },
+        {
+          "w": "an",
+          "t": 9120,
+          "d": 160
+        },
+        {
+          "w": "elastic",
+          "t": 9280,
+          "d": 480
+        },
+        {
+          "w": "cable.",
+          "t": 9760,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:tail-muscle",
+        "dive_at_end": false,
+        "zoom": 1.08,
+        "transition": "fade"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-carbon",
+        "sandbox_ms": 8641,
+        "checks_passed": [
+          "ast_screen",
+          "sandbox_run",
+          "visual_diff"
+        ],
+        "url": "/v1/demo/dinosaurs/assets/bonus-0-anim-0.txt"
+      },
+      "animation_code": "const tailFound = api.byName(\"tail muscle\");\nconst thighFound = api.byName(\"thigh muscle\");\nconst tailMuscle = tailFound.length ? tailFound : (parts.length ? [parts[0]] : api.root);\nconst thighMuscle = thighFound.length ? thighFound : (parts.length ? [parts[0]] : api.root);\n\napi.loop((t) => {\n  const u = (api.wave(t, 2.8) + 1) * 0.5;\n  const eased = api.ease.inOut(u);\n\n  if (Array.isArray(tailMuscle)) {\n    for (const p of tailMuscle) {\n      api.set(p, {\n        scaleX: 1 - 0.12 * eased,\n        scaleY: 1 + 0.06 * eased,\n        about: [p.cx, p.cy]\n      });\n    }\n  } else {\n    api.set(tailMuscle, { scaleX: 1 - 0.12 * eased, scaleY: 1 + 0.06 * eased });\n  }\n\n  if (Array.isArray(thighMuscle)) {\n    for (const p of thighMuscle) {\n      const piv = api.pivot(p, api.body);\n      api.set(p, {\n        x: -14 * eased,\n        rotate: -4 * eased,\n        about: piv\n      });\n    }\n  } else {\n    api.set(thighMuscle, { x: -14 * eased, rotate: -4 * eased });\n  }\n});",
+      "highlights": [
+        {
+          "part": "tail-muscle",
+          "at": 1000,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "bonus-job-demo-dino-tail-1",
+      "idx": 1,
+      "scene": 0,
+      "start_ms": 10800,
+      "duration_ms": 10800,
+      "status": "ready",
+      "narration": "Meanwhile, that stiff, muscular tail acted as a dynamic counterbalance out back. It kept the tyrant's giant bone-crushing head steady during every powerful stride.",
+      "svg": "/v1/demo/dinosaurs/assets/bonus-0-scene.svg",
+      "audio": "/v1/demo/dinosaurs/assets/bonus-0-seg-1.mp3",
+      "captions": [
+        {
+          "w": "Meanwhile, that stiff, muscular tail acted",
+          "t": 0,
+          "d": 3040
+        },
+        {
+          "w": "as",
+          "t": 3040,
+          "d": 160
+        },
+        {
+          "w": "a",
+          "t": 3200,
+          "d": 80
+        },
+        {
+          "w": "dynamic",
+          "t": 3280,
+          "d": 640
+        },
+        {
+          "w": "counterbalance",
+          "t": 3920,
+          "d": 800
+        },
+        {
+          "w": "out",
+          "t": 4720,
+          "d": 240
+        },
+        {
+          "w": "back.",
+          "t": 4960,
+          "d": 880
+        },
+        {
+          "w": "It",
+          "t": 5840,
+          "d": 80
+        },
+        {
+          "w": "kept",
+          "t": 5920,
+          "d": 240
+        },
+        {
+          "w": "the",
+          "t": 6160,
+          "d": 160
+        },
+        {
+          "w": "tyrant's",
+          "t": 6320,
+          "d": 480
+        },
+        {
+          "w": "giant",
+          "t": 6800,
+          "d": 400
+        },
+        {
+          "w": "bone-crushing",
+          "t": 7200,
+          "d": 720
+        },
+        {
+          "w": "head",
+          "t": 7920,
+          "d": 240
+        },
+        {
+          "w": "steady",
+          "t": 8160,
+          "d": 400
+        },
+        {
+          "w": "during",
+          "t": 8560,
+          "d": 320
+        },
+        {
+          "w": "every",
+          "t": 8880,
+          "d": 320
+        },
+        {
+          "w": "powerful",
+          "t": 9200,
+          "d": 480
+        },
+        {
+          "w": "stride.",
+          "t": 9680,
+          "d": 720
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:tail",
+        "dive_at_end": false,
+        "zoom": 1.35,
+        "transition": "fade"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-carbon",
+        "sandbox_ms": 8641,
+        "checks_passed": [
+          "ast_screen",
+          "sandbox_run",
+          "visual_diff"
+        ],
+        "url": "/v1/demo/dinosaurs/assets/bonus-0-anim-1.txt"
+      },
+      "animation_code": "const foundHip = api.byName('hip');\nconst hipPivot = foundHip.length ? [foundHip[0].cx, foundHip[0].cy] : [api.body.cx, api.body.cy];\nconst foundTail = api.byName('tail');\nconst tailTarget = foundTail.length ? foundTail : (parts.length ? parts : api.root);\nconst foundHead = api.byName('head');\nconst headTarget = foundHead.length ? foundHead : (parts.length ? parts : api.root);\nconst foundNeck = api.byName('neck');\nconst foundTeeth = api.byName('teeth');\napi.loop((t) => {\n  const sway = api.wave(t, 4.2);\n  const tailAngle = sway * 3.5;\n  const headAngle = -sway * 3.5;\n  api.set(tailTarget, { rotate: tailAngle, about: hipPivot });\n  api.set(headTarget, { rotate: headAngle, about: hipPivot });\n  if (foundNeck.length) {\n    api.set(foundNeck, { rotate: headAngle * 0.75, about: hipPivot });\n  }\n  if (foundTeeth.length) {\n    api.set(foundTeeth, { rotate: headAngle, about: hipPivot });\n  }\n});",
+      "highlights": [
+        {
+          "part": "tail",
+          "at": 1000,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  ],
+  "placement": {
+    "after_segment_id": "seg-5",
+    "at_end": false,
+    "reason": "Deepens the T. rex anatomy chapter by showing how the massive tail muscle mechanically drove the hind legs and balanced the heavy skull."
+  },
+  "sources": [
+    {
+      "title": "Caudofemoralis - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Caudofemoralis",
+      "snippet": "the patella. Among archosaurians, the caudofemoralis is divided in a pars pelvica/brevis (characterized by a pelvic origin) and a pars caudalis/longa (caudal origin), and the insertion on the femur is marked by the fourth trochanter (but this becomes reduced in maniraptorans and absent in birds). ## Action. In mammals the caudofemoralis acts to flex the…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-dino-tail"
+    },
+    {
+      "title": "Butch tail made Carnotaurus a champion dinosaur sprinter",
+      "url": "https://web.archive.org/web/20181029045945/https://www.nationalgeographic.com/science/phenomena/2011/10/18/butch-tail-made-carnotaurus-a-champion-dinosaur-sprinter",
+      "snippet": "You also have to look at its tail. The flesh-eating theropods, like Carnotaurus and Tyrannosaurus, had a pair of large muscles that ran along the sides of their tails. Last year, Persons and Currie analysed the caudofemoralis of Tyrannosaurus caudofemoralis of Tyrannosaurus to show that it probably ran faster than people had previously thought. It could…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-dino-tail"
+    },
+    {
+      "title": "Some muscular changes in the tail and thigh of reptiles and mammals",
+      "url": "https://www.researchgate.net/publication/230091050_Some_muscular_changes_in_the_tail_and_thigh_of_reptiles_and_mammals",
+      "snippet": "Although the reptilian caudifemorales have been homologized with the mammalian caudofemoralis on the basis of similar relationships to nerves (Appleton, 1928), they form a large complex of muscles that extends from the tail region to the femur as the major retractors of the thigh. © 2018 American Association for Anatomy 2H Jones (1979) stated that the…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-dino-tail"
+    }
+  ]
+}

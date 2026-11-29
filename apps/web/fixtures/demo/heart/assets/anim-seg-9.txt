@@ -1,0 +1,25 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const coats = pick('collagen-coat');
+const endos = pick('endothelium');
+const rbcs = pick('red-blood-cell');
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);
+  const s = 1 + 0.025 * wave;
+
+  for (const p of coats) {
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  const op = 0.85 + 0.15 * wave;
+  for (const p of endos) {
+    api.set(p, { opacity: op });
+  }
+
+  const dx = Math.sin(u * Math.PI * 2) * 6;
+  for (const p of rbcs) {
+    api.set(p, { x: dx });
+  }
+});

@@ -1,0 +1,2095 @@
+[
+  {
+    "at_ms": 250,
+    "type": "job.progress",
+    "job_id": "job-heart-build",
+    "stage": "research",
+    "pct": 4,
+    "message": "Researching cardiac anatomy and cellular ATP synthesis…"
+  },
+  {
+    "at_ms": 700,
+    "type": "job.progress",
+    "job_id": "job-heart-build",
+    "stage": "research_sources",
+    "pct": 9,
+    "message": "Found 2 sources: How the Heart Works — NHLBI, NIH · Heart Wall: Layers, Function & Anatomy — Cleveland Clinic"
+  },
+  {
+    "at_ms": 1050,
+    "type": "job.progress",
+    "job_id": "job-heart-build",
+    "stage": "research_sources",
+    "pct": 12,
+    "message": "Found 3 sources: How the Heart Works — NHLBI, NIH · Heart Wall: Layers, Function & Anatomy — Cleveland Clinic · Mitochondria and Oxidative Phosphorylation — Molecular Biology of the Cell (NCBI)"
+  },
+  {
+    "at_ms": 1200,
+    "type": "story.ready",
+    "title": "Journey Into a Heartbeat",
+    "segments": 7,
+    "scenes": 6
+  },
+  {
+    "at_ms": 1350,
+    "type": "job.progress",
+    "job_id": "job-heart-build",
+    "stage": "scripting",
+    "pct": 15,
+    "message": "Scripting chapters (3/6): Human circulatory system · The human heart · Layers of the heart wall"
+  },
+  {
+    "at_ms": 1700,
+    "type": "job.progress",
+    "job_id": "job-heart-build",
+    "stage": "scripting",
+    "pct": 18,
+    "message": "Scripting chapters (6/6): Human circulatory system · The human heart · Layers of the heart wall · Cardiac muscle cell · Mitochondrion · ATP molecule"
+  },
+  {
+    "at_ms": 1900,
+    "type": "segment.building",
+    "idx": 0,
+    "scene": 0
+  },
+  {
+    "at_ms": 2100,
+    "type": "segment.building",
+    "idx": 1,
+    "scene": 1
+  },
+  {
+    "at_ms": 2200,
+    "type": "job.progress",
+    "job_id": "job-heart-build",
+    "stage": "building_video",
+    "pct": 20,
+    "message": "Building video (0/7 blocks ready)…"
+  },
+  {
+    "at_ms": 3000,
+    "type": "segment.ready",
+    "idx": 0,
+    "manifest": {
+      "id": "seg-0",
+      "idx": 0,
+      "scene": 0,
+      "start_ms": 0,
+      "duration_ms": 7498,
+      "status": "ready",
+      "narration": "Rivers of blood race constantly through your body to keep every cell alive. Let's dive straight into the engine driving it all: your heart.",
+      "svg": "/fixtures/heart/b1-body.svg",
+      "audio": "/fixtures/heart/seg-0.mp3",
+      "captions": [
+        {
+          "w": "Rivers",
+          "t": 80,
+          "d": 354
+        },
+        {
+          "w": "of",
+          "t": 434,
+          "d": 118
+        },
+        {
+          "w": "blood",
+          "t": 551,
+          "d": 295
+        },
+        {
+          "w": "race",
+          "t": 846,
+          "d": 236
+        },
+        {
+          "w": "constantly",
+          "t": 1082,
+          "d": 589
+        },
+        {
+          "w": "through",
+          "t": 1671,
+          "d": 413
+        },
+        {
+          "w": "your",
+          "t": 2084,
+          "d": 236
+        },
+        {
+          "w": "body",
+          "t": 2319,
+          "d": 236
+        },
+        {
+          "w": "to",
+          "t": 2555,
+          "d": 118
+        },
+        {
+          "w": "keep",
+          "t": 2673,
+          "d": 236
+        },
+        {
+          "w": "every",
+          "t": 2909,
+          "d": 295
+        },
+        {
+          "w": "cell",
+          "t": 3203,
+          "d": 236
+        },
+        {
+          "w": "alive.",
+          "t": 3439,
+          "d": 501
+        },
+        {
+          "w": "Let's",
+          "t": 3940,
+          "d": 295
+        },
+        {
+          "w": "dive",
+          "t": 4235,
+          "d": 236
+        },
+        {
+          "w": "straight",
+          "t": 4470,
+          "d": 471
+        },
+        {
+          "w": "into",
+          "t": 4942,
+          "d": 236
+        },
+        {
+          "w": "the",
+          "t": 5178,
+          "d": 177
+        },
+        {
+          "w": "engine",
+          "t": 5354,
+          "d": 354
+        },
+        {
+          "w": "driving",
+          "t": 5708,
+          "d": 413
+        },
+        {
+          "w": "it",
+          "t": 6120,
+          "d": 118
+        },
+        {
+          "w": "all:",
+          "t": 6238,
+          "d": 383
+        },
+        {
+          "w": "your",
+          "t": 6621,
+          "d": 236
+        },
+        {
+          "w": "heart.",
+          "t": 6857,
+          "d": 501
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:heart",
+        "dive_at_end": true,
+        "zoom": 1.22
+      },
+      "animation": null,
+      "animation_code": null,
+      "highlights": [
+        {
+          "part": "lung",
+          "at": 1800,
+          "duration_ms": 1600
+        },
+        {
+          "part": "heart",
+          "at": 5200,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 3100,
+    "type": "scene.ready",
+    "idx": 0,
+    "scene": {
+      "idx": 0,
+      "title": "Human circulatory system",
+      "f13_request": "the human circulatory system, labelled",
+      "svg_url": "/fixtures/heart/b1-body.svg",
+      "scale": "1.7 m",
+      "dive_into": "heart",
+      "narration": "Rivers of blood race constantly through your body to keep every cell alive. Let's dive straight into the engine driving it all: your heart.",
+      "audio_url": "/fixtures/heart/seg-0.mp3",
+      "animation_code": null,
+      "parts": [
+        {
+          "part_key": "superior-vena-cava",
+          "scene_idx": 0,
+          "name": "Superior vena cava",
+          "note": "Brings oxygen-poor blood from the upper body back to the heart.",
+          "note_audio_url": "/fixtures/heart/parts/1-superior-vena-cava.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "lung",
+          "scene_idx": 0,
+          "name": "Lung",
+          "note": "Adds fresh oxygen to the blood and removes carbon dioxide.",
+          "note_audio_url": "/fixtures/heart/parts/1-lung.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "pulmonary-artery",
+          "scene_idx": 0,
+          "name": "Pulmonary artery",
+          "note": "Carries oxygen-poor blood from the heart to the lungs.",
+          "note_audio_url": "/fixtures/heart/parts/1-pulmonary-artery.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "pulmonary-vein",
+          "scene_idx": 0,
+          "name": "Pulmonary vein",
+          "note": "Delivers oxygen-rich blood from the lungs to the heart.",
+          "note_audio_url": "/fixtures/heart/parts/1-pulmonary-vein.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "heart",
+          "scene_idx": 0,
+          "name": "Heart",
+          "note": "Muscular pump that pushes blood throughout the entire body.",
+          "note_audio_url": "/fixtures/heart/parts/1-heart.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "aorta",
+          "scene_idx": 0,
+          "name": "Aorta",
+          "note": "Main artery carrying oxygen-rich blood from the heart to the body.",
+          "note_audio_url": "/fixtures/heart/parts/1-aorta.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "inferior-vena-cava",
+          "scene_idx": 0,
+          "name": "Inferior vena cava",
+          "note": "Returns oxygen-poor blood from the lower body to the heart.",
+          "note_audio_url": "/fixtures/heart/parts/1-inferior-vena-cava.mp3",
+          "has_explainer": false
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 3200,
+    "type": "job.progress",
+    "job_id": "job-heart-build",
+    "stage": "building_video",
+    "pct": 28,
+    "message": "Building video (1/7 blocks ready · 7.5 s buffered)…"
+  },
+  {
+    "at_ms": 5800,
+    "type": "segment.building",
+    "idx": 2,
+    "scene": 2
+  },
+  {
+    "at_ms": 9800,
+    "type": "segment.ready",
+    "idx": 1,
+    "manifest": {
+      "id": "seg-1",
+      "idx": 1,
+      "scene": 1,
+      "start_ms": 7498,
+      "duration_ms": 8870,
+      "status": "ready",
+      "narration": "Four chambers and four one-way valves beat in rhythm over a hundred thousand times a day. Zoom into the thick, muscular wall of the left ventricle.",
+      "svg": "/fixtures/heart/b2-heart.svg",
+      "audio": "/fixtures/heart/seg-1.mp3",
+      "captions": [
+        {
+          "w": "Four",
+          "t": 80,
+          "d": 266
+        },
+        {
+          "w": "chambers",
+          "t": 346,
+          "d": 531
+        },
+        {
+          "w": "and",
+          "t": 877,
+          "d": 199
+        },
+        {
+          "w": "four",
+          "t": 1077,
+          "d": 266
+        },
+        {
+          "w": "one-way",
+          "t": 1342,
+          "d": 465
+        },
+        {
+          "w": "valves",
+          "t": 1807,
+          "d": 399
+        },
+        {
+          "w": "beat",
+          "t": 2206,
+          "d": 266
+        },
+        {
+          "w": "in",
+          "t": 2472,
+          "d": 133
+        },
+        {
+          "w": "rhythm",
+          "t": 2605,
+          "d": 399
+        },
+        {
+          "w": "over",
+          "t": 3003,
+          "d": 266
+        },
+        {
+          "w": "a",
+          "t": 3269,
+          "d": 133
+        },
+        {
+          "w": "hundred",
+          "t": 3402,
+          "d": 465
+        },
+        {
+          "w": "thousand",
+          "t": 3867,
+          "d": 531
+        },
+        {
+          "w": "times",
+          "t": 4398,
+          "d": 332
+        },
+        {
+          "w": "a",
+          "t": 4731,
+          "d": 133
+        },
+        {
+          "w": "day.",
+          "t": 4863,
+          "d": 432
+        },
+        {
+          "w": "Zoom",
+          "t": 5295,
+          "d": 266
+        },
+        {
+          "w": "into",
+          "t": 5561,
+          "d": 266
+        },
+        {
+          "w": "the",
+          "t": 5827,
+          "d": 199
+        },
+        {
+          "w": "thick,",
+          "t": 6026,
+          "d": 478
+        },
+        {
+          "w": "muscular",
+          "t": 6504,
+          "d": 531
+        },
+        {
+          "w": "wall",
+          "t": 7036,
+          "d": 266
+        },
+        {
+          "w": "of",
+          "t": 7302,
+          "d": 133
+        },
+        {
+          "w": "the",
+          "t": 7434,
+          "d": 199
+        },
+        {
+          "w": "left",
+          "t": 7634,
+          "d": 266
+        },
+        {
+          "w": "ventricle.",
+          "t": 7900,
+          "d": 830
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:left-ventricle",
+        "dive_at_end": true,
+        "zoom": 1.22
+      },
+      "animation": null,
+      "animation_code": null,
+      "highlights": [
+        {
+          "part": "right-atrium",
+          "at": 1400,
+          "duration_ms": 1600
+        },
+        {
+          "part": "tricuspid-valve",
+          "at": 2900,
+          "duration_ms": 1600
+        },
+        {
+          "part": "left-ventricle",
+          "at": 6100,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 9900,
+    "type": "scene.ready",
+    "idx": 1,
+    "scene": {
+      "idx": 1,
+      "title": "The human heart",
+      "f13_request": "the human heart, labelled",
+      "svg_url": "/fixtures/heart/b2-heart.svg",
+      "scale": "12 cm",
+      "dive_into": "left-ventricle",
+      "narration": "Four chambers and four one-way valves beat in rhythm over a hundred thousand times a day. Zoom into the thick, muscular wall of the left ventricle.",
+      "audio_url": "/fixtures/heart/seg-1.mp3",
+      "animation_code": null,
+      "parts": [
+        {
+          "part_key": "superior-vena-cava",
+          "scene_idx": 1,
+          "name": "Superior vena cava",
+          "note": "Drains deoxygenated blood from the head and arms into the right atrium.",
+          "note_audio_url": "/fixtures/heart/parts/2-superior-vena-cava.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "pulmonary-valve",
+          "scene_idx": 1,
+          "name": "Pulmonary valve",
+          "note": "Stops blood from flowing backward into the right ventricle.",
+          "note_audio_url": "/fixtures/heart/parts/2-pulmonary-valve.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "right-atrium",
+          "scene_idx": 1,
+          "name": "Right atrium",
+          "note": "Receives oxygen-poor blood returning from the body.",
+          "note_audio_url": "/fixtures/heart/parts/2-right-atrium.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "tricuspid-valve",
+          "scene_idx": 1,
+          "name": "Tricuspid valve",
+          "note": "Controls blood flow from the right atrium into the right ventricle.",
+          "note_audio_url": "/fixtures/heart/parts/2-tricuspid-valve.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "inferior-vena-cava",
+          "scene_idx": 1,
+          "name": "Inferior vena cava",
+          "note": "Drains deoxygenated blood from the lower body into the right atrium.",
+          "note_audio_url": "/fixtures/heart/parts/2-inferior-vena-cava.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "right-ventricle",
+          "scene_idx": 1,
+          "name": "Right ventricle",
+          "note": "Pumps oxygen-poor blood out toward the lungs.",
+          "note_audio_url": "/fixtures/heart/parts/2-right-ventricle.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "aorta",
+          "scene_idx": 1,
+          "name": "Aorta",
+          "note": "Distributes freshly oxygenated blood to the rest of the body.",
+          "note_audio_url": "/fixtures/heart/parts/2-aorta.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "pulmonary-artery",
+          "scene_idx": 1,
+          "name": "Pulmonary artery",
+          "note": "Channels blood from the right ventricle to both lungs.",
+          "note_audio_url": "/fixtures/heart/parts/2-pulmonary-artery.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "aortic-valve",
+          "scene_idx": 1,
+          "name": "Aortic valve",
+          "note": "Prevents blood in the aorta from leaking back into the left ventricle.",
+          "note_audio_url": "/fixtures/heart/parts/2-aortic-valve.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "pulmonary-vein",
+          "scene_idx": 1,
+          "name": "Pulmonary vein",
+          "note": "Brings newly oxygenated blood from the lungs into the left atrium.",
+          "note_audio_url": "/fixtures/heart/parts/2-pulmonary-vein.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "left-atrium",
+          "scene_idx": 1,
+          "name": "Left atrium",
+          "note": "Receives oxygen-rich blood from the lungs and pushes it downward.",
+          "note_audio_url": "/fixtures/heart/parts/2-left-atrium.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "bicuspid-valve",
+          "scene_idx": 1,
+          "name": "Bicuspid valve",
+          "note": "Lets blood enter the left ventricle and blocks backflow.",
+          "note_audio_url": "/fixtures/heart/parts/2-bicuspid-valve.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "left-ventricle",
+          "scene_idx": 1,
+          "name": "Left ventricle",
+          "note": "Thickest chamber that pumps oxygen-rich blood out to the whole body.",
+          "note_audio_url": "/fixtures/heart/parts/2-left-ventricle.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "septum",
+          "scene_idx": 1,
+          "name": "Septum",
+          "note": "Muscular wall separating the left and right sides of the heart.",
+          "note_audio_url": "/fixtures/heart/parts/2-septum.mp3",
+          "has_explainer": false
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 10000,
+    "type": "job.progress",
+    "job_id": "job-heart-build",
+    "stage": "playable",
+    "pct": 44,
+    "message": "Building video (2/7 blocks ready · 16.4 s buffered) — ready to play!"
+  },
+  {
+    "at_ms": 11600,
+    "type": "segment.building",
+    "idx": 3,
+    "scene": 3
+  },
+  {
+    "at_ms": 14000,
+    "type": "segment.ready",
+    "idx": 2,
+    "manifest": {
+      "id": "seg-2",
+      "idx": 2,
+      "scene": 2,
+      "start_ms": 16368,
+      "duration_ms": 8756,
+      "status": "ready",
+      "narration": "Protective layers wrap the outside and smooth lining coats the inside. Between them lies the powerhouse layer doing the squeezing: the myocardium.",
+      "svg": "/fixtures/heart/b3-wall.svg",
+      "audio": "/fixtures/heart/seg-2.mp3",
+      "captions": [
+        {
+          "w": "Protective",
+          "t": 80,
+          "d": 644
+        },
+        {
+          "w": "layers",
+          "t": 724,
+          "d": 387
+        },
+        {
+          "w": "wrap",
+          "t": 1111,
+          "d": 258
+        },
+        {
+          "w": "the",
+          "t": 1368,
+          "d": 193
+        },
+        {
+          "w": "outside",
+          "t": 1562,
+          "d": 451
+        },
+        {
+          "w": "and",
+          "t": 2013,
+          "d": 193
+        },
+        {
+          "w": "smooth",
+          "t": 2206,
+          "d": 387
+        },
+        {
+          "w": "lining",
+          "t": 2592,
+          "d": 387
+        },
+        {
+          "w": "coats",
+          "t": 2979,
+          "d": 322
+        },
+        {
+          "w": "the",
+          "t": 3301,
+          "d": 193
+        },
+        {
+          "w": "inside.",
+          "t": 3494,
+          "d": 612
+        },
+        {
+          "w": "Between",
+          "t": 4106,
+          "d": 451
+        },
+        {
+          "w": "them",
+          "t": 4557,
+          "d": 258
+        },
+        {
+          "w": "lies",
+          "t": 4815,
+          "d": 258
+        },
+        {
+          "w": "the",
+          "t": 5073,
+          "d": 193
+        },
+        {
+          "w": "powerhouse",
+          "t": 5266,
+          "d": 644
+        },
+        {
+          "w": "layer",
+          "t": 5910,
+          "d": 322
+        },
+        {
+          "w": "doing",
+          "t": 6232,
+          "d": 322
+        },
+        {
+          "w": "the",
+          "t": 6554,
+          "d": 193
+        },
+        {
+          "w": "squeezing:",
+          "t": 6748,
+          "d": 805
+        },
+        {
+          "w": "the",
+          "t": 7553,
+          "d": 193
+        },
+        {
+          "w": "myocardium.",
+          "t": 7746,
+          "d": 870
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:myocardium",
+        "dive_at_end": true,
+        "zoom": 1.22
+      },
+      "animation": null,
+      "animation_code": null,
+      "highlights": [
+        {
+          "part": "fibrous-pericardium",
+          "at": 1200,
+          "duration_ms": 1600
+        },
+        {
+          "part": "endocardium",
+          "at": 3400,
+          "duration_ms": 1600
+        },
+        {
+          "part": "myocardium",
+          "at": 6300,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 14100,
+    "type": "scene.ready",
+    "idx": 2,
+    "scene": {
+      "idx": 2,
+      "title": "Layers of the heart wall",
+      "f13_request": "cross-section of the heart wall, labelled",
+      "svg_url": "/fixtures/heart/b3-wall.svg",
+      "scale": "2 cm",
+      "dive_into": "myocardium",
+      "narration": "Protective layers wrap the outside and smooth lining coats the inside. Between them lies the powerhouse layer doing the squeezing: the myocardium.",
+      "audio_url": "/fixtures/heart/seg-2.mp3",
+      "animation_code": null,
+      "parts": [
+        {
+          "part_key": "fibrous-pericardium",
+          "scene_idx": 2,
+          "name": "Fibrous pericardium",
+          "note": "Tough outer sac that protects the heart and anchors it in place.",
+          "note_audio_url": "/fixtures/heart/parts/3-fibrous-pericardium.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "parietal-pericardium",
+          "scene_idx": 2,
+          "name": "Parietal layer of serous pericardium",
+          "note": "Outer slick layer that lines the inside of the fibrous sac.",
+          "note_audio_url": "/fixtures/heart/parts/3-parietal-pericardium.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "pericardial-cavity",
+          "scene_idx": 2,
+          "name": "Pericardial cavity",
+          "note": "Fluid-filled gap that reduces friction every time the heart beats.",
+          "note_audio_url": "/fixtures/heart/parts/3-pericardial-cavity.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "epicardium",
+          "scene_idx": 2,
+          "name": "Epicardium (visceral layer of serous pericardium)",
+          "note": "Protective outer surface clinging directly to the heart muscle.",
+          "note_audio_url": "/fixtures/heart/parts/3-epicardium.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "myocardium",
+          "scene_idx": 2,
+          "name": "Myocardium",
+          "note": "Thick middle layer of cardiac muscle tissue that contracts to pump blood.",
+          "note_audio_url": "/fixtures/heart/parts/3-myocardium.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "endocardium",
+          "scene_idx": 2,
+          "name": "Endocardium",
+          "note": "Smooth inner lining keeping blood flowing cleanly through the chambers.",
+          "note_audio_url": "/fixtures/heart/parts/3-endocardium.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "chamber",
+          "scene_idx": 2,
+          "name": "Blood in the heart chamber",
+          "note": "Open space inside the heart holding blood between beats.",
+          "note_audio_url": "/fixtures/heart/parts/3-chamber.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "coronary-artery",
+          "scene_idx": 2,
+          "name": "Coronary artery",
+          "note": "Supplies fresh oxygen and fuel directly to the working heart muscle.",
+          "note_audio_url": "/fixtures/heart/parts/3-coronary-artery.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "coronary-vein",
+          "scene_idx": 2,
+          "name": "Coronary vein",
+          "note": "Carries waste and deoxygenated blood away from the heart muscle.",
+          "note_audio_url": "/fixtures/heart/parts/3-coronary-vein.mp3",
+          "has_explainer": false
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 15000,
+    "type": "job.progress",
+    "job_id": "job-exp-rbc",
+    "stage": "explainer.started",
+    "pct": 10,
+    "message": "Rendering bonus level in sandbox: Inside a Red Blood Cell…"
+  },
+  {
+    "at_ms": 15800,
+    "type": "segment.building",
+    "idx": 4,
+    "scene": 4
+  },
+  {
+    "at_ms": 17600,
+    "type": "segment.ready",
+    "idx": 3,
+    "manifest": {
+      "id": "seg-3",
+      "idx": 3,
+      "scene": 3,
+      "start_ms": 25124,
+      "duration_ms": 8969,
+      "status": "ready",
+      "narration": "Webs of branching fibres lock together so the beat spreads in an instant. Let's enter a single muscle cell to see what fuels its tireless grip.",
+      "svg": "/fixtures/heart/b4-cell.svg",
+      "audio": "/fixtures/heart/seg-3.mp3",
+      "captions": [
+        {
+          "w": "Webs",
+          "t": 80,
+          "d": 282
+        },
+        {
+          "w": "of",
+          "t": 362,
+          "d": 141
+        },
+        {
+          "w": "branching",
+          "t": 503,
+          "d": 635
+        },
+        {
+          "w": "fibres",
+          "t": 1138,
+          "d": 423
+        },
+        {
+          "w": "lock",
+          "t": 1562,
+          "d": 282
+        },
+        {
+          "w": "together",
+          "t": 1844,
+          "d": 564
+        },
+        {
+          "w": "so",
+          "t": 2408,
+          "d": 141
+        },
+        {
+          "w": "the",
+          "t": 2549,
+          "d": 212
+        },
+        {
+          "w": "beat",
+          "t": 2761,
+          "d": 282
+        },
+        {
+          "w": "spreads",
+          "t": 3043,
+          "d": 494
+        },
+        {
+          "w": "in",
+          "t": 3537,
+          "d": 141
+        },
+        {
+          "w": "an",
+          "t": 3678,
+          "d": 141
+        },
+        {
+          "w": "instant.",
+          "t": 3819,
+          "d": 741
+        },
+        {
+          "w": "Let's",
+          "t": 4560,
+          "d": 353
+        },
+        {
+          "w": "enter",
+          "t": 4913,
+          "d": 353
+        },
+        {
+          "w": "a",
+          "t": 5266,
+          "d": 141
+        },
+        {
+          "w": "single",
+          "t": 5407,
+          "d": 423
+        },
+        {
+          "w": "muscle",
+          "t": 5830,
+          "d": 423
+        },
+        {
+          "w": "cell",
+          "t": 6254,
+          "d": 282
+        },
+        {
+          "w": "to",
+          "t": 6536,
+          "d": 141
+        },
+        {
+          "w": "see",
+          "t": 6677,
+          "d": 212
+        },
+        {
+          "w": "what",
+          "t": 6889,
+          "d": 282
+        },
+        {
+          "w": "fuels",
+          "t": 7171,
+          "d": 353
+        },
+        {
+          "w": "its",
+          "t": 7524,
+          "d": 212
+        },
+        {
+          "w": "tireless",
+          "t": 7735,
+          "d": 564
+        },
+        {
+          "w": "grip.",
+          "t": 8300,
+          "d": 529
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:cell",
+        "dive_at_end": true,
+        "zoom": 1.22
+      },
+      "animation": null,
+      "animation_code": null,
+      "highlights": [
+        {
+          "part": "branch",
+          "at": 1400,
+          "duration_ms": 1600
+        },
+        {
+          "part": "intercalated-disc",
+          "at": 3200,
+          "duration_ms": 1600
+        },
+        {
+          "part": "cell",
+          "at": 5800,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 17700,
+    "type": "scene.ready",
+    "idx": 3,
+    "scene": {
+      "idx": 3,
+      "title": "Cardiac muscle cell",
+      "f13_request": "a cardiac muscle cell, labelled",
+      "svg_url": "/fixtures/heart/b4-cell.svg",
+      "scale": "100 µm",
+      "dive_into": "cell",
+      "narration": "Webs of branching fibres lock together so the beat spreads in an instant. Let's enter a single muscle cell to see what fuels its tireless grip.",
+      "audio_url": "/fixtures/heart/seg-3.mp3",
+      "animation_code": null,
+      "parts": [
+        {
+          "part_key": "branch",
+          "scene_idx": 3,
+          "name": "Branch",
+          "note": "Connects with neighboring cells to form a tight, three-dimensional web.",
+          "note_audio_url": "/fixtures/heart/parts/4-branch.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "cell",
+          "scene_idx": 3,
+          "name": "Muscle cell",
+          "note": "Specialized heart muscle cell that contracts tirelessly without resting.",
+          "note_audio_url": "/fixtures/heart/parts/4-cell.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "nucleus",
+          "scene_idx": 3,
+          "name": "Nucleus",
+          "note": "Holds the DNA instructions needed to maintain and repair the cell.",
+          "note_audio_url": "/fixtures/heart/parts/4-nucleus.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "intercalated-disc",
+          "scene_idx": 3,
+          "name": "Intercalated disc",
+          "note": "Junction linking cells mechanically and passing electrical signals rapidly.",
+          "note_audio_url": "/fixtures/heart/parts/4-intercalated-disc.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "striations",
+          "scene_idx": 3,
+          "name": "Striations",
+          "note": "Striped bands of protein filaments that slide past each other to contract.",
+          "note_audio_url": "/fixtures/heart/parts/4-striations.mp3",
+          "has_explainer": false
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 19200,
+    "type": "segment.building",
+    "idx": 5,
+    "scene": 5
+  },
+  {
+    "at_ms": 21000,
+    "type": "segment.ready",
+    "idx": 4,
+    "manifest": {
+      "id": "seg-4",
+      "idx": 4,
+      "scene": 4,
+      "start_ms": 34093,
+      "duration_ms": 9654,
+      "status": "ready",
+      "narration": "Heart cells are packed with thousands of tiny power plants called mitochondria. Dive onto the folded inner membrane where chemical energy is forged.",
+      "svg": "/fixtures/heart/b5-mito.svg",
+      "audio": "/fixtures/heart/seg-4.mp3",
+      "captions": [
+        {
+          "w": "Heart",
+          "t": 80,
+          "d": 360
+        },
+        {
+          "w": "cells",
+          "t": 440,
+          "d": 360
+        },
+        {
+          "w": "are",
+          "t": 800,
+          "d": 216
+        },
+        {
+          "w": "packed",
+          "t": 1016,
+          "d": 432
+        },
+        {
+          "w": "with",
+          "t": 1448,
+          "d": 288
+        },
+        {
+          "w": "thousands",
+          "t": 1736,
+          "d": 648
+        },
+        {
+          "w": "of",
+          "t": 2384,
+          "d": 144
+        },
+        {
+          "w": "tiny",
+          "t": 2529,
+          "d": 288
+        },
+        {
+          "w": "power",
+          "t": 2817,
+          "d": 360
+        },
+        {
+          "w": "plants",
+          "t": 3177,
+          "d": 432
+        },
+        {
+          "w": "called",
+          "t": 3609,
+          "d": 432
+        },
+        {
+          "w": "mitochondria.",
+          "t": 4041,
+          "d": 1116
+        },
+        {
+          "w": "Dive",
+          "t": 5157,
+          "d": 288
+        },
+        {
+          "w": "onto",
+          "t": 5445,
+          "d": 288
+        },
+        {
+          "w": "the",
+          "t": 5733,
+          "d": 216
+        },
+        {
+          "w": "folded",
+          "t": 5949,
+          "d": 432
+        },
+        {
+          "w": "inner",
+          "t": 6381,
+          "d": 360
+        },
+        {
+          "w": "membrane",
+          "t": 6741,
+          "d": 576
+        },
+        {
+          "w": "where",
+          "t": 7318,
+          "d": 360
+        },
+        {
+          "w": "chemical",
+          "t": 7678,
+          "d": 576
+        },
+        {
+          "w": "energy",
+          "t": 8254,
+          "d": 432
+        },
+        {
+          "w": "is",
+          "t": 8686,
+          "d": 144
+        },
+        {
+          "w": "forged.",
+          "t": 8830,
+          "d": 684
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:inner-membrane",
+        "dive_at_end": true,
+        "zoom": 1.22
+      },
+      "animation": null,
+      "animation_code": null,
+      "highlights": [
+        {
+          "part": "cristae",
+          "at": 2600,
+          "duration_ms": 1600
+        },
+        {
+          "part": "inner-membrane",
+          "at": 5600,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 21100,
+    "type": "scene.ready",
+    "idx": 4,
+    "scene": {
+      "idx": 4,
+      "title": "Mitochondrion",
+      "f13_request": "a mitochondrion, labelled",
+      "svg_url": "/fixtures/heart/b5-mito.svg",
+      "scale": "1 µm",
+      "dive_into": "inner-membrane",
+      "narration": "Heart cells are packed with thousands of tiny power plants called mitochondria. Dive onto the folded inner membrane where chemical energy is forged.",
+      "audio_url": "/fixtures/heart/seg-4.mp3",
+      "animation_code": null,
+      "parts": [
+        {
+          "part_key": "outer-membrane",
+          "scene_idx": 4,
+          "name": "Outer membrane",
+          "note": "Smooth boundary letting small nutrient molecules enter the mitochondrion.",
+          "note_audio_url": "/fixtures/heart/parts/5-outer-membrane.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "intermembrane-space",
+          "scene_idx": 4,
+          "name": "Intermembrane space",
+          "note": "Narrow chamber that traps protons to drive energy production.",
+          "note_audio_url": "/fixtures/heart/parts/5-intermembrane-space.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "inner-membrane",
+          "scene_idx": 4,
+          "name": "Inner membrane",
+          "note": "Barrier studded with molecular machines that manufacture ATP.",
+          "note_audio_url": "/fixtures/heart/parts/5-inner-membrane.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "cristae",
+          "scene_idx": 4,
+          "name": "Crista",
+          "note": "Deep folds that vastly increase the surface area for making energy.",
+          "note_audio_url": "/fixtures/heart/parts/5-cristae.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "matrix",
+          "scene_idx": 4,
+          "name": "Matrix",
+          "note": "Inner fluid packed with enzymes that break down fuel molecules.",
+          "note_audio_url": "/fixtures/heart/parts/5-matrix.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "dna",
+          "scene_idx": 4,
+          "name": "Circular DNA",
+          "note": "Mitochondrion's own genetic loop coding for essential energy proteins.",
+          "note_audio_url": "/fixtures/heart/parts/5-dna.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "ribosomes",
+          "scene_idx": 4,
+          "name": "70S ribosome",
+          "note": "Tiny builders inside the matrix that assemble mitochondrial proteins.",
+          "note_audio_url": "/fixtures/heart/parts/5-ribosomes.mp3",
+          "has_explainer": false
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 21300,
+    "type": "job.progress",
+    "job_id": "job-heart-build",
+    "stage": "segments",
+    "pct": 78,
+    "message": "5 of 7 blocks ready…"
+  },
+  {
+    "at_ms": 22100,
+    "type": "segment.building",
+    "idx": 6,
+    "scene": 5
+  },
+  {
+    "at_ms": 23400,
+    "type": "segment.ready",
+    "idx": 5,
+    "manifest": {
+      "id": "seg-5",
+      "idx": 5,
+      "scene": 5,
+      "start_ms": 43747,
+      "duration_ms": 9394,
+      "status": "ready",
+      "narration": "Meet ATP, your body's tiny rechargeable battery. Snapping the end off its chain of phosphate groups releases the exact spark that makes your heart contract.",
+      "svg": "/fixtures/heart/b6-atp.svg",
+      "audio": "/fixtures/heart/seg-5.mp3",
+      "captions": [
+        {
+          "w": "Meet",
+          "t": 80,
+          "d": 266
+        },
+        {
+          "w": "ATP,",
+          "t": 346,
+          "d": 345
+        },
+        {
+          "w": "your",
+          "t": 691,
+          "d": 266
+        },
+        {
+          "w": "body's",
+          "t": 956,
+          "d": 398
+        },
+        {
+          "w": "tiny",
+          "t": 1355,
+          "d": 266
+        },
+        {
+          "w": "rechargeable",
+          "t": 1620,
+          "d": 797
+        },
+        {
+          "w": "battery.",
+          "t": 2417,
+          "d": 697
+        },
+        {
+          "w": "Snapping",
+          "t": 3114,
+          "d": 531
+        },
+        {
+          "w": "the",
+          "t": 3645,
+          "d": 199
+        },
+        {
+          "w": "end",
+          "t": 3844,
+          "d": 199
+        },
+        {
+          "w": "off",
+          "t": 4043,
+          "d": 199
+        },
+        {
+          "w": "its",
+          "t": 4242,
+          "d": 199
+        },
+        {
+          "w": "chain",
+          "t": 4441,
+          "d": 332
+        },
+        {
+          "w": "of",
+          "t": 4773,
+          "d": 133
+        },
+        {
+          "w": "phosphate",
+          "t": 4906,
+          "d": 597
+        },
+        {
+          "w": "groups",
+          "t": 5503,
+          "d": 398
+        },
+        {
+          "w": "releases",
+          "t": 5902,
+          "d": 531
+        },
+        {
+          "w": "the",
+          "t": 6433,
+          "d": 199
+        },
+        {
+          "w": "exact",
+          "t": 6632,
+          "d": 332
+        },
+        {
+          "w": "spark",
+          "t": 6964,
+          "d": 332
+        },
+        {
+          "w": "that",
+          "t": 7296,
+          "d": 266
+        },
+        {
+          "w": "makes",
+          "t": 7561,
+          "d": 332
+        },
+        {
+          "w": "your",
+          "t": 7893,
+          "d": 266
+        },
+        {
+          "w": "heart",
+          "t": 8159,
+          "d": 332
+        },
+        {
+          "w": "contract.",
+          "t": 8491,
+          "d": 763
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:phosphate",
+        "dive_at_end": false,
+        "zoom": 1.22
+      },
+      "animation": null,
+      "animation_code": null,
+      "highlights": [
+        {
+          "part": "adenosine",
+          "at": 1800,
+          "duration_ms": 1600
+        },
+        {
+          "part": "phosphate",
+          "at": 4800,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 23500,
+    "type": "scene.ready",
+    "idx": 5,
+    "scene": {
+      "idx": 5,
+      "title": "ATP molecule",
+      "f13_request": "the structure of an ATP molecule",
+      "svg_url": "/fixtures/heart/b6-atp.svg",
+      "scale": "1.5 nm",
+      "dive_into": null,
+      "narration": "Meet ATP, your body's tiny rechargeable battery. Snapping the end off its chain of phosphate groups releases the exact spark that makes your heart contract.",
+      "audio_url": "/fixtures/heart/seg-5.mp3",
+      "animation_code": null,
+      "parts": [
+        {
+          "part_key": "phosphate",
+          "scene_idx": 5,
+          "name": "Phosphate groups",
+          "note": "Chain of three groups whose chemical bonds release energy when broken.",
+          "note_audio_url": "/fixtures/heart/parts/6-phosphate.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "sugar",
+          "scene_idx": 5,
+          "name": "Ribose",
+          "note": "Five-carbon ribose ring forming the central structural bridge of ATP.",
+          "note_audio_url": "/fixtures/heart/parts/6-sugar.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "adenine",
+          "scene_idx": 5,
+          "name": "Adenine",
+          "note": "Nitrogen-rich base that helps enzymes recognize and grab the molecule.",
+          "note_audio_url": "/fixtures/heart/parts/6-adenine.mp3",
+          "has_explainer": false
+        },
+        {
+          "part_key": "adenosine",
+          "scene_idx": 5,
+          "name": "Adenosine",
+          "note": "Combined adenine and ribose unit serving as the molecule's core handle.",
+          "note_audio_url": "/fixtures/heart/parts/6-adenosine.mp3",
+          "has_explainer": false
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 24600,
+    "type": "segment.ready",
+    "idx": 6,
+    "manifest": {
+      "id": "seg-6",
+      "idx": 6,
+      "scene": 5,
+      "start_ms": 53141,
+      "duration_ms": 6375,
+      "status": "ready",
+      "narration": "Trillions of these tiny ATP sparks fire in unison to create every single beat of your heart.",
+      "svg": "/fixtures/heart/b6-atp.svg",
+      "audio": "/fixtures/heart/seg-6.mp3",
+      "captions": [
+        {
+          "w": "Trillions",
+          "t": 80,
+          "d": 706
+        },
+        {
+          "w": "of",
+          "t": 786,
+          "d": 157
+        },
+        {
+          "w": "these",
+          "t": 942,
+          "d": 392
+        },
+        {
+          "w": "tiny",
+          "t": 1335,
+          "d": 314
+        },
+        {
+          "w": "ATP",
+          "t": 1648,
+          "d": 235
+        },
+        {
+          "w": "sparks",
+          "t": 1883,
+          "d": 470
+        },
+        {
+          "w": "fire",
+          "t": 2354,
+          "d": 314
+        },
+        {
+          "w": "in",
+          "t": 2667,
+          "d": 157
+        },
+        {
+          "w": "unison",
+          "t": 2824,
+          "d": 470
+        },
+        {
+          "w": "to",
+          "t": 3295,
+          "d": 157
+        },
+        {
+          "w": "create",
+          "t": 3452,
+          "d": 470
+        },
+        {
+          "w": "every",
+          "t": 3922,
+          "d": 392
+        },
+        {
+          "w": "single",
+          "t": 4314,
+          "d": 470
+        },
+        {
+          "w": "beat",
+          "t": 4784,
+          "d": 314
+        },
+        {
+          "w": "of",
+          "t": 5098,
+          "d": 157
+        },
+        {
+          "w": "your",
+          "t": 5255,
+          "d": 314
+        },
+        {
+          "w": "heart.",
+          "t": 5569,
+          "d": 666
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": null,
+        "dive_at_end": false,
+        "zoom": 1.0
+      },
+      "animation": null,
+      "animation_code": null,
+      "highlights": [
+        {
+          "part": "phosphate",
+          "at": 1500,
+          "duration_ms": 1600
+        },
+        {
+          "part": "adenine",
+          "at": 4200,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 25000,
+    "type": "job.progress",
+    "job_id": "job-heart-build",
+    "stage": "ready",
+    "pct": 100,
+    "message": "Lesson complete."
+  },
+  {
+    "at_ms": 25050,
+    "type": "lesson.ready",
+    "lesson_id": "heart",
+    "duration_ms": 59516,
+    "segments_count": 7
+  },
+  {
+    "at_ms": 25200,
+    "type": "leaderboard.updated",
+    "lesson_id": "heart",
+    "players": [
+      {
+        "rank": 1,
+        "user_id": "usr-maya",
+        "name": "Maya",
+        "points": 25,
+        "streak": 2,
+        "is_me": false
+      },
+      {
+        "rank": 2,
+        "user_id": "usr-leo",
+        "name": "Leo",
+        "points": 10,
+        "streak": 1,
+        "is_me": false
+      }
+    ]
+  },
+  {
+    "at_ms": 35000,
+    "type": "explainer.ready",
+    "lesson_id": "heart",
+    "job_id": "job-exp-rbc",
+    "source": "question",
+    "title": "Inside a Red Blood Cell",
+    "segments": [
+      {
+        "id": "bonus-rbc-0",
+        "idx": 0,
+        "scene": 0,
+        "start_ms": 0,
+        "duration_ms": 8622,
+        "status": "ready",
+        "narration": "Each drop of blood carries millions of flexible red blood cells shaped like tiny pinched discs, letting oxygen diffuse rapidly across their thin membrane.",
+        "svg": "/fixtures/heart/bonus-rbc.svg",
+        "audio": "/fixtures/heart/bonus-rbc-0.mp3",
+        "captions": [
+          {
+            "w": "Each",
+            "t": 80,
+            "d": 250
+          },
+          {
+            "w": "drop",
+            "t": 330,
+            "d": 250
+          },
+          {
+            "w": "of",
+            "t": 579,
+            "d": 125
+          },
+          {
+            "w": "blood",
+            "t": 704,
+            "d": 312
+          },
+          {
+            "w": "carries",
+            "t": 1016,
+            "d": 437
+          },
+          {
+            "w": "millions",
+            "t": 1452,
+            "d": 499
+          },
+          {
+            "w": "of",
+            "t": 1951,
+            "d": 125
+          },
+          {
+            "w": "flexible",
+            "t": 2076,
+            "d": 499
+          },
+          {
+            "w": "red",
+            "t": 2575,
+            "d": 187
+          },
+          {
+            "w": "blood",
+            "t": 2762,
+            "d": 312
+          },
+          {
+            "w": "cells",
+            "t": 3074,
+            "d": 312
+          },
+          {
+            "w": "shaped",
+            "t": 3386,
+            "d": 374
+          },
+          {
+            "w": "like",
+            "t": 3760,
+            "d": 250
+          },
+          {
+            "w": "tiny",
+            "t": 4010,
+            "d": 250
+          },
+          {
+            "w": "pinched",
+            "t": 4259,
+            "d": 437
+          },
+          {
+            "w": "discs,",
+            "t": 4696,
+            "d": 449
+          },
+          {
+            "w": "letting",
+            "t": 5145,
+            "d": 437
+          },
+          {
+            "w": "oxygen",
+            "t": 5582,
+            "d": 374
+          },
+          {
+            "w": "diffuse",
+            "t": 5956,
+            "d": 437
+          },
+          {
+            "w": "rapidly",
+            "t": 6392,
+            "d": 437
+          },
+          {
+            "w": "across",
+            "t": 6829,
+            "d": 374
+          },
+          {
+            "w": "their",
+            "t": 7203,
+            "d": 312
+          },
+          {
+            "w": "thin",
+            "t": 7515,
+            "d": 250
+          },
+          {
+            "w": "membrane.",
+            "t": 7765,
+            "d": 717
+          }
+        ],
+        "camera": {
+          "hold": "full",
+          "push_to": "part:biconcave-disc",
+          "dive_at_end": false,
+          "zoom": 1.18
+        },
+        "animation": null,
+        "animation_code": null,
+        "highlights": [
+          {
+            "part": "biconcave-disc",
+            "at": 1300,
+            "duration_ms": 1800
+          },
+          {
+            "part": "plasma-membrane",
+            "at": 4600,
+            "duration_ms": 1800
+          }
+        ]
+      },
+      {
+        "id": "bonus-rbc-1",
+        "idx": 1,
+        "scene": 0,
+        "start_ms": 8622,
+        "duration_ms": 8580,
+        "status": "ready",
+        "narration": "Inside every red blood cell, two hundred seventy million hemoglobin proteins use iron atoms to grab oxygen in your lungs and deliver it to your beating heart.",
+        "svg": "/fixtures/heart/bonus-rbc.svg",
+        "audio": "/fixtures/heart/bonus-rbc-1.mp3",
+        "captions": [
+          {
+            "w": "Inside",
+            "t": 80,
+            "d": 370
+          },
+          {
+            "w": "every",
+            "t": 450,
+            "d": 308
+          },
+          {
+            "w": "red",
+            "t": 758,
+            "d": 185
+          },
+          {
+            "w": "blood",
+            "t": 942,
+            "d": 308
+          },
+          {
+            "w": "cell,",
+            "t": 1251,
+            "d": 382
+          },
+          {
+            "w": "two",
+            "t": 1632,
+            "d": 185
+          },
+          {
+            "w": "hundred",
+            "t": 1817,
+            "d": 431
+          },
+          {
+            "w": "seventy",
+            "t": 2249,
+            "d": 431
+          },
+          {
+            "w": "million",
+            "t": 2680,
+            "d": 431
+          },
+          {
+            "w": "hemoglobin",
+            "t": 3111,
+            "d": 616
+          },
+          {
+            "w": "proteins",
+            "t": 3727,
+            "d": 493
+          },
+          {
+            "w": "use",
+            "t": 4220,
+            "d": 185
+          },
+          {
+            "w": "iron",
+            "t": 4405,
+            "d": 246
+          },
+          {
+            "w": "atoms",
+            "t": 4651,
+            "d": 308
+          },
+          {
+            "w": "to",
+            "t": 4959,
+            "d": 123
+          },
+          {
+            "w": "grab",
+            "t": 5082,
+            "d": 246
+          },
+          {
+            "w": "oxygen",
+            "t": 5329,
+            "d": 370
+          },
+          {
+            "w": "in",
+            "t": 5699,
+            "d": 123
+          },
+          {
+            "w": "your",
+            "t": 5822,
+            "d": 246
+          },
+          {
+            "w": "lungs",
+            "t": 6068,
+            "d": 308
+          },
+          {
+            "w": "and",
+            "t": 6376,
+            "d": 185
+          },
+          {
+            "w": "deliver",
+            "t": 6561,
+            "d": 431
+          },
+          {
+            "w": "it",
+            "t": 6992,
+            "d": 123
+          },
+          {
+            "w": "to",
+            "t": 7115,
+            "d": 123
+          },
+          {
+            "w": "your",
+            "t": 7239,
+            "d": 246
+          },
+          {
+            "w": "beating",
+            "t": 7485,
+            "d": 431
+          },
+          {
+            "w": "heart.",
+            "t": 7916,
+            "d": 524
+          }
+        ],
+        "camera": {
+          "hold": "part",
+          "push_to": "part:heme-iron",
+          "dive_at_end": false,
+          "zoom": 1.35
+        },
+        "animation": null,
+        "animation_code": null,
+        "highlights": [
+          {
+            "part": "hemoglobin",
+            "at": 1400,
+            "duration_ms": 1800
+          },
+          {
+            "part": "heme-iron",
+            "at": 4300,
+            "duration_ms": 1800
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "after_segment_id": "seg-3",
+      "at_end": false,
+      "reason": "Placed at the scene boundary right after cardiac muscle cells and before mitochondria, linking how blood carries oxygen to how heart cells burn it for ATP."
+    },
+    "sources": [
+      {
+        "id": "src-nhlbi-heart",
+        "title": "How the Heart Works — NHLBI, NIH",
+        "url": "https://www.nhlbi.nih.gov/health/heart",
+        "domain": "nhlbi.nih.gov",
+        "snippet": "The human heart has four chambers and four one-way valves that keep oxygen-poor blood moving to the lungs and oxygen-rich blood flowing out to the body.",
+        "used_for": "scenes:0,1"
+      },
+      {
+        "id": "src-ncbi-rbc-hb",
+        "title": "Red Blood Cells and Hemoglobin — NCBI Bookshelf",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK2263/",
+        "domain": "ncbi.nlm.nih.gov",
+        "snippet": "Erythrocytes pack ~270 million hemoglobin tetramers inside a flexible biconcave membrane so iron-heme groups bind oxygen in the lungs and release it in working tissues.",
+        "used_for": "explainer:job-exp-rbc"
+      }
+    ]
+  }
+]

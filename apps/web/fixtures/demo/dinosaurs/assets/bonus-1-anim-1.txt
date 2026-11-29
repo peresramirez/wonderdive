@@ -1,0 +1,19 @@
+const foundLower = api.byName('lower jaw').filter((p) => p.part_key === 'lower-jaw-2');
+const lowerFallback = api.byName('lower jaw');
+const lowerTarget = foundLower.length ? foundLower : (lowerFallback.length ? lowerFallback : (parts.length ? parts : api.root));
+const foundUpper = api.byName('upper jaw').filter((p) => p.part_key === 'upper-jaw-2');
+const upperRef = foundUpper.length ? foundUpper[0] : api.body;
+
+api.loop((t) => {
+  const chewY = api.wave(t, 1.8) * 8;
+  const chewX = api.wave(t + 0.45, 1.8) * 5;
+  const chewRot = api.wave(t, 1.8) * 2.5;
+  if (Array.isArray(lowerTarget)) {
+    for (const p of lowerTarget) {
+      const piv = api.pivot(p, upperRef);
+      api.set(p, { x: chewX, y: chewY, rotate: chewRot, about: piv });
+    }
+  } else {
+    api.set(lowerTarget, { x: chewX, y: chewY, rotate: chewRot });
+  }
+});

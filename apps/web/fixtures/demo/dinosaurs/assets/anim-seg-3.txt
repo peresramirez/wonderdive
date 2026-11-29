@@ -1,0 +1,23 @@
+const found = api.byName("cretaceous");
+const target = found.length ? found : (parts.length ? parts : api.root);
+
+api.loop((t) => {
+  const pulse = 0.5 + 0.5 * api.wave(t, 2.4);
+  const scaleVal = 1 + 0.08 * pulse;
+  const opacityVal = 0.84 + 0.16 * pulse;
+  if (Array.isArray(target)) {
+    for (const p of target) {
+      api.set(p, {
+        scale: scaleVal,
+        about: [p.cx, p.cy],
+        opacity: opacityVal
+      });
+    }
+  } else {
+    api.set(target, {
+      scale: scaleVal,
+      about: [api.body.cx, api.body.cy],
+      opacity: opacityVal
+    });
+  }
+});

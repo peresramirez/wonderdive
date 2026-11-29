@@ -1,0 +1,127 @@
+.badgesLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.badgeBtn {
+  position: absolute;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+  animation: wdBadgeFadeIn 240ms ease-out both;
+}
+
+.badgeBtn:hover,
+.badgeBtn:focus-visible {
+  transform: scale(1.12);
+  outline: none;
+  z-index: 4;
+}
+
+/* Plain badge for parts without a prepared dive-in yet */
+.badgePlain {
+  background: rgba(20, 20, 22, 0.86);
+  color: #f7f4ec;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.badgePlain:hover,
+.badgePlain:focus-visible {
+  border-color: #ffcf22;
+  color: #ffcf22;
+}
+
+/* Dive-ready badge: warm gold pill with soft pulsing wave rings */
+.badgeDive {
+  background: #ffcf22;
+  color: #161512;
+  border: 1.5px solid #161512;
+  box-shadow:
+    0 2px 10px rgba(255, 207, 34, 0.55),
+    0 0 0 1px rgba(255, 207, 34, 0.45);
+  z-index: 2;
+}
+
+.badgeSelected {
+  box-shadow:
+    0 0 0 2px #ffcf22,
+    0 0 14px rgba(255, 207, 34, 0.65);
+  z-index: 5;
+}
+
+.badgeLabel {
+  position: relative;
+  z-index: 2;
+}
+
+.waveRing {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.75px solid rgba(255, 207, 34, 0.85);
+  pointer-events: none;
+  z-index: 1;
+  animation: wdDiveWave 2.1s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+.waveRingDelayed {
+  animation-delay: 1.05s;
+}
+
+@keyframes wdBadgeFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wdDiveWave {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeBtn {
+    animation: none;
+  }
+  .waveRing {
+    animation: none;
+    inset: -3px;
+    opacity: 0.55;
+  }
+  .waveRingDelayed {
+    display: none;
+  }
+}

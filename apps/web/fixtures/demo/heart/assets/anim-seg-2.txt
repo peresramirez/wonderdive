@@ -1,0 +1,46 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const septums = pick("septum");
+const rightAtria = pick("right-atrium");
+const tricuspidValves = pick("tricuspid-valve");
+const rightVentricles = pick("right-ventricle");
+const pulmonaryValves = pick("pulmonary-valve");
+const pulmonaryArteries = pick("pulmonary-artery");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const phase = u * Math.PI * 2;
+
+  const atriumBeat = Math.max(0, Math.sin(phase - 0.3));
+  const ventBeat = Math.max(0, Math.sin(phase - 2.2));
+  const arteryPulse = Math.max(0, Math.sin(phase - 2.5));
+
+  for (const p of septums) {
+    api.set(p, { opacity: 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(phase)) });
+  }
+
+  for (const p of rightAtria) {
+    const s = 1.0 - 0.06 * atriumBeat;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const p of tricuspidValves) {
+    api.set(p, { rotate: 11 * atriumBeat, about: api.pivot(p, api.body) });
+  }
+
+  for (const p of rightVentricles) {
+    const sx = 1.0 - 0.07 * ventBeat;
+    const sy = 1.0 - 0.05 * ventBeat;
+    api.set(p, { scaleX: sx, scaleY: sy, about: [p.cx, p.cy] });
+  }
+
+  for (const p of pulmonaryValves) {
+    api.set(p, { rotate: 11 * ventBeat, about: api.pivot(p, api.body) });
+  }
+
+  for (const p of pulmonaryArteries) {
+    const s = 1.0 + 0.025 * arteryPulse;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+});

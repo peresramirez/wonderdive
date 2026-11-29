@@ -1,0 +1,202 @@
+{
+  "lesson_id": "demo-photosynthesis",
+  "select_part_prompt": {
+    "kind": "select_part",
+    "text": "Select the part you don't understand so I can give you more context.",
+    "deeper_text": null,
+    "audio_url": null,
+    "part_key": null,
+    "action": null,
+    "offer_explainer": false,
+    "job_id": null,
+    "eta_s": null,
+    "sources": []
+  },
+  "render_offer": {
+    "kind": "render_offer",
+    "text": "That is an interesting question! Let me draw that for you. Let us keep watching meanwhile.",
+    "deeper_text": null,
+    "audio_url": "/v1/demo/photosynthesis/assets/render-offer.mp3",
+    "part_key": null,
+    "action": null,
+    "offer_explainer": false,
+    "job_id": "job-demo-photo-xylem",
+    "eta_s": 20,
+    "sources": []
+  },
+  "ask": {
+    "light": {
+      "kind": "answer",
+      "text": "Light: Solar photons supply the raw electromagnetic energy that powers every stage of photosynthesis.",
+      "deeper_text": "Light: Solar photons supply the raw electromagnetic energy that powers every stage of photosynthesis. Every towering tree is a quiet solar factory standing fifteen meters tall. It turns thin air, soil water, and bright sunbeams into solid living wood. Deep underground roots pull cool water upward toward thousands of broad green leaves. Meanwhile, invisible carbon dioxide drifts inside as fresh oxygen breathes back out. All this solar chemistry stores energy",
+      "audio_url": "/v1/demo/photosynthesis/assets/ask-0-light.mp3",
+      "part_key": "light",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Sunlight Into Sugar: Photosynthesis — Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/science",
+          "snippet": "Explain how photosynthesis turns sunlight, water, and carbon dioxide into chemical energy, zooming from a whole tree down to leaf cells, chloroplasts, thylakoids, and the light reactions.",
+          "domain": "www.britannica.com",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "air-space": {
+      "kind": "answer",
+      "text": "Air space: Open internal channels allowing carbon dioxide and oxygen gases to diffuse freely among cells.",
+      "deeper_text": "Air space: Open internal channels allowing carbon dioxide and oxygen gases to diffuse freely among cells. Sliced half a millimeter thin, a leaf reveals intricate living architecture beneath a waxy cuticle. Clear upper skin lets photons flood straight into the interior. Below, guard cells open tiny pores so carbon dioxide swirls through spongy air spaces. Nearby xylem veins deliver water while phloem tubes export finished sugar. Most sunlight gets captured right",
+      "audio_url": "/v1/demo/photosynthesis/assets/ask-1-air-space.mp3",
+      "part_key": "air-space",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Sunlight Into Sugar: Photosynthesis — Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/science",
+          "snippet": "Explain how photosynthesis turns sunlight, water, and carbon dioxide into chemical energy, zooming from a whole tree down to leaf cells, chloroplasts, thylakoids, and the light reactions.",
+          "domain": "www.britannica.com",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "cell-wall": {
+      "kind": "answer",
+      "text": "Cell wall: Tough outer box woven from cellulose fibers that gives the plant cell sturdy shape.",
+      "deeper_text": "Cell wall: Tough outer box woven from cellulose fibers that gives the plant cell sturdy shape. At fifty micrometers across, a sturdy cellulose cell wall frames this bustling green room. A giant central vacuole presses outward to keep everything turgid. Pushed into the narrow cytoplasm rim, dozens of emerald chloroplasts glide in slow circles. They actively tilt and gather wherever incoming sunlight shines brightest. Each lens-shaped chloroplast runs i",
+      "audio_url": "/v1/demo/photosynthesis/assets/ask-2-cell-wall.mp3",
+      "part_key": "cell-wall",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Sunlight Into Sugar: Photosynthesis — Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/science",
+          "snippet": "Explain how photosynthesis turns sunlight, water, and carbon dioxide into chemical energy, zooming from a whole tree down to leaf cells, chloroplasts, thylakoids, and the light reactions.",
+          "domain": "www.britannica.com",
+          "used_for": "lesson"
+        }
+      ]
+    },
+    "stroma": {
+      "kind": "answer",
+      "text": "Stroma: Enzyme-rich fluid filling the chloroplast where carbon dioxide gets stitched into sugar.",
+      "deeper_text": "Stroma: Enzyme-rich fluid filling the chloroplast where carbon dioxide gets stitched into sugar. Now just five micrometers wide, smooth outer and inner membranes seal off this ancient organelle. Inside, thick stroma fluid swirls with sugar-building enzymes and starch. Suspended everywhere in the stroma stand towering green coin stacks called grana. Thin membrane bridges link these folded thylakoid discs into one connected labyrinth. Those stacked thylak",
+      "audio_url": "/v1/demo/photosynthesis/assets/ask-3-stroma.mp3",
+      "part_key": "stroma",
+      "action": null,
+      "offer_explainer": true,
+      "job_id": null,
+      "eta_s": null,
+      "sources": [
+        {
+          "id": null,
+          "title": "Sunlight Into Sugar: Photosynthesis — Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/science",
+          "snippet": "Explain how photosynthesis turns sunlight, water, and carbon dioxide into chemical energy, zooming from a whole tree down to leaf cells, chloroplasts, thylakoids, and the light reactions.",
+          "domain": "www.britannica.com",
+          "used_for": "lesson"
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "photo-quiz-1": {
+      "accepted_answers": [
+        "palisade mesophyll",
+        "the palisade mesophyll",
+        "palisade layer"
+      ],
+      "correct": {
+        "quiz_id": "photo-quiz-1",
+        "correct": true,
+        "feedback": "Spot on! Palisade mesophyll is right — +10 XP!",
+        "points_delta": 10,
+        "total_points": 10,
+        "streak": 1,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "photo-quiz-1",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 0,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 1,
+          "segment_idx": 3,
+          "t": 29.4
+        }
+      }
+    },
+    "photo-quiz-2": {
+      "accepted_answers": [
+        "thylakoids stacked into grana",
+        "thylakoids",
+        "grana"
+      ],
+      "correct": {
+        "quiz_id": "photo-quiz-2",
+        "correct": true,
+        "feedback": "Spot on! Thylakoids stacked into grana is right — +20 XP!",
+        "points_delta": 20,
+        "total_points": 30,
+        "streak": 2,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "photo-quiz-2",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 10,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 3,
+          "segment_idx": 9,
+          "t": 91.7
+        }
+      }
+    },
+    "photo-quiz-3": {
+      "accepted_answers": [
+        "splitting water molecules in photosystem ii",
+        "splitting water",
+        "water molecules"
+      ],
+      "correct": {
+        "quiz_id": "photo-quiz-3",
+        "correct": true,
+        "feedback": "Spot on! Splitting water molecules in Photosystem II is right — +25 XP!",
+        "points_delta": 25,
+        "total_points": 55,
+        "streak": 3,
+        "replay": null
+      },
+      "wrong": {
+        "quiz_id": "photo-quiz-3",
+        "correct": false,
+        "feedback": "Not quite — let's rewind to the moment that explains it and try again!",
+        "points_delta": 0,
+        "total_points": 30,
+        "streak": 0,
+        "replay": {
+          "scene_idx": 5,
+          "segment_idx": 14,
+          "t": 145.1
+        }
+      }
+    }
+  }
+}

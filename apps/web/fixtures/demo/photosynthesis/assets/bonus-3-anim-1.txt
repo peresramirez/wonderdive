@@ -1,0 +1,92 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const regen = pick('regeneration');
+const reduc = pick('reduction');
+const fix = pick('fixation');
+
+const cycleSegs = [
+  { x0: 0, y0: 0, x1: 184, y1: 0 },
+  { x0: 184, y0: 0, x1: 184, y1: 124 },
+  { x0: 184, y0: 124, x1: 0, y1: 124 },
+  { x0: 0, y0: 124, x1: -184, y1: 124 },
+  { x0: -184, y0: 124, x1: -184, y1: 0 },
+  { x0: -184, y0: 0, x1: 0, y1: 0 }
+];
+
+const exitSegs = [
+  { x0: 184, y0: 124, x1: 0, y1: 124 },
+  { x0: 0, y0: 124, x1: 0, y1: 185 }
+];
+
+const sampleSegs = (segs, segCount, u) => {
+  const pos = u * segCount;
+  let idx = 0;
+  let px = 0;
+  let py = 0;
+  for (const seg of segs) {
+    if (pos >= idx && pos <= idx + 1) {
+      const f = pos - idx;
+      px = seg.x0 + (seg.x1 - seg.x0) * f;
+      py = seg.y0 + (seg.y1 - seg.y0) * f;
+    }
+    idx += 1;
+  }
+  return { px, py };
+};
+
+const cycleDots = [
+  { list: pick('flow-dot-1'), offset: 0.0 },
+  { list: pick('flow-dot-2'), offset: 0.25 },
+  { list: pick('flow-dot-3'), offset: 0.5 },
+  { list: pick('flow-dot-4'), offset: 0.75 }
+];
+
+const exitDots = [
+  { list: pick('flow-dot-5'), offset: 0.1 },
+  { list: pick('flow-dot-6'), offset: 0.6 }
+];
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const ang = 2 * Math.PI * u;
+
+  for (const p of regen) {
+    const s = 1 + 0.035 * Math.sin(ang);
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const p of reduc) {
+    const s = 1 + 0.025 * Math.sin(ang - 2 * Math.PI * 0.33);
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const p of fix) {
+    api.set(p, { opacity: 0.88 + 0.12 * Math.sin(ang) });
+  }
+
+  for (const item of cycleDots) {
+    const du = (u + item.offset) % 1.0;
+    const pt = sampleSegs(cycleSegs, 6, du);
+    for (const dot of item.list) {
+      api.set(dot, {
+        x: pt.px - dot.cx,
+        y: pt.py - dot.cy,
+        opacity: 0.85
+      });
+    }
+  }
+
+  for (const item of exitDots) {
+    const du = (u + item.offset) % 1.0;
+    const pt = sampleSegs(exitSegs, 2, du);
+    const fade = Math.sin(du * Math.PI) * 0.92;
+    for (const dot of item.list) {
+      api.set(dot, {
+        x: pt.px - dot.cx,
+        y: pt.py - dot.cy,
+        opacity: fade
+      });
+    }
+  }
+});

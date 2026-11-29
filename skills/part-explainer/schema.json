@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "short_answer": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 320,
+      "description": "Spoken answer in plain prose (at most 40 words, no markdown or emojis) voiced by Gradium TTS."
+    },
+    "deeper_answer": {
+      "type": "string",
+      "minLength": 15,
+      "maxLength": 700,
+      "description": "Readable info-card explanation (at most 90 words) expanding on mechanism and context."
+    },
+    "part_key": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Exact part_key slug from input part, or empty string '' for a general lesson question."
+    },
+    "needs_zoom": {
+      "type": "boolean",
+      "description": "True when looking inside this part with a zoomed F13 bonus diagram would clarify internal structure."
+    },
+    "zoom_request": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Concise English F13 request (<= 15 words) when needs_zoom is true; empty string '' when needs_zoom is false."
+    },
+    "cited_source_urls": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      },
+      "description": "1 to 3 exact URLs from input research.sources supporting the explanation ([] if none provided)."
+    }
+  },
+  "required": [
+    "short_answer",
+    "deeper_answer",
+    "part_key",
+    "needs_zoom",
+    "zoom_request",
+    "cited_source_urls"
+  ]
+}

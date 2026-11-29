@@ -1,0 +1,111 @@
+/* Stage plate header with Gemini + Google DeepMind sandbox proof chip (#107) */
+
+.plateHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  margin-bottom: 0.35rem;
+  padding-inline: 0.15rem;
+  font-family: var(--fg-label, ui-monospace, monospace);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: #576457;
+}
+
+.plateHeaderLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.plateNumber {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #245642;
+  flex-shrink: 0;
+}
+
+.plateTitle {
+  color: #23362d;
+  font-family: var(--fg-body, "Plus Jakarta Sans", system-ui, sans-serif);
+  font-size: 0.74rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plateHeaderRight {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.proofChipVerified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(36, 86, 66, 0.38);
+  background-color: #e6f0e5;
+  color: #245642;
+  padding: 0.12rem 0.55rem;
+  font-family: var(--fg-label, ui-monospace, monospace);
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.proofChipVerified:hover {
+  border-color: #245642;
+  background-color: #d8e8d7;
+  color: #245642;
+}
+
+.proofChipVerified[aria-expanded="true"],
+.proofChipVerified[aria-expanded="true"]:hover {
+  border-color: #245642;
+  background-color: #245642;
+  color: #fffdf4;
+}
+
+.proofChipPending {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 187, 96, 0.75);
+  background-color: rgba(232, 187, 96, 0.22);
+  color: #23362d;
+  padding: 0.1rem 0.5rem;
+  font-family: var(--fg-label, ui-monospace, monospace);
+  font-size: 0.63rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.plateMeta {
+  flex-shrink: 0;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #576457;
+}
+
+/* When HowItWasMade is open next to the narrowed stage, move the stage-top
+   paused/listening pill to the left edge of the narrowed stage so it never overlaps HowItWasMade. */
+@media (min-width: 821px) {
+  .plateHeader[data-proof-open="true"] + div :global([data-testid="listening-indicator"]) {
+    left: 0.75rem;
+    right: auto;
+    align-items: flex-start;
+    max-width: min(352px, calc(100% - 308px));
+  }
+}

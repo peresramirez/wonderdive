@@ -1,0 +1,40 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const chloroplasts = pick("chloroplast");
+const nuclei = pick("nucleus");
+const dots = [
+  ...pick("flow-dot-1"),
+  ...pick("flow-dot-2"),
+  ...pick("flow-dot-3"),
+  ...pick("flow-dot-4"),
+  ...pick("flow-dot-5"),
+  ...pick("flow-dot-6")
+];
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave = Math.sin(u * Math.PI * 2);
+
+  for (const p of chloroplasts) {
+    api.set(p, { opacity: 0.91 + 0.09 * wave });
+  }
+
+  for (const p of nuclei) {
+    api.set(p, {
+      scale: 1 + 0.025 * wave,
+      about: [p.cx, p.cy]
+    });
+  }
+
+  dots.forEach((dot, idx) => {
+    const phase = (u + idx / 6) % 1;
+    const angle = phase * Math.PI * 2;
+    const px = 15 + 65 * Math.cos(angle);
+    const py = 45 * Math.sin(angle);
+    api.set(dot, {
+      x: px - dot.cx,
+      y: py - dot.cy,
+      opacity: 0.85
+    });
+  });
+});

@@ -1,0 +1,43 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const leftAtrium = pick("left-atrium");
+const leftVentricle = pick("left-ventricle");
+const bicuspidValve = pick("bicuspid-valve");
+const aorticValve = pick("aortic-valve");
+const pulmonaryVein = pick("pulmonary-vein");
+const aorta = pick("aorta");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const theta = 2 * Math.PI * u;
+  const atrialSqueeze = Math.max(0, Math.sin(theta));
+  const ventSqueeze = Math.max(0, -Math.sin(theta));
+
+  for (const p of leftAtrium) {
+    const s = 1 - 0.05 * atrialSqueeze;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const p of leftVentricle) {
+    const s = 1 - 0.06 * ventSqueeze;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const p of bicuspidValve) {
+    const angle = 12 * atrialSqueeze;
+    api.set(p, { rotate: angle, about: api.pivot(p, api.body) });
+  }
+
+  for (const p of aorticValve) {
+    const angle = 12 * ventSqueeze;
+    api.set(p, { rotate: angle, about: api.pivot(p, api.body) });
+  }
+
+  for (const p of pulmonaryVein) {
+    api.set(p, { opacity: 0.84 + 0.16 * atrialSqueeze });
+  }
+
+  for (const p of aorta) {
+    api.set(p, { opacity: 0.84 + 0.16 * ventSqueeze });
+  }
+});

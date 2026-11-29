@@ -1,0 +1,34 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k && p.role !== "backdrop" && p.role !== "annotation" && p.role !== "label" && p.role !== "arrow");
+
+const aortaParts = pick("aorta");
+const slClosesParts = pick("sl-closes");
+const lvParts = pick("left-ventricle");
+const systoleParts = pick("ventricular-systole");
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const wave1 = 0.5 - 0.5 * Math.cos(u * Math.PI * 2);
+  const wave2 = 0.5 - 0.5 * Math.cos(u * Math.PI * 4);
+
+  for (const p of aortaParts) {
+    api.set(p, { opacity: 0.82 + 0.18 * wave1 });
+  }
+
+  for (const p of slClosesParts) {
+    if (p.box && p.box.width <= 10 && p.box.height <= 10) {
+      const s = 1.0 + 0.16 * wave2;
+      api.set(p, { scale: s, about: [p.cx, p.cy], opacity: 0.85 + 0.15 * wave2 });
+    } else {
+      api.set(p, { opacity: 0.82 + 0.18 * wave2 });
+    }
+  }
+
+  for (const p of lvParts) {
+    api.set(p, { opacity: 0.84 + 0.16 * wave1 });
+  }
+
+  for (const p of systoleParts) {
+    api.set(p, { opacity: 0.82 + 0.18 * wave1 });
+  }
+});

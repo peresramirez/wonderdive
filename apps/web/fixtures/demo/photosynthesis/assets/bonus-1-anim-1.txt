@@ -1,0 +1,47 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const guardCells = pick("guard-cell");
+const innerWalls = pick("inner-wall");
+const chloroplasts = pick("chloroplast");
+const co2Dots = [pick("flow-dot-1"), pick("flow-dot-2"), pick("flow-dot-3")];
+const o2Dots = [pick("flow-dot-4"), pick("flow-dot-5"), pick("flow-dot-6")];
+
+const moveDot = (dot, u, yStart, yEnd) => {
+  const py = yStart + (yEnd - yStart) * u;
+  const px = Math.sin(u * Math.PI * 2) * 4;
+  api.set(dot, {
+    x: px - dot.cx,
+    y: py - dot.cy,
+    opacity: Math.sin(u * Math.PI) * 0.92
+  });
+};
+
+api.loop((t) => {
+  const phase = (t % LOOP) / LOOP;
+  const openVal = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+  const scaleVal = 1 + 0.06 * openVal;
+
+  for (const gc of guardCells) {
+    api.set(gc, { scaleX: scaleVal, about: [0, 0] });
+  }
+  for (const iw of innerWalls) {
+    api.set(iw, { scaleX: scaleVal, about: [0, 0] });
+  }
+  for (const ch of chloroplasts) {
+    api.set(ch, { opacity: 0.84 + 0.16 * openVal });
+  }
+
+  co2Dots.forEach((group, idx) => {
+    const u = (phase + idx / 3) % 1;
+    for (const dot of group) {
+      moveDot(dot, u, 90, -45);
+    }
+  });
+
+  o2Dots.forEach((group, idx) => {
+    const u = (phase + idx / 3) % 1;
+    for (const dot of group) {
+      moveDot(dot, u, -45, 90);
+    }
+  });
+});

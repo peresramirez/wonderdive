@@ -1,0 +1,11 @@
+const matched = api.byName("Aorta");
+const primary = matched.length ? matched : parts.slice(0, 1);
+api.loop((t) => {
+  const beat = api.wave(t, 2.4);
+  if (primary.length) {
+    api.set(primary, {
+      scale: 1 + 0.04 * beat,
+      opacity: 0.9 + 0.1 * beat
+    });
+  }
+});

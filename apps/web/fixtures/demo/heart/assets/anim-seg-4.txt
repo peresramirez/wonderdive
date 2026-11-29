@@ -1,0 +1,31 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k && p.role !== 'backdrop' && p.role !== 'annotation');
+const aorta = pick('aorta');
+const avCloses = pick('av-closes');
+const slOpens = pick('sl-opens');
+const slCloses = pick('sl-closes');
+const avOpens = pick('av-opens');
+const atrialSystole = pick('atrial-systole');
+const ventSystole = pick('ventricular-systole');
+const diastole = pick('diastole');
+
+const pulseAt = (u, center, width) => {
+  const d = Math.abs(((u - center + 1.5) % 1) - 0.5);
+  const w = Math.max(0, 1 - d / width);
+  return 0.78 + 0.22 * (w * w * (3 - 2 * w));
+};
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+  const setGlow = (list, op) => {
+    for (const p of list) api.set(p, { opacity: op });
+  };
+  setGlow(atrialSystole, pulseAt(u, 0.12, 0.15));
+  setGlow(avCloses, pulseAt(u, 0.24, 0.12));
+  setGlow(ventSystole, pulseAt(u, 0.42, 0.22));
+  setGlow(slOpens, pulseAt(u, 0.32, 0.12));
+  setGlow(aorta, pulseAt(u, 0.45, 0.25));
+  setGlow(slCloses, pulseAt(u, 0.62, 0.12));
+  setGlow(avOpens, pulseAt(u, 0.72, 0.12));
+  setGlow(diastole, pulseAt(u, 0.80, 0.22));
+});

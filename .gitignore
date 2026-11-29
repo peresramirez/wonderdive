@@ -1,0 +1,50 @@
+# ── Secrets: never commit ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*credentials*.json
+*service-account*.json
+secrets/
+.secrets/
+
+# ── Local tooling: never committed ────────────────────────────────────
+.claude/
+.agents/
+.mcp.json
+AGENTS.md
+GEMINI.md
+CLAUDE.md
+CLAUDE.local.md
+
+# ── Private sponsor material (not for a public repo) ──────────────────
+docs/private/
+
+# ── Dependencies, builds, caches ──────────────────────────────────────
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.next/
+dist/
+build/
+out/
+coverage/
+.vercel/
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# ── Logs, OS, editors ─────────────────────────────────────────────────
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+gitleaks-report*.json

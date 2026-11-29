@@ -1,0 +1,64 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+const saNodes = pick('sa-node');
+const rightAtria = pick('right-atrium');
+const leftAtria = pick('left-atrium');
+const avNodes = pick('av-node');
+const valvesList = pick('valves');
+const rightVentricles = pick('right-ventricle');
+const leftVentricles = pick('left-ventricle');
+
+const pulseWindow = (u, start, end) => {
+  if (u < start || u > end) return 0;
+  const w = (u - start) / (end - start);
+  return Math.sin(w * Math.PI);
+};
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+
+  const saSpark = pulseWindow(u, 0.0, 0.25);
+  const raBeat = pulseWindow(u, 0.1, 0.4);
+  const laBeat = pulseWindow(u, 0.15, 0.45);
+  const avHold = pulseWindow(u, 0.3, 0.6);
+  const valveLift = pulseWindow(u, 0.2, 0.65);
+  const ventFill = pulseWindow(u, 0.35, 0.65);
+  const ventBeat = pulseWindow(u, 0.65, 0.95);
+
+  for (const p of saNodes) {
+    api.set(p, {
+      scale: 1 + 0.14 * saSpark,
+      opacity: 0.85 + 0.15 * saSpark,
+      about: [p.cx, p.cy]
+    });
+  }
+
+  for (const p of rightAtria) {
+    const s = 1 - 0.05 * raBeat;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const p of leftAtria) {
+    const s = 1 - 0.05 * laBeat;
+    api.set(p, { scaleX: s, scaleY: s, about: [p.cx, p.cy] });
+  }
+
+  for (const p of avNodes) {
+    api.set(p, { opacity: 0.82 + 0.18 * avHold });
+  }
+
+  for (const p of valvesList) {
+    api.set(p, {
+      rotate: Math.max(0, 10 * valveLift),
+      about: api.pivot(p, api.body)
+    });
+  }
+
+  const vScale = 1 + 0.025 * ventFill - 0.05 * ventBeat;
+  for (const p of rightVentricles) {
+    api.set(p, { scaleX: vScale, scaleY: vScale, about: [p.cx, p.cy] });
+  }
+  for (const p of leftVentricles) {
+    api.set(p, { scaleX: vScale, scaleY: vScale, about: [p.cx, p.cy] });
+  }
+});

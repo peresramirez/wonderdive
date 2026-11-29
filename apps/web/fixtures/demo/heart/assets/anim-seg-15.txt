@@ -1,0 +1,58 @@
+const LOOP = 4.0;
+const pick = (k) => parts.filter((p) => p.part_key === k);
+
+const rightAtrium = pick("right-atrium");
+const leftAtrium = pick("left-atrium");
+const ventMain = pick("ventricular-cavity");
+const vent2 = pick("ventricular-cavity-2");
+const vent3 = pick("ventricular-cavity-3");
+const leftVent = pick("left-ventricle");
+const heartWall = pick("heart-wall");
+const aorta = pick("aorta");
+
+const pulseWave = (u, center, width) => {
+  let d = u - center;
+  if (d > 0.5) d -= 1.0;
+  if (d < -0.5) d += 1.0;
+  const x = Math.min(1, Math.abs(d) / width);
+  return 0.5 * (1 + Math.cos(Math.PI * x));
+};
+
+api.loop((t) => {
+  const u = (t % LOOP) / LOOP;
+
+  const atrialSqueeze = pulseWave(u, 0.15, 0.15);
+  const ventSqueeze = pulseWave(u, 0.38, 0.2);
+  const aortaPulse = pulseWave(u, 0.48, 0.2);
+
+  const atrialScale = 1.0 - 0.05 * atrialSqueeze;
+  for (const p of rightAtrium) {
+    api.set(p, { scaleX: atrialScale, scaleY: atrialScale, about: [p.cx, p.cy] });
+  }
+  for (const p of leftAtrium) {
+    api.set(p, { scaleX: atrialScale, scaleY: atrialScale, about: [p.cx, p.cy] });
+  }
+
+  const ventScaleX = 1.02 - 0.09 * ventSqueeze;
+  const ventScaleY = 1.02 - 0.07 * ventSqueeze;
+  for (const p of ventMain) {
+    api.set(p, { scaleX: ventScaleX, scaleY: ventScaleY, about: [p.cx, p.cy] });
+  }
+  for (const p of vent2) {
+    api.set(p, { scaleX: ventScaleX, scaleY: ventScaleY, about: [p.cx, p.cy] });
+  }
+  for (const p of vent3) {
+    api.set(p, { scaleX: ventScaleX, scaleY: ventScaleY, about: [p.cx, p.cy] });
+  }
+  for (const p of leftVent) {
+    api.set(p, { scaleX: ventScaleX, scaleY: ventScaleY, about: [p.cx, p.cy] });
+  }
+  for (const p of heartWall) {
+    api.set(p, { scaleX: 1.01 - 0.06 * ventSqueeze, scaleY: 1.01 - 0.05 * ventSqueeze, about: [p.cx, p.cy] });
+  }
+
+  const aortaScale = 1.0 + 0.035 * aortaPulse;
+  for (const p of aorta) {
+    api.set(p, { scaleX: aortaScale, scaleY: aortaScale, about: [p.cx, p.cy] });
+  }
+});

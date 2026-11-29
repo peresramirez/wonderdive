@@ -1,0 +1,334 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-11-29T00:38:19.478543+00:00",
+  "demo": "volcano",
+  "lesson_id": "demo-volcano",
+  "share_slug": "volcano-demo",
+  "prompt": "Explain how volcanoes erupt, diving from Earth's internal layers down to magma chambers, growing crystals, and expanding gas bubbles.",
+  "voice_id": "Bla6SbVMczYnOhfK",
+  "prepared_triggers": {
+    "job-demo-volcano-core": [
+      "inner core",
+      "outer core",
+      "magnetic field",
+      "radioactive decay"
+    ],
+    "job-demo-volcano-flux": [
+      "flux melting",
+      "oceanic trench",
+      "water lowers melting",
+      "ring of fire"
+    ],
+    "job-demo-volcano-ash": [
+      "pyroclastic flow",
+      "ash cloud",
+      "volcanic lightning",
+      "tephra"
+    ],
+    "job-demo-volcano-pumice": [
+      "pumice",
+      "obsidian",
+      "volcanic glass",
+      "intrusive"
+    ]
+  },
+  "models": {
+    "f13": "espresso",
+    "gemini_live": "gemini-4-hydrogen",
+    "gemini_prep": "gemini-4-carbon",
+    "sandbox_agent": "antigravity-preview-latest"
+  },
+  "timings_s": {
+    "research_s": 6.43,
+    "f13_s": 321.34,
+    "planner_s": 42.3,
+    "sandbox_anim_s": 121.81,
+    "gradium_tts_s": 66.27,
+    "total_export_s": 558.25
+  },
+  "counts": {
+    "scenes": 6,
+    "segments": 16,
+    "duration_ms": 167600,
+    "parts": 35,
+    "prepared_dives": 4,
+    "checkpoints": 3,
+    "sources": 4,
+    "assets": 63
+  },
+  "demo_bundle_bytes": 1624092,
+  "files": {
+    "answers.json": {
+      "bytes": 12400,
+      "sha256": "85644bb11a0e69a2"
+    },
+    "assets/anim-seg-0.txt": {
+      "bytes": 878,
+      "sha256": "7623b26ee84c703e"
+    },
+    "assets/anim-seg-1.txt": {
+      "bytes": 1212,
+      "sha256": "5817cba56c868078"
+    },
+    "assets/anim-seg-10.txt": {
+      "bytes": 845,
+      "sha256": "16a436bb647b8214"
+    },
+    "assets/anim-seg-11.txt": {
+      "bytes": 816,
+      "sha256": "96b2ab39eaa8a659"
+    },
+    "assets/anim-seg-12.txt": {
+      "bytes": 913,
+      "sha256": "f17a81e913025f9b"
+    },
+    "assets/anim-seg-13.txt": {
+      "bytes": 1489,
+      "sha256": "df5fc4efcc7cba38"
+    },
+    "assets/anim-seg-14.txt": {
+      "bytes": 1081,
+      "sha256": "2126a49904cc383e"
+    },
+    "assets/anim-seg-15.txt": {
+      "bytes": 1769,
+      "sha256": "e21b45988ea34519"
+    },
+    "assets/anim-seg-2.txt": {
+      "bytes": 1511,
+      "sha256": "d9d7a841b540ff76"
+    },
+    "assets/anim-seg-3.txt": {
+      "bytes": 952,
+      "sha256": "9a66e0ef639b98c2"
+    },
+    "assets/anim-seg-4.txt": {
+      "bytes": 967,
+      "sha256": "8d47434b6707db55"
+    },
+    "assets/anim-seg-5.txt": {
+      "bytes": 1015,
+      "sha256": "ccce5040f196d516"
+    },
+    "assets/anim-seg-6.txt": {
+      "bytes": 1776,
+      "sha256": "e49f18d71935ae05"
+    },
+    "assets/anim-seg-7.txt": {
+      "bytes": 1299,
+      "sha256": "4cb1472c07bb720e"
+    },
+    "assets/anim-seg-8.txt": {
+      "bytes": 1474,
+      "sha256": "b1644f4b1aa9c588"
+    },
+    "assets/anim-seg-9.txt": {
+      "bytes": 1401,
+      "sha256": "568775f62437293e"
+    },
+    "assets/ask-0-crust.mp3": {
+      "bytes": 22484,
+      "sha256": "9c90bfb7d7cf947a"
+    },
+    "assets/ask-1-mantle.mp3": {
+      "bytes": 19100,
+      "sha256": "0a89a15f23922829"
+    },
+    "assets/ask-2-ash-cloud.mp3": {
+      "bytes": 22988,
+      "sha256": "bab94588b5cbeef0"
+    },
+    "assets/ask-3-crater.mp3": {
+      "bytes": 17660,
+      "sha256": "f196eb9064e479f3"
+    },
+    "assets/audio-seg-0.mp3": {
+      "bytes": 33788,
+      "sha256": "9b3d9dfdbb209b96"
+    },
+    "assets/audio-seg-1.mp3": {
+      "bytes": 33788,
+      "sha256": "a1f9bc88e9c579ad"
+    },
+    "assets/audio-seg-10.mp3": {
+      "bytes": 29684,
+      "sha256": "f650a570c47878e1"
+    },
+    "assets/audio-seg-11.mp3": {
+      "bytes": 30620,
+      "sha256": "b65621b31cffceb3"
+    },
+    "assets/audio-seg-12.mp3": {
+      "bytes": 33500,
+      "sha256": "379966208c52a3ee"
+    },
+    "assets/audio-seg-13.mp3": {
+      "bytes": 32348,
+      "sha256": "e7febf598978eb33"
+    },
+    "assets/audio-seg-14.mp3": {
+      "bytes": 35660,
+      "sha256": "24b97bdcb2f42e29"
+    },
+    "assets/audio-seg-15.mp3": {
+      "bytes": 35948,
+      "sha256": "ab5dc829ed59817c"
+    },
+    "assets/audio-seg-2.mp3": {
+      "bytes": 27308,
+      "sha256": "37c2695541c09478"
+    },
+    "assets/audio-seg-3.mp3": {
+      "bytes": 34508,
+      "sha256": "2b8b9978414b9d25"
+    },
+    "assets/audio-seg-4.mp3": {
+      "bytes": 33284,
+      "sha256": "ca709fe0892403ab"
+    },
+    "assets/audio-seg-5.mp3": {
+      "bytes": 28748,
+      "sha256": "5c9bdbdaf8255538"
+    },
+    "assets/audio-seg-6.mp3": {
+      "bytes": 32564,
+      "sha256": "e69940e9aad351ec"
+    },
+    "assets/audio-seg-7.mp3": {
+      "bytes": 28460,
+      "sha256": "6e7fd4e23e6d6cf3"
+    },
+    "assets/audio-seg-8.mp3": {
+      "bytes": 28964,
+      "sha256": "156f825a8c51c44b"
+    },
+    "assets/audio-seg-9.mp3": {
+      "bytes": 30188,
+      "sha256": "8faf5e45b7028f3f"
+    },
+    "assets/bonus-0-anim-0.txt": {
+      "bytes": 1502,
+      "sha256": "4baf3df63420f67d"
+    },
+    "assets/bonus-0-anim-1.txt": {
+      "bytes": 837,
+      "sha256": "eb7852e53dcd0079"
+    },
+    "assets/bonus-0-scene.svg": {
+      "bytes": 5638,
+      "sha256": "b8ffcd1c544feb60"
+    },
+    "assets/bonus-0-seg-0.mp3": {
+      "bytes": 31340,
+      "sha256": "acdac374b5115f6c"
+    },
+    "assets/bonus-0-seg-1.mp3": {
+      "bytes": 26588,
+      "sha256": "9bb208ac64f28b4a"
+    },
+    "assets/bonus-1-anim-0.txt": {
+      "bytes": 968,
+      "sha256": "a2303b31d8ad7f6c"
+    },
+    "assets/bonus-1-anim-1.txt": {
+      "bytes": 1183,
+      "sha256": "9edddbd284e7c926"
+    },
+    "assets/bonus-1-scene.svg": {
+      "bytes": 17619,
+      "sha256": "4b5df9a6c2358203"
+    },
+    "assets/bonus-1-seg-0.mp3": {
+      "bytes": 30404,
+      "sha256": "cfaac74a5e8a96dc"
+    },
+    "assets/bonus-1-seg-1.mp3": {
+      "bytes": 30620,
+      "sha256": "c199323742cb383d"
+    },
+    "assets/bonus-2-anim-0.txt": {
+      "bytes": 1818,
+      "sha256": "46e4858c133d956e"
+    },
+    "assets/bonus-2-anim-1.txt": {
+      "bytes": 1749,
+      "sha256": "07d5aff7a50a5929"
+    },
+    "assets/bonus-2-scene.svg": {
+      "bytes": 34362,
+      "sha256": "0a837cd4e8af1c84"
+    },
+    "assets/bonus-2-seg-0.mp3": {
+      "bytes": 34508,
+      "sha256": "1ab09ed2c729d1e8"
+    },
+    "assets/bonus-2-seg-1.mp3": {
+      "bytes": 30188,
+      "sha256": "22c1b7f7fc70a718"
+    },
+    "assets/bonus-3-anim-0.txt": {
+      "bytes": 1936,
+      "sha256": "6a1936e5a6c63d1b"
+    },
+    "assets/bonus-3-anim-1.txt": {
+      "bytes": 1444,
+      "sha256": "4f498d1b09cfb7ce"
+    },
+    "assets/bonus-3-scene.svg": {
+      "bytes": 88104,
+      "sha256": "dbbbf164ed918348"
+    },
+    "assets/bonus-3-seg-0.mp3": {
+      "bytes": 28748,
+      "sha256": "374212f3bdfee5e7"
+    },
+    "assets/bonus-3-seg-1.mp3": {
+      "bytes": 31844,
+      "sha256": "6fb1c454b7c74a65"
+    },
+    "assets/render-offer.mp3": {
+      "bytes": 17948,
+      "sha256": "71539c2421fa6bc4"
+    },
+    "assets/scenes-0.svg": {
+      "bytes": 5638,
+      "sha256": "59789e341951eb96"
+    },
+    "assets/scenes-1.svg": {
+      "bytes": 13059,
+      "sha256": "153d5490e62cdae4"
+    },
+    "assets/scenes-2.svg": {
+      "bytes": 46609,
+      "sha256": "e2ba61c151fc971b"
+    },
+    "assets/scenes-3.svg": {
+      "bytes": 46609,
+      "sha256": "e2ba61c151fc971b"
+    },
+    "assets/scenes-4.svg": {
+      "bytes": 21283,
+      "sha256": "561aa1cff985b50c"
+    },
+    "assets/scenes-5.svg": {
+      "bytes": 156577,
+      "sha256": "2115aff6f876316d"
+    },
+    "events.json": {
+      "bytes": 128311,
+      "sha256": "8ab6bf058e96db15"
+    },
+    "explainer.json": {
+      "bytes": 10123,
+      "sha256": "627e6442dc8cb1e2"
+    },
+    "explainers.json": {
+      "bytes": 44923,
+      "sha256": "a86e6ced74fa96cd"
+    },
+    "lesson.json": {
+      "bytes": 102034,
+      "sha256": "90df4359a175e7c1"
+    }
+  }
+}

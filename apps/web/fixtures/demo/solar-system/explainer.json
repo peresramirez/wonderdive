@@ -1,0 +1,311 @@
+{
+  "type": "explainer.ready",
+  "lesson_id": "demo-solar-system",
+  "job_id": "job-demo-solar-saturn-rings",
+  "source": "part",
+  "part_key": "saturn",
+  "title": "Inside Saturn's Icy Rings",
+  "segments": [
+    {
+      "id": "bonus-job-demo-solar-saturn-rings-0",
+      "idx": 0,
+      "scene": 0,
+      "start_ms": 0,
+      "duration_ms": 8880,
+      "status": "ready",
+      "narration": "Saturn's brilliant rings span nearly two hundred eighty thousand kilometers across space, yet in many spots they are thinner than an ordinary two story house.",
+      "svg": "/v1/demo/solar-system/assets/bonus-0-scene.svg",
+      "audio": "/v1/demo/solar-system/assets/bonus-0-seg-0.mp3",
+      "captions": [
+        {
+          "w": "Saturn's brilliant rings span nearly",
+          "t": 0,
+          "d": 1277
+        },
+        {
+          "w": "two",
+          "t": 1277,
+          "d": 182
+        },
+        {
+          "w": "hundred",
+          "t": 1459,
+          "d": 365
+        },
+        {
+          "w": "eighty",
+          "t": 1824,
+          "d": 896
+        },
+        {
+          "w": "thousand",
+          "t": 2720,
+          "d": 400
+        },
+        {
+          "w": "kilometers",
+          "t": 3120,
+          "d": 560
+        },
+        {
+          "w": "across",
+          "t": 3680,
+          "d": 400
+        },
+        {
+          "w": "space,",
+          "t": 4080,
+          "d": 880
+        },
+        {
+          "w": "yet",
+          "t": 4960,
+          "d": 160
+        },
+        {
+          "w": "in",
+          "t": 5120,
+          "d": 80
+        },
+        {
+          "w": "many",
+          "t": 5200,
+          "d": 240
+        },
+        {
+          "w": "spots",
+          "t": 5440,
+          "d": 400
+        },
+        {
+          "w": "they",
+          "t": 5840,
+          "d": 160
+        },
+        {
+          "w": "are",
+          "t": 6000,
+          "d": 160
+        },
+        {
+          "w": "thinner",
+          "t": 6160,
+          "d": 400
+        },
+        {
+          "w": "than",
+          "t": 6560,
+          "d": 160
+        },
+        {
+          "w": "an",
+          "t": 6720,
+          "d": 160
+        },
+        {
+          "w": "ordinary",
+          "t": 6880,
+          "d": 480
+        },
+        {
+          "w": "two",
+          "t": 7360,
+          "d": 240
+        },
+        {
+          "w": "story",
+          "t": 7600,
+          "d": 320
+        },
+        {
+          "w": "house.",
+          "t": 7920,
+          "d": 560
+        }
+      ],
+      "camera": {
+        "hold": "full",
+        "push_to": "part:inner-b-ring",
+        "dive_at_end": false,
+        "zoom": 1.08,
+        "transition": "fade"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-carbon",
+        "sandbox_ms": 7521,
+        "checks_passed": [
+          "ast_screen",
+          "sandbox_run",
+          "visual_diff"
+        ],
+        "url": "/v1/demo/solar-system/assets/bonus-0-anim-0.txt"
+      },
+      "animation_code": "const innerFound = api.byName('inner b ring'); const outerFound = api.byName('outer a ring'); const innerRings = innerFound.length ? innerFound : (parts.length ? [parts[0]] : [api.root]); const outerRings = outerFound.length ? outerFound : (parts.length ? [parts[0]] : [api.root]); const center = [api.body.cx, api.body.cy]; api.loop((t) => { innerRings.forEach((p, idx) => { const phase = t + idx * 0.9; const w1 = api.wave(phase, 4.5); const w2 = api.wave(phase, 6.0); api.set(p, { rotate: w2 * 1.2, about: center, scale: 1 + w1 * 0.012, opacity: 0.85 + w1 * 0.15 }); }); outerRings.forEach((p, idx) => { const phase = t + idx * 1.1 + 0.5; const w1 = api.wave(phase, 5.2); const w2 = api.wave(phase, 7.0); api.set(p, { rotate: -w2 * 1.0, about: center, scale: 1 + w1 * 0.01, opacity: 0.82 + w1 * 0.18 }); }); });",
+      "highlights": [
+        {
+          "part": "inner-b-ring",
+          "at": 1000,
+          "duration_ms": 1600
+        }
+      ]
+    },
+    {
+      "id": "bonus-job-demo-solar-saturn-rings-1",
+      "idx": 1,
+      "scene": 0,
+      "start_ms": 8880,
+      "duration_ms": 9200,
+      "status": "ready",
+      "narration": "Billions of tumbling water ice chunks race around the planet, while tiny shepherd moons tug open crisp dark lanes like the wide Cassini Division.",
+      "svg": "/v1/demo/solar-system/assets/bonus-0-scene.svg",
+      "audio": "/v1/demo/solar-system/assets/bonus-0-seg-1.mp3",
+      "captions": [
+        {
+          "w": "Billions of tumbling water ice chunks race",
+          "t": 0,
+          "d": 2480
+        },
+        {
+          "w": "around",
+          "t": 2480,
+          "d": 240
+        },
+        {
+          "w": "the",
+          "t": 2720,
+          "d": 80
+        },
+        {
+          "w": "planet,",
+          "t": 2800,
+          "d": 960
+        },
+        {
+          "w": "while",
+          "t": 3760,
+          "d": 240
+        },
+        {
+          "w": "tiny",
+          "t": 4000,
+          "d": 400
+        },
+        {
+          "w": "shepherd",
+          "t": 4400,
+          "d": 400
+        },
+        {
+          "w": "moons",
+          "t": 4800,
+          "d": 400
+        },
+        {
+          "w": "tug",
+          "t": 5200,
+          "d": 320
+        },
+        {
+          "w": "open",
+          "t": 5520,
+          "d": 320
+        },
+        {
+          "w": "crisp",
+          "t": 5840,
+          "d": 480
+        },
+        {
+          "w": "dark",
+          "t": 6320,
+          "d": 320
+        },
+        {
+          "w": "lanes",
+          "t": 6640,
+          "d": 400
+        },
+        {
+          "w": "like",
+          "t": 7040,
+          "d": 160
+        },
+        {
+          "w": "the",
+          "t": 7200,
+          "d": 160
+        },
+        {
+          "w": "wide",
+          "t": 7360,
+          "d": 320
+        },
+        {
+          "w": "Cassini",
+          "t": 7680,
+          "d": 480
+        },
+        {
+          "w": "Division.",
+          "t": 8160,
+          "d": 640
+        }
+      ],
+      "camera": {
+        "hold": "part",
+        "push_to": "part:cassini-division",
+        "dive_at_end": false,
+        "zoom": 1.35,
+        "transition": "fade"
+      },
+      "animation": {
+        "status": "verified",
+        "model": "gemini-4-carbon",
+        "sandbox_ms": 7521,
+        "checks_passed": [
+          "ast_screen",
+          "sandbox_run",
+          "visual_diff"
+        ],
+        "url": "/v1/demo/solar-system/assets/bonus-0-anim-1.txt"
+      },
+      "animation_code": "const outerA = api.byName('outer a ring');\nconst innerB = api.byName('inner b ring');\nconst cassini = api.byName('cassini');\nconst fallback = parts.length ? parts : api.root;\nconst outerTarget = outerA.length ? outerA : fallback;\nconst innerTarget = innerB.length ? innerB : fallback;\nconst cassiniTarget = cassini.length ? cassini : fallback;\nconst center = [api.body.cx, api.body.cy];\n\napi.loop((t) => {\n  const outerWave = api.wave(t, 5.2);\n  const innerWave = api.wave(t + 0.8, 4.1);\n  const cassiniWave = api.wave(t + 1.6, 4.6);\n\n  outerTarget.forEach((p, idx) => {\n    const shimmer = 0.84 + 0.16 * api.wave(t + idx * 0.7, 2.3);\n    api.set(p, {\n      rotate: outerWave * 1.4,\n      about: center,\n      scale: 1 + 0.008 * outerWave,\n      opacity: shimmer\n    });\n  });\n\n  innerTarget.forEach((p, idx) => {\n    const shimmer = 0.86 + 0.14 * api.wave(t + idx * 0.9, 1.9);\n    api.set(p, {\n      rotate: innerWave * 1.9,\n      about: center,\n      scale: 1 + 0.01 * innerWave,\n      opacity: shimmer\n    });\n  });\n\n  cassiniTarget.forEach((p, idx) => {\n    const shimmer = 0.88 + 0.12 * api.wave(t + idx * 0.6, 2.7);\n    api.set(p, {\n      rotate: cassiniWave * 1.6,\n      about: center,\n      opacity: shimmer\n    });\n  });\n});",
+      "highlights": [
+        {
+          "part": "cassini-division",
+          "at": 1000,
+          "duration_ms": 1600
+        }
+      ]
+    }
+  ],
+  "placement": {
+    "after_segment_id": "seg-1",
+    "at_end": false,
+    "reason": "Zooming straight from the grand planetary lineup into Saturn's rings hooks curiosity early by showing that giant rings are razor-thin swarms of ice."
+  },
+  "sources": [
+    {
+      "title": "Here’s What REALLY Lies Inside Saturn’s Rings! SPACE DOCUMENTARY",
+      "url": "https://www.youtube.com/watch?v=3k3Hw40UOkE",
+      "snippet": "The rings stretch more than 280,000 kilometers across but are astonishingly thin, often only a few dozen meters in thickness. They are composed mostly of water ice, ranging from fine grains smaller than sand to blocks of frozen material the size of mountains. These particles reflect sunlight with incredible brightness, giving the rings their iconic…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-solar-saturn-rings"
+    },
+    {
+      "title": "Pan, Daphnis and Saturn's Shepherd Moons — The Tiny Moonlets That Sculpt the Rings",
+      "url": "https://www.planetsforkids.org/planet/saturn/shepherd-moons.html",
+      "snippet": "shape with an equatorial ridge. Pan — one of Saturn's tiny shepherd moons, shaped like a flying ravioli with a ridge of ring material around its middle. Their names are Pan, Daphnis, Atlas, Prometheus, and Pandora — Saturn's 'shepherd moons.' They are all small (the biggest is only about 30 km across), all icy, and all locked into orbits inside or right…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-solar-saturn-rings"
+    },
+    {
+      "title": "Saturn’s Rings Are Sculpted by a Crew of Mini-Moons - The New York Times",
+      "url": "http://web.archive.org/web/20190403005341/https://www.nytimes.com/2019/03/28/science/saturn-moons-rings.html",
+      "snippet": "Science|Saturn’s Rings Are Sculpted by a Crew of Mini-Moons. # Saturn’s Rings Are Sculpted by a Crew of Mini-Moons. Snuggled close to Saturn, these innermost moons are small — Epimetheus, one of the largest, stretches just 72 miles across. Orbiting at the edges of some of the planet’s main rings, or within gaps between them, these shepherd moons wield…",
+      "domain": "None",
+      "used_for": "explainer:job-demo-solar-saturn-rings"
+    }
+  ]
+}
